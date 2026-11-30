@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { ArrowRight, Terminal, ShieldCheck, Cpu } from 'lucide-react';
+import { ArrowRight, Terminal, ShieldCheck, Cpu, Download } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
 import { getRepoMetrics, getLatestVersion } from '@/lib/github';
+import { getNpmDownloads, formatDownloadLabel } from '@/lib/npm';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
@@ -11,10 +12,13 @@ import HeroDemonstration from './HeroDemonstration';
 import QuickInstallPill from './QuickInstallPill';
 
 export default async function HeroSection() {
-  const [repoMetrics, version] = await Promise.all([
+  const [repoMetrics, version, downloads] = await Promise.all([
     getRepoMetrics(),
     getLatestVersion(),
+    getNpmDownloads(),
   ]);
+
+  const downloadLabel = formatDownloadLabel(downloads);
 
   return (
     <section className="relative w-full overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24 bg-background">
@@ -77,6 +81,19 @@ export default async function HeroSection() {
 
         {/* Quick Install Bar */}
         <QuickInstallPill command={siteConfig.installCommand} />
+
+        {/* Live npm download count, with honest fallback while stats are pending */}
+        <a
+          href={siteConfig.links.npm}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex items-center gap-1.5 text-xs text-foreground-muted hover:text-foreground font-mono"
+          title={downloads.available ? 'Last month on npm' : 'npm has not published download statistics for this package yet'}
+          aria-label={downloadLabel}
+        >
+          <Download className="w-3.5 h-3.5 text-foreground-subtle" aria-hidden="true" />
+          <span className="tabular-nums">{downloadLabel}</span>
+        </a>
 
         {/* Architecture Badges Bar */}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-muted">
