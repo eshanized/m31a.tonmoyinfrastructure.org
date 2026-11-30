@@ -1,7 +1,7 @@
 {
   "name": "org.tonmoyinfrastructure.m31a",
-  "version": "0.1.15",
-  "description": "Official website for M31A — autonomous engineering system built in Rust",
+  "version": "0.2.0",
+  "description": "Official website for M31A — open-source agentic coding terminal powered by NVIDIA NIM",
   "private": true,
   "type": "module",
   "scripts": {

@@ -1,91 +1,67 @@
-import Link from 'next/link';
-import {
-  Layers,
-  Cpu,
-  Server,
-  Shield,
-  FileCode2,
-  Database,
-  ArrowRight,
-  Terminal,
-  Workflow,
-  CheckCircle2,
-} from 'lucide-react';
+import { Workflow, ArrowRight } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Badge from '@/components/ui/Badge';
-import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import { siteConfig } from '@/lib/site-config';
 
 export const metadata = {
-  title: 'System Architecture & Rust Workspace',
+  title: 'Architecture & Monorepo',
   description:
-    'Detailed architectural breakdown of M31A: Rust workspace, native Tauri desktop host, worktree-first task coordination, multi-turn execution, Bubblewrap containment, and NVIDIA NIM integration.',
+    'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and a VS Code companion, driven by NVIDIA NIM.',
 };
 
 const ARCHITECTURE_LAYERS = [
   {
-    layer: '1. User Interaction & Client Layer',
-    crates: [
-      { name: 'm31a-cli', desc: '54 headless subcommands, global flags, and environment resolution.' },
-      { name: 'm31a-tui', desc: 'Full-screen Ratatui terminal UI with streaming transcripts and fuzzy palette.' },
-      { name: 'M31A Desktop (Tauri 2)', desc: 'Native workspace UI with sessions, conversation timeline, approvals, questions, and settings.' },
-      { name: '@m31a/sdk', desc: 'First-party TypeScript / Node.js client library with async iterable streaming.' },
-      { name: 'm31a (Python)', desc: 'Pure Python asyncio and synchronous client library (zero external deps).' },
+    layer: '1. Interaction Surfaces',
+    items: [
+      { name: '@m31a/cli', desc: 'Ink/React terminal UI, yargs command parsing, slash commands, ACP, hub, schedules, and connectors.' },
+      { name: 'Headless mode', desc: 'Text, JSON, and streaming JSON output from the same agent for scripts and CI.' },
+      { name: 'VS Code companion', desc: 'Editor integration in packages/vscode-ide-companion, driving the shared runtime.' },
+      { name: 'ACP', desc: 'Agent Client Protocol over stdio for client and editor integrations.' },
     ],
   },
   {
-    layer: '2. Application Server & Protocol Daemon',
-    crates: [
-      { name: 'm31a-app-server', desc: 'Standard JSON-RPC 2.0 daemon implementing over 40 RPC protocol methods.' },
-      { name: 'Transports', desc: 'Stdio (child process), Unix Domain Socket (~/.m31a/app-server-control.sock), and HTTP/SSE.' },
-      { name: 'm31a-mcp', desc: 'Model Context Protocol (MCP) host connecting external tool servers.' },
+    layer: '2. Core Runtime',
+    items: [
+      { name: '@m31a/core', desc: 'Agent loop, NVIDIA NIM client, prompt construction, tools, policies, hooks, skills, and services.' },
+      { name: 'Tool system', desc: 'Typed file, search, shell, web, planning, and MCP tool declarations in packages/core/src/tools.' },
+      { name: 'Policy engine', desc: 'Approval modes, allow/prompt/deny rules, and confirmation requirements before execution.' },
+      { name: 'Context', desc: 'Compression, checkpoints, rewind, and project memory from M31A.md and include directories.' },
     ],
   },
   {
-    layer: '3. Autonomous Agent Core & Verification',
-    crates: [
-      { name: 'm31a-agent-engine', desc: 'Turn execution loop, context auto-compaction, vibe loop, speculative arena, and task orchestration.' },
-      { name: 'Worktree Coordination', desc: 'Worktree-first task isolation, demand-driven conflict discovery, replanning, durable integration, and rollback.' },
-      { name: 'm31a-verify', desc: 'Visual TDD DOM assertion engine and semantic AST blast-radius gate.' },
-      { name: 'm31a-browser', desc: 'Headless Chromium CDP connection for zero-console-error frontend verification.' },
-      { name: 'm31a-watcher', desc: 'Filesystem event debouncer and workspace state monitor.' },
-      { name: 'm31a-elicitation', desc: 'Interactive human-in-the-loop question and approval coordination.' },
+    layer: '3. Provider & Authentication',
+    items: [
+      { name: 'NVIDIA NIM', desc: 'OpenAI-compatible endpoint with configurable thinking effort and context limits.' },
+      { name: 'NVIDIA_API_KEY', desc: 'API key authentication, also configurable interactively with /auth.' },
+      { name: 'Model configs', desc: 'Model selection with -m / --model and discovery with --list-models.' },
     ],
   },
   {
-    layer: '4. Provider & Frontier Inference',
-    crates: [
-      { name: 'm31a-provider', desc: 'NVIDIA NIM SSE streaming client with dynamic /v1/models discovery.' },
-      { name: 'm31a-prompts', desc: 'System prompt compiler, skill injection, and tool schema synthesizer.' },
-      { name: 'm31a-compaction', desc: 'Sliding-window context compression preserving active goals and file edits.' },
+    layer: '4. Security & Isolation',
+    items: [
+      { name: 'Workspace trust', desc: 'Folders must be trusted before file and shell tools act freely.' },
+      { name: 'macOS Seatbelt', desc: 'Permissive, restrictive, and strict sandbox-exec profiles, with proxied network variants.' },
+      { name: 'Container sandbox', desc: 'Docker, Podman, or LXC isolation using ghcr.io/eshanized/m31a-sandbox:0.2.0.' },
+      { name: 'Tool sandboxing', desc: 'Optional per-tool isolation and configurable path/network access.' },
     ],
   },
   {
-    layer: '5. Security, Isolation & Safety Supervision',
-    crates: [
-      { name: 'm31a-sandbox', desc: 'Bubblewrap Linux container isolation: Mount, PID, IPC, UTS, and Network namespaces.' },
-      { name: 'm31a-execpolicy', desc: 'Prefix pattern rules, PatternToken::Alts, and LAN network destination filtering.' },
-      { name: 'm31a-guardian', desc: 'Autonomous safety supervisor with sliding-window circuit breaker (window: 5, max: 3).' },
-      { name: 'm31a-trust', desc: 'Workspace trust boundaries and Git hook protection.' },
+    layer: '5. Types, Tooling & Packaging',
+    items: [
+      { name: '@m31a/genai', desc: 'Structural request and response types bridged to NVIDIA NIM.' },
+      { name: '@m31a/devtools', desc: 'Integrated developer tools inspector.' },
+      { name: '@m31a/test-utils', desc: 'Shared test utilities and harness across workspaces.' },
+      { name: 'esbuild & SEA', desc: 'Single bundle entry point plus standalone executables for Linux, macOS, and Windows.' },
     ],
   },
   {
-    layer: '6. Tools & Mutation Engines',
-    crates: [
-      { name: 'm31a-tools', desc: '18-tool orchestration suite covering execution, filesystem, and swarms.' },
-      { name: 'm31a-patch', desc: 'OpenAI Codex multi-file patch engine with 4-tier fuzzy match (seek_sequence).' },
-      { name: 'm31a-code-mode', desc: 'Script pragmas, yield runtime, and nested await tools.<name>() execution.' },
-      { name: 'm31a-ast', desc: 'Tree-sitter symbol cross-referencing and data-flow taint tracking.' },
-      { name: 'm31a-diff', desc: 'Colorized unified diff generator with syntax highlighting.' },
-      { name: 'm31a-shell & m31a-proc', desc: 'Child process supervision, timeout handling, and stdin streaming.' },
-    ],
-  },
-  {
-    layer: '7. Durable Persistence & State',
-    crates: [
-      { name: 'm31a-storage', desc: 'Transactional SQLite database engine at ~/.m31a/storage.db.' },
-      { name: 'Threads & Checkpoints', desc: 'Session branching, historical rollbacks, and token expenditure ledgers.' },
-      { name: 'Pub-Sub Board & Locks', desc: 'Multi-agent pub-sub messaging and granular file path concurrency mutexes.' },
+    layer: '6. Persistence & Extension Seams',
+    items: [
+      { name: 'Local sessions', desc: 'Session records, checkpoints, and a SQLite session search index under the user config directory.' },
+      { name: 'MCP', desc: 'External servers expose tools, resources, and prompts through a narrow interface.' },
+      { name: 'Skills, hooks, extensions', desc: 'SKILL.md skills, JSON lifecycle hooks, and bundled extension packages.' },
+      { name: 'Hub & schedule', desc: 'Local background daemon for recurring and scheduled agent runs.' },
     ],
   },
 ];
@@ -94,58 +70,54 @@ export default function ArchitecturePage() {
   return (
     <div className="w-full bg-background py-12 md:py-16">
       <Container size="default">
-        {/* Header */}
         <div className="max-w-3xl mb-12">
           <Badge variant="default" className="mb-3">
             System Topology
           </Badge>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground text-balance">
-            Modular 39-crate Rust workspace. Multiple execution surfaces.
+            One core runtime. Several ways to use it.
           </h1>
           <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
-            M31A is a Rust 2024 workspace spanning the CLI, Ratatui TUI, runtime, JSON-RPC app server, SDK clients, and a Tauri 2 desktop host. Worktree-first execution isolates concurrent tasks; transactional integration and rollback help protect the shared working tree.
+            M31A is a TypeScript monorepo using npm workspaces. The CLI owns interaction, core owns the agent loop and policies, and every front end drives the same runtime.
           </p>
         </div>
 
-        {/* High-Level Architecture Flowchart Visual */}
         <div className="my-10 p-6 sm:p-7 rounded-xl bg-surface border border-border">
           <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
             <Workflow className="w-4 h-4 text-accent" />
-            Layered Execution Topology
+            Runtime Flow
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs font-mono">
             <div className="p-3.5 rounded-lg bg-surface-muted border border-border space-y-1.5">
               <span className="font-medium text-foreground block uppercase text-[10px] tracking-wider">
-                Interaction Surfaces
+                Interaction
               </span>
-              <p className="text-foreground-muted">m31a CLI (54 subcommands)</p>
-              <p className="text-foreground-muted">m31a-tui (Ratatui / Crossterm)</p>
-              <p className="text-foreground-muted">Tauri 2 desktop workspace</p>
-              <p className="text-foreground-muted">TypeScript &amp; Python SDKs</p>
+              <p className="text-foreground-muted">m31a CLI (Ink TUI)</p>
+              <p className="text-foreground-muted">Headless text / JSON / stream-json</p>
+              <p className="text-foreground-muted">VS Code companion · ACP</p>
             </div>
 
             <div className="p-3.5 rounded-lg bg-accent-subtle/50 border border-accent/20 space-y-1.5">
               <span className="font-medium text-accent block uppercase text-[10px] tracking-wider">
-                Autonomous Core
+                Core Runtime
               </span>
-              <p className="text-foreground">m31a-agent-engine (Turn Loop &amp; Coordination)</p>
-              <p className="text-foreground">m31a-provider (NVIDIA NIM SSE)</p>
-              <p className="text-foreground">m31a-verify (Visual TDD &amp; AST)</p>
+              <p className="text-foreground">@m31a/core agent loop</p>
+              <p className="text-foreground">NVIDIA NIM client</p>
+              <p className="text-foreground">Tools · policies · hooks · skills</p>
             </div>
 
             <div className="p-3.5 rounded-lg bg-surface-muted border border-border space-y-1.5">
               <span className="font-medium text-foreground block uppercase text-[10px] tracking-wider">
-                Containment &amp; Storage
+                Boundaries &amp; State
               </span>
-              <p className="text-foreground">m31a-sandbox (Bubblewrap)</p>
-              <p className="text-foreground">m31a-guardian (Circuit Breaker)</p>
-              <p className="text-foreground">m31a-storage (SQLite Engine)</p>
+              <p className="text-foreground">Trust · approval modes · sandbox</p>
+              <p className="text-foreground">SQLite sessions &amp; checkpoints</p>
+              <p className="text-foreground">MCP · extensions · hub</p>
             </div>
           </div>
         </div>
 
-        {/* Detailed Layer Breakdown */}
         <div className="space-y-8">
           {ARCHITECTURE_LAYERS.map((layer) => (
             <div key={layer.layer} className="space-y-3">
@@ -153,17 +125,17 @@ export default function ArchitecturePage() {
                 {layer.layer}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {layer.crates.map((c) => (
+                {layer.items.map((item) => (
                   <div
-                    key={c.name}
+                    key={item.name}
                     className="p-3.5 rounded-lg bg-surface border border-border flex flex-col justify-between"
                   >
                     <div>
                       <span className="text-xs font-mono font-medium text-accent block mb-1">
-                        {c.name}
+                        {item.name}
                       </span>
                       <p className="text-xs text-foreground-muted leading-relaxed">
-                        {c.desc}
+                        {item.desc}
                       </p>
                     </div>
                   </div>
@@ -173,24 +145,25 @@ export default function ArchitecturePage() {
           ))}
         </div>
 
-        {/* Next Steps */}
         <div className="mt-12 p-6 rounded-xl bg-surface-muted border border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h4 className="text-sm font-semibold text-foreground">
               Deepen your understanding
             </h4>
             <p className="text-xs text-foreground-muted mt-0.5">
-              Read the complete system architecture manual and sequence diagrams in the docs.
+              Read the architecture guide and the CLI reference in the official documentation.
             </p>
           </div>
           <Button
-            href="https://github.com/eshanized/M31A/tree/main/docs"
+            href={`${siteConfig.links.docs}docs/reference/architecture`}
             target="_blank"
             rel="noopener noreferrer"
             variant="primary"
             size="md"
+            icon={ArrowRight}
+            iconPosition="right"
           >
-            System Architecture Docs
+            Architecture Docs
           </Button>
         </div>
       </Container>

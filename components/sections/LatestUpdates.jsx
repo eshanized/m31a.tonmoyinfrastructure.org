@@ -27,7 +27,7 @@ export default async function LatestUpdates() {
           Continuous release cadence.
         </h2>
         <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
-          M31A publishes updates with new crate features, performance benchmarks, and security improvements.
+          M31A publishes updates with new CLI features, model support, documentation, and security improvements.
         </p>
       </div>
 
@@ -61,7 +61,7 @@ export default async function LatestUpdates() {
         {/* Release Highlights */}
         <div className="py-5 space-y-3 text-xs sm:text-sm text-foreground-muted leading-relaxed border-b border-border">
           <div className="font-sans whitespace-pre-line">
-            {release.body || 'Bug fixes, autonomous workflow updates, and stability enhancements.'}
+            {release.body || 'CLI improvements, workflow updates, and stability enhancements.'}
           </div>
         </div>
 

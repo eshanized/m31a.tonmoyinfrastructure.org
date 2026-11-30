@@ -1,171 +1,155 @@
-import Link from 'next/link';
-import {
-  GitBranch,
-  Terminal,
-  Shield,
-  FileCode2,
-  Database,
-  Binary,
-  Layers,
-  Eye,
-  CheckCircle2,
-  ArrowRight,
-  Cpu,
-  Check,
-} from 'lucide-react';
-import Section from '@/components/ui/Section';
+import { Check, ArrowRight } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Badge from '@/components/ui/Badge';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import { siteConfig } from '@/lib/site-config';
 
 export const metadata = {
-  title: 'Autonomous Features & Capabilities',
+  title: 'Features & Capabilities',
   description:
-    'Technical catalog of M31A capabilities: native desktop workspace, worktree-first coordination, Vibe Loop, Speculative Arena, Visual TDD, tool orchestration, and AST safety analysis.',
+    'Technical catalog of M31A capabilities: codebase exploration and editing, session context, git worktrees, approval modes, headless output, MCP servers, skills, hooks, extensions, hub, scheduling, and ACP.',
 };
 
 export default function FeaturesPage() {
   const deepFeatures = [
     {
-      id: 'desktop',
-      title: 'Native Desktop Workspace',
-      crate: 'apps/desktop · Tauri 2',
-      tag: 'Desktop Experience',
+      id: 'exploration',
+      title: 'Codebase Exploration & Editing',
+      module: '@m31a/core · tools',
+      tag: 'Local Tools',
       description:
-        'A native desktop surface connected directly to the M31A Rust runtime. The workspace includes session navigation, streaming chat history, tool-call visibility, approval cards, interactive questions, and runtime settings.',
+        'Read, search, and change real code with tools the agent proposes and you approve. Content search uses ripgrep through grep_search, files are discovered with glob, and edits land via replace or structured apply_patch.',
       capabilities: [
-        'Tauri 2 host integrated with m31a-runtime and shared workspace crates',
-        'Session sidebar and conversation timeline',
-        'Explicit approval and elicitation dialogs for human-in-the-loop control',
-        'Native dialog integration and configurable runtime settings',
+        'list_directory, glob, grep_search, read_file, and read_many_files',
+        'write_file, replace, and apply_patch for multi-file changes',
+        'run_shell_command plus background process monitoring',
+        'Web context with web_search and web_fetch when needed',
       ],
-      command: 'cargo tauri dev --manifest-path apps/desktop/src-tauri/Cargo.toml',
+      command: 'm31a "Add a health endpoint and run the tests"',
     },
     {
-      id: 'worktree-coordination',
-      title: 'Worktree-First Autonomous Coordination',
-      crate: 'crates/m31a-agent-engine · m31a-storage',
-      tag: 'Concurrent Execution',
+      id: 'sessions',
+      title: 'Session & Context Management',
+      module: '@m31a/core · context',
+      tag: 'Long-Running Work',
       description:
-        'Independent Git worktrees are the default isolation boundary for concurrent coding tasks. Coordination activates when shared mutable resources require it, discovers conflicts, replans affected DAG tasks, and integrates verified results with content-addressed deduplication and targeted rollback.',
+        'Work across long sessions without losing the plot. Local SQLite-backed session history, checkpoints, rewind, and automatic context compression keep goals and decisions available as a repository changes.',
       capabilities: [
-        'Isolated worktree per independent task by default',
-        'Demand-driven coordination instead of global locking',
-        'Conflict discovery, cycle detection, and dynamic DAG unblocking',
-        'Durable integration records, stale-base detection, and per-file rollback',
+        'Checkpoint, resume, and rewind with /chat, /resume, and /rewind',
+        'Automatic context compression as conversations grow',
+        'Local session search across previous work',
+        'Workspace instructions from M31A.md and include directories',
       ],
-      command: 'm31a workflow run "Implement and verify an isolated feature"',
+      command: 'm31a --resume latest',
     },
     {
-      id: 'vibe-loop',
-      title: 'Continuous Verification & Vibe Loop',
-      crate: 'crates/m31a-agent-engine::vibe_loop',
-      tag: 'Autonomous Flow',
+      id: 'isolation',
+      title: 'Git Worktrees & Sandboxing',
+      module: '@m31a/cli · workspace',
+      tag: 'Isolation',
       description:
-        'Continuous non-intrusive workspace filesystem watcher (m31a-watcher) with configurable debouncing. Autonomously catches compiler errors, synthesizes targeted multi-file Codex patches via low-latency NVIDIA NIM models, and repairs workspace state without interrupting developer flow.',
+        'Keep experiments away from your working branch and contain tool execution. Worktree mode gives the agent an isolated git worktree; sandbox mode adds macOS Seatbelt or a Docker/Podman container boundary.',
       capabilities: [
-        'Configurable debounce timer (default 400ms) prevents thrashing during active editing',
-        'Direct compiler diagnostic parsing for cargo check, tsc, and pytest',
-        'Automatic single-turn repair synthesis with low-latency nemotron-3.5-bolt',
-        'Integrates visual regression checks if --visual-url is configured',
+        'Isolated git worktrees for parallel or risky changes',
+        'macOS Seatbelt profiles: permissive, restrictive, and strict',
+        'Docker and Podman container sandboxing on macOS and Linux',
+        'Proxied networking for sandboxed runs',
       ],
-      command: 'm31a vibe --visual-url http://localhost:3000',
+      command: 'm31a --worktree --sandbox',
     },
     {
-      id: 'speculative',
-      title: 'Speculative Parallel Reality Arena',
-      crate: 'crates/m31a-agent-engine::speculative',
-      tag: 'Concurrence',
+      id: 'approval',
+      title: 'Approval Modes & Policy',
+      module: '@m31a/core · policy',
+      tag: 'Guardrails',
       description:
-        'Concurrently evaluates competing implementation hypotheses in isolated temporary sandbox workspaces. Generates a composite multi-criteria scoring matrix across compiler checks, full test suites, execution speed benchmarks, and blast-radius safety, then automatically merges the winner.',
+        'Model output never runs directly. Every tool call passes confirmation, approval-mode, and policy checks before it touches your files, with plan mode available for read-only analysis.',
       capabilities: [
-        'Clones isolated temporary Git worktrees inside Bubblewrap sandboxes',
-        'Parallel execution across Tokio asynchronous worker tasks',
-        'Multi-criteria composite scoring algorithm (0-100 scale)',
-        'Automatic branch promotion directly into active working tree with --promote',
+        'Four approval modes: default, auto_edit, yolo, and plan',
+        'Allow, prompt, and deny policy rules for commands and tools',
+        'Workspace trust prompt on first run of a folder',
+        'Lifecycle hooks for JSON-in/JSON-out policy automation',
       ],
-      command: 'm31a speculate "Optimize parser" "Approach A: SIMD" "Approach B: FlatBuffers" --promote',
+      command: 'm31a --approval-mode plan',
     },
     {
-      id: 'visual-tdd',
-      title: 'Autonomous Visual TDD Engine',
-      crate: 'crates/m31a-verify::visual_tdd & m31a-browser',
-      tag: 'Frontend Verification',
+      id: 'headless',
+      title: 'Headless & Structured Output',
+      module: '@m31a/cli · yargs',
+      tag: 'Automation',
       description:
-        'Headless Chromium automation via Chrome DevTools Protocol (CDP) validating live web frontends: element presence, visibility, exact text match, computed CSS styles, and attribute states. Automatically enforces zero console errors and zero HTTP 4xx/5xx network failures.',
+        'Run the same agent from CI and scripts. Prompt mode executes a single task non-interactively and can emit plain text, structured JSON, or streaming JSON events.',
       capabilities: [
-        'Full CDP browser control with zero external Selenium or Puppeteer daemon',
-        'Automated inspection for zero browser console errors and network failures',
-        'DOM computed style assertions and layout bounding-box checks',
-        'Visual screenshot artifact capture saved to ~/.m31a/artifacts',
+        '-p / --prompt for one-shot non-interactive runs',
+        '--output-format json for structured results',
+        '--output-format stream-json for live event streams',
+        'Ideal for automated review, triage, and documentation tasks',
       ],
-      command: 'm31a vibe "Build dark mode toggle" --visual-url http://localhost:3000',
+      command: 'm31a -p "Review this diff for bugs" --output-format stream-json',
     },
     {
-      id: 'patch-engine',
-      title: 'Codex Multi-File Patch Engine',
-      crate: 'crates/m31a-patch & m31a-tools',
-      tag: 'Code Mutation',
+      id: 'mcp',
+      title: 'MCP Servers & External Tools',
+      module: '@m31a/core · mcp',
+      tag: 'Extensibility',
       description:
-        'Full support for the OpenAI Codex multi-file patch specification. Implements a 4-tier fuzzy match algorithm (seek_sequence) handling exact match, right-strip whitespace, full trim, and unicode typographic normalization.',
+        'Connect Model Context Protocol servers to expose additional tools, resources, and prompts to the agent. MCP tools are prefixed with the server name so their origin is always clear.',
       capabilities: [
-        '*** Begin Patch / *** Update File / *** Add File / *** End Patch format',
-        '4-tier fuzzy matching tolerates editor whitespace differences',
-        'Unicode typographic normalization for smart quotes and non-breaking spaces',
-        'Atomic rollback if any patch chunk fails validation',
+        'Manage servers with m31a mcp',
+        'Discover and read resources from connected servers',
+        'Use MCP tools alongside built-in file and shell tools',
+        'Configure servers in project or user settings',
       ],
-      command: 'm31a exec "Refactor authentication middleware"',
+      command: 'm31a mcp',
     },
     {
-      id: 'blast-radius',
-      title: 'AST Blast-Radius Gate & Taint Tracking',
-      crate: 'crates/m31a-verify::safety & m31a-ast',
-      tag: 'Code Intelligence',
+      id: 'skills',
+      title: 'Skills, Hooks & Extensions',
+      module: '@m31a/core · skills',
+      tag: 'Customization',
       description:
-        'Full AST symbol cross-referencing and transitive call-graph blast radius score (0-100). Intra-procedural data-flow taint tracking detects unconsumed mutations and untrusted inputs flowing into security-sensitive sinks.',
+        'Package repeatable workflows as skills, react to lifecycle events with hooks, and bundle commands, policies, themes, and MCP config into installable extensions.',
       capabilities: [
-        'Tree-sitter and AST symbol extraction for Rust, TypeScript, and Python',
-        'Transitive dependent analysis to calculate blast radius impact score',
-        'Intra-procedural data-flow taint analysis for security invariants',
-        'Guardian integration: denies patches exceeding safety thresholds',
+        'SKILL.md with front matter, activated on demand',
+        'JSON-in/JSON-out hooks on lifecycle events',
+        'Extensions bundle commands, skills, MCP, and policies',
+        'Manage everything with m31a skills, hooks, and extensions',
       ],
-      command: 'm31a review --against origin/master',
+      command: 'm31a skills && m31a hooks && m31a extensions',
     },
     {
-      id: 'swarms',
-      title: 'Multi-Agent Swarms & Path Concurrency Locks',
-      crate: 'crates/m31a-storage & m31a-agent-engine',
-      tag: 'Coordination',
+      id: 'hub',
+      title: 'Hub, Scheduling & Connectors',
+      module: '@m31a/cli · services',
+      tag: 'Background Work',
       description:
-        'Decomposes complex engineering objectives across specialized agents (Architect, Coder, Tester, Guardian). Agents coordinate over a SQLite pub-sub board and acquire granular path locks to prevent concurrent race conditions.',
+        'Run recurring agent work through a local background hub, schedule future runs, and bridge chat connectors into the same runtime.',
       capabilities: [
-        'Architect generates milestone Dependency Graphs (DAGs)',
-        'Path locks ensure only one agent modifies a file path at any time',
-        'Pub-sub message board allows agents to review and verify work asynchronously',
-        'Token accounting and session budget tracking across all child agents',
+        'm31a hub manages the local background daemon',
+        'm31a schedule creates and lists scheduled runs',
+        'm31a connect manages chat connector bridges',
+        'ACP mode (--acp) for editor and client integrations',
       ],
-      command: 'm31a swarm "Refactor database query serialization to use SIMD"',
+      command: 'm31a hub && m31a schedule',
     },
   ];
 
   return (
     <div className="w-full bg-background py-12 md:py-16">
       <Container size="default">
-        {/* Header */}
         <div className="max-w-3xl mb-12">
           <Badge variant="default" className="mb-3">
             Features
           </Badge>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground text-balance">
-            Autonomous capabilities built for sovereign engineering.
+            A capable agent with guardrails you control.
           </h1>
           <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
-            Every feature in M31A is backed by a modular Rust crate designed for predictable, verifiable execution inside kernel-level container boundaries.
+            M31A is a TypeScript CLI built on a single core runtime. Every capability here is available interactively in the terminal, headlessly in CI, or through an editor companion.
           </p>
         </div>
 
-        {/* Deep Dive Features */}
         <div className="space-y-6">
           {deepFeatures.map((feat) => (
             <Card
@@ -180,7 +164,7 @@ export default function FeaturesPage() {
                       {feat.tag}
                     </span>
                     <span className="text-xs font-mono text-foreground-subtle">
-                      {feat.crate}
+                      {feat.module}
                     </span>
                   </div>
                   <h2 className="text-xl sm:text-2xl font-semibold text-foreground">
@@ -214,26 +198,27 @@ export default function FeaturesPage() {
           ))}
         </div>
 
-        {/* Bottom CTA Card */}
         <div className="mt-12 p-6 sm:p-8 rounded-xl bg-surface-muted border border-border text-center flex flex-col items-center">
           <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2">
-            Ready to test M31A in your repository?
+            Ready to try M31A in your repository?
           </h3>
           <p className="text-xs sm:text-sm text-foreground-muted max-w-lg mb-5">
-            Get started with the quickstart guide or explore the CLI and native desktop workspace.
+            Install with one command, then follow the quickstart or browse the full CLI reference.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button
-              href="https://github.com/eshanized/M31A#quickstart"
+              href={`${siteConfig.links.docs}docs/getting-started/quickstart`}
               target="_blank"
               rel="noopener noreferrer"
               variant="primary"
               size="md"
+              icon={ArrowRight}
+              iconPosition="right"
             >
               Quickstart Guide
             </Button>
             <Button
-              href="https://github.com/eshanized/M31A/tree/master/docs"
+              href={`${siteConfig.links.docs}docs/reference/cli`}
               target="_blank"
               rel="noopener noreferrer"
               variant="outline"

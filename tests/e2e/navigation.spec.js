@@ -7,12 +7,12 @@ test.describe('Navigation, Theme Toggle & Core Page Traversal', () => {
     // Features
     await page.getByRole('link', { name: 'Features' }).first().click();
     await expect(page).toHaveURL(/.*\/features/);
-    await expect(page.locator('h1')).toContainText(/Autonomous capabilities/i);
+    await expect(page.locator('h1')).toContainText(/guardrails you control/i);
 
     // Architecture
     await page.getByRole('link', { name: 'Architecture' }).first().click();
     await expect(page).toHaveURL(/.*\/architecture/);
-    await expect(page.locator('h1')).toContainText(/Modular 39-crate/i);
+    await expect(page.locator('h1')).toContainText(/One core runtime/i);
 
     // Announcements
     await page.getByRole('link', { name: 'Announcements' }).first().click();

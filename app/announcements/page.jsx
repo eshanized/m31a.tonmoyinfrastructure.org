@@ -7,7 +7,7 @@ import { Megaphone } from 'lucide-react';
 export const metadata = {
   title: 'Announcements & Dispatches',
   description:
-    'Official news, architectural dispatches, ecosystem partnerships, and release milestones for M31A.',
+    'Official news, release milestones, security guidance, and ecosystem updates for the M31A agentic coding terminal.',
 };
 
 export default function AnnouncementsPage() {
@@ -30,7 +30,7 @@ export default function AnnouncementsPage() {
           </h1>
 
           <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
-            Official announcements, release breakthroughs, security advisories, and ecosystem updates across the M31A autonomous runtime.
+            Official announcements, release notes, security guidance, and ecosystem updates from the M31A project.
           </p>
         </div>
 

@@ -21,7 +21,7 @@ export default async function FinalCTA() {
         </h2>
 
         <p className="mt-4 text-sm sm:text-base text-foreground-muted max-w-xl leading-relaxed text-balance">
-          An autonomous systems runtime built for developers who demand verifiable execution and kernel-level container boundaries.
+          An agentic coding terminal powered by NVIDIA NIM, with guardrails that keep you in control of every change.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">

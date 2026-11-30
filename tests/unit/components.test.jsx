@@ -28,8 +28,8 @@ describe('UI Primitives & Presentation Components', () => {
   });
 
   it('renders Badge with custom variants', () => {
-    render(<Badge variant="accent">39 Crates</Badge>);
-    expect(screen.getByText('39 Crates')).toBeInTheDocument();
+    render(<Badge variant="accent">M31A CLI</Badge>);
+    expect(screen.getByText('M31A CLI')).toBeInTheDocument();
   });
 
   it('renders Card with content and variant styles', () => {
@@ -49,13 +49,13 @@ describe('UI Primitives & Presentation Components', () => {
       },
     });
 
-    render(<CodeBlock code="cargo install m31a-cli" language="bash" filename="terminal.sh" />);
+    render(<CodeBlock code="npm install -g m31a" language="bash" filename="terminal.sh" />);
     expect(screen.getByText('terminal.sh')).toBeInTheDocument();
-    expect(screen.getByText('cargo install m31a-cli')).toBeInTheDocument();
+    expect(screen.getByText('npm install -g m31a')).toBeInTheDocument();
 
     const copyBtn = screen.getByRole('button', { name: /copy/i });
     fireEvent.click(copyBtn);
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('cargo install m31a-cli');
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('npm install -g m31a');
   });
 
   it('renders ThemeToggle and allows toggling theme', () => {

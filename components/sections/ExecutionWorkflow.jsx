@@ -13,7 +13,7 @@ export default function ExecutionWorkflow() {
           From intent to verified execution.
         </h2>
         <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
-          M31A executes an unbroken, verifiable multi-turn engineering loop — from symbol graph resolution to containerized compilation checks.
+          Every turn follows the same pipeline: understand the workspace, plan the change, act through approved tools, then verify the result.
         </p>
       </div>
 

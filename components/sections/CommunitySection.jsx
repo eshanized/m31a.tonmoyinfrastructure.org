@@ -20,7 +20,7 @@ export default async function CommunitySection() {
   const channels = [
     {
       title: 'GitHub Repository',
-      description: 'Explore the 39-crate monorepo source code, submit pull requests, and audit implementations.',
+      description: 'Explore the TypeScript monorepo source, submit pull requests, and audit implementations.',
       icon: GithubIcon,
       link: siteConfig.links.github,
       action: `Star Repository (${metrics.stargazers_count})`,
@@ -28,7 +28,7 @@ export default async function CommunitySection() {
     },
     {
       title: 'Issue Tracker',
-      description: 'Report bugs, request new crate features, and track ongoing engineering tasks transparently.',
+      description: 'Report bugs, request CLI and runtime features, and track engineering tasks transparently.',
       icon: Bug,
       link: siteConfig.links.issues,
       action: `Open Issues (${metrics.open_issues_count})`,
@@ -36,7 +36,7 @@ export default async function CommunitySection() {
     },
     {
       title: 'Contributing Guide',
-      description: 'Instructions on setting up the local Rust workspace, running cargo check, and style guidelines.',
+      description: 'Instructions for npm workspace setup, building, testing, and preflight checks.',
       icon: BookOpen,
       link: 'https://github.com/eshanized/M31A/blob/master/CONTRIBUTING.md',
       action: 'Read CONTRIBUTING.md',
@@ -44,9 +44,9 @@ export default async function CommunitySection() {
     },
     {
       title: 'Security Policy',
-      description: 'Details on vulnerability reporting, coordinated disclosure, and sandbox boundary assessments.',
+      description: 'Private vulnerability reporting through GitHub Security Advisories.',
       icon: ShieldAlert,
-      link: 'https://github.com/eshanized/M31A/blob/main/SECURITY.md',
+      link: siteConfig.links.security,
       action: 'View Security Policy',
       external: true,
     },

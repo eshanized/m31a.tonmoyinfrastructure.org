@@ -3,102 +3,69 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import {
-  Code2,
-  Terminal,
-  Cpu,
   ArrowRight,
   Copy,
   Check,
   CheckCircle2,
-  Layers,
-  Network,
 } from 'lucide-react';
 import Section from '@/components/ui/Section';
 import Badge from '@/components/ui/Badge';
-import Card from '@/components/ui/Card';
+import { siteConfig } from '@/lib/site-config';
 
-const SDK_TABS = [
+const TABS = [
   {
-    id: 'typescript',
-    name: 'TypeScript / Node.js',
-    package: '@m31a/sdk',
-    install: 'pnpm add @m31a/sdk',
-    href: 'https://www.npmjs.com/package/@m31a/sdk',
+    id: 'extensions',
+    name: 'Skills, Hooks & Extensions',
+    package: '@m31a/cli',
+    install: 'npm install -g m31a',
+    href: `${siteConfig.links.docs}docs/concepts/extension-model`,
     highlights: [
-      'Async iterable token and reasoning stream parsing',
-      'Event callbacks: onReasoning, onContent, onToolStarted',
-      'Interactive approval request handler callbacks',
-      'Stdio, UDS, and HTTP/SSE transport implementations',
+      'SKILL.md skills activate on demand',
+      'JSON-in/JSON-out hooks on lifecycle events',
+      'Extensions bundle commands, skills, MCP, and policies',
+      'Manage everything from the CLI',
     ],
-    code: `import { M31AClient, StdioTransport } from '@m31a/sdk';
+    code: `# Manage installed agent skills
+m31a skills
 
-// Launch M31A daemon as managed child process
-const transport = new StdioTransport({
-  command: 'm31a',
-  args: ['app-server', '--stdio'],
-});
+# Inspect and configure lifecycle hooks
+m31a hooks
 
-const client = new M31AClient(transport);
-await client.connect();
+# Manage bundled extensions
+m31a extensions
 
-// Create thread session backed by SQLite
-const thread = await client.createThread({
-  title: 'Autonomous Refactoring',
-  cwd: process.cwd(),
-});
-
-// Run autonomous turn with live streaming
-const turn = await thread.run({
-  prompt: 'Refactor rate limiter to use SIMD atomic CAS',
-  onReasoning: (chunk) => process.stdout.write(\`[Thinking]: \${chunk}\`),
-  onContent: (chunk) => process.stdout.write(chunk),
-  onToolStarted: (event) => console.log(\`Tool: \${event.tool}\`),
-  onApprovalRequested: async () => ({ decision: 'allow' }),
-});
-
-await turn.wait();
-await client.disconnect();`,
+# In-session commands
+/skills   /hooks   /extensions`,
   },
   {
-    id: 'python',
-    name: 'Python (asyncio & sync)',
-    package: 'm31a',
-    install: 'pip install m31a',
-    href: 'https://pypi.org/project/m31a/',
+    id: 'mcp',
+    name: 'MCP, ACP & Services',
+    package: '@m31a/core',
+    install: 'npm install -g m31a',
+    href: `${siteConfig.links.docs}docs/guides/mcp`,
     highlights: [
-      'Zero external dependencies (pure Python standard library)',
-      'Asynchronous (AsyncM31AClient) and synchronous (SyncM31AClient)',
-      'Unix Domain Socket (UDS) IPC for high-throughput local operations',
-      'Thread snapshot and checkpoint restoration helpers',
+      'MCP servers expose tools, resources, and prompts',
+      'ACP mode for editor and client integrations',
+      'Local hub for background and scheduled runs',
+      'Chat connectors bridge external conversations',
     ],
-    code: `import asyncio
-from m31a import AsyncM31AClient, UdsTransport
+    code: `# Configure Model Context Protocol servers
+m31a mcp
 
-async def main():
-    # Connect via local Unix Domain Socket
-    transport = UdsTransport()
-    async with AsyncM31AClient(transport) as client:
-        # Check daemon diagnostics
-        diag = await client.get_diagnostics()
-        print(f"Connected to M31A v{diag['version']}")
+# Run the local background hub
+m31a hub
 
-        # Initialize thread
-        thread = await client.create_thread(title="FastAPI optimization")
+# Create and list scheduled runs
+m31a schedule
 
-        # Stream reasoning and content chunks
-        async for chunk in thread.stream_turn("Optimize router dispatch with SIMD"):
-            if chunk.kind == "reasoning":
-                print(f"[Reasoning]: {chunk.text}", end="", flush=True)
-            elif chunk.kind == "content":
-                print(chunk.text, end="", flush=True)
-
-if __name__ == "__main__":
-    asyncio.run(main())`,
+# Manage chat connectors and ACP mode
+m31a connect
+m31a --acp`,
   },
 ];
 
-export default function SDKSection() {
-  const [activeTab, setActiveTab] = useState(SDK_TABS[0]);
+export default function IntegrationsSection() {
+  const [activeTab, setActiveTab] = useState(TABS[0]);
   const [copied, setCopied] = useState(false);
 
   const handleCopy = (text) => {
@@ -108,24 +75,23 @@ export default function SDKSection() {
   };
 
   return (
-    <Section id="sdk" spacing="default" background="soft">
+    <Section id="extend" spacing="default" background="soft">
       <div className="max-w-3xl mb-10 md:mb-12">
         <Badge variant="default" className="mb-3">
-          Client Libraries
+          Extension Points
         </Badge>
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-foreground text-balance">
-          Build on the M31A runtime.
+          Extend the agent, not the loop.
         </h2>
         <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
-          Control the M31A agent runtime programmatically. Official TypeScript and Python SDKs provide typed interfaces over JSON-RPC 2.0 with streaming and approval callbacks.
+          MCP servers, skills, hooks, extensions, ACP, and a background hub plug into the same core runtime through narrow interfaces.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Info & Transport Details - 5 cols */}
         <div className="lg:col-span-5 space-y-4">
           <div className="flex items-center gap-1.5 p-1 bg-surface rounded-lg border border-border">
-            {SDK_TABS.map((tab) => {
+            {TABS.map((tab) => {
               const isActive = activeTab.id === tab.id;
               return (
                 <button
@@ -174,40 +140,43 @@ export default function SDKSection() {
             <div className="pt-2">
               <Link
                 href={activeTab.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-xs font-medium text-accent hover:underline inline-flex items-center gap-1"
               >
-                View full {activeTab.name} SDK reference
+                View full {activeTab.name} guide
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
 
-          {/* Supported Transports Box */}
           <div className="p-3.5 rounded-lg bg-surface-muted border border-border space-y-1.5 text-xs">
             <span className="font-medium text-foreground block">
-              Interchangeable IPC Transports
+              Extension Seams
             </span>
             <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-[11px] text-foreground-muted">
               <div className="p-1.5 rounded bg-surface border border-border text-center">
-                Stdio
+                MCP
               </div>
               <div className="p-1.5 rounded bg-surface border border-border text-center">
-                Unix Socket
+                Skills
               </div>
               <div className="p-1.5 rounded bg-surface border border-border text-center">
-                HTTP / SSE
+                ACP
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Code Example Card - 7 cols */}
         <div className="lg:col-span-7">
           <div className="rounded-xl bg-[#0b0d13] border border-[#222838] overflow-hidden">
             <div className="flex items-center justify-between px-4 py-2.5 bg-[#121622] border-b border-[#222838] text-xs font-mono text-gray-400">
               <div className="flex items-center gap-2">
-                <Code2 className="w-3.5 h-3.5 text-gray-400" />
-                <span>example.{activeTab.id === 'typescript' ? 'ts' : 'py'}</span>
+                <span className="w-2 h-2 rounded-full bg-[#374151]" />
+                <span className="w-2 h-2 rounded-full bg-[#374151]" />
+                <span className="text-[11px] text-gray-500 ml-1">
+                  example.sh
+                </span>
               </div>
               <button
                 type="button"

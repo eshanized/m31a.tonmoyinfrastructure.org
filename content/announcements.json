@@ -1,95 +1,95 @@
 [
   {
-    "id": "ann-2026-11-06-39-crate-release",
-    "title": "M31A v0.1.13 Released: Sovereign 39-Crate Rust Workspace & Multi-Agent Swarms",
-    "date": "2026-11-06",
+    "id": "ann-2026-11-30-v0.2.0",
+    "title": "M31A v0.2.0: npm Release and Cross-Platform Standalone Binaries",
+    "date": "2026-11-30",
     "category": "Release",
     "featured": true,
-    "summary": "M31A transitions to a modular 39-crate Cargo monorepo in Rust 2024 edition, introducing distributed task meshes, Bubblewrap namespace isolation, and official Python & TypeScript client SDKs.",
+    "summary": "M31A v0.2.0 is published on npm as m31a@0.2.0 and on GitHub Releases with source tarballs, bundle archives, standalone binaries for Linux, macOS, and Windows, and SHA256SUMS.",
     "author": {
       "name": "Eshan Roy",
-      "role": "Lead Architect",
+      "role": "Maintainer",
       "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
     },
-    "badge": "Major Release",
+    "badge": "Latest Release",
     "content": [
-      "M31A has undergone a comprehensive architectural evolution, migrating from a monolithic engine to a decoupled 39-crate monorepo under Rust 2024 Edition.",
-      "Key capabilities introduced in this milestone include the speculative parallel reality arena, distributed agent task mesh with path locks, and industrial-grade JSON-RPC 2.0 daemon servers.",
-      "Developer libraries @m31a/sdk for Node.js/TypeScript and m31a for Python are now officially available on npm and PyPI."
+      "Install globally with npm install -g m31a, or run instantly with npx m31a. Node.js 20 or newer is required.",
+      "Release artifacts include source and bundle tarballs, single-executable binaries for Linux (x64/arm64), macOS (x64/arm64), and Windows (x64), plus checksums for verification.",
+      "The sandbox container image is published as ghcr.io/eshanized/m31a-sandbox:0.2.0."
     ],
-    "tags": ["Rust 2024", "Release", "Multi-Agent", "NVIDIA NIM"],
+    "tags": ["v0.2.0", "npm", "Releases", "NVIDIA NIM"],
     "action": {
-      "label": "Read Release Notes",
+      "label": "View Release Notes",
       "href": "/changelog"
     }
   },
   {
-    "id": "ann-2026-10-28-nvidia-nim-partnership",
-    "title": "NVIDIA NIM Frontier Model Acceleration Integration",
-    "date": "2026-10-28",
+    "id": "ann-2026-11-30-vitepress-docs",
+    "title": "Documentation Site Migrated to VitePress",
+    "date": "2026-11-30",
     "category": "Ecosystem",
     "featured": false,
-    "summary": "M31A establishes zero-latency SSE token streaming and real-time model discovery across DeepSeek R1, Llama 3.3, and Nemotron through NVIDIA NIM containerized microservices.",
+    "summary": "The official documentation is now built with VitePress, with expanded reference coverage for the CLI, tools, architecture, policies, ACP, hub, and security.",
     "author": {
-      "name": "M31A Systems Core",
-      "role": "Core Team",
+      "name": "M31A Docs",
+      "role": "Documentation",
       "avatar": "/brand/m31a-logo.svg"
     },
-    "badge": "Partnership & Infra",
+    "badge": "Documentation",
     "content": [
-      "Through NVIDIA NIM integration, M31A achieves sub-200ms time-to-first-token inference across local RTX hardware and hosted NVIDIA API endpoints.",
-      "Dynamic context window auto-compaction and live /v1/models query endpoints enable seamless model switching directly from the Ratatui TUI cockpit via Ctrl+M."
+      "The docs now cover the agent loop, context lifecycle, tool execution, approval modes, MCP, skills, hooks, extensions, ACP, and headless CI workflows.",
+      "Start with the quickstart, then follow the architecture guide to understand how @m31a/cli and @m31a/core fit together."
     ],
-    "tags": ["NVIDIA NIM", "Inference", "DeepSeek", "Hardware"],
+    "tags": ["VitePress", "Docs", "Reference"],
     "action": {
-      "label": "Explore Architecture",
-      "href": "/architecture"
+      "label": "Open Documentation",
+      "href": "https://eshanized.is-a.dev/M31A/"
     }
   },
   {
-    "id": "ann-2026-10-15-security-whitepaper",
-    "title": "Defense-in-Depth Security Model & Sandbox Containment Specification",
-    "date": "2026-10-15",
-    "category": "Security",
-    "featured": false,
-    "summary": "Comprehensive security architecture formalizing unprivileged Linux user namespace containment, non-bypassable read-only filesystem masks, and Guardian circuit breakers.",
-    "author": {
-      "name": "Security Working Group",
-      "role": "AppSec",
-      "avatar": "/brand/m31a-logo.svg"
-    },
-    "badge": "Security Advisory",
-    "content": [
-      "All untrusted autonomous code execution is executed within isolated Linux Bubblewrap containers. The filesystem mask permanently defends sensitive paths including .git/, .m31a/, and environment files (.env).",
-      "Guardian circuit breakers automatically intercept high blast-radius commands (destructive rm, system modification) and require explicit human-in-the-loop authorization."
-    ],
-    "tags": ["Security", "Bubblewrap", "Linux Sandbox", "Guardian"],
-    "action": {
-      "label": "Review Security Policy",
-      "href": "https://github.com/eshanized/M31A/blob/main/SECURITY.md"
-    }
-  },
-  {
-    "id": "ann-2026-10-01-sdk-general-availability",
-    "title": "Official TypeScript & Python SDKs Reach General Availability",
-    "date": "2026-10-01",
+    "id": "ann-2026-11-30-vscode-companion",
+    "title": "VS Code Companion Extension Added",
+    "date": "2026-11-30",
     "category": "Developer Tools",
     "featured": false,
-    "summary": "First-party SDK packages @m31a/sdk on npm and m31a on PyPI provide production-ready bindings for CI/CD pipelines, IDE extensions, and automation scripts.",
+    "summary": "A first-party VS Code companion extension now lives in the M31A monorepo alongside the CLI and core packages.",
     "author": {
       "name": "Eshan Roy",
-      "role": "Lead Architect",
+      "role": "Maintainer",
       "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
     },
-    "badge": "Developer Tooling",
+    "badge": "Tooling",
     "content": [
-      "Developers can now orchestrate M31A autonomous agents programmatically in Node.js and Python. The SDKs feature async iterable streaming, approval interception, and multi-transport IPC.",
-      "Mock transport drivers are included out of the box to enable fast, deterministic unit test harnesses in developer CI pipelines."
+      "The extension is developed in packages/vscode-ide-companion and follows the same workspace conventions as the rest of the monorepo.",
+      "The editor companion joins ACP and headless mode as another way to drive the same @m31a/core runtime."
     ],
-    "tags": ["SDK", "TypeScript", "Python", "JSON-RPC"],
+    "tags": ["VS Code", "Extensions", "ACP"],
     "action": {
-      "label": "View Features & SDK",
+      "label": "Explore Features",
       "href": "/features"
+    }
+  },
+  {
+    "id": "ann-2026-11-14-security-guidance",
+    "title": "Expanded Sandboxing and Trust Guidance",
+    "date": "2026-11-14",
+    "category": "Security",
+    "featured": false,
+    "summary": "Updated guidance documents the layered controls that keep agent activity contained: workspace trust, four approval modes, policy rules, Seatbelt profiles, and container sandboxes.",
+    "author": {
+      "name": "M31A Security",
+      "role": "Security Documentation",
+      "avatar": "/brand/m31a-logo.svg"
+    },
+    "badge": "Security",
+    "content": [
+      "A folder must be trusted before file and shell tools act freely; approval modes range from default to plan-only, with configurable tool policies.",
+      "macOS users can choose permissive, restrictive, or strict Seatbelt profiles, while Docker and Podman provide container isolation on macOS and Linux."
+    ],
+    "tags": ["Security", "Sandboxing", "Trust", "Policy"],
+    "action": {
+      "label": "Read Security Policy",
+      "href": "https://github.com/eshanized/M31A/blob/master/SECURITY.md"
     }
   }
 ]

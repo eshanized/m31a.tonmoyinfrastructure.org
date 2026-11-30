@@ -5,16 +5,16 @@ import ExecutionWorkflow from '@/components/sections/ExecutionWorkflow';
 import FeatureShowcase from '@/components/sections/FeatureShowcase';
 import SecuritySection from '@/components/sections/SecuritySection';
 import UseCases from '@/components/sections/UseCases';
-import SDKSection from '@/components/sections/SDKSection';
+import IntegrationsSection from '@/components/sections/IntegrationsSection';
 import ArchitectureSection from '@/components/sections/ArchitectureSection';
 import LatestUpdates from '@/components/sections/LatestUpdates';
 import CommunitySection from '@/components/sections/CommunitySection';
 import FinalCTA from '@/components/sections/FinalCTA';
 
 export const metadata = {
-  title: 'M31A — Autonomous Engineering Beyond Assistance',
+  title: 'M31A — Agentic Coding Terminal Powered by NVIDIA NIM',
   description:
-    'M31A is an open-source autonomous coding system built from first principles as a modular 39-crate Rust workspace. Powered by NVIDIA NIM frontier intelligence and Linux Bubblewrap isolation.',
+    'M31A is an open-source agentic coding terminal powered by NVIDIA NIM. Explore code, make changes, run tests, and stay in control with approval modes, sandboxing, MCP, and an Ink TUI.',
 };
 
 export default function HomePage() {
@@ -23,28 +23,28 @@ export default function HomePage() {
       {/* 1. Hero */}
       <HeroSection />
 
-      {/* 2. Product Introduction: Meet M31A */}
+      {/* 2. Product Introduction */}
       <Introduction />
 
       {/* 3. Product Surfaces */}
       <ProductSurfaces />
 
-      {/* 4. Autonomous Engineering: Execution Lifecycle */}
+      {/* 4. Agent Loop: From intent to verified change */}
       <ExecutionWorkflow />
 
-      {/* 5. Autonomous Capabilities */}
+      {/* 5. Core Capabilities */}
       <FeatureShowcase />
 
-      {/* 6. M31A Security Architecture */}
+      {/* 6. Security Architecture */}
       <SecuritySection />
 
-      {/* 7. Practical Engineering Use Cases */}
+      {/* 7. Practical Developer Workflows */}
       <UseCases />
 
-      {/* 8. SDK Ecosystem */}
-      <SDKSection />
+      {/* 8. Extension Points */}
+      <IntegrationsSection />
 
-      {/* 9. Technology Foundation & 39 Crates */}
+      {/* 9. Technology Foundation */}
       <ArchitectureSection />
 
       {/* 10. Latest Releases & Updates */}

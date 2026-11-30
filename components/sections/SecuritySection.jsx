@@ -13,7 +13,7 @@ export default function SecuritySection() {
           Autonomy with boundaries.
         </h2>
         <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
-          Autonomous engineering requires non-bypassable constraints. M31A enforces a defense-in-depth security model before, during, and after every tool invocation.
+          A capable agent needs clear boundaries. M31A layers workspace trust, approval modes, policy rules, hooks, and optional sandboxing around every tool call.
         </p>
       </div>
 

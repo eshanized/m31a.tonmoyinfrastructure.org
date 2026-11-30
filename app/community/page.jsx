@@ -30,7 +30,7 @@ export default async function CommunityPage() {
   const resources = [
     {
       title: 'GitHub Repository',
-      description: 'The canonical 39-crate Rust workspace source code. Star the project, fork the repository, or inspect active pull requests.',
+      description: 'The canonical TypeScript monorepo source. Star the project, fork the repository, or inspect active pull requests.',
       icon: GithubIcon,
       href: siteConfig.links.github,
       action: `Star on GitHub (${metrics.stargazers_count})`,
@@ -38,7 +38,7 @@ export default async function CommunityPage() {
     },
     {
       title: 'Issue Tracker & Bug Reports',
-      description: 'Report regressions, submit reproduction steps, or request enhancements for specific crates.',
+      description: 'Report bugs, submit reproduction steps, or request enhancements for the CLI and core runtime.',
       icon: Bug,
       href: siteConfig.links.issues,
       action: `View Issues (${metrics.open_issues_count})`,
@@ -46,7 +46,7 @@ export default async function CommunityPage() {
     },
     {
       title: 'Contributing Guide',
-      description: 'Local development setup, Cargo build instructions, coding standards, and PR submission guidelines.',
+      description: 'Local development setup, npm workspace commands, coding standards, and PR submission guidelines.',
       icon: FileCode2,
       href: 'https://github.com/eshanized/M31A/blob/master/CONTRIBUTING.md',
       action: 'Read CONTRIBUTING.md',
@@ -54,9 +54,9 @@ export default async function CommunityPage() {
     },
     {
       title: 'Security Policy & Disclosures',
-      description: 'Guidelines on reporting security vulnerabilities, sandbox bypass evaluations, and coordinated disclosure.',
+      description: 'How to report vulnerabilities privately through GitHub Security Advisories.',
       icon: ShieldCheck,
-      href: 'https://github.com/eshanized/M31A/blob/main/SECURITY.md',
+      href: siteConfig.links.security,
       action: 'View Security Policy',
       external: true,
     },
@@ -69,11 +69,11 @@ export default async function CommunityPage() {
       external: true,
     },
     {
-      title: 'Academic Citation (CITATION.cff)',
-      description: 'Citing M31A in academic research, benchmark evaluations, or comparative AI agent studies.',
+      title: 'Official Documentation',
+      description: 'Guides and reference for installation, tools, policies, MCP, ACP, headless mode, and architecture.',
       icon: Quote,
-      href: 'https://github.com/eshanized/M31A/blob/master/CITATION.cff',
-      action: 'View CITATION.cff',
+      href: siteConfig.links.docs,
+      action: 'Open Documentation',
       external: true,
     },
   ];

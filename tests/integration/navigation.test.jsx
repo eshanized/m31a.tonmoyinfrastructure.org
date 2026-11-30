@@ -6,8 +6,8 @@ import ThemeToggle from '@/components/ui/ThemeToggle';
 describe('Navigation & Dropdown Integration', () => {
   it('opens NavigationDropdown on toggle and displays submenu links', () => {
     const items = [
-      { name: 'CLI Reference', href: 'https://github.com/eshanized/M31A/tree/main/docs', description: '54 commands' },
-      { name: 'Architecture', href: '/architecture', description: '39-crate system' },
+      { name: 'CLI Reference', href: 'https://eshanized.is-a.dev/M31A/docs/reference/cli', description: 'CLI commands' },
+      { name: 'Architecture', href: '/architecture', description: 'npm workspaces' },
     ];
 
     render(<NavigationDropdown label="Resources" items={items} href="/architecture" />);

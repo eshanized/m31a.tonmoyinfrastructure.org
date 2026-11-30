@@ -31,12 +31,12 @@ const nextConfig = {
     return [
       {
         source: '/docs',
-        destination: 'https://github.com/eshanized/M31A/tree/main/docs',
+        destination: 'https://eshanized.is-a.dev/M31A/',
         permanent: false,
       },
       {
         source: '/docs/:path*',
-        destination: 'https://github.com/eshanized/M31A/tree/main/docs',
+        destination: 'https://eshanized.is-a.dev/M31A/',
         permanent: false,
       },
     ];

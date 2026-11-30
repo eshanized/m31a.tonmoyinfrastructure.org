@@ -10,7 +10,7 @@ import { siteConfig } from '@/lib/site-config';
 export const metadata = {
   title: 'Changelog & Release History',
   description:
-    'Complete release notes and version history for M31A autonomous coding assistant, dynamically synchronized from GitHub.',
+    'Complete release notes and version history for the M31A agentic coding terminal, dynamically synchronized from GitHub Releases.',
 };
 
 export default async function ChangelogPage() {
@@ -26,7 +26,7 @@ export default async function ChangelogPage() {
               Live GitHub Sync
             </Badge>
             <Badge variant="default">
-              Rust 2024 Workspace
+              npm m31a v0.2.0
             </Badge>
           </div>
 
@@ -34,7 +34,7 @@ export default async function ChangelogPage() {
             M31A Changelog
           </h1>
           <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
-            Every release, crate restructuring, security patch, and autonomous workflow feature synchronized directly from GitHub Releases.
+            Every release of the CLI, runtime, and security controls, synchronized directly from GitHub Releases.
           </p>
         </div>
 

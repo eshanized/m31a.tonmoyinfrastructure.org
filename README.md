@@ -1,6 +1,13 @@
 # M31A Official Website
 
-Official website and product showcase for **M31A** (`https://m31a.tonmoyinfrastructure.org`), the open-source autonomous engineering system built in Rust 2024, spanning a CLI, Ratatui TUI, Tauri desktop workspace, SDKs, worktree-first orchestration, and NVIDIA NIM frontier intelligence.
+Official website and product showcase for **M31A** (`https://m31a.tonmoyinfrastructure.org`), the open-source agentic coding terminal built by Eshan Roy and powered by NVIDIA NIM. The site presents the current upstream product: a TypeScript CLI (`m31a`) with an Ink terminal UI, headless JSON output, workspace trust, approval modes, sandboxing, MCP, skills, hooks, extensions, ACP, and a local background hub.
+
+Content is aligned to the authoritative upstream sources:
+
+- [M31A README](https://github.com/eshanized/M31A/blob/master/README.md)
+- [M31A architecture & package layout](https://github.com/eshanized/M31A/blob/master/M31A.md)
+- [Official documentation](https://eshanized.is-a.dev/M31A/)
+- [Latest GitHub release](https://github.com/eshanized/M31A/releases/latest) (v0.2.0 at time of writing)
 
 ---
 
@@ -8,31 +15,28 @@ Official website and product showcase for **M31A** (`https://m31a.tonmoyinfrastr
 
 - **Framework**: Next.js 16 (App Router)
 - **Library**: React 19
-- **Typography**: Google Font **Dosis** globally with **JetBrains Mono** for terminal/code blocks
-- **Language**: **Pure JavaScript (ESM)** — *Strictly no TypeScript per architecture guidelines*
-- **Product Alignment**: M31A Rust workspace v0.1.15, including native Tauri 2 desktop host and worktree-first coordination
-- **Directory Structure**: Root-level App Router (`app/`, `components/`, `lib/`, `styles/`, `tests/`) — *No `src/` directory*
-- **Theme**: Complete **Dark Mode** & **Light Mode** support with anti-FOUC script, system preference synchronization, and localStorage persistence
-- **Styling**: Tailwind CSS 3.4 with custom Antigravity-inspired design tokens
-- **Motion & Graphics**: Browser-native Canvas particle field with dark/light dynamic adaptation and reduced-motion support
-- **Documentation**: Externalized to Docusaurus (in-repo /docs routes redirect cleanly to GitHub docs repository until Docusaurus deployment)
-- **Testing**:
-  - Unit & Integration: Vitest 5 + Testing Library (React 19 + JSDOM) — 18 tests passing
-  - End-to-End: Playwright 1.64 (Multi-viewport regression across Chromium and Mobile Chromium) — 58 tests passing
+- **Typography**: Google Font **Inter** with **JetBrains Mono** for terminal/code blocks
+- **Language**: **Pure JavaScript (ESM)** — *no TypeScript in the website repository*
+- **Product Alignment**: M31A v0.2.0 (npm package `m31a`, Node.js >= 20, npm workspaces)
+- **Directory Structure**: Root-level App Router (`app/`, `components/`, `lib/`, `styles/`, `tests/`) — *no `src/` directory*
+- **Theme**: Dark and light modes with anti-FOUC script, system preference sync, and localStorage persistence
+- **Styling**: Tailwind CSS 3.4 with custom design tokens
+- **Motion & Graphics**: Browser-native Canvas particle field with reduced-motion support
+- **Documentation**: `/docs` redirects to the official VitePress documentation site
+- **Testing**: Vitest + Testing Library for unit/integration, Playwright for end-to-end
 - **Package Manager**: `pnpm` 12
 
 ---
 
 ## Design System
 
-The visual design is inspired by the **Google Antigravity** visual family (`https://antigravity.google/`):
-- Restrained, minimal light palette with deep, high-contrast dark theme
-- Global typography driven by Google Font **Dosis** for crisp, modern editorial headings and UI text
-- Large centered hero typographic composition: *"Engineering beyond assistance"*
-- Custom HTML5 Canvas particle-field animation simulating organic elliptical gravitational fields that dynamically illuminate in dark mode
-- Pill-shaped action controls (`rounded-full`) and rounded cards (`rounded-[18px]`, `rounded-[28px]`)
-- Interactive, faithful terminal demonstrations showing real Ratatui TUI workflows, Codex patches, and continuous vibe auto-repairs
-- Sleek `ThemeToggle` control supporting instant light/dark switching and system preference synchronization
+The visual design uses a restrained industrial palette with a deep, high-contrast dark theme:
+
+- Custom HTML5 Canvas particle-field animation that adapts to dark and light themes
+- Pill-shaped action controls and rounded cards
+- Interactive terminal demonstrations showing real M31A CLI workflows: interactive sessions, headless JSON, and worktree/sandbox isolation
+- A captured screenshot of the real Ink terminal UI (`public/images/m31a-tui-preview.png`)
+- Theme toggle supporting instant light/dark switching and system preference synchronization
 
 ---
 
@@ -41,52 +45,41 @@ The visual design is inspired by the **Google Antigravity** visual family (`http
 ```text
 .
 ├── app/                              # Next.js App Router routes
-│   ├── layout.jsx                    # Root layout with Dosis font, metadata, and anti-FOUC script
-│   ├── page.jsx                      # Homepage with 12 complete sections
+│   ├── layout.jsx                    # Root layout with fonts, metadata, anti-FOUC script
+│   ├── page.jsx                      # Homepage sections
 │   ├── not-found.jsx                 # Custom 404 error page
 │   ├── sitemap.js                    # Dynamic XML sitemap generator
 │   ├── robots.js                     # Production robots.txt generator
-│   ├── features/page.jsx             # Dedicated product features deep-dive
-│   ├── architecture/page.jsx         # Rust workspace topology & execution pipelines
-│   ├── announcements/page.jsx        # Dedicated announcements & dispatches hub
-│   ├── changelog/page.jsx            # Dynamic releases fetched live from GitHub
+│   ├── features/page.jsx             # Product features deep-dive
+│   ├── architecture/page.jsx         # Monorepo topology & runtime layers
+│   ├── announcements/page.jsx        # Announcements hub
+│   ├── changelog/page.jsx            # Releases fetched from GitHub
 │   └── community/page.jsx            # Open source governance & contribution hub
 │
-├── announcements.json                # Structured announcements data file
+├── announcements.json                # Announcements data (mirrored in content/)
 │
-├── components/                       # Modular UI and presentation components
-│   ├── ui/                           # Button, Badge, Card, Container, Section, ThemeToggle, CodeBlock, Icons
-│   ├── navigation/                   # Sticky glass Navbar, MobileNav, Dropdown
-│   ├── hero/                         # HeroSection, ParticleField canvas, HeroDemonstration, QuickInstallPill
-│   ├── sections/                     # Homepage narrative sections (Introduction, Surfaces, Workflow, Security, etc.)
-│   ├── demonstrations/               # AgentWorkflow, SecurityArchitecture, Speculative
-│   └── footer/                       # Comprehensive multi-column footer
+├── components/
+│   ├── ui/                           # Button, Badge, Card, Container, Section, ThemeToggle, CodeBlock
+│   ├── navigation/                   # Navbar, MobileNav, Dropdown
+│   ├── hero/                         # HeroSection, ParticleField, HeroDemonstration, QuickInstallPill
+│   ├── sections/                     # Homepage narrative sections
+│   ├── demonstrations/               # AgentWorkflow, SecurityArchitecture
+│   ├── announcements/                # AnnouncementsList
+│   └── footer/                       # Multi-column footer
 │
-├── lib/                              # Data layers and API clients
+├── lib/
 │   ├── site-config.js                # Authoritative metadata, navigation and URLs
-│   └── github.js                     # GitHub API client with server caching & fallbacks
+│   └── github.js                     # GitHub API client with caching & fallbacks
 │
-├── public/                           # Static assets
-│   ├── favicon.svg                   # M31A violet folded-M favicon
-│   ├── brand/m31a-logo.svg           # Official violet folded-M brand mark
-│   └── images/m31a-tui-preview.png   # Genuine Ratatui TUI captured preview
-│
-├── styles/
-│   └── globals.css                   # Tailwind layers, CSS variables, and design tokens (Light & Dark)
-│
-├── tests/                            # Test suites
-│   ├── setup.js                      # Vitest JSDOM environment mocks
-│   ├── unit/                         # Unit tests (github, theme, components)
-│   ├── integration/                  # Integration tests (navigation, demonstrations)
-│   └── e2e/                          # Playwright end-to-end tests (homepage, navigation, routes, visual-qa)
-│
+├── public/                           # Static assets (brand, favicon, docs redirect, TUI screenshot)
+├── styles/                           # Tailwind layers and design tokens
+├── tests/                            # Vitest unit/integration and Playwright E2E suites
 ├── eslint.config.mjs                 # Flat ESLint configuration
 ├── jsconfig.json                     # Path aliases (@/* -> ./*)
-├── next.config.mjs                   # Security headers, CSP, /docs redirects, and image patterns
+├── next.config.mjs                   # Security headers, /docs redirect, image patterns
 ├── package.json                      # Scripts and dependencies
 ├── playwright.config.mjs             # Playwright configuration
-├── postcss.config.mjs                # PostCSS plugins
-├── tailwind.config.mjs               # Tailwind design tokens with darkMode: 'class'
+├── tailwind.config.mjs               # Tailwind design tokens
 └── vitest.config.mjs                 # Vitest test configuration
 ```
 
@@ -101,17 +94,15 @@ The visual design is inspired by the **Google Antigravity** visual family (`http
 
 ## Installation & Setup
 
-1. **Clone the repository**:
+1. **Clone the website repository**:
    ```bash
    git clone https://github.com/eshanized/M31A.git
-   cd M31A
+   cd M31A/website
    ```
-
 2. **Install dependencies**:
    ```bash
    pnpm install
    ```
-
 3. **Run the local development server**:
    ```bash
    pnpm dev
@@ -122,46 +113,43 @@ The visual design is inspired by the **Google Antigravity** visual family (`http
 
 ## Testing & Quality Assurance
 
-### Run Unit & Integration Tests (Vitest)
+### Unit & Integration Tests (Vitest)
 ```bash
 pnpm test
 ```
-Executes 18 comprehensive unit and integration tests verifying:
-- Site configuration & metadata contracts
-- Theme toggle functionality (Light, Dark, and System modes)
-- Interactive tabs and foldables
-- GitHub API client with 1-hour in-memory cache and fallbacks
-- UI primitives (Buttons, Badges, Cards, CodeBlock copy actions)
+Covers site configuration and metadata contracts, theme toggle behavior, interactive tabs and foldables, GitHub API fallbacks, and UI primitives.
 
-### Run Playwright E2E Tests
+### End-to-End Tests (Playwright)
 ```bash
 pnpm test:e2e
 ```
-Runs 58 automated browser tests covering:
-- Dark mode toggling and localStorage persistence
-- Viewport responsiveness across 5 screen sizes (1440px, 1280px, 768px, 390px, 320px)
-- Zero horizontal layout overflow checks
-- Interactive terminal demonstrations & speculative arena
-- Workflow phase stepper navigation
-- Defense-in-depth security layer selection
-- Full route coverage (200 status on all pages)
-- Automatic HTTP 307/308 redirect from `/docs` to the official documentation repository
+Covers homepage interactions, navigation, route status codes, `/docs` redirect, and viewport/responsive checks.
 
-### Run Linting
+### Linting
 ```bash
 pnpm lint
 ```
-Strict zero-warning ESLint validation across all JavaScript and JSX source files.
 
-### Build Production Bundle
+### Production Build
 ```bash
 pnpm build
 pnpm start
 ```
-Compiles optimized static and server-rendered assets with zero TypeScript overhead.
+
+---
+
+## Keeping Content Accurate
+
+Product facts on this site come from upstream M31A, not from local guesswork. When the product changes:
+
+1. Update `lib/site-config.js` for version, install command, and canonical links.
+2. Update `lib/github.js` fallback release/changelog data to match current GitHub Releases.
+3. Refresh `announcements.json` (and its copy in `content/`).
+4. Update section copy and terminal demonstrations to use real CLI commands from the upstream README and docs.
+5. Update assertions in `tests/` when visible content changes.
 
 ---
 
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.

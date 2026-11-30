@@ -23,10 +23,10 @@ test.describe('Complete Route Coverage & 200 Status Verification', () => {
     });
   }
 
-  test('redirects /docs to external GitHub docs repository', async ({ page }) => {
+  test('redirects /docs to the official documentation site', async ({ page }) => {
     // Inspect HTTP redirect response directly without waiting for external network navigation
     const response = await page.request.get('/docs', { maxRedirects: 0 });
     expect([307, 308, 301, 302]).toContain(response.status());
-    expect(response.headers()['location']).toBe('https://github.com/eshanized/M31A/tree/main/docs');
+    expect(response.headers()['location']).toBe('https://eshanized.is-a.dev/M31A/');
   });
 });

@@ -1,16 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import {
-  Code,
   Bug,
   TestTube,
-  CheckCircle,
   Laptop,
-  Compass,
   GitCompare,
   RefreshCw,
+  Shield,
   ArrowRight,
   Terminal,
 } from 'lucide-react';
@@ -21,80 +18,80 @@ import Card from '@/components/ui/Card';
 const USE_CASES = [
   {
     id: 'fullstack',
-    title: 'Full-Stack Feature Implementation',
+    title: 'Feature Implementation',
     icon: Laptop,
-    command: 'm31a "Implement JWT authentication endpoint and React login modal with form validation"',
-    summary: 'Spans both backend API handler and frontend components in one unified autonomous session.',
+    command: 'm31a "Add a health endpoint and run the tests"',
+    summary: 'One prompt from understanding the codebase to a reviewed patch and passing tests.',
     workflow: [
-      'AST parser cross-references route declarations and user schema',
-      'Generates multi-file patch spanning backend routes and frontend UI',
-      'Runs backend compiler checks and frontend headless Chromium visual TDD',
-      'Captures passing visual screenshot proof',
+      'Reads M31A.md instructions and explores relevant source files',
+      'Proposes a multi-file patch through replace / apply_patch',
+      'Runs your test command and shows the result',
+      'Saves a checkpoint you can return to at any time',
     ],
   },
   {
     id: 'debugging',
-    title: 'Automated Root-Cause Debugging',
+    title: 'Root-Cause Debugging',
     icon: Bug,
-    command: 'm31a "Diagnose and fix intermittent panic in crates/m31a-sandbox during network teardown"',
-    summary: 'Analyzes call traces, identifies data races or edge conditions, and writes defensive patches.',
+    command: 'm31a "Diagnose the failing integration test and fix it"',
+    summary: 'Reproduce, inspect, patch, and verify a failure with the agent driving your own tooling.',
     workflow: [
-      'Reproduces failure by running localized unit tests in the sandbox',
-      'Uses DeepSeek R1 reasoning chain to trace unwrap() panic site',
-      'Replaces unchecked unwraps with pattern-matched error propagation',
-      'Executes 100 test iterations in a loop to guarantee zero flaky failures',
-    ],
-  },
-  {
-    id: 'vibe-loop',
-    title: 'Continuous Background Vibe Coding',
-    icon: RefreshCw,
-    command: 'm31a vibe --visual-url http://localhost:3000',
-    summary: 'Automated compiler repair loop while you focus on architecture.',
-    workflow: [
-      'Passively observes workspace files with configurable debounce',
-      'Catches compiler diagnostics and broken imports in real time',
-      'Generates and applies minimal single-turn Codex auto-repairs',
-      'Keeps dev server running without context switching',
-    ],
-  },
-  {
-    id: 'speculate',
-    title: 'Parallel Implementation Experiments',
-    icon: GitCompare,
-    command: 'm31a speculate "Refactor SQLite query cache" "LRU Cache" "Lock-Free SkipList" --promote',
-    summary: 'Evaluates competing engineering hypotheses concurrently in sandboxed temporary worktrees.',
-    workflow: [
-      'Clones temporary worktrees in isolated Bubblewrap sandboxes',
-      'Builds both approaches and benchmarks execution speeds',
-      'Calculates blast radius scores and test pass rates',
-      'Promotes and merges the winning implementation into your branch',
+      'Reproduces the failure with run_shell_command',
+      'Searches code and reads logs to narrow the cause',
+      'Applies a targeted fix with visible diffs',
+      'Re-runs the failing test to confirm the fix',
     ],
   },
   {
     id: 'review',
-    title: 'Semantic Code Review & Blast Radius Gate',
-    icon: CheckCircle,
-    command: 'm31a review --against origin/master',
-    summary: 'Evaluates pending diffs against AST symbol relationships and data-flow invariants.',
+    title: 'Automated Code Review in CI',
+    icon: TestTube,
+    command: 'm31a -p "Review the diff for bugs" --output-format json',
+    summary: 'Run the same agent headlessly and consume structured results from automation.',
     workflow: [
-      'Calculates blast radius score (0-100) across downstream dependents',
-      'Audits untrusted inputs flowing into security-sensitive sinks',
-      'Verifies compliance with local .m31a/skills guidelines',
-      'Produces structured Markdown report with actionable findings',
+      'Executes a single non-interactive prompt with -p',
+      'Uses read-only tools to inspect the change',
+      'Emits structured JSON that your pipeline can parse',
+      'Leaves the working tree untouched',
     ],
   },
   {
-    id: 'tests',
-    title: 'Autonomous Test Suite Generation',
-    icon: TestTube,
-    command: 'm31a "Generate comprehensive unit and boundary tests for crates/m31a-patch"',
-    summary: 'Discovers untested execution branches, edge cases, and creates hermetic test cases.',
+    id: 'worktree',
+    title: 'Isolated Refactors',
+    icon: GitCompare,
+    command: 'm31a --worktree "Refactor the cache layer"',
+    summary: 'Keep experimental changes away from your current branch with a git worktree.',
     workflow: [
-      'Inspects function signatures and branch decision points in AST',
-      'Synthesizes edge-case inputs (empty files, unicode strings, oversized chunks)',
-      'Executes cargo test inside sandbox to verify new tests compile and pass',
-      'Ensures zero regression in existing test suites',
+      'Creates an isolated worktree for the session',
+      'Explores, patches, and tests inside that worktree',
+      'Presents a clean diff for review',
+      'You decide when and how to integrate the result',
+    ],
+  },
+  {
+    id: 'sandbox',
+    title: 'Working With Untrusted Code',
+    icon: Shield,
+    command: 'm31a --sandbox "Run this dependency’s test suite"',
+    summary: 'Add a process boundary around tool execution when the repository is unfamiliar.',
+    workflow: [
+      'Resolves workspace trust before tools run',
+      'Starts a Seatbelt or container sandbox for the session',
+      'Runs shell commands inside the containment boundary',
+      'Removes the sandbox automatically when the session ends',
+    ],
+  },
+  {
+    id: 'sessions',
+    title: 'Long-Running Session Recovery',
+    icon: RefreshCw,
+    command: 'm31a --resume latest',
+    summary: 'Resume, rewind, and search earlier work instead of re-explaining the project.',
+    workflow: [
+      'Reopens local session history with checkpoints',
+      'Compresses context while preserving goals and decisions',
+      'Rewinds to an earlier turn when direction changes',
+      'Searches prior sessions for relevant decisions',
     ],
   },
 ];
@@ -112,12 +109,11 @@ export default function UseCases() {
           Real engineering tasks.
         </h2>
         <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
-          M31A executes substantive developer tasks — from full-stack features to speculative performance experiments.
+          M31A handles substantive developer work — from feature implementation to sandboxed experiments and headless CI reviews.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Navigation Selector Buttons - 5 cols */}
         <div className="lg:col-span-5 space-y-2">
           {USE_CASES.map((item) => {
             const Icon = item.icon;
@@ -159,7 +155,6 @@ export default function UseCases() {
           })}
         </div>
 
-        {/* Selected Use Case Showcase - 7 cols */}
         <div className="lg:col-span-7">
           <Card
             variant="default"
@@ -177,7 +172,6 @@ export default function UseCases() {
               </p>
             </div>
 
-            {/* CLI Command Example */}
             <div className="rounded-lg bg-[#0b0d13] border border-[#222838] p-3.5 text-xs font-mono text-gray-200">
               <div className="text-gray-500 mb-1 flex items-center justify-between text-[11px]">
                 <span>Terminal Command</span>
@@ -188,10 +182,9 @@ export default function UseCases() {
               </div>
             </div>
 
-            {/* Step-by-Step Autonomous Workflow */}
             <div className="space-y-2.5">
               <span className="text-xs font-medium text-foreground block">
-                Autonomous Execution Steps:
+                Agent Execution Steps:
               </span>
               <ol className="space-y-2">
                 {selectedCase.workflow.map((step, idx) => (
@@ -210,7 +203,7 @@ export default function UseCases() {
 
             <div className="pt-3 border-t border-border flex items-center justify-between">
               <a
-                href="https://github.com/eshanized/M31A#quickstart"
+                href="https://eshanized.is-a.dev/M31A/docs/getting-started/quickstart"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-medium text-accent hover:underline inline-flex items-center gap-1"

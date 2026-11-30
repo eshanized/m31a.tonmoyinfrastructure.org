@@ -1,122 +1,106 @@
 import Link from 'next/link';
-import {
-  Terminal,
-  Cpu,
-  Server,
-  Code2,
-  ArrowRight,
-  Check,
-  Shield,
-  Layers,
-} from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import Section from '@/components/ui/Section';
-import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
-import Button from '@/components/ui/Button';
+import { siteConfig } from '@/lib/site-config';
 
 export default function ProductSurfaces() {
   const surfaces = [
     {
-      id: 'desktop',
-      title: 'M31A Desktop',
-      badge: 'Native Desktop Workspace · Preview',
-      badgeVariant: 'accent',
-      description:
-        'A native desktop application built with Tauri 2 and the Rust runtime. It brings persistent sessions, streaming conversations, tool activity, settings, and explicit approval and question dialogs into a dedicated workspace.',
-      highlights: [
-        'Tauri 2 desktop host integrated with the authoritative Rust runtime',
-        'Session sidebar and persistent conversation timeline',
-        'Visible tool execution, approval cards, and interactive question dialogs',
-        'Workspace settings and native file dialog integration',
-      ],
-      linkText: 'Explore desktop implementation',
-      linkHref: 'https://github.com/eshanized/M31A/tree/master/apps/desktop',
-      codeSnippet: `# Build the desktop workspace
-cargo tauri dev --manifest-path apps/desktop/src-tauri/Cargo.toml
-
-# Desktop host and runtime share the Rust workspace
-cargo check --workspace`,
-    },
-    {
       id: 'cli',
-      title: 'M31A CLI & TUI',
+      title: 'M31A CLI & Ink TUI',
       badge: 'Terminal-First Interface',
       badgeVariant: 'accent',
       description:
-        'A full-screen interactive Terminal User Interface built on Ratatui and Crossterm, alongside 54 headless CLI subcommands for scriptable automation.',
+        'An interactive terminal UI built with React and Ink, plus a full yargs CLI. The same agent is available as a conversational session or a single non-interactive command.',
       highlights: [
-        'Interactive streaming transcript with foldable DeepSeek R1 reasoning paths',
-        'Fuzzy command palette (Ctrl+P) and NVIDIA NIM model switcher (Ctrl+M)',
-        'SQLite session resumption (Ctrl+R) with full turn history replay',
-        '54 subcommands including vibe, speculate, swarm, doctor, and setup',
+        'Streaming transcript with slash commands and a command palette',
+        'Model switching and session resume from the keyboard',
+        'Global flags for worktrees, sandboxing, approval mode, and include directories',
+        'List models with --list-models and pick one with -m',
       ],
-      linkText: 'Explore CLI & TUI Guide',
+      linkText: 'Explore CLI features',
       linkHref: '/features',
-      codeSnippet: `m31a vibe --visual-url http://localhost:3000
-m31a speculate "Optimize parser" "SIMD-JSON" "FlatBuffers" --promote
-m31a exec --model deepseek-ai/deepseek-v4.1-flash "Analyze memory safety"`,
+      codeSnippet: `m31a
+m31a --list-models
+m31a -m nvidia/nemotron-3-ultra-550b-a55b`,
     },
     {
       id: 'runtime',
-      title: 'M31A Agentic Runtime',
-      badge: 'Autonomous Engine',
-      badgeVariant: 'default',
+      title: 'M31A Core Runtime',
+      badge: '@m31a/core',
+      badgeVariant: 'accent',
       description:
-        'The core execution engine written in Rust 2024. Coordinates models, tool dispatch, context window auto-compaction, and session state machines.',
+        'The TypeScript runtime that powers every surface: agent loop, NVIDIA NIM client, prompt construction, typed tools, policies, hooks, skills, and local persistence.',
       highlights: [
-        'Dynamic NVIDIA NIM model discovery querying /v1/models in real-time',
-        'Turn execution loop with automated context budget compaction',
-        'Durable SQLite persistence for threads, turns, and checkpoints',
-        'Integrated headless Chromium CDP visual TDD validation',
+        'OpenAI-compatible NIM client with configurable thinking effort',
+        'Tool calls pass policy, approval, and hook checks before execution',
+        'Context compression, checkpoints, and SQLite session search',
+        'Workspace context from M31A.md and include directories',
       ],
-      linkText: 'Read Architecture Deep-Dive',
+      linkText: 'Read architecture deep-dive',
       linkHref: '/architecture',
-      codeSnippet: `// Rust 2024 Turn Execution Engine
-let turn = TurnEngine::new(config, provider, storage);
-let result = turn.execute_turn(prompt, sandbox_policy).await?;
-assert!(result.verified, "Turn verification gate must pass");`,
+      codeSnippet: `npm install -g m31a   # Node.js >= 20
+export NVIDIA_API_KEY="nvapi-..."
+m31a --approval-mode plan`,
     },
     {
-      id: 'app-server',
-      title: 'M31A App Server',
-      badge: 'JSON-RPC 2.0 Daemon',
+      id: 'headless',
+      title: 'Headless & CI Mode',
+      badge: 'Text · JSON · Stream',
       badgeVariant: 'default',
       description:
-        'An industrial-grade JSON-RPC 2.0 daemon allowing IDE extensions, custom frontends, and CI/CD pipelines to control the agent runtime.',
+        'Run one-shot tasks from scripts and automation. Prompt mode produces plain text, structured JSON, or a streaming JSON event sequence.',
       highlights: [
-        'Three bidirectional transports: Stdio, Unix Domain Socket, and HTTP/SSE',
-        'Over 40 RPC protocol methods (thread/*, turn/*, command/*, model/*)',
-        'Streaming server-sent events for live tokens and reasoning chunks',
-        'Interactive approval and human-in-the-loop question handling',
+        '-p / --prompt runs a task without the interactive UI',
+        '--output-format json returns structured results',
+        '--output-format stream-json streams events for live processing',
+        'Works with the same tools, policies, and sandbox as the TUI',
       ],
-      linkText: 'Inspect JSON-RPC 2.0 Specification',
-      linkHref: '/architecture',
-      codeSnippet: `m31a app-server --stdio
-# Or Unix Domain Socket IPC:
-~/.m31a/app-server-control/app-server-control.sock
-# Or Networked HTTP / SSE daemon:
-m31a serve --port 8080`,
+      linkText: 'Read headless CI guide',
+      linkHref: `${siteConfig.links.docs}docs/tutorials/headless-ci`,
+      codeSnippet: `m31a -p "Explain this codebase"
+m31a -p "Review the diff" --output-format json
+m31a -p "Run tests" --output-format stream-json`,
     },
     {
-      id: 'sdk',
-      title: 'M31A Client SDKs',
-      badge: 'First-Party Libraries',
+      id: 'extensions',
+      title: 'Extension Points',
+      badge: 'MCP · Skills · Hooks · ACP',
       badgeVariant: 'default',
       description:
-        'Official client libraries for TypeScript and Python. Built for developers integrating autonomous agent execution into custom workflows.',
+        'Attach new capabilities through narrow interfaces instead of forking the agent loop: MCP servers, skills, hooks, custom extensions, ACP, and a local background hub.',
       highlights: [
-        'TypeScript / Node.js (@m31a/sdk) with async iterable streaming',
-        'Python (m31a) with asyncio and synchronous clients (zero external deps)',
-        'Full support for reasoning chunk events and approval callbacks',
-        'Mock transports for fast, deterministic unit test harnesses',
+        'MCP servers contribute tools, resources, and prompts',
+        'SKILL.md skills activate on demand',
+        'JSON lifecycle hooks and bundled extensions',
+        'Hub, schedules, and chat connectors via CLI subcommands',
       ],
-      linkText: 'View SDK Documentation',
-      linkHref: '/features',
-      codeSnippet: `// TypeScript SDK Quickstart
-import { M31AClient, StdioTransport } from '@m31a/sdk';
-const client = new M31AClient(new StdioTransport());
-const thread = await client.createThread({ title: 'Refactor' });
-await thread.run({ prompt: 'Implement SIMD serialization' });`,
+      linkText: 'Inspect extension model',
+      linkHref: `${siteConfig.links.docs}docs/concepts/extension-model`,
+      codeSnippet: `m31a mcp
+m31a skills
+m31a hooks
+m31a hub`,
+    },
+    {
+      id: 'ide',
+      title: 'VS Code Companion',
+      badge: 'Editor Integration',
+      badgeVariant: 'default',
+      description:
+        'A first-party companion extension lives in the monorepo at packages/vscode-ide-companion, bringing the agent closer to the editor alongside ACP integrations.',
+      highlights: [
+        'Developed in packages/vscode-ide-companion',
+        'Shares the same @m31a/core runtime as the CLI',
+        'ACP mode for editor and client integrations',
+        'Documented in the official extension guide',
+      ],
+      linkText: 'Read VS Code companion guide',
+      linkHref: `${siteConfig.links.docs}docs/guides/vscode-extension`,
+      codeSnippet: `m31a --acp
+# Extension source:
+packages/vscode-ide-companion/`,
     },
   ];
 
@@ -127,10 +111,10 @@ await thread.run({ prompt: 'Implement SIMD serialization' });`,
           Interaction Surfaces
         </Badge>
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-foreground text-balance">
-          Multiple surfaces. One sovereign engine.
+          Multiple surfaces. One core runtime.
         </h2>
         <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
-          M31A spans an interactive terminal, scriptable CLI, native desktop workspace, and first-party SDKs — all connected to the same Rust runtime.
+          The interactive terminal, headless mode, editor companion, and extension seams all drive the same agent runtime.
         </p>
       </div>
 
@@ -142,7 +126,6 @@ await thread.run({ prompt: 'Implement SIMD serialization' });`,
               index % 2 === 1 ? 'lg:flex-row-reverse' : ''
             }`}
           >
-            {/* Description Column */}
             <div className="flex-1 flex flex-col justify-between space-y-5">
               <div>
                 <Badge variant={surface.badgeVariant} className="mb-2.5">
@@ -179,7 +162,6 @@ await thread.run({ prompt: 'Implement SIMD serialization' });`,
               </div>
             </div>
 
-            {/* Code / Visual Column */}
             <div className="lg:w-[48%] flex flex-col justify-center">
               <div className="rounded-lg bg-[#0b0d13] border border-[#222838] p-4 font-mono text-xs text-gray-200 overflow-x-auto">
                 <div className="flex items-center gap-2 pb-2.5 mb-2.5 border-b border-[#222838] text-gray-400">

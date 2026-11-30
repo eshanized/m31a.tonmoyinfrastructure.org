@@ -81,13 +81,13 @@ export default async function HeroSection() {
         {/* Architecture Badges Bar */}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-muted">
           <Badge variant="default" icon={Cpu}>
-            NVIDIA NIM Low-Latency Inference
+            NVIDIA NIM Inference
           </Badge>
           <Badge variant="default" icon={ShieldCheck}>
-            Bubblewrap Linux Container Sandbox
+            Four Approval Modes
           </Badge>
           <Badge variant="default" icon={Terminal}>
-            Ratatui Full-Screen TUI
+            Ink Terminal UI
           </Badge>
         </div>
 

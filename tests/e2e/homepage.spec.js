@@ -4,7 +4,7 @@ test.describe('M31A Homepage & Interactive Elements', () => {
   test('loads homepage with correct title, metadata and hero headline', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page).toHaveTitle(/M31A — Autonomous Engineering Beyond Assistance/i);
+    await expect(page).toHaveTitle(/M31A — Agentic Coding Terminal/i);
 
     // Hero headline and subheadline
     const heading = page.locator('h1');
@@ -19,27 +19,27 @@ test.describe('M31A Homepage & Interactive Elements', () => {
   test('switches demonstration tabs in hero terminal demo', async ({ page }) => {
     await page.goto('/');
 
-    // Click Vibe Coding Loop tab
-    const vibeTab = page.getByRole('button', { name: /vibe coding loop/i });
-    await expect(vibeTab).toBeVisible();
-    await vibeTab.scrollIntoViewIfNeeded();
-    await vibeTab.click();
-    await expect(page.locator('text=Continuous Vibe Watcher Active')).toBeVisible();
+    // Click Headless & JSON tab
+    const headlessTab = page.getByRole('button', { name: /headless & json/i });
+    await expect(headlessTab).toBeVisible();
+    await headlessTab.scrollIntoViewIfNeeded();
+    await headlessTab.click();
+    await expect(page.locator('text=Headless run complete')).toBeVisible();
 
-    // Click Speculative Arena tab
-    const specTab = page.getByRole('button', { name: /speculative arena/i });
-    await specTab.scrollIntoViewIfNeeded();
-    await specTab.click();
-    await expect(page.locator('text=Branch A: SIMD-JSON')).toBeVisible();
+    // Click Worktree & Sandbox tab
+    const isolationTab = page.getByRole('button', { name: /worktree & sandbox/i });
+    await isolationTab.scrollIntoViewIfNeeded();
+    await isolationTab.click();
+    await expect(page.locator('text=Isolation boundaries active')).toBeVisible();
 
     // Click Captured TUI tab
     const tuiTab = page.getByRole('button', { name: /captured tui/i });
     await tuiTab.scrollIntoViewIfNeeded();
     await tuiTab.click();
-    await expect(page.locator('img[alt*="Terminal User Interface"]')).toBeVisible();
+    await expect(page.locator('img[alt*="Ink terminal UI"]')).toBeVisible();
   });
 
-  test('interacts with the Autonomous Engineering workflow nodes', async ({ page }) => {
+  test('interacts with the agent loop workflow nodes', async ({ page }) => {
     await page.goto('/');
 
     // Step 01 default
@@ -52,12 +52,12 @@ test.describe('M31A Homepage & Interactive Elements', () => {
     await expect(page.locator('text=Phase 03')).toBeVisible();
   });
 
-  test('interacts with Security Defense-in-Depth layers', async ({ page }) => {
+  test('interacts with security defense-in-depth gates', async ({ page }) => {
     await page.goto('/');
 
-    const bwrapBtn = page.getByRole('button', { name: /Bubblewrap Linux Sandbox/i });
-    await bwrapBtn.scrollIntoViewIfNeeded();
-    await bwrapBtn.click();
-    await expect(page.locator('text=Unprivileged Namespaces').first()).toBeVisible();
+    const sandboxBtn = page.getByRole('button', { name: /Container Sandbox/i });
+    await sandboxBtn.scrollIntoViewIfNeeded();
+    await sandboxBtn.click();
+    await expect(page.locator('text=Docker · Podman · LXC').first()).toBeVisible();
   });
 });
