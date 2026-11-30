@@ -3,12 +3,14 @@ import Container from '@/components/ui/Container';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { siteConfig } from '@/lib/site-config';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: 'Architecture & Monorepo',
   description:
     'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and a VS Code companion, driven by NVIDIA NIM.',
-};
+  path: '/architecture',
+});
 
 const ARCHITECTURE_LAYERS = [
   {

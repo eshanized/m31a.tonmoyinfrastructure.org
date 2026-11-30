@@ -15,13 +15,15 @@ Content is aligned to the authoritative upstream sources:
 
 - **Framework**: Next.js 16 (App Router)
 - **Library**: React 19
-- **Typography**: Google Font **Inter** with **JetBrains Mono** for terminal/code blocks
+- **Typography**: Google Font **Fira Code** across the entire website (UI, headings and terminal/code blocks)
 - **Language**: **Pure JavaScript (ESM)** — *no TypeScript in the website repository*
 - **Product Alignment**: M31A v0.2.0 (npm package `m31a`, Node.js >= 20, npm workspaces)
 - **Directory Structure**: Root-level App Router (`app/`, `components/`, `lib/`, `styles/`, `tests/`) — *no `src/` directory*
 - **Theme**: Dark and light modes with anti-FOUC script, system preference sync, and localStorage persistence
 - **Styling**: Tailwind CSS 3.4 with custom design tokens
 - **Motion & Graphics**: Browser-native Canvas particle field with reduced-motion support
+- **SEO**: Per-route canonical URLs, Open Graph/Twitter metadata, generated OG/Twitter images, JSON-LD structured data, sitemap and robots rules
+- **Download count**: Hero fetches last-month npm downloads live; shows an honest "stats pending" state until npm reports data for the newly published package
 - **Documentation**: `/docs` redirects to the official VitePress documentation site
 - **Testing**: Vitest + Testing Library for unit/integration, Playwright for end-to-end
 - **Package Manager**: `pnpm` 12
@@ -48,6 +50,8 @@ The visual design uses a restrained industrial palette with a deep, high-contras
 │   ├── layout.jsx                    # Root layout with fonts, metadata, anti-FOUC script
 │   ├── page.jsx                      # Homepage sections
 │   ├── not-found.jsx                 # Custom 404 error page
+│   ├── opengraph-image.jsx           # Generated Open Graph image
+│   ├── twitter-image.jsx             # Generated X/Twitter card image
 │   ├── sitemap.js                    # Dynamic XML sitemap generator
 │   ├── robots.js                     # Production robots.txt generator
 │   ├── features/page.jsx             # Product features deep-dive
@@ -69,7 +73,9 @@ The visual design uses a restrained industrial palette with a deep, high-contras
 │
 ├── lib/
 │   ├── site-config.js                # Authoritative metadata, navigation and URLs
-│   └── github.js                     # GitHub API client with caching & fallbacks
+│   ├── seo.js                        # Per-route metadata + JSON-LD structured data
+│   ├── github.js                     # GitHub API client with caching & fallbacks
+│   └── npm.js                        # npm download stats with honest fallback
 │
 ├── public/                           # Static assets (brand, favicon, docs redirect, TUI screenshot)
 ├── styles/                           # Tailwind layers and design tokens

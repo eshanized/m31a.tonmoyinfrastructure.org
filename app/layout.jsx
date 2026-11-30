@@ -1,20 +1,14 @@
 import '@/styles/globals.css';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Fira_Code } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
+import { getStructuredData } from '@/lib/seo';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
 
-const inter = Inter({
+const firaCode = Fira_Code({
   subsets: ['latin'],
-  variable: '--font-sans',
-  weight: ['400', '500', '600'],
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  weight: ['400', '500', '600'],
+  variable: '--font-fira',
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
@@ -25,6 +19,8 @@ export const metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.fullName,
+  category: 'Developer Tools',
   keywords: [
     'M31A',
     'agentic coding terminal',
@@ -32,6 +28,7 @@ export const metadata = {
     'AI coding agent',
     'Ink terminal UI',
     'TypeScript CLI',
+    'Fira Code',
     'MCP servers',
     'sandboxing',
     'headless CI',
@@ -54,27 +51,18 @@ export const metadata = {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: `${siteConfig.name} — Autonomous Engineering Beyond Assistance`,
+    title: `${siteConfig.name} — Agentic Coding Terminal Powered by NVIDIA NIM`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: 'en_US',
     type: 'website',
-    images: [
-      {
-        url: '/brand/m31a-logo.svg',
-        width: 512,
-        height: 512,
-        alt: 'M31A agentic coding terminal',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} — Autonomous Engineering Beyond Assistance`,
+    title: `${siteConfig.name} — Agentic Coding Terminal Powered by NVIDIA NIM`,
     description: siteConfig.description,
     creator: '@eshanized',
-    images: ['/brand/m31a-logo.svg'],
   },
   icons: {
     icon: [
@@ -107,10 +95,16 @@ export const viewport = {
   initialScale: 1,
 };
 
+const structuredData = JSON.stringify(getStructuredData()).replace(/</g, '\\u003c');
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${firaCode.variable}`}>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: structuredData }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

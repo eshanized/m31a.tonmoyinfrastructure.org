@@ -4,12 +4,14 @@ import Badge from '@/components/ui/Badge';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import { siteConfig } from '@/lib/site-config';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: 'Features & Capabilities',
   description:
     'Technical catalog of M31A capabilities: codebase exploration and editing, session context, git worktrees, approval modes, headless output, MCP servers, skills, hooks, extensions, hub, scheduling, and ACP.',
-};
+  path: '/features',
+});
 
 export default function FeaturesPage() {
   const deepFeatures = [

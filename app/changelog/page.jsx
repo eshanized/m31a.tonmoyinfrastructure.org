@@ -6,12 +6,14 @@ import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import { getChangelog } from '@/lib/github';
 import { siteConfig } from '@/lib/site-config';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: 'Changelog & Release History',
   description:
     'Complete release notes and version history for the M31A agentic coding terminal, dynamically synchronized from GitHub Releases.',
-};
+  path: '/changelog',
+});
 
 export default async function ChangelogPage() {
   const releases = await getChangelog();

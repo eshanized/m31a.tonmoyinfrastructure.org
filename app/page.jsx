@@ -10,11 +10,26 @@ import ArchitectureSection from '@/components/sections/ArchitectureSection';
 import LatestUpdates from '@/components/sections/LatestUpdates';
 import CommunitySection from '@/components/sections/CommunitySection';
 import FinalCTA from '@/components/sections/FinalCTA';
+import { siteConfig } from '@/lib/site-config';
 
 export const metadata = {
   title: 'M31A — Agentic Coding Terminal Powered by NVIDIA NIM',
   description:
     'M31A is an open-source agentic coding terminal powered by NVIDIA NIM. Explore code, make changes, run tests, and stay in control with approval modes, sandboxing, MCP, and an Ink TUI.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: 'M31A — Agentic Coding Terminal Powered by NVIDIA NIM',
+    description: siteConfig.description,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'M31A — Agentic Coding Terminal Powered by NVIDIA NIM',
+    description: siteConfig.description,
+  },
 };
 
 export default function HomePage() {

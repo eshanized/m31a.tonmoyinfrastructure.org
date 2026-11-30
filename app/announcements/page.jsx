@@ -3,12 +3,14 @@ import Badge from '@/components/ui/Badge';
 import AnnouncementsList from '@/components/announcements/AnnouncementsList';
 import announcementsData from '@/announcements.json';
 import { Megaphone } from 'lucide-react';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: 'Announcements & Dispatches',
   description:
     'Official news, release milestones, security guidance, and ecosystem updates for the M31A agentic coding terminal.',
-};
+  path: '/announcements',
+});
 
 export default function AnnouncementsPage() {
   return (

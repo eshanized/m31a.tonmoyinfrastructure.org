@@ -5,6 +5,8 @@ import Button from '@/components/ui/Button';
 
 export const metadata = {
   title: 'Page Not Found',
+  description: 'The requested M31A page could not be found.',
+  robots: { index: false, follow: false },
 };
 
 export default function NotFound() {
