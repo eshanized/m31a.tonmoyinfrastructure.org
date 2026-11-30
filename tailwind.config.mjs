@@ -57,19 +57,8 @@ export default {
         large: '14px',
       },
       fontFamily: {
-        sans: [
-          'var(--font-sans)',
-          'Inter',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          'sans-serif',
-        ],
-        mono: [
-          'var(--font-mono)',
-          'JetBrains Mono',
-          'SFMono-Regular',
-          'monospace',
-        ],
+        sans: ['var(--font-fira)', 'Fira Code', 'monospace'],
+        mono: ['var(--font-fira)', 'Fira Code', 'monospace'],
       },
       maxWidth: {
         container: '1200px',
