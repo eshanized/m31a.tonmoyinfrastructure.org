@@ -10,8 +10,9 @@ import {
   FolderGit2,
   Key,
 } from 'lucide-react';
+import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 
-const SECURITY_LAYERS = [
+const getSecurityLayers = (version) => [
   {
     id: 'trust',
     name: '1. Workspace Trust',
@@ -82,7 +83,7 @@ const SECURITY_LAYERS = [
       'Container isolation is available on macOS and Linux. The sandbox starts and is removed automatically around each session.',
     mechanisms: [
       'M31A_SANDBOX=true|docker|podman selects the provider',
-      'Image: ghcr.io/eshanized/m31a-sandbox:0.2.0',
+      `Image: ghcr.io/eshanized/m31a-sandbox:${version}`,
       'Project and temp directories mounted read-write; new files mapped to your user',
       'SANDBOX_MOUNTS, SANDBOX_PORTS, and SANDBOX_ENV customize the container',
     ],
@@ -90,7 +91,10 @@ const SECURITY_LAYERS = [
 ];
 
 export default function SecurityArchitecture() {
-  const [activeLayer, setActiveLayer] = useState(SECURITY_LAYERS[0]);
+  const { version } = useLiveMetrics();
+  const securityLayers = getSecurityLayers(version);
+  const [activeId, setActiveId] = useState('trust');
+  const activeLayer = securityLayers.find((l) => l.id === activeId) || securityLayers[0];
 
   return (
     <div className="w-full bg-surface rounded-xl border border-border p-5 md:p-8 space-y-6">
@@ -100,14 +104,14 @@ export default function SecurityArchitecture() {
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5 relative">
-          {SECURITY_LAYERS.map((layer, index) => {
+          {securityLayers.map((layer, index) => {
             const Icon = layer.icon;
             const isSelected = activeLayer.id === layer.id;
             return (
               <button
                 key={layer.id}
                 type="button"
-                onClick={() => setActiveLayer(layer)}
+                onClick={() => setActiveId(layer.id)}
                 className={`p-3.5 rounded-lg text-left transition-colors border relative flex flex-col justify-between ${
                   isSelected
                     ? 'bg-accent-subtle border-accent text-accent'

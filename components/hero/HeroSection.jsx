@@ -1,9 +1,11 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowRight, Terminal, ShieldCheck, Cpu, Download } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
-import { getRepoMetrics, getLatestVersion } from '@/lib/github';
-import { getNpmDownloads, formatDownloadLabel } from '@/lib/npm';
+import { formatDownloadLabel } from '@/lib/npm';
+import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
@@ -11,12 +13,8 @@ import ParticleField from './ParticleField';
 import HeroDemonstration from './HeroDemonstration';
 import QuickInstallPill from './QuickInstallPill';
 
-export default async function HeroSection() {
-  const [repoMetrics, version, downloads] = await Promise.all([
-    getRepoMetrics(),
-    getLatestVersion(),
-    getNpmDownloads(),
-  ]);
+export default function HeroSection() {
+  const { repoMetrics, version, npmDownloads: downloads } = useLiveMetrics();
 
   const downloadLabel = formatDownloadLabel(downloads);
 

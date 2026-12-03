@@ -1,13 +1,15 @@
-import { Terminal, ArrowRight } from 'lucide-react';
+'use client';
+
+import { ArrowRight } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
-import { getRepoMetrics } from '@/lib/github';
+import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import QuickInstallPill from '@/components/hero/QuickInstallPill';
 
-export default async function FinalCTA() {
-  const metrics = await getRepoMetrics();
+export default function FinalCTA() {
+  const { repoMetrics: metrics } = useLiveMetrics();
 
   return (
     <section className="relative w-full py-16 md:py-24 bg-background border-t border-border">

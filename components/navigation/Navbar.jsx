@@ -1,20 +1,19 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
-import { getRepoMetrics, getLatestVersion } from '@/lib/github';
+import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import NavigationDropdown from './NavigationDropdown';
 import MobileNavigation from './MobileNavigation';
 
-export default async function Navbar() {
-  const [repoMetrics, version] = await Promise.all([
-    getRepoMetrics(),
-    getLatestVersion(),
-  ]);
+export default function Navbar() {
+  const { repoMetrics, version } = useLiveMetrics();
 
   return (
     <header className="sticky top-0 z-40 w-full glass-nav border-b border-border transition-colors">

@@ -2,6 +2,9 @@ import '@/styles/globals.css';
 import { Fira_Code } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
 import { getStructuredData } from '@/lib/seo';
+import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
+import { getNpmDownloads, getNpmLatestVersion } from '@/lib/npm';
+import { LiveMetricsProvider } from '@/components/providers/LiveMetricsProvider';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
 
@@ -95,9 +98,27 @@ export const viewport = {
   initialScale: 1,
 };
 
-const structuredData = JSON.stringify(getStructuredData()).replace(/</g, '\\u003c');
+export default async function RootLayout({ children }) {
+  const [repoMetrics, latestRelease, releases, npmDownloads, npmVersion] = await Promise.all([
+    getRepoMetrics(),
+    getLatestRelease(),
+    getChangelog(),
+    getNpmDownloads(),
+    getNpmLatestVersion(),
+  ]);
 
-export default function RootLayout({ children }) {
+  const version = latestRelease?.tag_name?.replace(/^v/, '') || siteConfig.version;
+  const structuredData = JSON.stringify(getStructuredData(version)).replace(/</g, '\\u003c');
+
+  const initialData = {
+    repoMetrics,
+    latestRelease,
+    version,
+    releases,
+    npmDownloads,
+    npmVersion: npmVersion || version,
+  };
+
   return (
     <html lang="en" suppressHydrationWarning className={`scroll-smooth ${firaCode.variable}`}>
       <head>
@@ -110,11 +131,14 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://img.shields.io" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.github.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent/20 selection:text-accent">
-        <Navbar />
-        <main className="flex-1 w-full">{children}</main>
-        <Footer />
+        <LiveMetricsProvider initialData={initialData}>
+          <Navbar />
+          <main className="flex-1 w-full">{children}</main>
+          <Footer />
+        </LiveMetricsProvider>
       </body>
     </html>
   );

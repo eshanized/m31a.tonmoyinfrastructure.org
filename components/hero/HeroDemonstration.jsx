@@ -12,6 +12,7 @@ import {
   Check,
 } from 'lucide-react';
 import { siteConfig } from '@/lib/site-config';
+import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 
 const DEMO_MODES = [
   {
@@ -41,6 +42,7 @@ const DEMO_MODES = [
 ];
 
 export default function HeroDemonstration() {
+  const { version } = useLiveMetrics();
   const [activeTab, setActiveTab] = useState('execution');
   const [copied, setCopied] = useState(false);
   const [isReasoningExpanded, setIsReasoningExpanded] = useState(false);
@@ -60,7 +62,7 @@ export default function HeroDemonstration() {
             <span className="w-2.5 h-2.5 rounded-full bg-[#374151] inline-block" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#374151] inline-block" />
             <span className="ml-2 text-xs font-mono text-gray-400 hidden sm:inline">
-              m31a v0.2.0 — TypeScript · Ink TUI
+              m31a v{version} — TypeScript · Ink TUI
             </span>
           </div>
 
@@ -236,7 +238,7 @@ export default function HeroDemonstration() {
                   <span className="text-emerald-400 text-[11px]">● CONTAINED</span>
                 </div>
                 <div className="text-gray-400">✓ Git worktree created for the session</div>
-                <div className="text-gray-400">✓ Container: ghcr.io/eshanized/m31a-sandbox:0.2.0</div>
+                <div className="text-gray-400">✓ Container: ghcr.io/eshanized/m31a-sandbox:{version}</div>
                 <div className="text-gray-400">✓ Tool calls confined to the sandbox boundary</div>
               </div>
 

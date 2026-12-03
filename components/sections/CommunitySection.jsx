@@ -1,7 +1,8 @@
+'use client';
+
 import Link from 'next/link';
 import {
   Bug,
-  MessageSquare,
   BookOpen,
   ShieldAlert,
   ArrowRight,
@@ -9,13 +10,13 @@ import {
 } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
-import { getRepoMetrics } from '@/lib/github';
+import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 import Section from '@/components/ui/Section';
 import Badge from '@/components/ui/Badge';
 import Card from '@/components/ui/Card';
 
-export default async function CommunitySection() {
-  const metrics = await getRepoMetrics();
+export default function CommunitySection() {
+  const { repoMetrics: metrics } = useLiveMetrics();
 
   const channels = [
     {

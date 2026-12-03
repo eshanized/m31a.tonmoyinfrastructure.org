@@ -4,6 +4,7 @@ import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { siteConfig } from '@/lib/site-config';
 import { createPageMetadata } from '@/lib/seo';
+import LiveVersionText from '@/components/ui/LiveVersionText';
 
 /** Page-specific structured data: TechArticle for architecture documentation */
 export function generateArchitectureStructuredData() {
@@ -94,7 +95,7 @@ const ARCHITECTURE_LAYERS = [
     items: [
       { name: 'Workspace trust', desc: 'Folders must be trusted before file and shell tools act freely.' },
       { name: 'macOS Seatbelt', desc: 'Permissive, restrictive, and strict sandbox-exec profiles, with proxied network variants.' },
-      { name: 'Container sandbox', desc: 'Docker, Podman, or LXC isolation using ghcr.io/eshanized/m31a-sandbox:0.2.0.' },
+      { name: 'Container sandbox', desc: <LiveVersionText prefix="Docker, Podman, or LXC isolation using ghcr.io/eshanized/m31a-sandbox:" suffix="." /> },
       { name: 'Tool sandboxing', desc: 'Optional per-tool isolation and configurable path/network access.' },
     ],
   },

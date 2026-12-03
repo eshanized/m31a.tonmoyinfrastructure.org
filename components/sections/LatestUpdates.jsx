@@ -1,13 +1,15 @@
+'use client';
+
 import Link from 'next/link';
-import { Tag, Calendar, ExternalLink, ArrowRight, Download, PackageCheck } from 'lucide-react';
-import { getLatestRelease } from '@/lib/github';
+import { Tag, Calendar, ExternalLink, ArrowRight } from 'lucide-react';
+import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 import { siteConfig } from '@/lib/site-config';
 import Section from '@/components/ui/Section';
 import Badge from '@/components/ui/Badge';
 import Card from '@/components/ui/Card';
 
-export default async function LatestUpdates() {
-  const release = await getLatestRelease();
+export default function LatestUpdates() {
+  const { latestRelease: release } = useLiveMetrics();
 
   const releaseDate = release.published_at
     ? new Date(release.published_at).toLocaleDateString('en-US', {
