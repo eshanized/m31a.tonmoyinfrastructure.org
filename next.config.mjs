@@ -32,12 +32,12 @@ const nextConfig = {
       {
         source: '/docs',
         destination: 'https://eshanized.is-a.dev/M31A/',
-        permanent: false,
+        permanent: true,
       },
       {
         source: '/docs/:path*',
         destination: 'https://eshanized.is-a.dev/M31A/',
-        permanent: false,
+        permanent: true,
       },
     ];
   },

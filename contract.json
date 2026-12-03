@@ -1,0 +1,33 @@
+{
+  "task": "Apply all SEO audit fixes to m31a.tonmoyinfrastructure.org",
+  "acceptance_criteria": [
+    "robots.txt includes AI bot policies (GPTBot, ClaudeBot, Google-Extended, PerplexityBot, AppleBot-Extended)",
+    "/docs redirect returns 301 (permanent: true)",
+    "IndexNow key generated and deployed to public/indexnow.txt",
+    "GitHub Action workflow created for IndexNow submission on deploy",
+    "CSP header configured via public/_headers (for Cloudflare/Netlify) and documented for Cloudflare Worker",
+    "HSTS documented for GitHub Pages custom domain settings",
+    "preconnect hints added for external domains (avatars.githubusercontent.com, img.shields.io, api.github.com)",
+    "Inline theme script extracted to external file to reduce CSP 'unsafe-inline'",
+    "Page-specific structured data added for /features (ItemList), /changelog (ReleaseNotes), /architecture (TechArticle)",
+    "Build passes without errors",
+    "All existing tests pass"
+  ],
+  "allowed_write_scope": [
+    "app/robots.js",
+    "next.config.mjs",
+    "public/indexnow.txt",
+    "public/_headers",
+    "app/layout.jsx",
+    "app/features/page.jsx",
+    "app/changelog/page.jsx",
+    "app/architecture/page.jsx",
+    "app/theme-script.js",
+    ".github/workflows/indexnow.yml"
+  ],
+  "verification_commands": [
+    "pnpm build",
+    "pnpm test",
+    "pnpm lint"
+  ]
+}

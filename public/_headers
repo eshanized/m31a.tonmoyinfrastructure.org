@@ -1,0 +1,51 @@
+# Security Headers for m31a.tonmoyinfrastructure.org
+# 
+# NOTE: GitHub Pages does not support _headers file.
+# These headers must be applied via:
+# 1. Cloudflare Worker (recommended) - see cloudflare-worker.js
+# 2. Cloudflare Pages (if migrating from GitHub Pages)
+# 3. Netlify (if migrating)
+#
+# For Cloudflare Worker deployment, see cloudflare-worker.js in the repo root.
+
+/*
+  X-DNS-Prefetch-Control: on
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://avatars.githubusercontent.com https://img.shields.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
+  # Note: 'unsafe-inline' in script-src is still required for JSON-LD via dangerouslySetInnerHTML.
+  # Once Next.js supports external JSON-LD files, this can be removed.
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+# Cache static assets aggressively
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache images
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/brand/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/opengraph-image*
+  Cache-Control: public, max-age=31536000, immutable
+
+/twitter-image*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML pages - shorter cache, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Sitemap and robots - cache for 1 hour
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/indexnow.txt
+  Cache-Control: public, max-age=3600

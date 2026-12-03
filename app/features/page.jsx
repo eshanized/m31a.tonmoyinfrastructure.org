@@ -6,11 +6,129 @@ import Button from '@/components/ui/Button';
 import { siteConfig } from '@/lib/site-config';
 import { createPageMetadata } from '@/lib/seo';
 
+/** Page-specific structured data: ItemList of SoftwareFeature */
+export function generateFeaturesStructuredData() {
+  const features = [
+    {
+      '@type': 'SoftwareFeature',
+      name: 'Codebase Exploration & Editing',
+      description: 'Read, search, and change real code with tools the agent proposes and you approve. Content search uses ripgrep through grep_search, files are discovered with glob, and edits land via replace or structured apply_patch.',
+      featureList: [
+        'list_directory, glob, grep_search, read_file, and read_many_files',
+        'write_file, replace, and apply_patch for multi-file changes',
+        'run_shell_command plus background process monitoring',
+        'Web context with web_search and web_fetch when needed',
+      ],
+    },
+    {
+      '@type': 'SoftwareFeature',
+      name: 'Session & Context Management',
+      description: 'Work across long sessions without losing the plot. Local SQLite-backed session history, checkpoints, rewind, and automatic context compression keep goals and decisions available as a repository changes.',
+      featureList: [
+        'Checkpoint, resume, and rewind with /chat, /resume, and /rewind',
+        'Automatic context compression as conversations grow',
+        'Local session search across previous work',
+        'Workspace instructions from M31A.md and include directories',
+      ],
+    },
+    {
+      '@type': 'SoftwareFeature',
+      name: 'Git Worktrees & Sandboxing',
+      description: 'Keep experiments away from your working branch and contain tool execution. Worktree mode gives the agent an isolated git worktree; sandbox mode adds macOS Seatbelt or a Docker/Podman container boundary.',
+      featureList: [
+        'Isolated git worktrees for parallel or risky changes',
+        'macOS Seatbelt profiles: permissive, restrictive, and strict',
+        'Docker and Podman container sandboxing on macOS and Linux',
+        'Proxied networking for sandboxed runs',
+      ],
+    },
+    {
+      '@type': 'SoftwareFeature',
+      name: 'Approval Modes & Policy',
+      description: 'Model output never runs directly. Every tool call passes confirmation, approval-mode, and policy checks before it touches your files, with plan mode available for read-only analysis.',
+      featureList: [
+        'Four approval modes: default, auto_edit, yolo, and plan',
+        'Allow, prompt, and deny policy rules for commands and tools',
+        'Workspace trust prompt on first run of a folder',
+        'Lifecycle hooks for JSON-in/JSON-out policy automation',
+      ],
+    },
+    {
+      '@type': 'SoftwareFeature',
+      name: 'Headless & Structured Output',
+      description: 'Run the same agent from CI and scripts. Prompt mode executes a single task non-interactively and can emit plain text, structured JSON, or streaming JSON events.',
+      featureList: [
+        '-p / --prompt for one-shot non-interactive runs',
+        '--output-format json for structured results',
+        '--output-format stream-json for live event streams',
+        'Ideal for automated review, triage, and documentation tasks',
+      ],
+    },
+    {
+      '@type': 'SoftwareFeature',
+      name: 'MCP Servers & External Tools',
+      description: 'Connect Model Context Protocol servers to expose additional tools, resources, and prompts to the agent. MCP tools are prefixed with the server name so their origin is always clear.',
+      featureList: [
+        'Manage servers with m31a mcp',
+        'Discover and read resources from connected servers',
+        'Use MCP tools alongside built-in file and shell tools',
+        'Configure servers in project or user settings',
+      ],
+    },
+    {
+      '@type': 'SoftwareFeature',
+      name: 'Skills, Hooks & Extensions',
+      description: 'Package repeatable workflows as skills, react to lifecycle events with hooks, and bundle commands, policies, themes, and MCP config into installable extensions.',
+      featureList: [
+        'SKILL.md with front matter, activated on demand',
+        'JSON-in/JSON-out hooks on lifecycle events',
+        'Extensions bundle commands, skills, MCP, and policies',
+        'Manage everything with m31a skills, hooks, and extensions',
+      ],
+    },
+    {
+      '@type': 'SoftwareFeature',
+      name: 'Hub, Scheduling & Connectors',
+      description: 'Run recurring agent work through a local background hub, schedule future runs, and bridge chat connectors into the same runtime.',
+      featureList: [
+        'm31a hub manages the local background daemon',
+        'm31a schedule creates and lists scheduled runs',
+        'm31a connect manages chat connector bridges',
+        'ACP mode (--acp) for editor and client integrations',
+      ],
+    },
+  ];
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: features.map((feature, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'SoftwareFeature',
+        name: feature.name,
+        description: feature.description,
+        featureList: feature.featureList,
+      },
+    })),
+  };
+}
+
+const featuresStructuredData = generateFeaturesStructuredData();
+
 export const metadata = createPageMetadata({
   title: 'Features & Capabilities',
   description:
     'Technical catalog of M31A capabilities: codebase exploration and editing, session context, git worktrees, approval modes, headless output, MCP servers, skills, hooks, extensions, hub, scheduling, and ACP.',
   path: '/features',
+  scripts: [
+    {
+      type: 'application/ld+json',
+      children: JSON.stringify(featuresStructuredData).replace(/</g, '\\u003c'),
+      id: 'features-structured-data',
+    },
+  ],
 });
 
 export default function FeaturesPage() {

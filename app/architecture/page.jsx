@@ -5,12 +5,62 @@ import Button from '@/components/ui/Button';
 import { siteConfig } from '@/lib/site-config';
 import { createPageMetadata } from '@/lib/seo';
 
-export const metadata = createPageMetadata({
-  title: 'Architecture & Monorepo',
-  description:
-    'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and a VS Code companion, driven by NVIDIA NIM.',
-  path: '/architecture',
-});
+/** Page-specific structured data: TechArticle for architecture documentation */
+export function generateArchitectureStructuredData() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: 'M31A Architecture & Monorepo',
+    description: 'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and a VS Code companion, driven by NVIDIA NIM.',
+    author: {
+      '@type': 'Person',
+      name: 'Eshan Roy',
+      url: 'https://github.com/eshanized',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Tonmoy Infrastructure & Vision',
+      url: 'https://tonmoyinfrastructure.org',
+    },
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    articleSection: 'Software Architecture',
+    keywords: 'M31A, TypeScript, monorepo, npm workspaces, NVIDIA NIM, agentic coding, Ink TUI',
+    about: {
+      '@type': 'SoftwareApplication',
+      name: 'M31A',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Node.js 20+',
+    },
+    hasPart: [
+      {
+        '@type': 'SoftwareModule',
+        name: '@m31a/cli',
+        description: 'Ink/React terminal UI, yargs command parsing, slash commands, ACP, hub, schedules, and connectors.',
+      },
+      {
+        '@type': 'SoftwareModule',
+        name: '@m31a/core',
+        description: 'Agent loop, NVIDIA NIM client, prompt construction, tools, policies, hooks, skills, and services.',
+      },
+      {
+        '@type': 'SoftwareModule',
+        name: '@m31a/genai',
+        description: 'Structural request and response types bridged to NVIDIA NIM.',
+      },
+      {
+        '@type': 'SoftwareModule',
+        name: '@m31a/devtools',
+        description: 'Integrated developer tools inspector.',
+      },
+      {
+        '@type': 'SoftwareModule',
+        name: 'VS Code Companion',
+        description: 'Editor integration driving the shared runtime.',
+      },
+    ],
+  };
+}
 
 const ARCHITECTURE_LAYERS = [
   {
@@ -67,6 +117,23 @@ const ARCHITECTURE_LAYERS = [
     ],
   },
 ];
+
+const structuredData = generateArchitectureStructuredData();
+const metadata = createPageMetadata({
+  title: 'Architecture & Monorepo',
+  description:
+    'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and a VS Code companion, driven by NVIDIA NIM.',
+  path: '/architecture',
+  scripts: [
+    {
+      type: 'application/ld+json',
+      children: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+      id: 'architecture-structured-data',
+    },
+  ],
+});
+
+export { metadata };
 
 export default function ArchitecturePage() {
   return (

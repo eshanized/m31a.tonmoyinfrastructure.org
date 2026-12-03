@@ -1,0 +1,104 @@
+name: IndexNow Submission
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'content/**'
+      - 'lib/**'
+      - 'next.config.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    name: Submit URLs to IndexNow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static site
+        run: pnpm build
+        env:
+          NEXT_EXPORT: 'true'
+          GITHUB_ACTIONS: 'true'
+
+      - name: Extract URLs from sitemap
+        id: sitemap
+        run: |
+          # Parse sitemap.xml for URLs
+          urls=$(grep -oP '<loc>\K[^<]+' out/sitemap.xml | tr '\n' ',' | sed 's/,$//')
+          echo "urls=$urls" >> $GITHUB_OUTPUT
+          echo "Found URLs: $urls"
+
+      - name: Submit to IndexNow (Bing)
+        if: steps.sitemap.outputs.urls != ''
+        run: |
+          KEY="1605c101582a3fb73c0f4827ea72808d"
+          HOST="m31a.tonmoyinfrastructure.org"
+          URLS="${{ steps.sitemap.outputs.urls }}"
+
+          # Submit each URL individually (IndexNow accepts batch but individual is safer)
+          IFS=',' read -ra URL_ARRAY <<< "$URLS"
+          for url in "${URL_ARRAY[@]}"; do
+            echo "Submitting: $url"
+            response=$(curl -s -w "\n%{http_code}" -X POST "https://www.bing.com/indexnow" \
+              -H "Content-Type: application/json" \
+              -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/indexnow.txt\",\"urlList\":[\"$url\"]}")
+            http_code=$(echo "$response" | tail -n1)
+            body=$(echo "$response" | head -n-1)
+            echo "Response: $body (HTTP $http_code)"
+            if [ "$http_code" != "200" ]; then
+              echo "Warning: Failed to submit $url"
+            fi
+            sleep 0.1  # Rate limiting courtesy
+          done
+
+      - name: Submit to IndexNow (Yandex)
+        if: steps.sitemap.outputs.urls != ''
+        run: |
+          KEY="1605c101582a3fb73c0f4827ea72808d"
+          HOST="m31a.tonmoyinfrastructure.org"
+          URLS="${{ steps.sitemap.outputs.urls }}"
+
+          IFS=',' read -ra URL_ARRAY <<< "$URLS"
+          for url in "${URL_ARRAY[@]}"; do
+            echo "Submitting to Yandex: $url"
+            response=$(curl -s -w "\n%{http_code}" -X POST "https://yandex.com/indexnow" \
+              -H "Content-Type: application/json" \
+              -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/indexnow.txt\",\"urlList\":[\"$url\"]}")
+            http_code=$(echo "$response" | tail -n1)
+            body=$(echo "$response" | head -n-1)
+            echo "Response: $body (HTTP $http_code)"
+            if [ "$http_code" != "200" ]; then
+              echo "Warning: Failed to submit $url to Yandex"
+            fi
+            sleep 0.1
+          done
+
+      - name: Ping Google sitemap
+        run: |
+          echo "Pinging Google with sitemap..."
+          curl -s "https://www.google.com/ping?sitemap=https://m31a.tonmoyinfrastructure.org/sitemap.xml"
+          echo "Done"
+
+      - name: Ping Bing sitemap
+        run: |
+          echo "Pinging Bing with sitemap..."
+          curl -s "https://www.bing.com/ping?sitemap=https://m31a.tonmoyinfrastructure.org/sitemap.xml"
+          echo "Done"
