@@ -51,7 +51,7 @@ export default {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.github.com",
+      "connect-src 'self' https://api.github.com https://api.npmjs.org https://registry.npmjs.org",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",

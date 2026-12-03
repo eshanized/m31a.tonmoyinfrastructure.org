@@ -14,7 +14,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://avatars.githubusercontent.com https://img.shields.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://avatars.githubusercontent.com https://img.shields.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.github.com https://api.npmjs.org https://registry.npmjs.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
   # Note: 'unsafe-inline' in script-src is still required for JSON-LD via dangerouslySetInnerHTML.
   # Once Next.js supports external JSON-LD files, this can be removed.
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
