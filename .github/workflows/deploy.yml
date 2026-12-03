@@ -3,6 +3,9 @@ name: Deploy Next.js site to Pages
 on:
   push:
     branches: ["master"]
+  schedule:
+    # Rebuild every 6 hours so static HTML, OG image, and JSON-LD stay fresh
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -48,7 +51,10 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build with Next.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          rm -rf .next/cache/fetch-cache
           pnpm run build
           touch ./out/.nojekyll
 

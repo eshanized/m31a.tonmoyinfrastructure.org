@@ -7,25 +7,10 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getChangelog } from '../lib/github.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = path.join(__dirname, '..', 'out');
-
-const SITE_CONFIG = {
-  name: 'M31A',
-  fullName: 'M31A Agentic Coding Terminal',
-  description: 'M31A is an open-source, MIT-licensed agentic coding terminal built by Eshan Roy and powered by NVIDIA NIM models. It runs on Node.js 20+, with local file and shell tools, workspace trust, four approval modes, sandboxing, MCP servers, skills, and an interactive Ink terminal UI.',
-  url: 'https://m31a.tonmoyinfrastructure.org',
-  version: '0.2.0',
-  author: {
-    name: 'Eshan Roy',
-    organization: 'Tonmoy Infrastructure & Vision',
-    url: 'https://github.com/eshanized',
-  },
-  links: {
-    npm: 'https://www.npmjs.com/package/m31a',
-  },
-};
 
 function generateFeaturesStructuredData() {
   const features = [
@@ -191,28 +176,6 @@ function generateArchitectureStructuredData() {
   };
 }
 
-async function fetchChangelogData() {
-  try {
-    const response = await fetch('https://api.github.com/repos/eshanized/M31A/releases');
-    if (!response.ok) {
-      throw new Error(`GitHub API error: ${response.status}`);
-    }
-    const releases = await response.json();
-    return releases.map((rel) => ({
-      version: rel.tag_name.replace('v', ''),
-      tag_name: rel.tag_name,
-      name: rel.name || rel.tag_name,
-      date: rel.published_at.split('T')[0],
-      highlights: rel.body ? rel.body.split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2)) : [],
-      html_url: rel.html_url,
-      assets: rel.assets || [],
-    }));
-  } catch (error) {
-    console.error('Failed to fetch changelog data:', error.message);
-    return [];
-  }
-}
-
 function generateChangelogStructuredData(releases) {
   return {
     '@context': 'https://schema.org',
@@ -266,11 +229,11 @@ async function main() {
   const changelogHtmlPath = path.join(OUT_DIR, 'changelog.html');
   if (fs.existsSync(changelogHtmlPath)) {
     let html = fs.readFileSync(changelogHtmlPath, 'utf-8');
-    const releases = await fetchChangelogData();
+    const releases = await getChangelog();
     const changelogJsonLd = generateChangelogStructuredData(releases);
     html = injectJsonLd(html, changelogJsonLd);
     fs.writeFileSync(changelogHtmlPath, html);
-    console.log('✓ Injected JSON-LD into changelog.html');
+    console.info('✓ Injected JSON-LD into changelog.html');
   }
 
   // Generate robots.txt with AI bot policies and IndexNow

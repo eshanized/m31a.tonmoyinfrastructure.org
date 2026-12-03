@@ -39,6 +39,8 @@ jobs:
         run: pnpm test
 
       - name: Build static site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm run build
 
       - name: Prepare Pages output for validation
