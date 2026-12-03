@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import {
   getNpmDownloads,
+  getNpmLatestVersion,
+  fetchLiveNpmDownloads,
   formatDownloadLabel,
   FALLBACK_NPM_DOWNLOADS,
 } from '@/lib/npm';
@@ -55,5 +57,22 @@ describe('npm download statistics', () => {
 
     const stats = await getNpmDownloads();
     expect(stats).toEqual(FALLBACK_NPM_DOWNLOADS);
+  });
+
+  it('fetches latest npm version and handles errors gracefully', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ version: '0.2.2' }),
+    });
+    expect(await getNpmLatestVersion({ client: true })).toBe('0.2.2');
+
+    globalThis.fetch = vi.fn().mockRejectedValue(new Error('offline'));
+    expect(await getNpmLatestVersion({ client: true })).toBeNull();
+  });
+
+  it('returns null from fetchLiveNpmDownloads when stats are unavailable', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({ ok: false, status: 404 });
+    expect(await fetchLiveNpmDownloads()).toBeNull();
   });
 });

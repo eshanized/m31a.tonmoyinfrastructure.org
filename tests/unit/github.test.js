@@ -5,6 +5,9 @@ import {
   getChangelog,
   getRepoMetrics,
   getRecentReleases,
+  extractHighlightsFromBody,
+  fetchLiveRepoMetrics,
+  fetchLiveReleases,
   FALLBACK_RELEASE,
   FALLBACK_REPO_DATA,
   FALLBACK_CHANGELOG,
@@ -83,5 +86,45 @@ describe('GitHub Integration Module', () => {
     expect(Array.isArray(list)).toBe(true);
     expect(list.length).toBeGreaterThan(0);
     expect(list[0].tag_name).toBe(FALLBACK_RELEASE.tag_name);
+  });
+
+  it('extracts both dash and asterisk bullets from release notes', () => {
+    const body = "## What's Changed\n* fix: first change\n- feat: second change\n";
+    expect(extractHighlightsFromBody(body)).toEqual(['fix: first change', 'feat: second change']);
+  });
+
+  it('retries without Authorization when GITHUB_TOKEN is rejected for public repo', async () => {
+    const prevToken = process.env.GITHUB_TOKEN;
+    process.env.GITHUB_TOKEN = 'scoped-token';
+
+    globalThis.fetch = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 403, json: async () => ({}) })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({ stargazers_count: 42, forks_count: 5, open_issues_count: 1 }),
+      });
+
+    try {
+      const metrics = await getRepoMetrics();
+      expect(metrics.stargazers_count).toBe(42);
+      expect(globalThis.fetch).toHaveBeenCalledTimes(2);
+      expect(globalThis.fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer scoped-token');
+      expect(globalThis.fetch.mock.calls[1][1].headers.Authorization).toBeUndefined();
+    } finally {
+      if (prevToken === undefined) {
+        delete process.env.GITHUB_TOKEN;
+      } else {
+        process.env.GITHUB_TOKEN = prevToken;
+      }
+    }
+  });
+
+  it('returns null from live fetchers when rate-limited so build-time data is preserved', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({ ok: false, status: 403, json: async () => ({}) });
+
+    expect(await fetchLiveRepoMetrics()).toBeNull();
+    expect(await fetchLiveReleases()).toBeNull();
   });
 });
