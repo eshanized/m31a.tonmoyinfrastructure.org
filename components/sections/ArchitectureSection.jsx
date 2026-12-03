@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import Section from '@/components/ui/Section';
 import Badge from '@/components/ui/Badge';
+import Card from '@/components/ui/Card';
 import { siteConfig } from '@/lib/site-config';
 
 const CORE_STACK = [
@@ -58,29 +59,31 @@ const CORE_STACK = [
 export default function ArchitectureSection() {
   return (
     <Section id="architecture" spacing="default" background="surface">
-      <div className="max-w-3xl mb-10 md:mb-12">
-        <Badge variant="default" className="mb-3">
+      <div className="max-w-3xl mb-12 md:mb-16 animate-entrance stagger-1">
+        <Badge variant="default" className="mb-4">
           Technology Foundation
         </Badge>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-foreground text-balance">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground leading-[1.1] text-balance mb-4">
           Built on proven developer tools.
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
+        <p className="text-sm md:text-base text-foreground-muted leading-relaxed text-balance max-w-2xl">
           M31A favors a small, testable set of technologies: a TypeScript core, a React terminal UI, NIM inference, and local-first state.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        {CORE_STACK.map((tech) => (
-          <div
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-entrance stagger-2">
+        {CORE_STACK.map((tech, index) => (
+          <Card
             key={tech.name}
-            className="p-4 rounded-lg bg-surface border border-border flex flex-col justify-between"
+            variant="default"
+            className="p-5 flex flex-col justify-between animate-entrance"
+            style={{ animationDelay: `${120 + index * 40}ms` }}
           >
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider font-medium text-accent block mb-1">
+              <span className="badge badge-accent badge-sm mb-2">
                 {tech.category}
               </span>
-              <h3 className="text-sm font-semibold text-foreground mb-1.5 flex items-center justify-between">
+              <h3 className="text-base font-medium text-foreground mb-2 flex items-center justify-between">
                 <span>{tech.name}</span>
                 <Link
                   href={tech.link}
@@ -89,36 +92,36 @@ export default function ArchitectureSection() {
                   className="text-foreground-subtle hover:text-foreground p-0.5"
                   aria-label={`${tech.name} external link`}
                 >
-                  <ExternalLink className="w-3 h-3" />
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </h3>
-              <p className="text-xs text-foreground-muted leading-relaxed">
+              <p className="text-sm text-foreground-muted leading-relaxed">
                 {tech.description}
               </p>
             </div>
-          </div>
+          </Card>
         ))}
       </div>
 
-      <div className="mt-8 p-5 sm:p-6 rounded-xl bg-surface-muted border border-border flex flex-col md:flex-row items-center justify-between gap-5">
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <h4 className="text-sm font-semibold text-foreground">
+      <div className="mt-10 p-6 md:p-8 rounded-xl card bg-surface-muted border border-border flex flex-col md:flex-row items-center justify-between gap-6 animate-entrance stagger-3">
+        <div className="space-y-2">
+          <div className="flex items-center gap-2.5">
+            <span className="w-2 h-2 rounded-full bg-success" />
+            <h4 className="text-base font-medium text-foreground">
               npm Workspaces &amp; One Core
             </h4>
           </div>
-          <p className="text-xs text-foreground-muted max-w-2xl leading-relaxed">
+          <p className="text-sm text-foreground-muted max-w-2xl leading-relaxed">
             The CLI owns interaction, core owns the agent loop and policies, and every front end — TUI, headless mode, ACP, and the VS Code companion — drives the same runtime.
           </p>
         </div>
 
         <Link
           href="/architecture"
-          className="shrink-0 px-4 py-2 rounded-lg bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors inline-flex items-center gap-1.5"
+          className="shrink-0 btn btn-primary btn-sm"
         >
           View Full Architecture
-          <ArrowRight className="w-3.5 h-3.5" />
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
       </div>
     </Section>

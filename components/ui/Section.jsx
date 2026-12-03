@@ -10,24 +10,24 @@ export default function Section({
   background = 'transparent',
 }) {
   const spacingClasses = {
-    none: 'py-0',
-    compact: 'py-12 md:py-16',
-    default: 'py-16 md:py-24',
-    spacious: 'py-20 md:py-32',
+    none: '',
+    compact: 'section-compact',
+    default: 'section-default',
+    spacious: 'section-spacious',
   };
 
   const bgClasses = {
-    transparent: 'bg-transparent',
+    transparent: '',
     surface: 'bg-surface',
-    soft: 'bg-background-soft border-y border-border',
-    subtle: 'bg-surface-subtle',
+    soft: 'section-soft',
+    subtle: 'bg-surface-muted',
     dark: 'bg-background-dark text-foreground-inverse border-y border-border-dark',
   };
 
   return (
     <section
       id={id}
-      className={`relative w-full ${spacingClasses[spacing] || spacingClasses.default} ${bgClasses[background] || bgClasses.transparent} ${className}`}
+      className={`relative w-full section ${spacingClasses[spacing] || spacingClasses.default} ${bgClasses[background] || bgClasses.transparent} ${className}`}
     >
       <Container size={containerSize} className={containerClassName}>
         {children}

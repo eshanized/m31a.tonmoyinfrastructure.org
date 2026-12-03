@@ -72,7 +72,7 @@ const USE_CASES = [
     id: 'sandbox',
     title: 'Working With Untrusted Code',
     icon: Shield,
-    command: 'm31a --sandbox "Run this dependency’s test suite"',
+    command: 'm31a --sandbox "Run this dependency\'s test suite"',
     summary: 'Add a process boundary around tool execution when the repository is unfamiliar.',
     workflow: [
       'Resolves workspace trust before tools run',
@@ -101,21 +101,21 @@ export default function UseCases() {
 
   return (
     <Section id="use-cases" spacing="default" background="surface">
-      <div className="max-w-3xl mb-10 md:mb-12">
-        <Badge variant="default" className="mb-3">
+      <div className="max-w-3xl mb-12 md:mb-16 animate-entrance stagger-1">
+        <Badge variant="default" className="mb-4">
           Practical Workflows
         </Badge>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-foreground text-balance">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground leading-[1.1] text-balance mb-4">
           Real engineering tasks.
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
+        <p className="text-sm md:text-base text-foreground-muted leading-relaxed text-balance max-w-2xl">
           M31A handles substantive developer work — from feature implementation to sandboxed experiments and headless CI reviews.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 space-y-2">
-          {USE_CASES.map((item) => {
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-5 space-y-3">
+          {USE_CASES.map((item, index) => {
             const Icon = item.icon;
             const isSelected = selectedCase.id === item.id;
             return (
@@ -123,30 +123,30 @@ export default function UseCases() {
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedCase(item)}
-                className={`w-full text-left p-3.5 rounded-lg border transition-colors flex items-center gap-3 ${
+                className={`w-full text-left p-4 rounded-lg border transition-colors flex items-center gap-3 animate-entrance ${index === 0 ? 'stagger-1' : index === 1 ? 'stagger-2' : index === 2 ? 'stagger-3' : ''} ${
                   isSelected
                     ? 'bg-surface border-accent'
                     : 'bg-surface-muted border-border hover:border-border-strong text-foreground-muted'
                 }`}
               >
                 <div
-                  className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 ${
+                  className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 ${
                     isSelected
                       ? 'bg-accent text-white'
                       : 'bg-surface border border-border text-foreground-muted'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3
-                    className={`text-xs sm:text-sm font-medium truncate ${
+                    className={`text-sm font-medium truncate ${
                       isSelected ? 'text-foreground font-semibold' : 'text-foreground-muted'
                     }`}
                   >
                     {item.title}
                   </h3>
-                  <p className="text-[11px] text-foreground-subtle truncate mt-0.5">
+                  <p className="text-xs text-foreground-subtle truncate mt-0.5">
                     {item.summary}
                   </p>
                 </div>
@@ -155,61 +155,58 @@ export default function UseCases() {
           })}
         </div>
 
-        <div className="lg:col-span-7">
-          <Card
-            variant="default"
-            className="p-5 sm:p-7 bg-surface border border-border space-y-5"
-          >
+        <div className="lg:col-span-7 animate-entrance stagger-2">
+          <Card variant="default" className="p-6 md:p-8 bg-surface border border-border space-y-6">
             <div>
-              <span className="text-xs font-mono font-medium text-accent bg-accent-subtle px-2 py-0.5 rounded border border-accent/20">
+              <span className="badge badge-accent badge-sm">
                 Workflow Specification
               </span>
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground mt-2">
+              <h3 className="text-lg md:text-xl font-display font-medium text-foreground mt-3">
                 {selectedCase.title}
               </h3>
-              <p className="text-xs sm:text-sm text-foreground-muted mt-1 leading-relaxed">
+              <p className="text-sm text-foreground-muted mt-2 leading-relaxed">
                 {selectedCase.summary}
               </p>
             </div>
 
-            <div className="rounded-lg bg-[#0b0d13] border border-[#222838] p-3.5 text-xs font-mono text-gray-200">
-              <div className="text-gray-500 mb-1 flex items-center justify-between text-[11px]">
+            <div className="terminal-window p-4 font-mono text-xs text-gray-200">
+              <div className="text-gray-500 mb-1 flex items-center justify-between text-[10px]">
                 <span>Terminal Command</span>
-                <Terminal className="w-3 h-3 text-gray-500" />
+                <Terminal className="w-3 h-3 text-gray-500" aria-hidden="true" />
               </div>
-              <div className="text-emerald-400 break-all leading-relaxed">
+              <div className="text-emerald-400 break-all leading-relaxed text-sm">
                 $ {selectedCase.command}
               </div>
             </div>
 
-            <div className="space-y-2.5">
-              <span className="text-xs font-medium text-foreground block">
+            <div className="space-y-3">
+              <span className="text-sm font-medium text-foreground block">
                 Agent Execution Steps:
               </span>
-              <ol className="space-y-2">
+              <ol className="space-y-3">
                 {selectedCase.workflow.map((step, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground-muted"
+                    className="flex items-start gap-3 text-sm text-foreground-muted"
                   >
-                    <span className="w-4 h-4 rounded bg-surface-muted border border-border text-foreground font-mono text-[10px] font-medium flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+                    <span className="w-5 h-5 rounded bg-surface-muted border border-border text-foreground font-mono text-[11px] font-medium flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                       {idx + 1}
                     </span>
-                    <span className="leading-snug">{step}</span>
+                    <span className="leading-relaxed">{step}</span>
                   </li>
                 ))}
               </ol>
             </div>
 
-            <div className="pt-3 border-t border-border flex items-center justify-between">
+            <div className="pt-4 border-t border-border flex items-center justify-between">
               <a
                 href="https://eshanized.is-a.dev/M31A/docs/getting-started/quickstart"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-medium text-accent hover:underline inline-flex items-center gap-1"
+                className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
               >
                 Try this workflow in Quickstart
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </Card>

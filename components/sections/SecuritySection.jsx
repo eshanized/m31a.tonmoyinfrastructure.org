@@ -5,14 +5,14 @@ import SecurityArchitecture from '@/components/demonstrations/SecurityArchitectu
 export default function SecuritySection() {
   return (
     <Section id="security" spacing="default" background="soft">
-      <div className="max-w-3xl mb-10 md:mb-12">
-        <Badge variant="default" className="mb-3">
+      <div className="max-w-3xl mb-12 md:mb-16 animate-entrance stagger-1">
+        <Badge variant="default" className="mb-4">
           Containment
         </Badge>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-foreground text-balance">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground leading-[1.1] text-balance mb-4">
           Autonomy with boundaries.
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
+        <p className="text-sm md:text-base text-foreground-muted leading-relaxed text-balance max-w-2xl">
           A capable agent needs clear boundaries. M31A layers workspace trust, approval modes, policy rules, hooks, and optional sandboxing around every tool call.
         </p>
       </div>

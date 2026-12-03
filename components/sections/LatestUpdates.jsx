@@ -21,47 +21,47 @@ export default function LatestUpdates() {
 
   return (
     <Section id="updates" spacing="default" background="soft">
-      <div className="max-w-3xl mb-10 md:mb-12">
-        <Badge variant="default" className="mb-3">
+      <div className="max-w-3xl mb-12 md:mb-16 animate-entrance stagger-1">
+        <Badge variant="default" className="mb-4">
           Releases
         </Badge>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-foreground text-balance">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground leading-[1.1] text-balance mb-4">
           Continuous release cadence.
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
+        <p className="text-sm md:text-base text-foreground-muted leading-relaxed text-balance max-w-2xl">
           M31A publishes updates with new CLI features, model support, documentation, and security improvements.
         </p>
       </div>
 
       <Card
         variant="default"
-        className="p-5 sm:p-8 bg-surface border border-border max-w-4xl mx-auto"
+        className="p-6 md:p-8 bg-surface border border-border max-w-4xl mx-auto animate-entrance stagger-2"
       >
         {/* Release Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-border">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-border">
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="text-xs font-mono font-medium px-2 py-0.5 rounded bg-accent-subtle text-accent border border-accent/20 flex items-center gap-1.5 tabular-nums">
-                <Tag className="w-3 h-3" />
+            <div className="flex items-center gap-2 mb-2">
+              <span className="badge badge-accent badge-sm flex items-center gap-1.5 tabular-nums">
+                <Tag className="w-3 h-3" aria-hidden="true" />
                 {release.tag_name}
               </span>
-              <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-medium">
+              <span className="badge badge-success badge-sm">
                 Latest Release
               </span>
             </div>
-            <h3 className="text-lg sm:text-xl font-semibold text-foreground">
+            <h3 className="text-lg md:text-xl font-display font-medium text-foreground">
               {release.name || release.tag_name}
             </h3>
           </div>
 
           <div className="flex items-center gap-1.5 text-xs text-foreground-muted font-mono shrink-0 tabular-nums">
-            <Calendar className="w-3.5 h-3.5 text-foreground-subtle" />
+            <Calendar className="w-3.5 h-3.5 text-foreground-subtle" aria-hidden="true" />
             <span>{releaseDate}</span>
           </div>
         </div>
 
         {/* Release Highlights */}
-        <div className="py-5 space-y-3 text-xs sm:text-sm text-foreground-muted leading-relaxed border-b border-border">
+        <div className="py-5 space-y-3 text-sm text-foreground-muted leading-relaxed border-b border-border">
           <div className="font-sans whitespace-pre-line">
             {release.body || 'CLI improvements, workflow updates, and stability enhancements.'}
           </div>
@@ -69,20 +69,20 @@ export default function LatestUpdates() {
 
         {/* Release Assets List */}
         {release.assets && release.assets.length > 0 && (
-          <div className="py-5 space-y-2.5 border-b border-border">
-            <span className="text-xs font-medium text-foreground block">
+          <div className="py-5 space-y-3 border-b border-border">
+            <span className="text-sm font-medium text-foreground block">
               Published Release Assets ({release.assets.length})
             </span>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-mono">
               {release.assets.slice(0, 4).map((asset) => (
                 <div
                   key={asset.name}
-                  className="p-2 rounded bg-surface-muted border border-border flex items-center justify-between"
+                  className="p-3 rounded bg-surface-muted border border-border flex items-center justify-between"
                 >
-                  <span className="truncate text-foreground max-w-[220px]">
+                  <span className="truncate text-foreground max-w-[240px]">
                     {asset.name}
                   </span>
-                  <span className="text-foreground-subtle text-[11px] shrink-0 ml-2 tabular-nums">
+                  <span className="text-foreground-subtle text-xs shrink-0 ml-2 tabular-nums">
                     {(asset.size / (1024 * 1024)).toFixed(1)} MB
                   </span>
                 </div>
@@ -95,20 +95,20 @@ export default function LatestUpdates() {
         <div className="pt-5 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/changelog"
-            className="text-xs font-medium text-accent hover:underline inline-flex items-center gap-1"
+            className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
           >
             Browse complete changelog history
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
 
           <a
             href={release.html_url || siteConfig.links.releases}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-foreground-muted hover:text-foreground inline-flex items-center gap-1"
+            className="text-sm text-foreground-muted hover:text-foreground inline-flex items-center gap-1.5"
           >
             View on GitHub Releases
-            <ExternalLink className="w-3 h-3 text-foreground-subtle" />
+            <ExternalLink className="w-4 h-4 text-foreground-subtle" aria-hidden="true" />
           </a>
         </div>
       </Card>

@@ -16,7 +16,7 @@ export default function Navbar() {
   const { repoMetrics, version } = useLiveMetrics();
 
   return (
-    <header className="sticky top-0 z-40 w-full glass-nav border-b border-border transition-colors">
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-sm supports-[backdrop-filter]:bg-background/80 transition-colors">
       <Container size="default" className="flex items-center justify-between h-14">
         {/* Brand Logo */}
         <Link
@@ -35,10 +35,10 @@ export default function Navbar() {
             />
           </div>
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-sm tracking-tight text-foreground leading-none">
+            <span className="font-display font-medium text-sm tracking-tight text-foreground leading-none">
               M31A
             </span>
-            <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-surface-muted text-foreground-subtle border border-border tabular-nums">
+            <span className="badge badge-sm badge-default">
               v{version}
             </span>
           </div>
@@ -46,7 +46,7 @@ export default function Navbar() {
 
         {/* Desktop Navigation */}
         <nav
-          className="hidden lg:flex items-center gap-6"
+          className="hidden lg:flex items-center gap-4"
           aria-label="Main Navigation"
         >
           {siteConfig.navigation.map((item) => {
@@ -67,7 +67,7 @@ export default function Navbar() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs sm:text-sm font-normal text-foreground-muted hover:text-foreground transition-colors"
+                  className="text-sm font-normal text-foreground-muted hover:text-foreground transition-colors"
                 >
                   {item.name}
                 </a>
@@ -77,7 +77,7 @@ export default function Navbar() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-xs sm:text-sm font-normal text-foreground-muted hover:text-foreground transition-colors"
+                className="text-sm font-normal text-foreground-muted hover:text-foreground transition-colors"
               >
                 {item.name}
               </Link>

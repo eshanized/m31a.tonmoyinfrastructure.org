@@ -6,7 +6,7 @@ export default function Badge({
   className = '',
 }) {
   const baseClasses =
-    'inline-flex items-center font-medium rounded-md tracking-tight transition-colors select-none';
+    'inline-flex items-center font-mono font-medium rounded-sm tracking-tight transition-colors select-none';
 
   const sizeClasses = {
     sm: 'text-[11px] px-2 py-0.5 gap-1',
@@ -16,9 +16,8 @@ export default function Badge({
 
   const variantClasses = {
     default: 'bg-surface-muted text-foreground-muted border border-border',
-    accent: 'bg-accent-subtle text-accent border border-accent/20',
-    crimson: 'bg-red-500/10 text-accent-crimson border border-red-500/20',
-    success: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20',
+    accent: 'bg-accent-subtle text-accent border border-accent/30',
+    success: 'bg-success-subtle text-success border border-success/30',
     warning: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20',
     outline: 'border border-border text-foreground bg-transparent',
     dark: 'bg-surface-card text-foreground-muted border border-border',

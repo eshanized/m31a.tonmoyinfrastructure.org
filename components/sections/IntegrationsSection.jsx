@@ -76,20 +76,20 @@ export default function IntegrationsSection() {
 
   return (
     <Section id="extend" spacing="default" background="soft">
-      <div className="max-w-3xl mb-10 md:mb-12">
-        <Badge variant="default" className="mb-3">
+      <div className="max-w-3xl mb-12 md:mb-16 animate-entrance stagger-1">
+        <Badge variant="default" className="mb-4">
           Extension Points
         </Badge>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-foreground text-balance">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground leading-[1.1] text-balance mb-4">
           Extend the agent, not the loop.
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-foreground-muted leading-relaxed text-balance">
+        <p className="text-sm md:text-base text-foreground-muted leading-relaxed text-balance max-w-2xl">
           MCP servers, skills, hooks, extensions, ACP, and a background hub plug into the same core runtime through narrow interfaces.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 space-y-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-5 space-y-6 animate-entrance stagger-2">
           <div className="flex items-center gap-1.5 p-1 bg-surface rounded-lg border border-border">
             {TABS.map((tab) => {
               const isActive = activeTab.id === tab.id;
@@ -98,7 +98,7 @@ export default function IntegrationsSection() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`flex-1 py-1.5 px-3 text-xs font-medium rounded-md transition-colors ${
+                  className={`flex-1 py-2 px-4 text-sm font-medium rounded-md transition-colors ${
                     isActive
                       ? 'bg-foreground text-background font-semibold'
                       : 'text-foreground-muted hover:text-foreground'
@@ -110,28 +110,28 @@ export default function IntegrationsSection() {
             })}
           </div>
 
-          <div className="p-5 rounded-lg bg-surface border border-border space-y-3.5">
+          <div className="card p-6 bg-surface border border-border space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-medium text-accent">
+              <span className="text-sm font-mono font-medium text-accent">
                 Package: {activeTab.package}
               </span>
               <button
                 type="button"
                 onClick={() => handleCopy(activeTab.install)}
-                className="text-xs text-foreground-subtle hover:text-foreground inline-flex items-center gap-1 font-mono"
+                className="text-sm text-foreground-subtle hover:text-foreground inline-flex items-center gap-1.5 font-mono"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4" />}
                 <span>{activeTab.install}</span>
               </button>
             </div>
 
-            <ul className="space-y-1.5 pt-2 border-t border-border">
+            <ul className="space-y-2.5 pt-3 border-t border-border">
               {activeTab.highlights.map((item, i) => (
                 <li
                   key={i}
-                  className="text-xs text-foreground flex items-start gap-2"
+                  className="text-sm text-foreground flex items-start gap-2.5"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -142,52 +142,51 @@ export default function IntegrationsSection() {
                 href={activeTab.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-medium text-accent hover:underline inline-flex items-center gap-1"
+                className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
               >
                 View full {activeTab.name} guide
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-surface-muted border border-border space-y-1.5 text-xs">
-            <span className="font-medium text-foreground block">
+          <div className="card p-5 bg-surface-muted border border-border space-y-3">
+            <span className="text-sm font-medium text-foreground block">
               Extension Seams
             </span>
-            <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-[11px] text-foreground-muted">
-              <div className="p-1.5 rounded bg-surface border border-border text-center">
+            <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-xs text-foreground-muted">
+              <div className="p-2 rounded bg-surface border border-border text-center text-foreground">
                 MCP
               </div>
-              <div className="p-1.5 rounded bg-surface border border-border text-center">
+              <div className="p-2 rounded bg-surface border border-border text-center text-foreground">
                 Skills
               </div>
-              <div className="p-1.5 rounded bg-surface border border-border text-center">
+              <div className="p-2 rounded bg-surface border border-border text-center text-foreground">
                 ACP
               </div>
             </div>
           </div>
         </div>
 
-        <div className="lg:col-span-7">
-          <div className="rounded-xl bg-[#0b0d13] border border-[#222838] overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#121622] border-b border-[#222838] text-xs font-mono text-gray-400">
+        <div className="lg:col-span-7 animate-entrance stagger-3">
+          <div className="terminal-window overflow-hidden">
+            <div className="terminal-titlebar">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#374151]" />
-                <span className="w-2 h-2 rounded-full bg-[#374151]" />
-                <span className="text-[11px] text-gray-500 ml-1">
-                  example.sh
-                </span>
+                <span className="terminal-dot" />
+                <span className="terminal-dot" />
+                <span className="terminal-dot" />
+                <span className="text-[10px] text-gray-500 ml-1">example.sh</span>
               </div>
               <button
                 type="button"
                 onClick={() => handleCopy(activeTab.code)}
-                className="hover:text-gray-200 transition-colors inline-flex items-center gap-1 text-[11px]"
+                className="hover:text-gray-200 transition-colors inline-flex items-center gap-1 text-[10px]"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
-            <pre className="p-4 sm:p-5 text-xs font-mono text-gray-200 leading-relaxed overflow-x-auto whitespace-pre">
+            <pre className="p-4 md:p-5 text-xs font-mono text-gray-200 leading-relaxed overflow-x-auto whitespace-pre">
               <code>{activeTab.code}</code>
             </pre>
           </div>

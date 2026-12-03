@@ -74,7 +74,7 @@ const WORKFLOW_STEPS = [
     icon: CheckCircle2,
     module: 'Shell · test runner',
     summary: 'Run the tests, inspect the diff, and check for regressions.',
-    detail: 'The agent can execute your project’s test and lint commands, then show the resulting diff before handing control back.',
+    detail: 'The agent can execute your project\'s test and lint commands, then show the resulting diff before handing control back.',
   },
   {
     id: 'results',
@@ -91,14 +91,14 @@ export default function AgentWorkflow() {
   const [selectedStep, setSelectedStep] = useState(WORKFLOW_STEPS[0]);
 
   return (
-    <div className="w-full bg-surface rounded-xl border border-border p-5 md:p-8 relative overflow-hidden">
+    <div className="card p-6 md:p-8 bg-surface border border-border relative overflow-hidden animate-entrance stagger-2">
       <div className="flex items-center justify-between pb-4 mb-5 border-b border-border">
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono font-medium text-foreground-subtle">
             Agent Loop
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <span className="badge badge-success badge-sm flex items-center gap-1.5">
+            <span className="status-dot" style={{ width: 6, height: 6, boxShadow: '0 0 0 2px #fff, 0 0 6px 2px #16a34a' }} />
             Understand · Plan · Act · Verify
           </span>
         </div>
@@ -117,7 +117,7 @@ export default function AgentWorkflow() {
               type="button"
               onClick={() => setSelectedStep(step)}
               aria-label={`${step.number} ${step.label}`}
-              className={`flex flex-col items-center text-center p-2.5 rounded-lg transition-colors relative z-10 border text-left ${
+              className={`flex flex-col items-center text-center p-3 rounded-lg transition-colors relative z-10 border text-left ${
                 isSelected
                   ? 'bg-accent-subtle border-accent text-accent'
                   : 'bg-surface border-border hover:border-border-strong text-foreground-muted hover:text-foreground'
@@ -127,13 +127,13 @@ export default function AgentWorkflow() {
                 {step.number}
               </span>
               <div
-                className={`w-7 h-7 rounded-md flex items-center justify-center mb-1.5 transition-colors ${
+                className={`w-8 h-8 rounded-md flex items-center justify-center mb-2 transition-colors ${
                   isSelected
                     ? 'bg-accent text-white'
                     : 'bg-surface-muted border border-border text-foreground-muted'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="w-4 h-4" aria-hidden="true" />
               </div>
               <span className="text-xs font-medium leading-tight line-clamp-2">
                 {step.label}
@@ -143,35 +143,35 @@ export default function AgentWorkflow() {
         })}
       </div>
 
-      <div className="mt-6 p-4 sm:p-5 rounded-lg bg-surface-muted border border-border flex flex-col md:flex-row items-start justify-between gap-5">
+      <div className="mt-6 p-4 md:p-5 rounded-lg bg-surface-muted border border-border flex flex-col md:flex-row items-start justify-between gap-5">
         <div className="space-y-2 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono font-medium text-accent bg-accent-subtle px-2 py-0.5 rounded border border-accent/20">
+            <span className="badge badge-accent badge-sm">
               Phase {selectedStep.number}
             </span>
-            <h4 className="text-sm font-semibold text-foreground">
+            <h4 className="text-sm font-medium text-foreground">
               {selectedStep.label}
             </h4>
-            <span className="text-xs font-mono px-2 py-0.5 rounded bg-surface border border-border text-foreground-subtle">
+            <span className="badge badge-sm badge-default">
               Module: {selectedStep.module}
             </span>
           </div>
 
-          <p className="text-xs sm:text-sm font-medium text-foreground leading-relaxed">
+          <p className="text-sm font-medium text-foreground leading-relaxed">
             {selectedStep.summary}
           </p>
 
-          <p className="text-xs text-foreground-muted leading-relaxed">
+          <p className="text-sm text-foreground-muted leading-relaxed">
             {selectedStep.detail}
           </p>
         </div>
 
         <div className="flex md:flex-col items-center gap-2 shrink-0 self-stretch justify-center md:border-l md:border-border md:pl-5 pt-3 md:pt-0 border-t md:border-t-0">
           <div className="text-center">
-            <span className="block text-[11px] font-mono text-foreground-subtle">
+            <span className="block text-xs font-mono text-foreground-subtle">
               Control Gate
             </span>
-            <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded inline-block mt-1 border border-emerald-500/20">
+            <span className="badge badge-success badge-sm mt-1">
               Confirmed &amp; Local
             </span>
           </div>

@@ -97,9 +97,9 @@ export default function SecurityArchitecture() {
   const activeLayer = securityLayers.find((l) => l.id === activeId) || securityLayers[0];
 
   return (
-    <div className="w-full bg-surface rounded-xl border border-border p-5 md:p-8 space-y-6">
+    <div className="card p-6 md:p-8 bg-surface border border-border space-y-6 animate-entrance stagger-2">
       <div className="space-y-3">
-        <h3 className="text-xs font-mono font-medium uppercase tracking-wider text-foreground-subtle">
+        <h3 className="badge badge-sm badge-default">
           Defense-in-Depth Gates
         </h3>
 
@@ -112,11 +112,10 @@ export default function SecurityArchitecture() {
                 key={layer.id}
                 type="button"
                 onClick={() => setActiveId(layer.id)}
-                className={`p-3.5 rounded-lg text-left transition-colors border relative flex flex-col justify-between ${
-                  isSelected
+                className={`p-4 rounded-lg text-left transition-colors border relative flex flex-col justify-between ${isSelected
                     ? 'bg-accent-subtle border-accent text-accent'
                     : 'bg-surface border-border hover:border-border-strong text-foreground-muted hover:text-foreground'
-                }`}
+                  }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
@@ -124,20 +123,18 @@ export default function SecurityArchitecture() {
                       GATE 0{index + 1}
                     </span>
                     <div
-                      className={`p-1 rounded ${
-                        isSelected ? 'bg-accent text-white' : 'text-foreground-muted'
-                      }`}
+                      className={`p-1.5 rounded ${isSelected ? 'bg-accent text-white' : 'text-foreground-muted'}`}
                     >
-                      <Icon className="w-3.5 h-3.5" />
+                      <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
                   </div>
-                  <h4 className="text-xs font-medium text-foreground leading-snug">
+                  <h4 className="text-sm font-medium text-foreground leading-snug">
                     {layer.name}
                   </h4>
                 </div>
 
                 <div className="mt-3 pt-2 border-t border-border/50">
-                  <span className="text-[10px] font-mono text-foreground-subtle block truncate">
+                  <span className="badge badge-sm badge-default">
                     {layer.status}
                   </span>
                 </div>
@@ -147,14 +144,14 @@ export default function SecurityArchitecture() {
         </div>
       </div>
 
-      <div className="p-5 rounded-lg bg-surface-muted border border-border">
+      <div className="card p-5 bg-surface-muted border border-border">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-border">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-medium text-accent bg-accent-subtle px-2 py-0.5 rounded border border-accent/20">
+              <span className="badge badge-accent badge-sm">
                 Active Gate
               </span>
-              <h4 className="text-sm font-semibold text-foreground">
+              <h4 className="text-base font-medium text-foreground">
                 {activeLayer.name}
               </h4>
             </div>
@@ -162,27 +159,27 @@ export default function SecurityArchitecture() {
               Source: {activeLayer.tag}
             </p>
           </div>
-          <span className="text-xs px-2 py-0.5 rounded bg-surface border border-border text-foreground font-mono self-start md:self-auto">
+          <span className="badge badge-sm badge-default self-start md:self-auto">
             {activeLayer.status}
           </span>
         </div>
 
-        <div className="mt-3.5 space-y-3">
-          <p className="text-xs sm:text-sm text-foreground leading-relaxed">
+        <div className="mt-4 space-y-3">
+          <p className="text-sm text-foreground leading-relaxed">
             {activeLayer.description}
           </p>
 
-          <div className="space-y-1.5">
-            <span className="text-xs font-medium text-foreground block">
+          <div className="space-y-2">
+            <span className="text-sm font-medium text-foreground block">
               Enforcement mechanisms:
             </span>
-            <ul className="space-y-1">
+            <ul className="space-y-1.5">
               {activeLayer.mechanisms.map((mech, i) => (
                 <li
                   key={i}
-                  className="text-xs text-foreground-muted flex items-center gap-2"
+                  className="text-sm text-foreground-muted flex items-center gap-2"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-success shrink-0" aria-hidden="true" />
                   <span>{mech}</span>
                 </li>
               ))}
@@ -191,8 +188,8 @@ export default function SecurityArchitecture() {
         </div>
       </div>
 
-      <div className="p-3.5 rounded-lg bg-surface border border-border flex items-start gap-2.5 text-xs text-foreground-muted">
-        <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+      <div className="card p-4 bg-surface border border-border flex items-start gap-3 text-sm text-foreground-muted">
+        <AlertTriangle className="w-4.5 h-4.5 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
         <p>
           <strong>Platform note:</strong> macOS uses Seatbelt sandbox-exec profiles; Docker and Podman container sandboxes work on macOS and Linux. Tool-level sandboxing can isolate individual tools. To report a vulnerability, use the private GitHub Security Advisory form linked from the community page.
         </p>

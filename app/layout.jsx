@@ -1,5 +1,5 @@
 import '@/styles/globals.css';
-import { Fira_Code } from 'next/font/google';
+import { Fira_Code, Geist } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
 import { getStructuredData } from '@/lib/seo';
 import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
@@ -11,6 +11,13 @@ import Footer from '@/components/footer/Footer';
 const firaCode = Fira_Code({
   subsets: ['latin'],
   variable: '--font-fira',
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
+
+const geist = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist',
   weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
@@ -120,7 +127,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${firaCode.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${firaCode.variable} ${geist.variable}`}>
       <head>
         <script
           type="application/ld+json"

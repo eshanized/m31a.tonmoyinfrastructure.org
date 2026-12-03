@@ -12,21 +12,22 @@ export default function FinalCTA() {
   const { repoMetrics: metrics } = useLiveMetrics();
 
   return (
-    <section className="relative w-full py-16 md:py-24 bg-background border-t border-border">
-      <Container size="default" className="relative z-10 text-center max-w-3xl mx-auto flex flex-col items-center">
-        <span className="text-xs font-mono font-medium text-accent bg-accent-subtle px-2.5 py-0.5 rounded-md border border-accent/20 mb-4">
+    <section id="cta" className="relative w-full section section-spacious bg-background border-t border-border">
+      <Container size="default" className="relative z-10 text-center max-w-2xl mx-auto flex flex-col items-center">
+        <span className="badge badge-accent badge-sm mb-5">
+          <span className="status-dot" style={{ width: 6, height: 6, boxShadow: '0 0 0 2px #f5f7fa, 0 0 6px 2px #16a34a' }} />
           Open Source &amp; Sovereign
         </span>
 
-        <h2 className="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground leading-tight text-balance">
+        <h2 className="text-2xl sm:text-4xl md:text-5xl font-display font-medium tracking-tight text-foreground leading-tight text-balance mb-5">
           Your next engineering session starts here.
         </h2>
 
-        <p className="mt-4 text-sm sm:text-base text-foreground-muted max-w-xl leading-relaxed text-balance">
+        <p className="text-sm md:text-base text-foreground-muted max-w-xl leading-relaxed text-balance mb-8">
           An agentic coding terminal powered by NVIDIA NIM, with guardrails that keep you in control of every change.
         </p>
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mb-6">
           <Button
             href="/features"
             variant="primary"
@@ -54,9 +55,7 @@ export default function FinalCTA() {
           </Button>
         </div>
 
-        <div className="mt-6 flex justify-center">
-          <QuickInstallPill command={siteConfig.installCommand} />
-        </div>
+        <QuickInstallPill command={siteConfig.installCommand} />
       </Container>
     </section>
   );

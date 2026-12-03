@@ -67,7 +67,7 @@ export default function Footer() {
                   className="w-3.5 h-3.5 object-contain"
                 />
               </div>
-              <span className="font-semibold text-sm text-foreground tracking-tight">
+              <span className="font-display font-medium text-sm text-foreground tracking-tight">
                 M31A
               </span>
             </Link>
@@ -84,17 +84,17 @@ export default function Footer() {
                 aria-label="GitHub Repository"
                 className="p-1.5 rounded-md bg-surface border border-border text-foreground-muted hover:text-foreground transition-colors"
               >
-                <GithubIcon className="w-3.5 h-3.5" />
+                <GithubIcon className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
           {footerGroups.map((group) => (
-            <div key={group.title} className="flex flex-col space-y-2.5">
-              <h3 className="text-xs font-mono font-medium uppercase tracking-wider text-foreground-subtle">
+            <div key={group.title} className="flex flex-col space-y-2">
+              <h3 className="badge badge-sm badge-default">
                 {group.title}
               </h3>
-              <ul className="space-y-1.5">
+              <ul className="space-y-2">
                 {group.links.map((link) => (
                   <li key={link.label}>
                     {link.external ? (
@@ -105,7 +105,7 @@ export default function Footer() {
                         className="inline-flex items-center gap-1 text-xs text-foreground-muted hover:text-foreground transition-colors group"
                       >
                         <span>{link.label}</span>
-                        <ExternalLink className="w-3 h-3 text-foreground-subtle group-hover:text-foreground" />
+                        <ExternalLink className="w-3 h-3 text-foreground-subtle group-hover:text-foreground" aria-hidden="true" />
                       </a>
                     ) : (
                       <Link
@@ -122,7 +122,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-foreground-subtle">
+        <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-foreground-subtle">
           <div className="flex flex-wrap items-center gap-3">
             <span>© {currentYear} Tonmoy Infrastructure &amp; Vision. MIT Licensed.</span>
             <span>•</span>

@@ -54,13 +54,13 @@ export default function HeroDemonstration() {
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto mt-8 lg:mt-12 relative z-10 text-left">
-      <div className="relative rounded-xl bg-[#0b0d13] border border-[#222838] overflow-hidden text-gray-200">
-        <div className="flex flex-wrap items-center justify-between px-4 py-2.5 bg-[#121622] border-b border-[#222838] gap-2">
+    <div className="w-full max-w-3xl mx-auto relative z-10 text-left animate-entrance stagger-2">
+      <div className="terminal-window">
+        <div className="terminal-titlebar">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#374151] inline-block" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#374151] inline-block" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#374151] inline-block" />
+            <span className="terminal-dot" />
+            <span className="terminal-dot" />
+            <span className="terminal-dot" />
             <span className="ml-2 text-xs font-mono text-gray-400 hidden sm:inline">
               m31a v{version} — TypeScript · Ink TUI
             </span>
@@ -89,35 +89,41 @@ export default function HeroDemonstration() {
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={() => handleCopyCommand(siteConfig.installCommand)}
-            className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-200 transition-colors p-1"
-            title="Copy install command"
-          >
-            {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-400" />
-            ) : (
-              <Copy className="w-3.5 h-3.5" />
-            )}
-            <span className="font-mono text-[11px] hidden md:inline">
-              {copied ? 'Copied' : 'Copy CLI'}
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 text-emerald-400 text-[11px]">
+              <span className="status-dot" style={{ width: 6, height: 6, boxShadow: '0 0 0 2px #0d0f14, 0 0 6px 2px #34d399' }} />
+              Runtime ready
             </span>
-          </button>
+            <button
+              type="button"
+              onClick={() => handleCopyCommand(siteConfig.installCommand)}
+              className="flex items-center gap-1 text-[11px] text-gray-400 hover:text-gray-200 transition-colors p-1"
+              title="Copy install command"
+            >
+              {copied ? (
+                <Check className="w-3.5 h-3.5 text-emerald-400" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
+              <span className="font-mono text-[10px] hidden md:inline">
+                {copied ? 'Copied' : 'Copy CLI'}
+              </span>
+            </button>
+          </div>
         </div>
 
-        <div className="p-4 sm:p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto min-h-[360px]">
+        <div className="terminal-content space-y-3.5">
           {activeTab === 'execution' && (
-            <div className="space-y-3.5 animate-fade-in">
+            <div className="space-y-3.5 animate-entrance stagger-1">
               <div className="flex items-center gap-2 text-gray-400">
-                <span className="text-emerald-400 font-medium">$</span>
+                <span className="terminal-prompt">$</span>
                 <span className="text-gray-100">
                   m31a "Add a health endpoint and run the tests"
                 </span>
-                <span className="terminal-cursor text-emerald-400">_</span>
+                <span className="terminal-cursor">_</span>
               </div>
 
-              <div className="flex items-center justify-between text-xs py-1.5 px-3 rounded bg-[#121622] border border-[#222838] text-gray-400">
+              <div className="flex items-center justify-between text-xs py-2 px-3 rounded bg-[#121622] border border-[#222838] text-gray-400">
                 <div className="flex items-center gap-3">
                   <span className="text-gray-300 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
@@ -190,9 +196,9 @@ export default function HeroDemonstration() {
           )}
 
           {activeTab === 'headless' && (
-            <div className="space-y-3.5 animate-fade-in font-mono text-xs">
+            <div className="space-y-3.5 animate-entrance stagger-1 font-mono text-xs">
               <div className="flex items-center gap-2 text-gray-400">
-                <span className="text-emerald-400 font-medium">$</span>
+                <span className="terminal-prompt">$</span>
                 <span className="text-white">
                   m31a -p "Review the diff for bugs" --output-format json
                 </span>
@@ -210,11 +216,11 @@ export default function HeroDemonstration() {
               </div>
 
               <div className="p-3 rounded bg-[#0b0d13] border border-[#222838] text-gray-300 space-y-0.5">
-                <div className="text-gray-500">{ '{' }</div>
-                <div className="pl-4 text-emerald-400">{ '"status": "success",' }</div>
-                <div className="pl-4 text-gray-300">{ '"findings": [],' }</div>
-                <div className="pl-4 text-gray-300">{ '"filesChanged": 3' }</div>
-                <div className="text-gray-500">{ '}' }</div>
+                <div className="text-gray-500">{'{ '}</div>
+                <div className="pl-4 text-emerald-400">"status": "success",</div>
+                <div className="pl-4 text-gray-300">"findings": [],</div>
+                <div className="pl-4 text-gray-300">"filesChanged": 3</div>
+                <div className="text-gray-500">{' }'}</div>
               </div>
 
               <div className="text-xs text-gray-400">
@@ -224,9 +230,9 @@ export default function HeroDemonstration() {
           )}
 
           {activeTab === 'isolation' && (
-            <div className="space-y-3.5 animate-fade-in font-mono text-xs">
+            <div className="space-y-3.5 animate-entrance stagger-1 font-mono text-xs">
               <div className="flex items-center gap-2 text-gray-400">
-                <span className="text-emerald-400 font-medium">$</span>
+                <span className="terminal-prompt">$</span>
                 <span className="text-white">
                   m31a --worktree --sandbox "Refactor the cache layer"
                 </span>
@@ -235,7 +241,10 @@ export default function HeroDemonstration() {
               <div className="p-3 rounded bg-[#121622] border border-[#222838] space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-gray-300 font-medium">Isolation boundaries active</span>
-                  <span className="text-emerald-400 text-[11px]">● CONTAINED</span>
+                  <span className="text-emerald-400 text-[11px] flex items-center gap-1">
+                    <span className="status-dot" style={{ width: 6, height: 6, boxShadow: '0 0 0 2px #0d0f14, 0 0 6px 2px #34d399' }} />
+                    CONTAINED
+                  </span>
                 </div>
                 <div className="text-gray-400">✓ Git worktree created for the session</div>
                 <div className="text-gray-400">✓ Container: ghcr.io/eshanized/m31a-sandbox:{version}</div>
@@ -255,7 +264,7 @@ export default function HeroDemonstration() {
           )}
 
           {activeTab === 'screenshot' && (
-            <div className="space-y-3 animate-fade-in">
+            <div className="space-y-3 animate-entrance stagger-1">
               <div className="flex items-center justify-between text-xs text-gray-400">
                 <span className="text-gray-300">
                   Captured from the real M31A Ink terminal UI
@@ -279,7 +288,7 @@ export default function HeroDemonstration() {
         <div className="flex flex-wrap items-center justify-between px-4 py-2 bg-[#090b10] border-t border-[#222838] text-[11px] text-gray-400">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span className="status-dot" style={{ width: 6, height: 6, boxShadow: '0 0 0 2px #090b10, 0 0 6px 2px #34d399' }} />
               Runtime: Ready
             </span>
             <span className="hidden sm:inline text-gray-600">|</span>

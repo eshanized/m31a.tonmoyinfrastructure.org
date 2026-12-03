@@ -1,15 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Terminal, ShieldCheck, Cpu, Download } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
 import { formatDownloadLabel } from '@/lib/npm';
 import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
-import Container from '@/components/ui/Container';
-import Button from '@/components/ui/Button';
-import Badge from '@/components/ui/Badge';
-import ParticleField from './ParticleField';
 import HeroDemonstration from './HeroDemonstration';
 import QuickInstallPill from './QuickInstallPill';
 
@@ -19,96 +15,86 @@ export default function HeroSection() {
   const downloadLabel = formatDownloadLabel(downloads);
 
   return (
-    <section className="relative w-full overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24 bg-background">
-      {/* Subtle Hairline Background Grid */}
-      <ParticleField />
+    <section
+      id="hero"
+      className="relative w-full overflow-hidden pt-16 md:pt-24 pb-20 md:pb-32 bg-background"
+      aria-labelledby="hero-title"
+    >
+      <div className="container relative z-10">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left: Copy */}
+          <div className="lg:col-span-5 lg:col-start-1 max-w-xl animate-entrance stagger-1">
+            {/* Category tag */}
+            <Link
+              href="/announcements"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-surface-muted border border-border text-xs text-foreground-muted hover:border-border-strong hover:text-foreground transition-colors mb-6"
+            >
+              <span className="status-dot" aria-hidden="true" />
+              <span className="font-medium text-foreground">M31A v{version}</span>
+              <span className="text-foreground-subtle">·</span>
+              <span>Latest announcements</span>
+              <ArrowRight className="w-3.5 h-3.5 text-foreground-subtle" aria-hidden="true" />
+            </Link>
 
-      <Container size="default" className="relative z-10 flex flex-col items-center text-center">
-        {/* Category Announcement Tag */}
-        <div className="inline-flex items-center mb-6">
-          <Link
-            href="/announcements"
-            className="group flex items-center gap-2 px-3 py-1 rounded-md bg-surface border border-border hover:border-border-strong transition-colors text-xs text-foreground-muted hover:text-foreground"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <span className="font-medium text-foreground">M31A v{version}</span>
-            <span className="text-foreground-subtle">•</span>
-            <span>Latest Announcements</span>
-            <ArrowRight className="w-3.5 h-3.5 text-foreground-subtle group-hover:text-foreground transition-colors" />
-          </Link>
+            {/* Headline */}
+            <h1
+              id="hero-title"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-display font-medium tracking-tight text-foreground leading-[1.05] text-balance mb-6"
+            >
+              Agentic coding in your terminal.
+            </h1>
+
+            {/* Subheadline */}
+            <p className="text-base md:text-lg text-foreground-muted leading-relaxed max-w-xl mb-8 text-balance">
+              M31A explores your codebase, proposes changes as visible patches, runs your tests, and saves checkpoints — so you stay in control of every edit.
+            </p>
+
+            {/* Primary + Secondary CTAs */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-8">
+              <Link
+                href="/features"
+                className="btn btn-primary btn-lg w-full sm:w-auto"
+              >
+                Get started
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href={siteConfig.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline btn-lg w-full sm:w-auto"
+              >
+                <GithubIcon className="w-4 h-4" aria-hidden="true" />
+                GitHub
+              </Link>
+            </div>
+
+            {/* Install pill */}
+            <QuickInstallPill command={siteConfig.installCommand} />
+
+            {/* Meta line */}
+            <div className="mt-8 flex flex-wrap items-center gap-6 text-xs text-foreground-subtle font-mono">
+              <span className="flex items-center gap-1.5">
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                {downloadLabel}/mo
+              </span>
+              <span className="flex items-center gap-1.5">
+                <GithubIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                {repoMetrics?.stargazers_count?.toLocaleString() || '—'} stars
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="status-dot" aria-hidden="true" />
+                Runtime ready
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Terminal demonstration — the moment */}
+          <div className="lg:col-span-7 lg:col-start-6 animate-entrance stagger-2" style={{ animationDelay: '120ms' }}>
+            <HeroDemonstration />
+          </div>
         </div>
-
-        {/* Hero Dominant Headline */}
-        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-semibold tracking-tight text-foreground max-w-4xl leading-[1.08] text-balance">
-          {siteConfig.headline}
-        </h1>
-
-        {/* Supporting Paragraph */}
-        <p className="mt-5 text-sm sm:text-lg text-foreground-muted max-w-2xl font-normal leading-relaxed text-balance">
-          {siteConfig.subheadline}
-        </p>
-
-        {/* Action Controls */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
-          <Button
-            href="/features"
-            variant="primary"
-            size="lg"
-            icon={ArrowRight}
-            iconPosition="right"
-            className="w-full sm:w-auto"
-          >
-            Get Started
-          </Button>
-
-          <Button
-            href={siteConfig.links.github}
-            variant="outline"
-            size="lg"
-            icon={GithubIcon}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto"
-          >
-            Explore on GitHub
-            <span className="ml-1.5 text-xs px-2 py-0.5 rounded bg-surface-muted text-foreground-muted font-mono border border-border tabular-nums">
-              ★ {repoMetrics.stargazers_count}
-            </span>
-          </Button>
-        </div>
-
-        {/* Quick Install Bar */}
-        <QuickInstallPill command={siteConfig.installCommand} />
-
-        {/* Live npm download count, with honest fallback while stats are pending */}
-        <a
-          href={siteConfig.links.npm}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1.5 text-xs text-foreground-muted hover:text-foreground font-mono"
-          title={downloads.available ? 'Last month on npm' : 'npm has not published download statistics for this package yet'}
-          aria-label={downloadLabel}
-        >
-          <Download className="w-3.5 h-3.5 text-foreground-subtle" aria-hidden="true" />
-          <span className="tabular-nums">{downloadLabel}</span>
-        </a>
-
-        {/* Architecture Badges Bar */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-2 text-xs text-foreground-muted">
-          <Badge variant="default" icon={Cpu}>
-            NVIDIA NIM Inference
-          </Badge>
-          <Badge variant="default" icon={ShieldCheck}>
-            Four Approval Modes
-          </Badge>
-          <Badge variant="default" icon={Terminal}>
-            Ink Terminal UI
-          </Badge>
-        </div>
-
-        {/* Hero Interactive Terminal & Screenshot Demonstration */}
-        <HeroDemonstration />
-      </Container>
+      </div>
     </section>
   );
 }
