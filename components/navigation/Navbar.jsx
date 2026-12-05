@@ -106,7 +106,7 @@ export default function Navbar() {
           </Button>
 
           <Button
-            href="/features"
+            href="/getting-started"
             variant="primary"
             size="sm"
             icon={ArrowRight}

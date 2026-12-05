@@ -5,6 +5,7 @@ import Button from '@/components/ui/Button';
 import { siteConfig } from '@/lib/site-config';
 import { createPageMetadata } from '@/lib/seo';
 import LiveVersionText from '@/components/ui/LiveVersionText';
+import JsonLd from '@/components/seo/JsonLd';
 
 /** Page-specific structured data: TechArticle for architecture documentation */
 export function generateArchitectureStructuredData() {
@@ -31,30 +32,10 @@ export function generateArchitectureStructuredData() {
       '@type': 'SoftwareApplication',
       name: 'M31A',
       applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Node.js 20+',
+      operatingSystem: 'Linux, macOS, Windows',
+    runtimePlatform: 'Node.js 20+',
     },
-    hasPart: [
-      {
-        '@type': 'SoftwareModule',
-        name: '@m31a/cli',
-        description: 'Ink/React terminal UI, yargs command parsing, slash commands, ACP, hub, schedules, and connectors.',
-      },
-      {
-        '@type': 'SoftwareModule',
-        name: '@m31a/core',
-        description: 'Agent loop, NVIDIA NIM client, prompt construction, tools, policies, hooks, skills, and services.',
-      },
-      {
-        '@type': 'SoftwareModule',
-        name: '@m31a/genai',
-        description: 'Structural request and response types bridged to NVIDIA NIM.',
-      },
-      {
-        '@type': 'SoftwareModule',
-        name: '@m31a/devtools',
-        description: 'Integrated developer tools inspector.',
-      },
-    ],
+
   };
 }
 
@@ -119,13 +100,6 @@ const metadata = createPageMetadata({
   description:
     'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and @m31a/test-utils, driven by NVIDIA NIM.',
   path: '/architecture',
-  scripts: [
-    {
-      type: 'application/ld+json',
-      children: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
-      id: 'architecture-structured-data',
-    },
-  ],
 });
 
 export { metadata };
@@ -133,6 +107,7 @@ export { metadata };
 export default function ArchitecturePage() {
   return (
     <div className="w-full bg-background py-12 md:py-16">
+      <JsonLd data={structuredData} />
       <Container size="default">
         <div className="max-w-3xl mb-12">
           <Badge variant="default" className="mb-3">

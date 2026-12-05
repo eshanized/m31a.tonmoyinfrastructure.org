@@ -14,6 +14,10 @@ export default function Footer() {
       links: [
         { label: 'Overview', href: '/' },
         { label: 'Features', href: '/features' },
+        { label: 'Getting Started', href: '/getting-started' },
+        { label: 'Developer Workflows', href: '/use-cases' },
+        { label: 'Security & Execution Controls', href: '/security' },
+        { label: 'Providers & Integrations', href: '/integrations' },
         { label: 'Architecture', href: '/architecture' },
         { label: 'About M31A', href: '/about' },
         { label: 'Engineering Journal', href: '/blog' },
