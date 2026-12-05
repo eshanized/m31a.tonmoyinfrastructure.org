@@ -12,7 +12,7 @@ export function generateArchitectureStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
     headline: 'M31A Architecture & Monorepo',
-    description: 'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and a VS Code companion, driven by NVIDIA NIM.',
+    description: 'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and @m31a/test-utils, driven by NVIDIA NIM.',
     author: {
       '@type': 'Person',
       name: 'Eshan Roy',
@@ -24,7 +24,7 @@ export function generateArchitectureStructuredData() {
       url: 'https://tonmoyinfrastructure.org',
     },
     datePublished: '2026-11-30',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-05',
     articleSection: 'Software Architecture',
     keywords: 'M31A, TypeScript, monorepo, npm workspaces, NVIDIA NIM, agentic coding, Ink TUI',
     about: {
@@ -54,11 +54,6 @@ export function generateArchitectureStructuredData() {
         name: '@m31a/devtools',
         description: 'Integrated developer tools inspector.',
       },
-      {
-        '@type': 'SoftwareModule',
-        name: 'VS Code Companion',
-        description: 'Editor integration driving the shared runtime.',
-      },
     ],
   };
 }
@@ -69,7 +64,6 @@ const ARCHITECTURE_LAYERS = [
     items: [
       { name: '@m31a/cli', desc: 'Ink/React terminal UI, yargs command parsing, slash commands, ACP, hub, schedules, and connectors.' },
       { name: 'Headless mode', desc: 'Text, JSON, and streaming JSON output from the same agent for scripts and CI.' },
-      { name: 'VS Code companion', desc: 'Editor integration in packages/vscode-ide-companion, driving the shared runtime.' },
       { name: 'ACP', desc: 'Agent Client Protocol over stdio for client and editor integrations.' },
     ],
   },
@@ -123,7 +117,7 @@ const structuredData = generateArchitectureStructuredData();
 const metadata = createPageMetadata({
   title: 'Architecture & Monorepo',
   description:
-    'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and a VS Code companion, driven by NVIDIA NIM.',
+    'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and @m31a/test-utils, driven by NVIDIA NIM.',
   path: '/architecture',
   scripts: [
     {
@@ -165,7 +159,7 @@ export default function ArchitecturePage() {
               </span>
               <p className="text-foreground-muted">m31a CLI (Ink TUI)</p>
               <p className="text-foreground-muted">Headless text / JSON / stream-json</p>
-              <p className="text-foreground-muted">VS Code companion · ACP</p>
+              <p className="text-foreground-muted">ACP · compatible clients</p>
             </div>
 
             <div className="p-3.5 rounded-lg bg-accent-subtle/50 border border-accent/20 space-y-1.5">

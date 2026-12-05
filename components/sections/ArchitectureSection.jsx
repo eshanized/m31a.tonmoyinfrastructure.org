@@ -33,7 +33,7 @@ const CORE_STACK = [
   {
     name: 'npm Workspaces',
     category: 'Monorepo',
-    description: 'CLI, core, genai, devtools, test-utils, and a VS Code companion in one repository.',
+    description: 'CLI, core, genai, devtools, and test-utils in one repository.',
     link: 'https://docs.npmjs.com/cli/v11/using-npm/workspaces',
   },
   {
@@ -112,7 +112,7 @@ export default function ArchitectureSection() {
             </h4>
           </div>
           <p className="text-sm text-foreground-muted max-w-2xl leading-relaxed">
-            The CLI owns interaction, core owns the agent loop and policies, and every front end — TUI, headless mode, ACP, and the VS Code companion — drives the same runtime.
+            The CLI owns interaction, core owns the agent loop and policies, and the interactive TUI, headless mode, and ACP-compatible clients share the same runtime.
           </p>
         </div>
 

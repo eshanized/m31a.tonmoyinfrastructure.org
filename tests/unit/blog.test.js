@@ -1,0 +1,113 @@
+import { describe, expect, it } from 'vitest';
+import {
+  getPosts,
+  getPostBySlug,
+  parseFrontmatter,
+  renderMarkdown,
+  slugifyHeading,
+} from '@/lib/blog';
+
+describe('Markdown blog content', () => {
+  it('parses required metadata, arrays, booleans, and the Markdown body', () => {
+    const parsed = parseFrontmatter([
+      '---',
+      'title: "A test article"',
+      'description: "A safe summary."',
+      'date: "2026-12-05"',
+      'author: "Eshan Roy"',
+      'tags:',
+      '  - M31A',
+      '  - Engineering',
+      'featured: true',
+      'draft: false',
+      '---',
+      '',
+      'Body paragraph.',
+    ].join('\n'));
+
+    expect(parsed.metadata.title).toBe('A test article');
+    expect(parsed.metadata.tags).toEqual(['M31A', 'Engineering']);
+    expect(parsed.metadata.featured).toBe(true);
+    expect(parsed.metadata.draft).toBe(false);
+    expect(parsed.content).toBe('Body paragraph.');
+  });
+
+  it('rejects missing frontmatter and duplicate fields', () => {
+    expect(() => parseFrontmatter('# Missing metadata')).toThrow(/frontmatter/);
+    expect(() => parseFrontmatter([
+      '---',
+      'title: "First"',
+      'title: "Second"',
+      '---',
+      'Body',
+    ].join('\n'))).toThrow(/duplicate frontmatter field/);
+  });
+
+  it('renders headings with stable unique IDs and builds the table of contents', () => {
+    const result = renderMarkdown('## Change impact\n\n## Change impact\n\n### Coverage');
+    expect(result.headings).toEqual([
+      { level: 2, title: 'Change impact', id: 'change-impact' },
+      { level: 2, title: 'Change impact', id: 'change-impact-2' },
+      { level: 3, title: 'Coverage', id: 'coverage' },
+    ]);
+    expect(result.html).toContain('id="change-impact-2"');
+  });
+
+  it('renders fenced code, GFM tables, lists, links, and emphasis', () => {
+    const markdown = [
+      'A **clear** explanation with `inline code`.',
+      '',
+      '- First item',
+      '- Second item',
+      '',
+      '| Mode | Access |',
+      '| --- | --- |',
+      '| plan | read-only |',
+      '',
+      '~~~ts',
+      'const safe = true;',
+      '~~~',
+      '',
+      '[Source](https://github.com/eshanized/M31A)',
+    ].join('\n').replaceAll('`', String.fromCharCode(96));
+    const { html } = renderMarkdown(markdown);
+
+    expect(html).toContain('<strong>clear</strong>');
+    expect(html).toContain('<code>inline code</code>');
+    expect(html).toContain('<ul>');
+    expect(html).toContain('<table>');
+    expect(html).toContain('class="language-ts"');
+    expect(html).toContain('const safe = true;');
+    expect(html).toContain('rel="noopener noreferrer"');
+  });
+
+  it('escapes raw HTML and blocks unsafe link and image schemes', () => {
+    const { html } = renderMarkdown([
+      '<script>alert(1)</script>',
+      '',
+      '[unsafe](javascript:alert(1))',
+      '',
+      '![unsafe](data:text/html,boom)',
+    ].join('\n'));
+
+    expect(html).toContain('&lt;script&gt;');
+    expect(html).not.toContain('<script>');
+    expect(html).not.toContain('href="javascript:');
+    expect(html).not.toContain('src="data:');
+  });
+
+  it('loads only published posts and exposes the two editorial articles', () => {
+    const posts = getPosts();
+    expect(posts.length).toBeGreaterThanOrEqual(2);
+    expect(posts.map((post) => post.slug)).toContain('2026-12-05-m31a-v023');
+    expect(posts.map((post) => post.slug)).toContain('2026-12-05-m31a-impact-execution-aware-analysis');
+    expect(getPostBySlug('../README')).toBeNull();
+    expect(getPostBySlug('2026-12-05-m31a-v023')?.featured).toBe(true);
+    expect(posts.every((post) => post.readingTime >= 1)).toBe(true);
+  });
+
+  it('normalizes heading names without losing Unicode letters or numbers', () => {
+    expect(slugifyHeading('M31A Impact: What Changed?')).toBe('m31a-impact-what-changed');
+    expect(slugifyHeading('Überprüfung')).toBe('uberprufung');
+  });
+});

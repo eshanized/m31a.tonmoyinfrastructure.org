@@ -84,23 +84,21 @@ m31a hooks
 m31a hub`,
     },
     {
-      id: 'ide',
-      title: 'VS Code Companion',
-      badge: 'Editor Integration',
-      badgeVariant: 'default',
+      id: 'impact',
+      title: 'M31A Impact',
+      badge: 'Local Code Intelligence',
+      badgeVariant: 'accent',
       description:
-        'A first-party companion extension lives in the monorepo at packages/vscode-ide-companion, bringing the agent closer to the editor alongside ACP integrations.',
+        'A local dependency-analysis subsystem that indexes supported code and manifests so developers and the agent can inspect likely change impact before editing.',
       highlights: [
-        'Developed in packages/vscode-ide-companion',
-        'Shares the same @m31a/core runtime as the CLI',
-        'ACP mode for editor and client integrations',
-        'Documented in the official extension guide',
+        'Incremental local graph for TypeScript, JSON manifests, and Python lexical extraction',
+        'Query files, symbols, diffs, index status, and dependency paths',
+        'Map LCOV execution evidence to indexed files and symbol ranges',
+        'Use dependency signals to check team task boundaries before parallel work',
       ],
-      linkText: 'Read VS Code companion guide',
-      linkHref: `${siteConfig.links.docs}docs/guides/vscode-extension`,
-      codeSnippet: `m31a --acp
-# Extension source:
-packages/vscode-ide-companion/`,
+      linkText: 'Explore the architecture',
+      linkHref: '/architecture',
+      codeSnippet: 'm31a\n/impact status\n/impact explain',
     },
   ];
 
@@ -114,7 +112,7 @@ packages/vscode-ide-companion/`,
           Multiple surfaces. One core runtime.
         </h2>
         <p className="text-sm md:text-base text-foreground-muted leading-relaxed text-balance max-w-2xl">
-          The interactive terminal, headless mode, editor companion, and extension seams all drive the same agent runtime.
+          The interactive terminal, headless execution, and supported protocol and extension surfaces all use the same core runtime.
         </p>
       </div>
 

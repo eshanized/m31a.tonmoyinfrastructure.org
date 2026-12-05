@@ -59,6 +59,9 @@ export const metadata = {
   },
   alternates: {
     canonical: siteConfig.url,
+    types: {
+      'application/rss+xml': `${siteConfig.url}/feed.xml`,
+    },
   },
   openGraph: {
     title: `${siteConfig.name} — Agentic Coding Terminal Powered by NVIDIA NIM`,
