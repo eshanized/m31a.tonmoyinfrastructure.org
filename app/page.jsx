@@ -13,12 +13,12 @@ import FinalCTA from '@/components/sections/FinalCTA';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = {
-  title: 'M31A — Agentic Coding Terminal Powered by NVIDIA NIM',
+  title: { absolute: 'M31A — Open-Source AI Coding Agent for the Terminal' },
   description:
-    'M31A is an open-source agentic coding terminal powered by NVIDIA NIM. Explore code, make changes, run tests, and stay in control with approval modes, sandboxing, MCP, and an Ink TUI.',
+    'M31A is an open-source AI coding agent for the terminal. Explore codebases, understand change impact, edit files with approval controls, and run coding workflows from your shell.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'M31A — Agentic Coding Terminal Powered by NVIDIA NIM',
+    title: 'M31A — Open-Source AI Coding Agent for the Terminal',
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -27,7 +27,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'M31A — Agentic Coding Terminal Powered by NVIDIA NIM',
+    title: 'M31A — Open-Source AI Coding Agent for the Terminal',
     description: siteConfig.description,
   },
 };

@@ -25,7 +25,7 @@ const geist = Geist({
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Agentic Coding Terminal`,
+    default: `${siteConfig.name} — Open-Source AI Coding Agent for the Terminal`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

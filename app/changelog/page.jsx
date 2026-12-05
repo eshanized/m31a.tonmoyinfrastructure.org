@@ -2,6 +2,7 @@ import { getChangelog } from '@/lib/github';
 import { getNpmLatestVersion } from '@/lib/npm';
 import { createPageMetadata } from '@/lib/seo';
 import ChangelogContent from '@/components/changelog/ChangelogContent';
+import JsonLd from '@/components/seo/JsonLd';
 
 /** Page-specific structured data: ReleaseNotes for each version */
 export function generateChangelogStructuredData(releases) {
@@ -12,9 +13,10 @@ export function generateChangelogStructuredData(releases) {
       '@type': 'ListItem',
       position: index + 1,
       item: {
-        '@type': 'SoftwareVersion',
+        '@type': 'SoftwareApplication',
         name: `M31A ${rel.version || rel.tag_name}`,
-        version: rel.version || rel.tag_name,
+        applicationCategory: 'DeveloperApplication',
+        softwareVersion: rel.version || rel.tag_name,
         datePublished: rel.date,
         description: rel.name || rel.title,
         releaseNotes: (rel.highlights || []).join('. '),
@@ -24,24 +26,12 @@ export function generateChangelogStructuredData(releases) {
   };
 }
 
-export async function generateMetadata() {
-  const releases = await getChangelog();
-  const structuredData = generateChangelogStructuredData(releases);
-
-  return createPageMetadata({
-    title: 'Changelog & Release History',
-    description:
-      'Complete release notes and version history for the M31A agentic coding terminal, dynamically synchronized from GitHub Releases.',
-    path: '/changelog',
-    scripts: [
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
-        id: 'changelog-structured-data',
-      },
-    ],
-  });
-}
+export const metadata = createPageMetadata({
+  title: 'Changelog & Release History',
+  description: 'Version history and release notes for M31A, an open-source terminal AI coding agent. Review published changes and follow the release history.',
+  path: '/changelog',
+  keywords: ['M31A releases', 'M31A changelog', 'AI coding agent updates'],
+});
 
 export default async function ChangelogPage() {
   const [releases, npmVersion] = await Promise.all([
@@ -49,5 +39,12 @@ export default async function ChangelogPage() {
     getNpmLatestVersion(),
   ]);
 
-  return <ChangelogContent initialReleases={releases} initialNpmVersion={npmVersion} />;
+  const structuredData = generateChangelogStructuredData(releases);
+
+  return (
+    <>
+      <JsonLd data={structuredData} />
+      <ChangelogContent initialReleases={releases} initialNpmVersion={npmVersion} />
+    </>
+  );
 }
