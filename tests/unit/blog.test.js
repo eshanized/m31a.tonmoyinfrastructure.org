@@ -96,11 +96,16 @@ describe('Markdown blog content', () => {
     expect(html).not.toContain('src="data:');
   });
 
-  it('loads only published posts and exposes the two editorial articles', () => {
+  it('loads only published posts and exposes the engineering and origin-story articles', () => {
     const posts = getPosts();
-    expect(posts.length).toBeGreaterThanOrEqual(2);
+    expect(posts.length).toBeGreaterThanOrEqual(3);
     expect(posts.map((post) => post.slug)).toContain('2026-12-05-m31a-v023');
     expect(posts.map((post) => post.slug)).toContain('2026-12-05-m31a-impact-execution-aware-analysis');
+    const originStory = getPostBySlug('the-story-behind-the-name-m31a');
+    expect(originStory?.title).toBe('The Story Behind the Name M31A');
+    expect(originStory?.content).toContain("Mubasshira's first name");
+    expect(originStory?.content).toContain('December 31');
+    expect(originStory?.tags).toContain('M31A Origin Story');
     expect(getPostBySlug('../README')).toBeNull();
     expect(getPostBySlug('2026-12-05-m31a-v023')?.featured).toBe(true);
     expect(posts.every((post) => post.readingTime >= 1)).toBe(true);

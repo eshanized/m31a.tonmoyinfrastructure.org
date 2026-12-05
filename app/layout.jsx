@@ -33,6 +33,9 @@ export const metadata = {
   category: 'Developer Tools',
   keywords: [
     'M31A',
+    'M31A origin story',
+    'meaning behind the name M31A',
+    'M31A name origin',
     'agentic coding terminal',
     'NVIDIA NIM',
     'AI coding agent',

@@ -20,6 +20,7 @@ export default function Footer() {
         { label: 'Providers & Integrations', href: '/integrations' },
         { label: 'Architecture', href: '/architecture' },
         { label: 'About M31A', href: '/about' },
+        { label: 'The Story Behind the Name', href: '/blog/the-story-behind-the-name-m31a' },
         { label: 'Engineering Journal', href: '/blog' },
         { label: 'Announcements', href: '/announcements' },
         { label: 'Changelog', href: '/changelog' },

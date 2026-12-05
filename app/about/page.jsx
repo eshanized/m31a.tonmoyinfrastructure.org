@@ -7,7 +7,7 @@ import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
   title: 'About M31A',
-  description: 'A detailed introduction to M31A: an open-source terminal coding agent, its architecture, code intelligence, execution controls, integrations, and roadmap.',
+  description: 'A detailed introduction to M31A: its open-source coding-agent architecture, code intelligence, execution controls, integrations, roadmap, and the personal story behind its name.',
   path: '/about',
 });
 
@@ -60,6 +60,9 @@ export default function AboutPage() {
                 Read engineering notes <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
+            <p className="mt-6 text-sm text-foreground-muted">
+              M31A also has a personal origin. <Link href="/blog/the-story-behind-the-name-m31a" className="text-accent hover:underline">Read the story behind the name.</Link>
+            </p>
           </div>
         </Container>
       </section>

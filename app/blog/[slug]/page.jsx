@@ -23,6 +23,7 @@ export async function generateMetadata({ params }) {
     description: post.description,
     alternates: { canonical },
     authors: [{ name: post.author, url: siteConfig.author.url }],
+    keywords: post.tags,
     openGraph: {
       type: 'article',
       title: pageTitle,
@@ -66,6 +67,13 @@ export default async function BlogPostPage({ params }) {
       url: 'https://tonmoyinfrastructure.org',
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': siteConfig.url + '/blog/' + post.slug },
+    about: {
+      '@type': 'SoftwareApplication',
+      '@id': siteConfig.url + '#software',
+      name: siteConfig.fullName,
+      url: siteConfig.url,
+    },
+    isPartOf: { '@type': 'Blog', name: 'M31A Engineering Journal', url: siteConfig.url + '/blog' },
     keywords: post.tags.join(', '),
     articleSection: post.category,
     wordCount: post.wordCount,
