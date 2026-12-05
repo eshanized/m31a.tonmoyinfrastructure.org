@@ -1,11 +1,11 @@
 [
   {
-    "id": "ann-2026-11-30-v0.2.0",
-    "title": "M31A v0.2.0: npm Release and Cross-Platform Standalone Binaries",
-    "date": "2026-11-30",
+    "id": "ann-2026-12-05-v0.2.3",
+    "title": "M31A v0.2.3: Branch-aware History, Execution-aware Impact, and Runtime Hardening",
+    "date": "2026-12-05",
     "category": "Release",
     "featured": true,
-    "summary": "M31A v0.2.0 is published on npm as m31a@0.2.0 and on GitHub Releases with source tarballs, bundle archives, standalone binaries for Linux, macOS, and Windows, and SHA256SUMS.",
+    "summary": "M31A v0.2.3 strengthens session continuity, local code intelligence, task coordination, credential UX, and A2A authentication. The release also removes the retired VS Code companion surface.",
     "author": {
       "name": "Eshan Roy",
       "role": "Maintainer",
@@ -13,11 +13,49 @@
     },
     "badge": "Latest Release",
     "content": [
+      "History V2 makes /rewind create an alternative conversation branch instead of truncating the original transcript, and adds preview, pin, archive, tag, and speaker-aware search improvements while preserving legacy JSON and JSONL session data.",
+      "M31A Impact adds LCOV discovery and execution mapping, with unavailable measurements kept distinct from measured zero coverage. New dependency-aware checks help agent teams detect confirmed semantic conflicts before parallel assignment.",
+      "The release also improves API-key masking, session browser recovery, skill-activation activity grouping, rate-limit-aware retries, custom file exclusions, A2A OpenID Connect and API-key placement, and terminal lifecycle behavior.",
+      "The VS Code IDE companion and related bridge are removed in this release. ACP remains available for compatible clients."
+    ],
+    "tags": [
+      "v0.2.3",
+      "History V2",
+      "M31A Impact",
+      "LCOV",
+      "Agent Teams",
+      "A2A",
+      "Security"
+    ],
+    "action": {
+      "label": "Read v0.2.3 changelog",
+      "href": "/changelog"
+    }
+  },
+  {
+    "id": "ann-2026-11-30-v0.2.0",
+    "title": "M31A v0.2.0: npm Release and Cross-Platform Standalone Binaries",
+    "date": "2026-11-30",
+    "category": "Release",
+    "featured": false,
+    "summary": "M31A v0.2.0 is published on npm as m31a@0.2.0 and on GitHub Releases with source tarballs, bundle archives, standalone binaries for Linux, macOS, and Windows, and SHA256SUMS.",
+    "author": {
+      "name": "Eshan Roy",
+      "role": "Maintainer",
+      "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
+    },
+    "badge": "v0.2.0",
+    "content": [
       "Install globally with npm install -g m31a, or run instantly with npx m31a. Node.js 20 or newer is required.",
       "Release artifacts include source and bundle tarballs, single-executable binaries for Linux (x64/arm64), macOS (x64/arm64), and Windows (x64), plus checksums for verification.",
       "The sandbox container image is published as ghcr.io/eshanized/m31a-sandbox:0.2.0."
     ],
-    "tags": ["v0.2.0", "npm", "Releases", "NVIDIA NIM"],
+    "tags": [
+      "v0.2.0",
+      "npm",
+      "Releases",
+      "NVIDIA NIM"
+    ],
     "action": {
       "label": "View Release Notes",
       "href": "/changelog"
@@ -40,7 +78,11 @@
       "The docs now cover the agent loop, context lifecycle, tool execution, approval modes, MCP, skills, hooks, extensions, ACP, and headless CI workflows.",
       "Start with the quickstart, then follow the architecture guide to understand how @m31a/cli and @m31a/core fit together."
     ],
-    "tags": ["VitePress", "Docs", "Reference"],
+    "tags": [
+      "VitePress",
+      "Docs",
+      "Reference"
+    ],
     "action": {
       "label": "Open Documentation",
       "href": "https://eshanized.is-a.dev/M31A/"
@@ -48,25 +90,30 @@
   },
   {
     "id": "ann-2026-11-30-vscode-companion",
-    "title": "VS Code Companion Extension Added",
+    "title": "VS Code Companion Extension (Retired in v0.2.3)",
     "date": "2026-11-30",
     "category": "Developer Tools",
     "featured": false,
-    "summary": "A first-party VS Code companion extension now lives in the M31A monorepo alongside the CLI and core packages.",
+    "summary": "A VS Code companion was previously introduced as an experimental product surface. It was subsequently removed in M31A v0.2.3; ACP remains the protocol boundary for compatible clients.",
     "author": {
       "name": "Eshan Roy",
       "role": "Maintainer",
       "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
     },
-    "badge": "Tooling",
+    "badge": "Historical",
     "content": [
-      "The extension is developed in packages/vscode-ide-companion and follows the same workspace conventions as the rest of the monorepo.",
-      "The editor companion joins ACP and headless mode as another way to drive the same @m31a/core runtime."
+      "This entry records a historical development milestone, not a currently supported extension. The v0.2.3 changelog records removal of the companion package, IDE bridge, trust dialogs, and /ide command.",
+      "For current client integration, consult the Agent Client Protocol documentation and the current release changelog."
     ],
-    "tags": ["VS Code", "Extensions", "ACP"],
+    "tags": [
+      "VS Code",
+      "Historical",
+      "ACP",
+      "v0.2.3"
+    ],
     "action": {
-      "label": "Explore Features",
-      "href": "/features"
+      "label": "Read current changelog",
+      "href": "/changelog"
     }
   },
   {
@@ -86,7 +133,12 @@
       "A folder must be trusted before file and shell tools act freely; approval modes range from default to plan-only, with configurable tool policies.",
       "macOS users can choose permissive, restrictive, or strict Seatbelt profiles, while Docker and Podman provide container isolation on macOS and Linux."
     ],
-    "tags": ["Security", "Sandboxing", "Trust", "Policy"],
+    "tags": [
+      "Security",
+      "Sandboxing",
+      "Trust",
+      "Policy"
+    ],
     "action": {
       "label": "Read Security Policy",
       "href": "https://github.com/eshanized/M31A/blob/master/SECURITY.md"

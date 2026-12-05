@@ -7,7 +7,7 @@ Content is aligned to the authoritative upstream sources:
 - [M31A README](https://github.com/eshanized/M31A/blob/master/README.md)
 - [M31A architecture & package layout](https://github.com/eshanized/M31A/blob/master/M31A.md)
 - [Official documentation](https://eshanized.is-a.dev/M31A/)
-- [Latest GitHub release](https://github.com/eshanized/M31A/releases/latest) (v0.2.0 at time of writing)
+- [Latest GitHub release](https://github.com/eshanized/M31A/releases/latest) (v0.2.3, released December 5, 2026)
 
 ---
 
@@ -17,7 +17,7 @@ Content is aligned to the authoritative upstream sources:
 - **Library**: React 19
 - **Typography**: Google Font **Fira Code** across the entire website (UI, headings and terminal/code blocks)
 - **Language**: **Pure JavaScript (ESM)** — *no TypeScript in the website repository*
-- **Product Alignment**: M31A v0.2.0 (npm package `m31a`, Node.js >= 20, npm workspaces)
+- **Product Alignment**: M31A v0.2.3 (npm package `m31a`, Node.js >= 20, npm workspaces)
 - **Directory Structure**: Root-level App Router (`app/`, `components/`, `lib/`, `styles/`, `tests/`) — *no `src/` directory*
 - **Theme**: Dark and light modes with anti-FOUC script, system preference sync, and localStorage persistence
 - **Styling**: Tailwind CSS 3.4 with custom design tokens
@@ -56,11 +56,18 @@ The visual design uses a restrained industrial palette with a deep, high-contras
 │   ├── robots.js                     # Production robots.txt generator
 │   ├── features/page.jsx             # Product features deep-dive
 │   ├── architecture/page.jsx         # Monorepo topology & runtime layers
+│   ├── about/page.jsx                # Detailed product overview
+│   ├── blog/page.jsx                 # Markdown-powered engineering journal
+│   ├── blog/[slug]/page.jsx           # Static article pages
+│   ├── feed.xml/route.js             # RSS feed generated from published posts
 │   ├── announcements/page.jsx        # Announcements hub
 │   ├── changelog/page.jsx            # Releases fetched from GitHub
 │   └── community/page.jsx            # Open source governance & contribution hub
 │
 ├── announcements.json                # Announcements data (mirrored in content/)
+├── content/blog/                    # Markdown articles (one file per post)
+├── public/blog/                     # Local cover images and article media
+├── BLOGGING.md                       # Blog authoring and editorial workflow
 │
 ├── components/
 │   ├── ui/                           # Button, Badge, Card, Container, Section, ThemeToggle, CodeBlock
@@ -69,6 +76,7 @@ The visual design uses a restrained industrial palette with a deep, high-contras
 │   ├── sections/                     # Homepage narrative sections
 │   ├── demonstrations/               # AgentWorkflow, SecurityArchitecture
 │   ├── announcements/                # AnnouncementsList
+│   ├── blog/                         # Blog index and article presentation
 │   └── footer/                       # Multi-column footer
 │
 ├── lib/
@@ -102,8 +110,8 @@ The visual design uses a restrained industrial palette with a deep, high-contras
 
 1. **Clone the website repository**:
    ```bash
-   git clone https://github.com/eshanized/M31A.git
-   cd M31A/website
+   git clone https://github.com/eshanized/m31a.tonmoyinfrastructure.org.git
+   cd m31a.tonmoyinfrastructure.org
    ```
 2. **Install dependencies**:
    ```bash
@@ -116,6 +124,32 @@ The visual design uses a restrained industrial palette with a deep, high-contras
    Open `http://localhost:3000` in your browser.
 
 ---
+
+## Publishing the engineering journal
+
+The journal is file-backed. Add one Markdown file per article under `content/blog/`; its filename becomes the URL slug. A build generates the article route, metadata, sitemap entry, and RSS item. No CMS, database, or runtime API is required.
+
+Example:
+
+~~~yaml
+---
+title: "A clear article title"
+description: "A concise summary for the article listing and search results."
+date: "2026-12-05"
+author: "Eshan Roy"
+category: "Engineering"
+tags:
+  - M31A
+  - Engineering
+featured: false
+draft: false
+updated: "2026-12-05"
+---
+~~~
+
+Required frontmatter fields are `title`, `description`, `date` (YYYY-MM-DD), and `author`. Set `draft: true` to keep an article out of public pages, static generation, the sitemap, and RSS. The renderer supports headings, paragraphs, emphasis, inline and fenced code, links, images, blockquotes, ordered and unordered lists, task markers, horizontal rules, and pipe tables. Raw HTML is escaped; unsafe link and image schemes are rejected.
+
+Read [BLOGGING.md](./BLOGGING.md) for the publishing checklist and editorial standards.
 
 ## Testing & Quality Assurance
 
@@ -148,11 +182,12 @@ pnpm start
 
 Product facts on this site come from upstream M31A, not from local guesswork. When the product changes:
 
-1. Update `lib/site-config.js` for version, install command, and canonical links.
+1. Update `lib/site-config.js` for the current upstream version, install command, and canonical links.
 2. Update `lib/github.js` fallback release/changelog data to match current GitHub Releases.
 3. Refresh `announcements.json` (and its copy in `content/`).
 4. Update section copy and terminal demonstrations to use real CLI commands from the upstream README and docs.
-5. Update assertions in `tests/` when visible content changes.
+5. Update the engineering journal when a release needs a deeper explanation; keep shipped capabilities separate from roadmap plans.
+6. Update assertions in `tests/` when visible content changes.
 
 ---
 

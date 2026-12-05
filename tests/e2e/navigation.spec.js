@@ -1,33 +1,39 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Navigation, Theme Toggle & Core Page Traversal', () => {
-  test('navigates to Features, Architecture, Announcements, Changelog, and Community pages', async ({ page }) => {
+  test('navigates to Features, Architecture, Blog, Announcements, Changelog, and Community pages', async ({ page }) => {
     await page.goto('/');
 
-    // Features
     await page.getByRole('link', { name: 'Features' }).first().click();
-    await expect(page).toHaveURL(/.*\/features/);
+    await expect(page).toHaveURL(/\/features$/);
     await expect(page.locator('h1')).toContainText(/guardrails you control/i);
 
-    // Architecture
     await page.getByRole('link', { name: 'Architecture' }).first().click();
-    await expect(page).toHaveURL(/.*\/architecture/);
+    await expect(page).toHaveURL(/\/architecture$/);
     await expect(page.locator('h1')).toContainText(/One core runtime/i);
 
-    // Announcements
+    await page.getByRole('link', { name: 'Blog' }).first().click();
+    await expect(page).toHaveURL(/\/blog$/);
+    await expect(page.locator('h1')).toContainText(/Notes from the workbench/i);
+
     await page.getByRole('link', { name: 'Announcements' }).first().click();
-    await expect(page).toHaveURL(/.*\/announcements/);
+    await expect(page).toHaveURL(/\/announcements$/);
     await expect(page.locator('h1')).toContainText(/Announcements/i);
 
-    // Changelog
     await page.getByRole('link', { name: 'Changelog' }).first().click();
-    await expect(page).toHaveURL(/.*\/changelog/);
+    await expect(page).toHaveURL(/\/changelog$/);
     await expect(page.locator('h1')).toContainText(/Changelog/i);
 
-    // Community
     await page.getByRole('link', { name: 'Community' }).first().click();
-    await expect(page).toHaveURL(/.*\/community/);
+    await expect(page).toHaveURL(/\/community$/);
     await expect(page.locator('h1')).toContainText(/Engineered openly/i);
+  });
+
+  test('opens the detailed About M31A page from the footer', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('footer').getByRole('link', { name: 'About M31A' }).click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(page.locator('h1')).toContainText(/engineering agent/i);
   });
 
   test('toggles dark mode theme and persists in localStorage', async ({ page }) => {
@@ -36,15 +42,12 @@ test.describe('Navigation, Theme Toggle & Core Page Traversal', () => {
     const themeToggle = page.locator('button[title*="Theme"]:visible').first();
     await expect(themeToggle).toBeVisible({ timeout: 10000 });
 
-    // Toggle theme to dark
     await themeToggle.click();
     await expect(page.locator('html')).toHaveClass(/dark/);
 
-    // Verify persisted in localStorage
     const saved = await page.evaluate(() => localStorage.getItem('m31a-theme'));
     expect(saved).toBe('dark');
 
-    // Toggle back to light
     await themeToggle.click();
     await expect(page.locator('html')).not.toHaveClass(/dark/);
 

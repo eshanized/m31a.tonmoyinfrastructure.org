@@ -125,7 +125,7 @@ function generateArchitectureStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
     headline: 'M31A Architecture & Monorepo',
-    description: 'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and a VS Code companion, driven by NVIDIA NIM.',
+    description: 'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and @m31a/test-utils, driven by NVIDIA NIM.',
     author: {
       '@type': 'Person',
       name: 'Eshan Roy',
@@ -166,11 +166,6 @@ function generateArchitectureStructuredData() {
         '@type': 'SoftwareModule',
         name: '@m31a/devtools',
         description: 'Integrated developer tools inspector.',
-      },
-      {
-        '@type': 'SoftwareModule',
-        name: 'VS Code Companion',
-        description: 'Editor integration driving the shared runtime.',
       },
     ],
   };

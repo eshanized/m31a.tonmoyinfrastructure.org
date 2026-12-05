@@ -15,6 +15,8 @@ export default function Footer() {
         { label: 'Overview', href: '/' },
         { label: 'Features', href: '/features' },
         { label: 'Architecture', href: '/architecture' },
+        { label: 'About M31A', href: '/about' },
+        { label: 'Engineering Journal', href: '/blog' },
         { label: 'Announcements', href: '/announcements' },
         { label: 'Changelog', href: '/changelog' },
       ],
@@ -46,7 +48,6 @@ export default function Footer() {
         { label: 'NVIDIA NIM Catalog', href: siteConfig.links.nvidiaNim, external: true },
         { label: 'npm (m31a)', href: siteConfig.links.npm, external: true },
         { label: 'Roadmap', href: siteConfig.links.roadmap, external: true },
-        { label: 'VS Code Companion', href: `${siteConfig.links.docs}docs/guides/vscode-extension`, external: true },
         { label: 'Tonmoy Infrastructure', href: 'https://tonmoyinfrastructure.org', external: true },
       ],
     },
@@ -73,7 +74,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs text-foreground-muted leading-relaxed">
-              Open-source agentic coding terminal powered by NVIDIA NIM, built by Eshan Roy.
+              Open-source terminal coding agent and local code-intelligence tools, built by Eshan Roy and contributors.
             </p>
 
             <div className="flex items-center gap-2 pt-1">
