@@ -1,6 +1,16 @@
 name: IndexNow Submission
 
 on:
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/workflows/indexnow.yml'
+      - 'app/**'
+      - 'content/**'
+      - 'lib/**'
+      - 'next.config.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
   push:
     branches: [master]
     paths:
@@ -22,6 +32,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: '12.18.0'
+          run_install: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -47,7 +63,7 @@ jobs:
           echo "Found URLs: $urls"
 
       - name: Submit to IndexNow (Bing)
-        if: steps.sitemap.outputs.urls != ''
+        if: github.event_name != 'pull_request' && steps.sitemap.outputs.urls != ''
         run: |
           KEY="1605c101582a3fb73c0f4827ea72808d"
           HOST="m31a.tonmoyinfrastructure.org"
@@ -70,7 +86,7 @@ jobs:
           done
 
       - name: Submit to IndexNow (Yandex)
-        if: steps.sitemap.outputs.urls != ''
+        if: github.event_name != 'pull_request' && steps.sitemap.outputs.urls != ''
         run: |
           KEY="1605c101582a3fb73c0f4827ea72808d"
           HOST="m31a.tonmoyinfrastructure.org"
