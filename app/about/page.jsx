@@ -6,8 +6,8 @@ import { siteConfig } from '@/lib/site-config';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
-  title: 'About M31A',
-  description: 'A detailed introduction to M31A: an open-source terminal coding agent, its architecture, code intelligence, execution controls, integrations, and roadmap.',
+  title: 'About M31A and the Story Behind Its Name',
+  description: 'About M31A, an open-source terminal coding agent, including its architecture, current capabilities, and the personal story behind the M31A name.',
   path: '/about',
 });
 
@@ -60,6 +60,23 @@ export default function AboutPage() {
                 Read engineering notes <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-10 md:py-14 border-b border-border">
+        <Container size="default">
+          <div className="max-w-3xl border-l-2 border-accent pl-6 md:pl-8">
+            <p className="blog-eyebrow">A personal note about the name</p>
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
+              There is a story behind M31A.
+            </h2>
+            <p className="mt-4 text-sm md:text-base text-foreground-muted leading-relaxed">
+              For me, the name has a personal origin: the M comes from Mubasshira's first name, and 31 points to December 31—her birthday. It is a small part of the project's history, but an important one to me.
+            </p>
+            <Link href="/blog/story-behind-m31a" className="blog-read-link mt-5">
+              Read the story behind the M31A name <ArrowRight aria-hidden="true" />
+            </Link>
           </div>
         </Container>
       </section>
