@@ -200,6 +200,14 @@ function injectJsonLd(html, jsonLd) {
 async function main() {
   console.log('Injecting page-specific JSON-LD structured data...');
 
+  // Static HTML post-processing is only valid for Next.js static exports.
+  // Vercel's native Next.js deployment uses .next/ and serves metadata,
+  // robots.txt, and sitemap routes through the App Router.
+  if (!fs.existsSync(OUT_DIR)) {
+    console.log('No static export directory found; skipping static HTML post-processing.');
+    return;
+  }
+
   // Features page
   const featuresHtmlPath = path.join(OUT_DIR, 'features.html');
   if (fs.existsSync(featuresHtmlPath)) {
