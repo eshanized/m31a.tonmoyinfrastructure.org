@@ -13,7 +13,7 @@ import FinalCTA from '@/components/sections/FinalCTA';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = {
-  title: 'M31A — Open-Source AI Coding Agent for the Terminal',
+  title: { absolute: 'M31A — Open-Source AI Coding Agent for the Terminal' },
   description:
     'M31A is an open-source AI coding agent for the terminal. Explore codebases, understand change impact, edit files with approval controls, and run coding workflows from your shell.',
   alternates: { canonical: '/' },
