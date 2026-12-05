@@ -186,7 +186,8 @@ Product facts on this site come from upstream M31A, not from local guesswork. Wh
 2. Update `lib/github.js` fallback release/changelog data to match current GitHub Releases.
 3. Refresh `announcements.json` (and its copy in `content/`).
 4. Update section copy and terminal demonstrations to use real CLI commands from the upstream README and docs.
-5. Update the engineering journal when a release needs a deeper explanation; keep shipped capabilities separate from roadmap plans.\n6. Update assertions in `tests/` when visible content changes.
+5. Update the engineering journal when a release needs a deeper explanation; keep shipped capabilities separate from roadmap plans.
+6. Update assertions in `tests/` when visible content changes.
 
 ---
 

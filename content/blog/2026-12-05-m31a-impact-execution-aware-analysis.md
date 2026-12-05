@@ -15,8 +15,6 @@ draft: false
 updated: "2026-12-05"
 ---
 
-# Before the Agent Edits: What M31A Impact Adds to Codebase Understanding
-
 A coding agent can read the file mentioned in a prompt and still miss the change that matters. The implementation may live in another module. A public type may be consumed by several packages. A configuration field may be serialized in one place and interpreted somewhere else. A small change can have a wide effect, while a large file can contain a change with very limited reach.
 
 This is the gap M31A Impact is designed to help investigate.
