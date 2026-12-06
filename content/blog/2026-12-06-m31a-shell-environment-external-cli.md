@@ -1,6 +1,6 @@
 ---
-title: "Making M31A's Shell Work Better with the Host: Environment Discovery, Credential Boundaries, and External CLIs"
-description: "How M31A improved shell environment discovery, PATH resolution, approval-scoped Git and SSH credentials, and support for common external coding CLIs."
+title: "M31A Shell Upgrade: PATH Discovery, Secure Credentials & External CLIs"
+description: "How M31A discovers login-shell PATH, resolves tools consistently, and gates Git and SSH credentials while supporting popular external coding CLIs."
 date: "2026-12-06"
 author: "Eshan Roy"
 category: "Engineering"
@@ -12,6 +12,10 @@ tags:
   - Git
   - SSH
   - CLI Integrations
+  - Environment Discovery
+  - Credential Isolation
+cover: "/blog/m31a-shell-environment-security-illustration.webp"
+coverAlt: "M31A terminal connected to external developer command-line tools and an approval-protected credentials vault, illustrating shell environment discovery and credential access boundaries."
 featured: false
 draft: false
 updated: "2026-12-06"
@@ -24,6 +28,9 @@ It is tempting to call every such failure a PATH problem. Sometimes it is. But t
 This is the problem addressed by M31A [PR #142](https://github.com/eshanized/M31A/pull/142), now merged. The work improves the normal ShellTool execution path with login-shell PATH discovery, deliberate environment composition, executable resolution against the actual execution environment, approval-scoped Git and SSH credential access, and permission discovery for common external coding CLIs.
 
 This is infrastructure work rather than a new chat feature. Most of it is invisible when everything is configured correctly. That is exactly why it matters: developers should not have to understand the internals of desktop launchers and shell startup files before they can use tools already installed on their machines.
+
+![M31A terminal connected to external developer command-line tools and an approval-protected credentials vault, illustrating shell environment discovery and credential access boundaries.](/blog/m31a-shell-environment-security-illustration.webp "M31A shell environment and credential-access illustration")
+
 
 ## The shell is an integration boundary
 

@@ -16,11 +16,13 @@ export async function generateMetadata({ params }) {
 
   const pageTitle = post.title + ' | M31A Engineering Journal';
   const canonical = '/blog/' + post.slug;
-  const image = post.cover || '/opengraph-image';
+  const image = new URL(post.cover || '/opengraph-image', siteConfig.url).toString();
+  const imageAlt = post.coverAlt || post.title;
 
   return {
     title: post.title,
     description: post.description,
+    keywords: post.tags,
     alternates: { canonical },
     authors: [{ name: post.author, url: siteConfig.author.url }],
     openGraph: {
@@ -34,13 +36,13 @@ export async function generateMetadata({ params }) {
       modifiedTime: post.updated,
       authors: [siteConfig.author.url],
       tags: post.tags,
-      images: [{ url: image, alt: post.title }],
+      images: [{ url: image, width: 800, height: 533, alt: imageAlt }],
     },
     twitter: {
       card: 'summary_large_image',
       title: pageTitle,
       description: post.description,
-      images: [image],
+      images: [{ url: image, alt: imageAlt }],
     },
     robots: { index: true, follow: true },
   };
@@ -67,6 +69,7 @@ export default async function BlogPostPage({ params }) {
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': siteConfig.url + '/blog/' + post.slug },
     keywords: post.tags.join(', '),
+    image: [new URL(post.cover || '/opengraph-image', siteConfig.url).toString()],
     articleSection: post.category,
     wordCount: post.wordCount,
   };
