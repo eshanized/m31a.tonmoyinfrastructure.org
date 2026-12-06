@@ -1,9 +1,8 @@
 'use client';
 
 /**
- * Empty component — ParticleField removed per unslop pass.
- * Hero visual is now the terminal demonstration (HeroDemonstration).
- * This stub prevents import errors while we phase out references.
+ * Compatibility stub retained for older imports.
+ * The hero now uses a static workflow overview rather than a terminal simulation.
  */
 
 export default function ParticleField() {
