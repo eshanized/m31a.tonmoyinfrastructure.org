@@ -778,7 +778,12 @@ html.dark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blog-card,
-  .blog-featured-card,
-  .blog-filter { transition: none; }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

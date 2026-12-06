@@ -19,7 +19,7 @@ test.describe('M31A Homepage & Interactive Elements', () => {
     await expect(page.getByRole('heading', { name: /Understand the codebase/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Verify and checkpoint/i })).toBeVisible();
     await expect(page.locator('#hero .terminal-window')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /interactive tui|headless & json|captured tui/i })).toHaveCount(0);
+    await expect(page.locator('#hero').getByRole('button', { name: /interactive tui|headless & json|captured tui/i })).toHaveCount(0);
   });
 
   test('interacts with the agent loop workflow nodes', async ({ page }) => {

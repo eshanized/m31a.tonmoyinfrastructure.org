@@ -15,37 +15,37 @@ const PRIMARY_ROUTES = [
 
 test.describe('Visual QA & Viewport Responsiveness', () => {
   for (const vp of VIEWPORTS) {
-    test(\`renders homepage cleanly at \${vp.name} (\${vp.width}x\${vp.height}) with zero horizontal overflow\`, async ({ page }) => {
+    test(`renders homepage cleanly at ${vp.name} (${vp.width}x${vp.height}) with zero horizontal overflow`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/');
       await expect(page.locator('h1')).toBeVisible();
       const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
       expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 2);
-      await page.screenshot({ path: \`test-results/screenshots/\${vp.name}-homepage.png\`, fullPage: false });
+      await page.screenshot({ path: `test-results/screenshots/${vp.name}-homepage.png`, fullPage: false });
     });
 
-    test(\`renders features page cleanly at \${vp.name} (\${vp.width}x\${vp.height})\`, async ({ page }) => {
+    test(`renders features page cleanly at ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/features');
       await expect(page.locator('h1')).toBeVisible();
       const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
       expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 2);
-      await page.screenshot({ path: \`test-results/screenshots/\${vp.name}-features.png\`, fullPage: false });
+      await page.screenshot({ path: `test-results/screenshots/${vp.name}-features.png`, fullPage: false });
     });
 
-    test(\`renders announcements page cleanly at \${vp.name} (\${vp.width}x\${vp.height})\`, async ({ page }) => {
+    test(`renders announcements page cleanly at ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/announcements');
       await expect(page.locator('h1')).toBeVisible();
       const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
       expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 2);
-      await page.screenshot({ path: \`test-results/screenshots/\${vp.name}-announcements.png\`, fullPage: false });
+      await page.screenshot({ path: `test-results/screenshots/${vp.name}-announcements.png`, fullPage: false });
     });
 
-    test(\`renders dark mode cleanly at \${vp.name} (\${vp.width}x\${vp.height})\`, async ({ page }) => {
+    test(`renders dark mode cleanly at ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/');
       await page.evaluate(() => document.documentElement.classList.add('dark'));
@@ -53,10 +53,10 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
       const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
       expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 2);
-      await page.screenshot({ path: \`test-results/screenshots/\${vp.name}-dark-mode.png\`, fullPage: false });
+      await page.screenshot({ path: `test-results/screenshots/${vp.name}-dark-mode.png`, fullPage: false });
     });
 
-    test(\`keeps all primary routes within the viewport at \${vp.name}\`, async ({ page }) => {
+    test(`keeps all primary routes within the viewport at ${vp.name}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       for (const route of PRIMARY_ROUTES) {
         await page.goto(route);
@@ -68,21 +68,27 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
         }));
         expect(
           Math.max(dimensions.documentWidth, dimensions.bodyWidth),
-          \`\${route} overflows at \${vp.width}px: \${JSON.stringify(dimensions)}\`,
+          `${route} overflows at ${vp.width}px: ${JSON.stringify(dimensions)}`,
         ).toBeLessThanOrEqual(dimensions.viewportWidth + 2);
       }
     });
   }
 
-  test('respects prefers-reduced-motion media query on Canvas particle field', async ({ page }) => {
+  test('respects prefers-reduced-motion for hero animations', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const canvas = page.locator('canvas');
-    await expect(canvas).toBeVisible();
-    const isRendered = await page.evaluate(() => {
-      const c = document.querySelector('canvas');
-      return c && c.width > 0 && c.height > 0;
+
+    const animationsAreReduced = await page.evaluate(() => {
+      const elements = Array.from(document.querySelectorAll('#hero .animate-entrance, #hero .status-dot'));
+      return elements.length > 0 && elements.every((element) => {
+        const duration = getComputedStyle(element).animationDuration;
+        return duration.split(',').every((value) => {
+          const amount = Number.parseFloat(value);
+          return value.trim().endsWith('ms') ? amount <= 0.1 : amount * 1000 <= 0.1;
+        });
+      });
     });
-    expect(isRendered).toBe(true);
+
+    expect(animationsAreReduced).toBe(true);
   });
 });

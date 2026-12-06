@@ -64,8 +64,8 @@ export default function HeroWorkflowVisual() {
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap gap-x-4 gap-y-2 text-[11px] text-foreground-subtle">
-            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-success" aria-hidden="true" />Visible changes</span>
-            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-success" aria-hidden="true" />Test runs</span>
+            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />Visible changes</span>
+            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />Test runs</span>
           </div>
         </div>
       </div>
