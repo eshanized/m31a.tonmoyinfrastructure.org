@@ -96,14 +96,24 @@ describe('Markdown blog content', () => {
     expect(html).not.toContain('src="data:');
   });
 
-  it('loads only published posts and exposes the two editorial articles', () => {
+  it('loads only published posts and exposes the editorial articles', () => {
     const posts = getPosts();
-    expect(posts.length).toBeGreaterThanOrEqual(2);
+    expect(posts.length).toBeGreaterThanOrEqual(3);
     expect(posts.map((post) => post.slug)).toContain('2026-12-05-m31a-v023');
     expect(posts.map((post) => post.slug)).toContain('2026-12-05-m31a-impact-execution-aware-analysis');
+    expect(posts.map((post) => post.slug)).toContain('2026-12-06-m31a-shell-environment-external-cli');
     expect(getPostBySlug('../README')).toBeNull();
     expect(getPostBySlug('2026-12-05-m31a-v023')?.featured).toBe(true);
     expect(posts.every((post) => post.readingTime >= 1)).toBe(true);
+  });
+
+  it('loads the shell article cover URL and descriptive alt text', () => {
+    const post = getPostBySlug('2026-12-06-m31a-shell-environment-external-cli');
+    expect(post?.cover).toBe('/blog/m31a-shell-environment-security-illustration.webp');
+    expect(post?.coverAlt).toContain('approval-protected credentials vault');
+    const rendered = renderMarkdown(post?.content || '');
+    expect(rendered.html).toContain('alt="M31A terminal connected to external developer command-line tools');
+    expect(rendered.html).toContain('src="/blog/m31a-shell-environment-security-illustration.webp"');
   });
 
   it('normalizes heading names without losing Unicode letters or numbers', () => {

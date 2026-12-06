@@ -24,12 +24,14 @@ tags:
 featured: false
 draft: false
 updated: "2026-12-05"
+cover: "/blog/example-cover.webp"
+coverAlt: "An illustrative image showing the subject of the article."
 ---
 ~~~
 
 Required fields: `title`, `description`, `date` (`YYYY-MM-DD`), and `author`.
 
-Optional fields: `category`, `tags`, `cover`, `featured`, `draft`, and `updated`. A post with `draft: true` is excluded from the public listing, static route generation, sitemap, and RSS feed. Use a local cover image under `public/blog/` when needed.
+Optional fields: `category`, `tags`, `cover`, `coverAlt`, `featured`, `draft`, and `updated`. When `cover` is set, `coverAlt` is required and must describe the image for screen readers and social previews. Store local cover artwork under `public/blog/`. A post with `draft: true` is excluded from the public listing, static route generation, sitemap, and RSS feed.
 
 ## Supported Markdown
 
@@ -50,6 +52,7 @@ The bundled renderer supports headings, paragraphs, emphasis, inline code, fence
 - [ ] The slug is unique and the Markdown filename is stable.
 - [ ] Draft-only material is marked `draft: true`.
 - [ ] Links and image paths are checked.
+- [ ] Every article image has useful alt text; configured cover images also have `coverAlt` metadata.
 - [ ] Code examples are complete and safe to copy.
 - [ ] Product claims match the current release and changelog.
 - [ ] The production build, lint, unit tests, and route checks pass.
