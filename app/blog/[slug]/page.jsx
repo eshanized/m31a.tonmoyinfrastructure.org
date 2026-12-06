@@ -69,7 +69,7 @@ export default async function BlogPostPage({ params }) {
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': siteConfig.url + '/blog/' + post.slug },
     keywords: post.tags.join(', '),
-    image: [image],
+    image: [new URL(post.cover || '/opengraph-image', siteConfig.url).toString()],
     articleSection: post.category,
     wordCount: post.wordCount,
   };
