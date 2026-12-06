@@ -72,7 +72,7 @@ The visual design uses a restrained industrial palette with a deep, high-contras
 ├── components/
 │   ├── ui/                           # Button, Badge, Card, Container, Section, ThemeToggle, CodeBlock
 │   ├── navigation/                   # Navbar, MobileNav, Dropdown
-│   ├── hero/                         # HeroSection, ParticleField, HeroDemonstration, QuickInstallPill
+│   ├── hero/                         # HeroSection, HeroWorkflowVisual, QuickInstallPill
 │   ├── sections/                     # Homepage narrative sections
 │   ├── demonstrations/               # AgentWorkflow, SecurityArchitecture
 │   ├── announcements/                # AnnouncementsList

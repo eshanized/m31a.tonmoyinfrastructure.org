@@ -22,7 +22,7 @@ export default function MobileNavigation({ navigation, siteConfig, repoMetrics }
   }, [isOpen]);
 
   return (
-    <div className="lg:hidden flex items-center gap-2">
+    <div className="xl:hidden flex items-center gap-2">
       {/* Theme Toggle */}
       <ThemeToggle />
 
