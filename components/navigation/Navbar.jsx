@@ -46,7 +46,7 @@ export default function Navbar() {
 
         {/* Desktop Navigation */}
         <nav
-          className="hidden lg:flex items-center gap-4"
+          className="hidden xl:flex items-center gap-4"
           aria-label="Main Navigation"
         >
           {siteConfig.navigation.map((item) => {
@@ -86,7 +86,7 @@ export default function Navbar() {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden lg:flex items-center gap-2.5">
+        <div className="hidden xl:flex items-center gap-2.5">
           {/* Dark Mode Theme Toggle */}
           <ThemeToggle />
 
