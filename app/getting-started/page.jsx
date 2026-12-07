@@ -57,6 +57,7 @@ export default function GettingStartedPage() {
           <p className="mt-4 text-sm text-foreground-muted leading-relaxed">Source-backed web search is an optional Exa integration and requires <code>EXA_API_KEY</code>. Without that key, M31A can still use its web-fetch functionality; web search does not silently fall back to an anonymous provider.</p>
         </section>
         <nav className="mt-12 flex flex-wrap gap-4" aria-label="Further setup documentation">
+          <Link className="text-sm font-medium text-foreground underline underline-offset-4" href="/tutorials/telegram-remote-assistant">Telegram Remote Assistant tutorial</Link>
           <a className="text-sm font-medium text-foreground underline underline-offset-4" href={siteConfig.links.docs + 'docs/getting-started/quickstart'} target="_blank" rel="noopener noreferrer">Full quickstart documentation</a>
           <a className="text-sm font-medium text-foreground underline underline-offset-4" href={siteConfig.links.docs + 'docs/getting-started/authentication'} target="_blank" rel="noopener noreferrer">Authentication guide</a>
           <Link className="text-sm font-medium text-foreground underline underline-offset-4" href="/security">Read the security model</Link>

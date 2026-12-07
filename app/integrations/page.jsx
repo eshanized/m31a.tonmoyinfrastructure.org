@@ -28,6 +28,7 @@ const integrations = [
   { title: 'Model Context Protocol', description: 'Connect MCP servers to expose external tools, resources, and prompts in an M31A session. Server-prefixed tool names help make the origin of an external tool visible.', details: ['Add and remove configured servers', 'Enable or disable server connections', 'Inspect available tools and resources'], command: 'm31a mcp' },
   { title: 'Skills, hooks, and extensions', description: 'Package reusable workflows as Agent Skills, run lifecycle hooks, and bundle extension configuration for repeatable project or user setups.', details: ['SKILL.md-based reusable instructions', 'JSON input/output lifecycle hooks', 'Extensions that bundle supported configuration'], command: 'm31a skills\nm31a hooks\nm31a extensions' },
   { title: 'Agent Client Protocol and connectors', description: 'M31A exposes ACP over stdio for compatible clients and includes commands for managing supported chat connector bridges.', details: ['ACP mode: --acp', 'Local background hub', 'Scheduled runs and chat connector management'], command: 'm31a --acp\nm31a connect' },
+  { title: 'Telegram Remote Assistant', description: 'Control your locally running M31A coding agent remotely from Telegram using your own Telegram Serverless deployment or self-hosted WebSocket relay backed by the local ACP gateway.', details: ['Guided onboarding via m31a remote setup', 'Interactive inline Allow once / Reject tool approvals', 'Session resume across restarts, crash recovery, and canonical workspace allowlists'], command: 'm31a remote setup\nm31a remote start' },
 ];
 
 export default function IntegrationsPage() {
@@ -51,6 +52,8 @@ export default function IntegrationsPage() {
           ))}
         </section>
         <nav className="max-w-4xl mt-10 flex flex-wrap gap-4 text-sm" aria-label="Integration resources">
+          <Link className="underline underline-offset-4" href="/tutorials/telegram-remote-assistant">Telegram Remote Assistant tutorial</Link>
+          <Link className="underline underline-offset-4" href="/blog/2026-12-07-m31a-telegram-remote-assistant">Telegram Remote Assistant architecture blog</Link>
           <Link className="underline underline-offset-4" href="/getting-started">Getting started</Link>
           <Link className="underline underline-offset-4" href="/features">Feature reference</Link>
           <a className="underline underline-offset-4" href={siteConfig.links.docs} target="_blank" rel="noopener noreferrer">Documentation site</a>
