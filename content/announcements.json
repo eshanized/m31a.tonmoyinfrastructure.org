@@ -1,11 +1,11 @@
 [
   {
-    "id": "ann-2026-12-04-v0.2.3",
-    "title": "M31A v0.2.3: Execution-Aware Impact & History V2",
-    "date": "2026-12-04",
+    "id": "ann-2026-12-07-v0.2.4",
+    "title": "M31A v0.2.4: TokenRouter Provider, Thinking Output & 18 Release Binaries",
+    "date": "2026-12-07",
     "category": "Release",
     "featured": true,
-    "summary": "M31A v0.2.3 ships execution-aware M31A Impact dependency and LCOV coverage analysis, branch-aware History V2 checkpoints, and grouped skill activations in the Ink UI.",
+    "summary": "M31A v0.2.4 adds TokenRouter as a built-in provider, shows available thinking content by default, discovers host login PATH for external CLIs, enables workspace-outside reads, redesigns the usage heatmap, and ships 18 native installers and binaries.",
     "author": {
       "name": "Eshan Roy",
       "role": "Maintainer",
@@ -13,14 +13,37 @@
     },
     "badge": "Latest Release",
     "content": [
-      "Run /impact status, /impact file, /impact symbol, /impact diff, or /impact explain to trace TypeScript, JSON, and Python callers and LCOV test coverage before edits.",
-      "History V2 tracks conversation branches cleanly across /resume and /rewind, backed by local SQLite full-text search.",
-      "Available via npx m31a, npm install -g m31a, and standalone OS-native packages on GitHub Releases."
+      "TokenRouter joins NVIDIA NIM, Groq, and OpenRouter as a built-in provider (TOKENROUTER_API_KEY, TOKENROUTER_MODEL), alongside default display of available thinking output.",
+      "Host login PATH discovery fixes external CLI execution from the shell tool, and the agent can now inspect files outside the workspace when needed.",
+      "Downloads include OS-native packages for macOS (.dmg, .pkg), Linux (.deb, .rpm, Arch .pkg.tar.zst, .tar.gz), Windows (.exe, .zip), and SHA256SUMS.txt."
     ],
-    "tags": ["v0.2.3", "Impact", "History V2", "Releases"],
+    "tags": ["v0.2.4", "TokenRouter", "Binaries", "Releases"],
     "action": {
       "label": "View Release Notes",
       "href": "/changelog"
+    }
+  },
+  {
+    "id": "ann-2026-12-04-v0.2.3",
+    "title": "M31A v0.2.3: Execution-Aware Impact & History V2",
+    "date": "2026-12-04",
+    "category": "Release",
+    "featured": false,
+    "summary": "M31A v0.2.3 ships execution-aware M31A Impact dependency and LCOV coverage analysis, branch-aware History V2 checkpoints, and grouped skill activations in the Ink UI.",
+    "author": {
+      "name": "Eshan Roy",
+      "role": "Maintainer",
+      "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
+    },
+    "badge": "Release",
+    "content": [
+      "Run /impact status, /impact file, /impact symbol, /impact diff, or /impact explain to trace TypeScript, JSON, and Python callers and LCOV test coverage before edits.",
+      "History V2 tracks conversation branches cleanly across /resume and /rewind, backed by local SQLite full-text search."
+    ],
+    "tags": ["v0.2.3", "Impact", "History V2"],
+    "action": {
+      "label": "Read Impact Guide",
+      "href": "https://eshanized.is-a.dev/M31A/docs/guides/impact-analysis"
     }
   },
   {
@@ -29,7 +52,7 @@
     "date": "2026-12-03",
     "category": "Ecosystem",
     "featured": false,
-    "summary": "M31A now supports NVIDIA NIM, Groq, OpenRouter, TokenRouter, and custom OpenAI-compatible endpoints alongside m31a remote for Telegram session control.",
+    "summary": "M31A supports NVIDIA NIM, Groq, OpenRouter, TokenRouter, and custom OpenAI-compatible endpoints alongside m31a remote for Telegram session control.",
     "author": {
       "name": "Eshan Roy",
       "role": "Maintainer",
@@ -42,31 +65,8 @@
     ],
     "tags": ["Multi-Provider", "Telegram", "m31a remote"],
     "action": {
-      "label": "Telegram Remote Guide",
-      "href": "https://eshanized.is-a.dev/M31A/docs/integrations/telegram-remote-assistant"
-    }
-  },
-  {
-    "id": "ann-2026-11-30-native-installers",
-    "title": "OS-Native Installers & Standalone SEA Binaries",
-    "date": "2026-11-30",
-    "category": "Developer Tools",
-    "featured": false,
-    "summary": "Tagged releases publish native packages for macOS (.pkg, .dmg), Linux (.deb, .rpm, Arch .pkg.tar.zst), and Windows (.exe) with embedded Node.js SEA.",
-    "author": {
-      "name": "Eshan Roy",
-      "role": "Maintainer",
-      "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
-    },
-    "badge": "Distribution",
-    "content": [
-      "Standalone installers embed ripgrep and native modules so no preinstalled Node.js is required.",
-      "Verification checksums (SHA256SUMS.txt) ship with every tagged release."
-    ],
-    "tags": ["Installers", "SEA", "macOS", "Linux", "Windows"],
-    "action": {
-      "label": "Installation Guide",
-      "href": "https://eshanized.is-a.dev/M31A/docs/getting-started/installation"
+      "label": "Telegram Remote Tutorial",
+      "href": "/tutorials/telegram-remote-assistant"
     }
   },
   {

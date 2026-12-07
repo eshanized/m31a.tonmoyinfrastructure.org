@@ -1,15 +1,37 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
-import { Tag, Calendar, ExternalLink, ArrowRight } from 'lucide-react';
+import { Tag, Calendar, ExternalLink, ArrowRight, Download, ChevronDown } from 'lucide-react';
 import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 import { siteConfig } from '@/lib/site-config';
 import Section from '@/components/ui/Section';
 import Badge from '@/components/ui/Badge';
 import Card from '@/components/ui/Card';
 
+function formatAssetSize(bytes) {
+  if (!bytes || typeof bytes !== 'number') return '—';
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function classifyAsset(name) {
+  if (name.includes('darwin-arm64')) return 'macOS Apple Silicon';
+  if (name.includes('darwin-x64')) return 'macOS Intel';
+  if (name.includes('win32')) return 'Windows x64';
+  if (name.includes('amd64.deb') || name.includes('x86_64.rpm') || name.includes('x86_64.pkg.tar.zst') || name.includes('linux-x64')) {
+    return 'Linux x86_64';
+  }
+  if (name.includes('arm64.deb') || name.includes('aarch64.rpm') || name.includes('linux-arm64')) {
+    return 'Linux ARM64';
+  }
+  if (name === 'SHA256SUMS.txt') return 'Checksums';
+  return 'npm / Bundle';
+}
+
 export default function LatestUpdates() {
   const { latestRelease: release } = useLiveMetrics();
+  const [showAllAssets, setShowAllAssets] = useState(false);
 
   const releaseDate = release.published_at
     ? new Date(release.published_at).toLocaleDateString('en-US', {
@@ -19,17 +41,30 @@ export default function LatestUpdates() {
       })
     : 'December 2026';
 
+  const assets = Array.isArray(release.assets) ? release.assets : [];
+  const featuredOrder = (name) => {
+    if (name.endsWith('darwin-arm64.dmg')) return 0;
+    if (name.endsWith('win32-x64.exe')) return 1;
+    if (name.endsWith('amd64.deb')) return 2;
+    if (name.endsWith('x86_64.pkg.tar.zst')) return 3;
+    if (name.endsWith('x86_64.rpm')) return 4;
+    if (name === 'SHA256SUMS.txt') return 5;
+    return 10;
+  };
+  const sortedAssets = [...assets].sort((a, b) => featuredOrder(a.name) - featuredOrder(b.name));
+  const visibleAssets = showAllAssets ? sortedAssets : sortedAssets.slice(0, 6);
+
   return (
     <Section id="updates" spacing="default" background="soft">
       <div className="max-w-3xl mb-10 md:mb-12">
         <p className="text-xs font-mono text-foreground-subtle mb-3">
-          Releases
+          Releases &amp; Binaries
         </p>
         <h2 className="font-display font-medium text-foreground text-balance mb-4">
-          Continuous release cadence
+          Native installers and releases
         </h2>
         <p className="text-base text-foreground-muted leading-relaxed text-pretty max-w-2xl">
-          Every tagged release publishes to npm and GitHub Releases with OS-native installers, standalone SEA binaries, and SHA-256 verification checksums.
+          Every tagged release publishes to npm and GitHub Releases with standalone OS-native installers for macOS, Linux, and Windows plus SHA-256 verification checksums.
         </p>
       </div>
 
@@ -64,25 +99,54 @@ export default function LatestUpdates() {
           </div>
         </div>
 
-        {release.assets && release.assets.length > 0 && (
-          <div className="py-5 space-y-3 border-b border-border">
-            <span className="text-sm font-medium text-foreground block">
-              Published release assets ({release.assets.length})
-            </span>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
-              {release.assets.slice(0, 4).map((asset) => (
-                <div
-                  key={asset.name}
-                  className="p-3 rounded-[8px] bg-surface-muted border border-border flex items-center justify-between gap-2 min-w-0"
+        {assets.length > 0 && (
+          <div className="py-5 space-y-4 border-b border-border">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-sm font-medium text-foreground">
+                Binaries &amp; installers ({assets.length})
+              </span>
+              {assets.length > 6 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllAssets((prev) => !prev)}
+                  className="text-xs font-medium text-accent hover:underline inline-flex items-center gap-1"
                 >
-                  <span className="truncate text-foreground min-w-0">
-                    {asset.name}
-                  </span>
-                  <span className="text-foreground-subtle shrink-0 tabular-nums">
-                    {(asset.size / (1024 * 1024)).toFixed(1)} MB
-                  </span>
-                </div>
-              ))}
+                  <span>{showAllAssets ? 'Show top installers' : `Show all ${assets.length} assets`}</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform ${showAllAssets ? 'rotate-180' : ''}`}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+              {visibleAssets.map((asset) => {
+                const href = asset.browser_download_url || release.html_url || siteConfig.links.releases;
+                return (
+                  <a
+                    key={asset.name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 rounded-[8px] bg-surface-muted border border-border hover:border-border-strong flex items-center justify-between gap-3 min-w-0 transition-colors group"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-foreground group-hover:text-accent transition-colors">
+                        {asset.name}
+                      </div>
+                      <div className="text-foreground-subtle text-xs mt-0.5 font-sans">
+                        {classifyAsset(asset.name)}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0 text-foreground-subtle">
+                      <span className="tabular-nums">{formatAssetSize(asset.size)}</span>
+                      <Download className="w-3.5 h-3.5 group-hover:text-foreground transition-colors" strokeWidth={1.5} aria-hidden="true" />
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         )}

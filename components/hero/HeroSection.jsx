@@ -31,7 +31,7 @@ export default function HeroSection() {
               <span className="status-dot" aria-hidden="true" />
               <span className="text-foreground font-medium">M31A v{version}</span>
               <span className="text-foreground-subtle" aria-hidden="true">·</span>
-              <span>Impact, History V2 &amp; Remote</span>
+              <span>TokenRouter, Impact &amp; Native Binaries</span>
               <ArrowRight className="w-3.5 h-3.5 text-foreground-subtle" strokeWidth={1.5} aria-hidden="true" />
             </Link>
 
