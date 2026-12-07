@@ -14,7 +14,13 @@ export default function Footer() {
       links: [
         { label: 'Overview', href: '/' },
         { label: 'Features', href: '/features' },
+        { label: 'Getting Started', href: '/getting-started' },
+        { label: 'Developer Workflows', href: '/use-cases' },
+        { label: 'Security & Execution Controls', href: '/security' },
+        { label: 'Providers & Integrations', href: '/integrations' },
         { label: 'Architecture', href: '/architecture' },
+        { label: 'About M31A', href: '/about' },
+        { label: 'Engineering Journal', href: '/blog' },
         { label: 'Announcements', href: '/announcements' },
         { label: 'Changelog', href: '/changelog' },
       ],
@@ -26,6 +32,7 @@ export default function Footer() {
         { label: 'Installation Guide', href: siteConfig.links.installationGuide, external: true },
         { label: 'Quickstart Guide', href: `${siteConfig.links.docs}docs/getting-started/quickstart`, external: true },
         { label: 'M31A Impact Guide', href: siteConfig.links.impactGuide, external: true },
+        { label: 'Telegram Remote Tutorial', href: '/tutorials/telegram-remote-assistant' },
         { label: 'CLI Reference', href: `${siteConfig.links.docs}docs/reference/cli`, external: true },
         { label: 'Security & Sandbox', href: siteConfig.links.security, external: true },
       ],
@@ -44,7 +51,7 @@ export default function Footer() {
     {
       title: 'Ecosystem',
       links: [
-        { label: 'Telegram Remote', href: siteConfig.links.telegramGuide, external: true },
+        { label: 'Telegram Remote Docs', href: siteConfig.links.telegramGuide, external: true },
         { label: 'ACP & Editors', href: siteConfig.links.acpGuide, external: true },
         { label: 'NVIDIA NIM Catalog', href: siteConfig.links.nvidiaNim, external: true },
         { label: 'npm (m31a)', href: siteConfig.links.npm, external: true },

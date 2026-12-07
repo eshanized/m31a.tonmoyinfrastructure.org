@@ -3,123 +3,36 @@ import Container from '@/components/ui/Container';
 import Badge from '@/components/ui/Badge';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import JsonLd from '@/components/seo/JsonLd';
 import { siteConfig } from '@/lib/site-config';
 import { createPageMetadata } from '@/lib/seo';
 
-/** Page-specific structured data: ItemList of SoftwareFeature */
+/** Page-specific structured data describing the product's published capabilities. */
 export function generateFeaturesStructuredData() {
   const features = [
-    {
-      '@type': 'SoftwareFeature',
-      name: 'M31A Impact Static Dependency Analysis',
-      description:
-        'Build an incremental local dependency graph using TypeScript AST, JSON manifest parsing, and Python lexical extraction, with LCOV coverage mapping.',
-      featureList: [
-        '/impact status, /impact index, /impact file, /impact symbol, /impact diff, and /impact explain',
-        'impact_analysis agent tool available in default and read-only plan modes',
-        'Maps coverage/lcov.info line hits onto affected files and symbols',
-        'Directional conflict checks before parallel agent_team tasks',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'Multi-Provider Models & Web Retrieval',
-      description:
-        'Run against NVIDIA NIM, Groq, OpenRouter, TokenRouter, or custom OpenAI-compatible endpoints, plus Exa web search and optional Lightpanda JavaScript rendering.',
-      featureList: [
-        'Interactive /auth and /model browsing with fuzzy search and favorites',
-        'm31a models providers and m31a models list --all',
-        'Source-backed web_search via Exa (EXA_API_KEY)',
-        'Optional Lightpanda renderer for web_fetch with private-network blocking',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'Telegram Remote Assistant',
-      description:
-        'Control local M31A coding sessions from a private Telegram chat while source code, shell execution, sandboxes, and API keys remain on your machine.',
-      featureList: [
-        'Guided setup via m31a remote setup with 256-bit gateway secret',
-        'Telegram Serverless and Self-Hosted Cloud Relay (m31a remote connect)',
-        'Streams ACP progress and inline Approve / Deny tool call buttons',
-        '/pair, /new, /status, /cancel, and /model commands in Telegram',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'Codebase Exploration & Editing',
-      description:
-        'Read, search, and modify real code with tools the agent proposes and you approve via ripgrep, glob, targeted reads, and structured patches.',
-      featureList: [
-        'list_directory, glob, grep_search, read_file, and read_many_files',
-        'write_file, replace, and apply_patch for multi-file changes',
-        'run_shell_command plus background process monitoring',
-        'Native LSP diagnostics and symbol checks',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'History V2 & Context Lifecycle',
-      description:
-        'Branch-aware local SQLite session history, checkpoints, rewind, and automatic context compression keep long tasks recoverable.',
-      featureList: [
-        'Branch-aware /resume session browser and /rewind conversation branching',
-        'Automatic context compression preserving goals and edited files',
-        'SQLite full-text search across previous sessions',
-        'Workspace instructions from M31A.md and include directories',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'Approval Modes, Worktrees & Sandboxing',
-      description:
-        'Every tool call passes workspace trust, approval-mode, policy, and optional Seatbelt or container isolation before execution.',
-      featureList: [
-        'Four approval modes: default, auto_edit, yolo, and plan',
-        'Isolated git worktrees for parallel or experimental refactors',
-        'macOS Seatbelt profiles: permissive, restrictive, and strict',
-        'Docker, Podman, and LXC container sandboxing on macOS and Linux',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'Headless CI, ACP, Hub & Scheduling',
-      description:
-        'Run the same agent non-interactively in CI scripts, over Agent Client Protocol stdio, or through recurring local hub schedules.',
-      featureList: [
-        '-p / --prompt with plain text, JSON, or stream-json events',
-        'm31a --acp JSON-RPC stdio bridge for editor clients',
-        'm31a hub and m31a schedule for background recurring tasks',
-        'm31a connect for chat connector integrations',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'OS-Native Installers & npm Distribution',
-      description:
-        'Distribute via npx, global npm install, or standalone OS-native installers powered by Node.js Single Executable Applications.',
-      featureList: [
-        'npx m31a and npm install --global m31a (Node.js 20+)',
-        'macOS .pkg and .dmg installers for Apple Silicon and Intel',
-        'Linux .deb, .rpm, and Arch .pkg.tar.zst packages (x86_64 and ARM64)',
-        'Windows standalone .exe and .zip with SHA256SUMS verification',
-      ],
-    },
+    'M31A Impact static dependency analysis and LCOV execution coverage mapping',
+    'Multi-provider inference across NVIDIA NIM, Groq, OpenRouter, TokenRouter, and custom endpoints',
+    'Telegram Remote Assistant (m31a remote) with inline approvals and local key isolation',
+    'Codebase exploration and patch-based editing with ripgrep and apply_patch',
+    'Branch-aware History V2 session history, checkpoints, /rewind, and context compression',
+    'Git worktrees, four approval modes, Seatbelt, and container sandboxing',
+    'Headless CI execution (text, JSON, stream-json), MCP servers, Skills, Hooks, and ACP',
+    'OS-native installers (.pkg, .dmg, .deb, .rpm, Arch, .exe) and npm distribution',
   ];
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    itemListElement: features.map((feature, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': 'SoftwareFeature',
-        name: feature.name,
-        description: feature.description,
-        featureList: feature.featureList,
-      },
-    })),
+    '@type': 'SoftwareApplication',
+    '@id': siteConfig.url + '#software',
+    name: siteConfig.fullName,
+    url: siteConfig.url,
+    description: siteConfig.description,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Linux, macOS, Windows',
+    runtimePlatform: 'Node.js 20+ for npm installations',
+    softwareVersion: siteConfig.version,
+    license: 'https://opensource.org/license/mit',
+    featureList: features,
   };
 }
 
@@ -130,13 +43,6 @@ export const metadata = createPageMetadata({
   description:
     'Technical catalog of M31A capabilities: M31A Impact static dependency analysis, multi-provider inference, Telegram Remote Assistant, History V2, sandboxing, headless CI, MCP, and OS-native installers.',
   path: '/features',
-  scripts: [
-    {
-      type: 'application/ld+json',
-      children: JSON.stringify(featuresStructuredData).replace(/</g, '\\u003c'),
-      id: 'features-structured-data',
-    },
-  ],
 });
 
 export default function FeaturesPage() {
@@ -265,6 +171,7 @@ export default function FeaturesPage() {
 
   return (
     <div className="w-full bg-background py-12 md:py-16">
+      <JsonLd data={featuresStructuredData} />
       <Container size="default">
         <div className="max-w-3xl mb-10 md:mb-12">
           <p className="text-xs font-mono text-foreground-subtle mb-3">

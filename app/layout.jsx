@@ -62,6 +62,9 @@ export const metadata = {
   },
   alternates: {
     canonical: siteConfig.url,
+    types: {
+      'application/rss+xml': `${siteConfig.url}/feed.xml`,
+    },
   },
   openGraph: {
     title: `${siteConfig.name} — Terminal AI Coding Agent`,

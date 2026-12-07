@@ -1,6 +1,7 @@
 import { Workflow, ArrowRight } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
+import JsonLd from '@/components/seo/JsonLd';
 import { siteConfig } from '@/lib/site-config';
 import { createPageMetadata } from '@/lib/seo';
 import LiveVersionText from '@/components/ui/LiveVersionText';
@@ -24,14 +25,15 @@ export function generateArchitectureStructuredData() {
       url: 'https://tonmoyinfrastructure.org',
     },
     datePublished: '2026-11-30',
-    dateModified: '2026-12-04',
+    dateModified: '2026-12-05',
     articleSection: 'Software Architecture',
     keywords: 'M31A, TypeScript, monorepo, npm workspaces, M31A Impact, NVIDIA NIM, Groq, OpenRouter, TokenRouter, Ink TUI',
     about: {
       '@type': 'SoftwareApplication',
       name: 'M31A',
       applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'macOS, Linux, Windows, Node.js 20+',
+      operatingSystem: 'Linux, macOS, Windows',
+      runtimePlatform: 'Node.js 20+',
     },
     hasPart: [
       {
@@ -126,13 +128,6 @@ const metadata = createPageMetadata({
   description:
     'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, M31A Impact, History V2, multi-provider inference, Telegram remote integrations, and SEA native installers.',
   path: '/architecture',
-  scripts: [
-    {
-      type: 'application/ld+json',
-      children: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
-      id: 'architecture-structured-data',
-    },
-  ],
 });
 
 export { metadata };
@@ -140,6 +135,7 @@ export { metadata };
 export default function ArchitecturePage() {
   return (
     <div className="w-full bg-background py-12 md:py-16">
+      <JsonLd data={structuredData} />
       <Container size="default">
         <div className="max-w-3xl mb-10 md:mb-12">
           <p className="text-xs font-mono text-foreground-subtle mb-3">
