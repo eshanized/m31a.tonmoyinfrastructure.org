@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Star } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
 import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
@@ -16,37 +16,33 @@ export default function Navbar() {
   const { repoMetrics, version } = useLiveMetrics();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-sm supports-[backdrop-filter]:bg-background/80 transition-colors">
-      <Container size="default" className="flex items-center justify-between h-14">
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background transition-colors">
+      <Container size="default" className="flex items-center justify-between h-16">
         {/* Brand Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 group focus-visible:outline-none"
+          className="flex items-center gap-2.5 group focus-visible:outline-none shrink-0"
           aria-label="M31A Homepage"
         >
-          <div className="relative w-7 h-7 flex items-center justify-center rounded-md bg-surface-muted border border-border group-hover:border-border-strong transition-colors overflow-hidden">
-            <Image
-              src="/brand/m31a-logo.svg"
-              alt="M31A Logo"
-              width={18}
-              height={18}
-              className="w-4 h-4 object-contain"
-              priority
-            />
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="font-display font-medium text-sm tracking-tight text-foreground leading-none">
-              M31A
-            </span>
-            <span className="badge badge-sm badge-default">
-              v{version}
-            </span>
-          </div>
+          <Image
+            src="/brand/m31a-logo.svg"
+            alt="M31A Logo"
+            width={24}
+            height={24}
+            className="w-6 h-6 object-contain shrink-0"
+            priority
+          />
+          <span className="font-display font-medium text-base text-foreground leading-none tracking-tight">
+            M31A
+          </span>
+          <span className="text-xs font-mono text-foreground-subtle tabular-nums">
+            v{version}
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
         <nav
-          className="hidden lg:flex items-center gap-4"
+          className="hidden lg:flex items-center gap-6"
           aria-label="Main Navigation"
         >
           {siteConfig.navigation.map((item) => {
@@ -67,7 +63,7 @@ export default function Navbar() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-normal text-foreground-muted hover:text-foreground transition-colors"
+                  className="text-sm font-normal text-foreground-muted hover:text-foreground transition-colors py-1"
                 >
                   {item.name}
                 </a>
@@ -77,7 +73,7 @@ export default function Navbar() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-sm font-normal text-foreground-muted hover:text-foreground transition-colors"
+                className="text-sm font-normal text-foreground-muted hover:text-foreground transition-colors py-1"
               >
                 {item.name}
               </Link>
@@ -86,24 +82,20 @@ export default function Navbar() {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden lg:flex items-center gap-2.5">
-          {/* Dark Mode Theme Toggle */}
+        <div className="hidden lg:flex items-center gap-2">
           <ThemeToggle />
 
-          <Button
+          <a
             href={siteConfig.links.github}
-            variant="ghost"
-            size="sm"
-            icon={GithubIcon}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`GitHub Repository with ${repoMetrics.stargazers_count} stars`}
-            className="border border-border hover:border-border-strong px-2.5"
+            className="h-9 px-3 rounded-lg inline-flex items-center gap-2 border border-border hover:border-border-strong bg-surface hover:bg-surface-muted text-foreground-muted hover:text-foreground transition-colors text-xs font-mono tabular-nums"
           >
-            <span className="font-medium text-xs font-mono tabular-nums">
-              ★ {repoMetrics.stargazers_count}
-            </span>
-          </Button>
+            <GithubIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <Star className="w-3.5 h-3.5 text-foreground-subtle" strokeWidth={1.5} aria-hidden="true" />
+            <span>{repoMetrics.stargazers_count}</span>
+          </a>
 
           <Button
             href="/features"
@@ -112,7 +104,7 @@ export default function Navbar() {
             icon={ArrowRight}
             iconPosition="right"
           >
-            Get Started
+            Get started
           </Button>
         </div>
 

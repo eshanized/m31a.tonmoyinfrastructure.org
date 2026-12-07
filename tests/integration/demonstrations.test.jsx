@@ -25,6 +25,21 @@ describe('Interactive Product Demonstrations', () => {
     const tuiBtn = screen.getByRole('button', { name: /captured tui/i });
     fireEvent.click(tuiBtn);
     expect(screen.getByAltText(/M31A Ink terminal UI preview/i)).toBeInTheDocument();
+
+    // M31A Impact tab
+    const impactBtn = screen.getByRole('button', { name: /m31a impact/i });
+    fireEvent.click(impactBtn);
+    expect(screen.getByText(/SemanticDependencyGraph/i)).toBeInTheDocument();
+
+    // Telegram Remote tab
+    const remoteBtn = screen.getByRole('button', { name: /telegram remote/i });
+    fireEvent.click(remoteBtn);
+    expect(screen.getByText(/Telegram Remote Assistant/i)).toBeInTheDocument();
+
+    // Intro Video tab
+    const videoBtn = screen.getByRole('button', { name: /intro video/i });
+    fireEvent.click(videoBtn);
+    expect(screen.getByLabelText(/M31A product walkthrough video/i)).toBeInTheDocument();
   });
 
   it('navigates through steps in AgentWorkflow and updates technical details', () => {

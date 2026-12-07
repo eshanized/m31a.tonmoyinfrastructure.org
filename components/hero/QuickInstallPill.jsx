@@ -17,24 +17,22 @@ export default function QuickInstallPill({ command = siteConfig.installCommand }
     <button
       type="button"
       onClick={handleCopy}
-      className="mt-5 group inline-flex max-w-full items-center justify-center gap-2 text-xs text-foreground-muted font-mono bg-surface-muted hover:bg-surface px-3 py-1.5 rounded-md border border-border hover:border-border-strong transition-colors cursor-pointer select-none"
+      className="group inline-flex max-w-full min-w-0 items-center gap-2.5 h-10 px-3 text-xs text-foreground-muted font-mono bg-surface-muted hover:bg-surface rounded-lg border border-border hover:border-border-strong transition-colors cursor-pointer select-none"
       title="Click to copy install command"
       aria-label="Click to copy install command"
     >
-      <Terminal className="w-3.5 h-3.5 text-foreground-subtle shrink-0" aria-hidden="true" />
-      <span className="truncate max-w-[170px] sm:max-w-xs md:max-w-none">{command}</span>
-      <span className="p-0.5 text-foreground-subtle group-hover:text-foreground transition-colors shrink-0">
+      <Terminal className="w-4 h-4 text-foreground-subtle shrink-0" strokeWidth={1.5} aria-hidden="true" />
+      <span className="truncate text-foreground">{command}</span>
+      <span className="text-foreground-subtle group-hover:text-foreground transition-colors shrink-0 inline-flex items-center gap-1">
         {copied ? (
-          <Check className="w-3.5 h-3.5 text-emerald-500" />
+          <>
+            <Check className="w-4 h-4 text-success" strokeWidth={1.5} />
+            <span className="font-sans font-medium text-success text-xs">Copied</span>
+          </>
         ) : (
-          <Copy className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
+          <Copy className="w-4 h-4" strokeWidth={1.5} />
         )}
       </span>
-      {copied && (
-        <span className="text-[11px] font-sans font-medium text-emerald-500 shrink-0">
-          Copied
-        </span>
-      )}
     </button>
   );
 }

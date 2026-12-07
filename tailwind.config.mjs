@@ -22,7 +22,7 @@ export default {
         background: {
           DEFAULT: withOpacity('--background'),
           soft: withOpacity('--background-soft'),
-          dark: '#0b0d13',
+          dark: '#0b0d14',
         },
         surface: {
           DEFAULT: withOpacity('--surface'),
@@ -47,24 +47,28 @@ export default {
           DEFAULT: withOpacity('--accent'),
           hover: withOpacity('--accent-hover'),
           subtle: withOpacity('--accent-subtle'),
-          foreground: '#ffffff',
-          crimson: withOpacity('--accent-crimson'),
+          foreground: withOpacity('--accent-foreground'),
+        },
+        success: {
+          DEFAULT: withOpacity('--success'),
+          subtle: withOpacity('--success-subtle'),
         },
       },
       borderRadius: {
         small: '6px',
-        medium: '10px',
+        medium: '8px',
         large: '14px',
       },
       fontFamily: {
-        sans: ['var(--font-fira)', 'Fira Code', 'monospace'],
+        sans: ['var(--font-geist)', 'Geist', 'system-ui', 'sans-serif'],
+        display: ['var(--font-geist)', 'Geist', 'system-ui', 'sans-serif'],
         mono: ['var(--font-fira)', 'Fira Code', 'monospace'],
       },
       maxWidth: {
-        container: '1200px',
+        container: '1240px',
       },
       animation: {
-        'fade-in': 'fadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'fade-in': 'fadeIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards',
       },
       keyframes: {
         fadeIn: {

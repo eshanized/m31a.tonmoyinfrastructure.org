@@ -16,90 +16,74 @@ function generateFeaturesStructuredData() {
   const features = [
     {
       '@type': 'SoftwareFeature',
-      name: 'Codebase Exploration & Editing',
-      description: 'Read, search, and change real code with tools the agent proposes and you approve. Content search uses ripgrep through grep_search, files are discovered with glob, and edits land via replace or structured apply_patch.',
+      name: 'M31A Impact Static Dependency Analysis',
+      description:
+        'Build an incremental local dependency graph using TypeScript AST, JSON manifest parsing, and Python lexical extraction, with LCOV coverage mapping.',
       featureList: [
-        'list_directory, glob, grep_search, read_file, and read_many_files',
-        'write_file, replace, and apply_patch for multi-file changes',
-        'run_shell_command plus background process monitoring',
-        'Web context with web_search and web_fetch when needed',
+        '/impact status, /impact index, /impact file, /impact symbol, /impact diff, and /impact explain',
+        'impact_analysis agent tool available in default and read-only plan modes',
+        'Maps coverage/lcov.info line hits onto affected files and symbols',
+        'Directional conflict checks before parallel agent_team tasks',
       ],
     },
     {
       '@type': 'SoftwareFeature',
-      name: 'Session & Context Management',
-      description: 'Work across long sessions without losing the plot. Local SQLite-backed session history, checkpoints, rewind, and automatic context compression keep goals and decisions available as a repository changes.',
+      name: 'Multi-Provider Models & Web Retrieval',
+      description:
+        'Run against NVIDIA NIM, Groq, OpenRouter, TokenRouter, or custom OpenAI-compatible endpoints, plus Exa web search and optional Lightpanda JavaScript rendering.',
       featureList: [
-        'Checkpoint, resume, and rewind with /chat, /resume, and /rewind',
-        'Automatic context compression as conversations grow',
-        'Local session search across previous work',
+        'Interactive /auth and /model browsing with fuzzy search and favorites',
+        'm31a models providers and m31a models list --all',
+        'Source-backed web_search via Exa (EXA_API_KEY)',
+        'Optional Lightpanda renderer for web_fetch with private-network blocking',
+      ],
+    },
+    {
+      '@type': 'SoftwareFeature',
+      name: 'Telegram Remote Assistant',
+      description:
+        'Control local M31A coding sessions from a private Telegram chat while source code, shell execution, sandboxes, and API keys remain on your machine.',
+      featureList: [
+        'Guided setup via m31a remote setup with 256-bit gateway secret',
+        'Telegram Serverless and Self-Hosted Cloud Relay (m31a remote connect)',
+        'Streams ACP progress and inline Approve / Deny tool call buttons',
+        '/pair, /new, /status, /cancel, and /model commands in Telegram',
+      ],
+    },
+    {
+      '@type': 'SoftwareFeature',
+      name: 'Codebase Exploration & Editing',
+      description:
+        'Read, search, and modify real code with tools the agent proposes and you approve via ripgrep, glob, targeted reads, and structured patches.',
+      featureList: [
+        'list_directory, glob, grep_search, read_file, and read_many_files',
+        'write_file, replace, and apply_patch for multi-file changes',
+        'run_shell_command plus background process monitoring',
+        'Native LSP diagnostics and symbol checks',
+      ],
+    },
+    {
+      '@type': 'SoftwareFeature',
+      name: 'History V2 & Context Lifecycle',
+      description:
+        'Branch-aware local SQLite session history, checkpoints, rewind, and automatic context compression keep long tasks recoverable.',
+      featureList: [
+        'Branch-aware /resume session browser and /rewind conversation branching',
+        'Automatic context compression preserving goals and edited files',
+        'SQLite full-text search across previous sessions',
         'Workspace instructions from M31A.md and include directories',
       ],
     },
     {
       '@type': 'SoftwareFeature',
-      name: 'Git Worktrees & Sandboxing',
-      description: 'Keep experiments away from your working branch and contain tool execution. Worktree mode gives the agent an isolated git worktree; sandbox mode adds macOS Seatbelt or a Docker/Podman container boundary.',
-      featureList: [
-        'Isolated git worktrees for parallel or risky changes',
-        'macOS Seatbelt profiles: permissive, restrictive, and strict',
-        'Docker and Podman container sandboxing on macOS and Linux',
-        'Proxied networking for sandboxed runs',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'Approval Modes & Policy',
-      description: 'Model output never runs directly. Every tool call passes confirmation, approval-mode, and policy checks before it touches your files, with plan mode available for read-only analysis.',
+      name: 'Approval Modes, Worktrees & Sandboxing',
+      description:
+        'Every tool call passes workspace trust, approval-mode, policy, and optional Seatbelt or container isolation before execution.',
       featureList: [
         'Four approval modes: default, auto_edit, yolo, and plan',
-        'Allow, prompt, and deny policy rules for commands and tools',
-        'Workspace trust prompt on first run of a folder',
-        'Lifecycle hooks for JSON-in/JSON-out policy automation',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'Headless & Structured Output',
-      description: 'Run the same agent from CI and scripts. Prompt mode executes a single task non-interactively and can emit plain text, structured JSON, or streaming JSON events.',
-      featureList: [
-        '-p / --prompt for one-shot non-interactive runs',
-        '--output-format json for structured results',
-        '--output-format stream-json for live event streams',
-        'Ideal for automated review, triage, and documentation tasks',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'MCP Servers & External Tools',
-      description: 'Connect Model Context Protocol servers to expose additional tools, resources, and prompts to the agent. MCP tools are prefixed with the server name so their origin is always clear.',
-      featureList: [
-        'Manage servers with m31a mcp',
-        'Discover and read resources from connected servers',
-        'Use MCP tools alongside built-in file and shell tools',
-        'Configure servers in project or user settings',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'Skills, Hooks & Extensions',
-      description: 'Package repeatable workflows as skills, react to lifecycle events with hooks, and bundle commands, policies, themes, and MCP config into installable extensions.',
-      featureList: [
-        'SKILL.md with front matter, activated on demand',
-        'JSON-in/JSON-out hooks on lifecycle events',
-        'Extensions bundle commands, skills, MCP, and policies',
-        'Manage everything with m31a skills, hooks, and extensions',
-      ],
-    },
-    {
-      '@type': 'SoftwareFeature',
-      name: 'Hub, Scheduling & Connectors',
-      description: 'Run recurring agent work through a local background hub, schedule future runs, and bridge chat connectors into the same runtime.',
-      featureList: [
-        'm31a hub manages the local background daemon',
-        'm31a schedule creates and lists scheduled runs',
-        'm31a connect manages chat connector bridges',
-        'ACP mode (--acp) for editor and client integrations',
+        'Isolated git worktrees for parallel or experimental refactors',
+        'macOS Seatbelt profiles: permissive, restrictive, and strict',
+        'Docker, Podman, and LXC container sandboxing on macOS and Linux',
       ],
     },
   ];
@@ -125,7 +109,8 @@ function generateArchitectureStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
     headline: 'M31A Architecture & Monorepo',
-    description: 'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, and a VS Code companion, driven by NVIDIA NIM.',
+    description:
+      'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, @m31a/test-utils, and Telegram remote integrations.',
     author: {
       '@type': 'Person',
       name: 'Eshan Roy',
@@ -137,30 +122,30 @@ function generateArchitectureStructuredData() {
       url: 'https://tonmoyinfrastructure.org',
     },
     datePublished: '2026-11-30',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-04',
     articleSection: 'Software Architecture',
-    keywords: 'M31A, TypeScript, monorepo, npm workspaces, NVIDIA NIM, agentic coding, Ink TUI',
+    keywords: 'M31A, TypeScript, monorepo, npm workspaces, M31A Impact, NVIDIA NIM, Groq, OpenRouter, TokenRouter, Ink TUI',
     about: {
       '@type': 'SoftwareApplication',
       name: 'M31A',
       applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Node.js 20+',
+      operatingSystem: 'macOS, Linux, Windows, Node.js 20+',
     },
     hasPart: [
       {
         '@type': 'SoftwareModule',
         name: '@m31a/cli',
-        description: 'Ink/React terminal UI, yargs command parsing, slash commands, ACP, hub, schedules, and connectors.',
+        description: 'Ink/React terminal UI, yargs command parsing, slash commands, ACP, hub, schedules, and remote CLI.',
       },
       {
         '@type': 'SoftwareModule',
         name: '@m31a/core',
-        description: 'Agent loop, NVIDIA NIM client, prompt construction, tools, policies, hooks, skills, and services.',
+        description: 'Agent loop, multi-provider clients, M31A Impact engine, tools, policies, hooks, skills, History V2, and MCP.',
       },
       {
         '@type': 'SoftwareModule',
         name: '@m31a/genai',
-        description: 'Structural request and response types bridged to NVIDIA NIM.',
+        description: 'Structural request and response types across supported inference providers.',
       },
       {
         '@type': 'SoftwareModule',
@@ -169,8 +154,8 @@ function generateArchitectureStructuredData() {
       },
       {
         '@type': 'SoftwareModule',
-        name: 'VS Code Companion',
-        description: 'Editor integration driving the shared runtime.',
+        name: 'Telegram Remote Integrations',
+        description: 'integrations/telegram-serverless and integrations/remote-cloud steering local sessions.',
       },
     ],
   };
@@ -198,14 +183,12 @@ function generateChangelogStructuredData(releases) {
 
 function injectJsonLd(html, jsonLd) {
   const scriptTag = `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`;
-  // Inject before </head>
   return html.replace('</head>', `${scriptTag}\n</head>`);
 }
 
 async function main() {
   console.log('Injecting page-specific JSON-LD structured data...');
 
-  // Features page
   const featuresHtmlPath = path.join(OUT_DIR, 'features.html');
   if (fs.existsSync(featuresHtmlPath)) {
     let html = fs.readFileSync(featuresHtmlPath, 'utf-8');
@@ -215,7 +198,6 @@ async function main() {
     console.log('✓ Injected JSON-LD into features.html');
   }
 
-  // Architecture page
   const architectureHtmlPath = path.join(OUT_DIR, 'architecture.html');
   if (fs.existsSync(architectureHtmlPath)) {
     let html = fs.readFileSync(architectureHtmlPath, 'utf-8');
@@ -225,7 +207,6 @@ async function main() {
     console.log('✓ Injected JSON-LD into architecture.html');
   }
 
-  // Changelog page - fetch data from GitHub API
   const changelogHtmlPath = path.join(OUT_DIR, 'changelog.html');
   if (fs.existsSync(changelogHtmlPath)) {
     let html = fs.readFileSync(changelogHtmlPath, 'utf-8');
@@ -236,7 +217,6 @@ async function main() {
     console.info('✓ Injected JSON-LD into changelog.html');
   }
 
-  // Generate robots.txt with AI bot policies and IndexNow
   const robotsTxtPath = path.join(OUT_DIR, 'robots.txt');
   const robotsTxt = `User-Agent: *
 Allow: /
@@ -265,7 +245,6 @@ IndexNow: https://m31a.tonmoyinfrastructure.org/indexnow.txt
   fs.writeFileSync(robotsTxtPath, robotsTxt);
   console.log('✓ Generated robots.txt with AI bot policies and IndexNow');
 
-  // Copy indexnow.txt to out directory
   const indexNowSrc = path.join(__dirname, '..', 'public', 'indexnow.txt');
   const indexNowDest = path.join(OUT_DIR, 'indexnow.txt');
   if (fs.existsSync(indexNowSrc)) {
@@ -273,7 +252,6 @@ IndexNow: https://m31a.tonmoyinfrastructure.org/indexnow.txt
     console.log('✓ Copied indexnow.txt to out directory');
   }
 
-  // Copy theme-script.js to out directory
   const themeScriptSrc = path.join(__dirname, '..', 'app', 'theme-script.js');
   const themeScriptDest = path.join(OUT_DIR, 'theme-script.js');
   if (fs.existsSync(themeScriptSrc)) {
@@ -281,12 +259,10 @@ IndexNow: https://m31a.tonmoyinfrastructure.org/indexnow.txt
     console.log('✓ Copied theme-script.js to out directory');
   }
 
-  // Inject theme-script.js into all HTML files
-  const htmlFiles = fs.readdirSync(OUT_DIR).filter(f => f.endsWith('.html'));
+  const htmlFiles = fs.readdirSync(OUT_DIR).filter((f) => f.endsWith('.html'));
   for (const htmlFile of htmlFiles) {
     const htmlPath = path.join(OUT_DIR, htmlFile);
     let html = fs.readFileSync(htmlPath, 'utf-8');
-    // Inject theme script before </head> if not already present
     if (!html.includes('theme-script.js')) {
       html = html.replace('</head>', '<script src="/theme-script.js"></script>\n</head>');
       fs.writeFileSync(htmlPath, html);

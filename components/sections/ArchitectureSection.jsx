@@ -1,57 +1,56 @@
 import Link from 'next/link';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import Section from '@/components/ui/Section';
-import Badge from '@/components/ui/Badge';
 import Card from '@/components/ui/Card';
 import { siteConfig } from '@/lib/site-config';
 
 const CORE_STACK = [
   {
-    name: 'TypeScript',
-    category: 'Core Language',
-    description: 'Typed monorepo packages with ESLint-enforced import boundaries between workspaces.',
+    name: 'TypeScript & Workspaces',
+    category: 'Monorepo',
+    description: 'Typed packages (@m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools, @m31a/test-utils) with strict lint boundaries.',
     link: 'https://www.typescriptlang.org/',
   },
   {
-    name: 'Node.js 20+',
-    category: 'Runtime',
-    description: 'The required runtime for the published m31a CLI, available from npm or via npx.',
-    link: 'https://nodejs.org/',
+    name: 'SEA Native & Node.js 20+',
+    category: 'Distribution',
+    description: 'OS-native installers embed Node.js SEA and ripgrep; npm and npx installs run on Node.js 20+.',
+    link: siteConfig.links.installationGuide,
   },
   {
     name: 'Ink & React',
     category: 'Terminal UI',
-    description: 'React components rendered in the terminal: streaming transcripts, palette, and slash commands.',
+    description: 'Interactive terminal UI with streaming transcripts, grouped skill activity, command palette, and slash commands.',
     link: 'https://github.com/vadimdemedes/ink',
   },
   {
-    name: 'NVIDIA NIM',
-    category: 'Inference',
-    description: 'OpenAI-compatible endpoint with configurable thinking effort and context limits.',
-    link: 'https://build.nvidia.com/',
+    name: 'Multi-Provider Inference',
+    category: 'Models',
+    description: 'Built-in adapters for NVIDIA NIM, Groq, OpenRouter, TokenRouter, and custom OpenAI-compatible endpoints.',
+    link: siteConfig.links.nvidiaNim,
   },
   {
-    name: 'npm Workspaces',
-    category: 'Monorepo',
-    description: 'CLI, core, genai, devtools, test-utils, and a VS Code companion in one repository.',
-    link: 'https://docs.npmjs.com/cli/v11/using-npm/workspaces',
+    name: 'M31A Impact Graph',
+    category: 'Static Analysis',
+    description: 'Checksum-verified local dependency graph parsing TypeScript AST, JSON manifests, Python modules, and LCOV coverage.',
+    link: siteConfig.links.impactGuide,
   },
   {
-    name: 'SQLite',
+    name: 'SQLite & History V2',
     category: 'Local State',
-    description: 'Session records, checkpoints, and a local session search index stored under your config directory.',
+    description: 'Branch-aware conversation history, checkpoints, rewind, and full-text session search stored locally.',
     link: 'https://www.sqlite.org/',
   },
   {
-    name: 'MCP & ACP',
-    category: 'Integration Protocols',
-    description: 'External tools, resources, and prompts via MCP; editor clients via Agent Client Protocol.',
-    link: 'https://modelcontextprotocol.io/',
+    name: 'MCP, ACP & Telegram',
+    category: 'Integrations',
+    description: 'External tools via MCP, editor bridges via ACP, and remote approvals via Telegram Serverless or Cloud Relay.',
+    link: siteConfig.links.telegramGuide,
   },
   {
     name: 'Sandbox Providers',
     category: 'Containment',
-    description: 'macOS Seatbelt profiles plus Docker, Podman, and LXC container isolation.',
+    description: 'macOS Seatbelt profiles plus Docker, Podman, and LXC container isolation around shell and file tools.',
     link: `${siteConfig.links.docs}docs/guides/sandboxing`,
   },
 ];
@@ -59,41 +58,42 @@ const CORE_STACK = [
 export default function ArchitectureSection() {
   return (
     <Section id="architecture" spacing="default" background="surface">
-      <div className="max-w-3xl mb-12 md:mb-16 animate-entrance stagger-1">
-        <Badge variant="default" className="mb-4">
+      <div className="max-w-3xl mb-10 md:mb-12">
+        <p className="text-xs font-mono text-foreground-subtle mb-3">
           Technology Foundation
-        </Badge>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground leading-[1.1] text-balance mb-4">
-          Built on proven developer tools.
+        </p>
+        <h2 className="font-display font-medium text-foreground text-balance mb-4">
+          Built on proven developer tools
         </h2>
-        <p className="text-sm md:text-base text-foreground-muted leading-relaxed text-balance max-w-2xl">
-          M31A favors a small, testable set of technologies: a TypeScript core, a React terminal UI, NIM inference, and local-first state.
+        <p className="text-base text-foreground-muted leading-relaxed text-pretty max-w-2xl">
+          M31A stays local-first and testable: a TypeScript core, an Ink terminal UI, static AST dependency indexing, and SQLite session state.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-entrance stagger-2">
-        {CORE_STACK.map((tech, index) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {CORE_STACK.map((tech) => (
           <Card
             key={tech.name}
             variant="default"
-            className="p-5 flex flex-col justify-between animate-entrance"
-            style={{ animationDelay: `${120 + index * 40}ms` }}
+            className="p-5 flex flex-col justify-between"
           >
             <div>
-              <span className="badge badge-accent badge-sm mb-2">
-                {tech.category}
-              </span>
-              <h3 className="text-base font-medium text-foreground mb-2 flex items-center justify-between">
-                <span>{tech.name}</span>
-                <Link
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="text-xs font-mono text-accent">
+                  {tech.category}
+                </span>
+                <a
                   href={tech.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-foreground-subtle hover:text-foreground p-0.5"
-                  aria-label={`${tech.name} external link`}
+                  className="text-foreground-subtle hover:text-foreground p-1 -mr-1 transition-colors"
+                  aria-label={`${tech.name} documentation`}
                 >
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
+                  <ExternalLink className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              </div>
+              <h3 className="text-base font-medium text-foreground mb-2">
+                {tech.name}
               </h3>
               <p className="text-sm text-foreground-muted leading-relaxed">
                 {tech.description}
@@ -103,16 +103,16 @@ export default function ArchitectureSection() {
         ))}
       </div>
 
-      <div className="mt-10 p-6 md:p-8 rounded-xl card bg-surface-muted border border-border flex flex-col md:flex-row items-center justify-between gap-6 animate-entrance stagger-3">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-success" />
-            <h4 className="text-base font-medium text-foreground">
-              npm Workspaces &amp; One Core
+      <div className="mt-8 p-6 rounded-[14px] bg-surface-muted border border-border flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2">
+            <span className="status-dot" aria-hidden="true" />
+            <h4 className="font-medium text-foreground">
+              One runtime across every surface
             </h4>
           </div>
           <p className="text-sm text-foreground-muted max-w-2xl leading-relaxed">
-            The CLI owns interaction, core owns the agent loop and policies, and every front end — TUI, headless mode, ACP, and the VS Code companion — drives the same runtime.
+            @m31a/cli handles interaction, @m31a/core owns the agent loop, M31A Impact, policies, and History V2, and integrations extend into Telegram and ACP clients.
           </p>
         </div>
 
@@ -120,8 +120,8 @@ export default function ArchitectureSection() {
           href="/architecture"
           className="shrink-0 btn btn-primary btn-sm"
         >
-          View Full Architecture
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          View architecture
+          <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
         </Link>
       </div>
     </Section>

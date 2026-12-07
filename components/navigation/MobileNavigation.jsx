@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, ChevronRight, ExternalLink } from 'lucide-react';
+import { Menu, X, ChevronRight, ExternalLink, ArrowRight } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import Button from '@/components/ui/Button';
 import ThemeToggle from '@/components/ui/ThemeToggle';
@@ -11,39 +11,50 @@ export default function MobileNavigation({ navigation, siteConfig, repoMetrics }
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen]);
 
   return (
     <div className="lg:hidden flex items-center gap-2">
-      {/* Theme Toggle */}
       <ThemeToggle />
 
-      <Link
+      <a
         href={siteConfig.links.github}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub Repository"
-        className="p-2 text-foreground-muted hover:text-foreground transition-colors"
+        className="w-9 h-9 rounded-lg border border-border bg-surface-muted flex items-center justify-center text-foreground-muted hover:text-foreground transition-colors"
       >
-        <GithubIcon className="w-5 h-5" aria-hidden="true" />
-      </Link>
+        <GithubIcon className="w-4 h-4" aria-hidden="true" />
+      </a>
 
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="p-2 text-foreground-muted hover:text-foreground focus-visible:outline-none"
+        className="w-9 h-9 rounded-lg border border-border bg-surface-muted flex items-center justify-center text-foreground hover:border-border-strong transition-colors"
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
       >
-        {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        {isOpen ? (
+          <X className="w-4 h-4" strokeWidth={1.5} />
+        ) : (
+          <Menu className="w-4 h-4" strokeWidth={1.5} />
+        )}
       </button>
 
       {isOpen && (
@@ -51,41 +62,41 @@ export default function MobileNavigation({ navigation, siteConfig, repoMetrics }
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 top-14 bg-surface/98 backdrop-blur-xl z-50 flex flex-col p-6 overflow-y-auto border-t border-border animate-fade-in"
+          className="fixed inset-x-0 top-16 bottom-0 bg-background z-50 flex flex-col px-5 py-6 overflow-y-auto border-t border-border animate-fade-in"
         >
-          <div className="flex flex-col space-y-4 py-4 flex-1">
+          <nav className="flex flex-col divide-y divide-border flex-1" aria-label="Mobile menu links">
             {navigation.map((item) => (
-              <div key={item.name} className="border-b border-border-subtle pb-3">
+              <div key={item.name} className="py-1">
                 {item.isExternal ? (
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-between text-lg font-medium text-foreground hover:text-accent py-1"
+                    className="flex items-center justify-between min-h-[44px] text-base font-medium text-foreground hover:text-accent transition-colors"
                   >
                     <span>{item.name}</span>
-                    <ExternalLink className="w-4 h-4 text-foreground-subtle" />
+                    <ExternalLink className="w-4 h-4 text-foreground-subtle" strokeWidth={1.5} />
                   </a>
                 ) : (
                   <Link
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-between text-lg font-medium text-foreground hover:text-accent py-1"
+                    className="flex items-center justify-between min-h-[44px] text-base font-medium text-foreground hover:text-accent transition-colors"
                   >
                     <span>{item.name}</span>
-                    <ChevronRight className="w-4 h-4 text-foreground-subtle" />
+                    <ChevronRight className="w-4 h-4 text-foreground-subtle" strokeWidth={1.5} />
                   </Link>
                 )}
 
                 {item.children && (
-                  <div className="mt-2 pl-3 space-y-2 border-l border-border">
+                  <div className="mt-1 mb-2 pl-3 space-y-1 border-l border-border">
                     {item.children.map((child) => (
                       <Link
                         key={child.href}
                         href={child.href}
                         onClick={() => setIsOpen(false)}
-                        className="block text-sm text-foreground-muted hover:text-foreground py-1"
+                        className="flex items-center min-h-[36px] text-sm text-foreground-muted hover:text-foreground"
                       >
                         {child.name}
                       </Link>
@@ -94,22 +105,24 @@ export default function MobileNavigation({ navigation, siteConfig, repoMetrics }
                 )}
               </div>
             ))}
-          </div>
+          </nav>
 
-          <div className="pt-4 pb-2 border-t border-border flex items-center justify-between">
-            <span className="text-sm font-medium text-foreground-muted">Theme Mode</span>
+          <div className="pt-4 mt-4 border-t border-border flex items-center justify-between">
+            <span className="text-sm text-foreground-muted">Appearance</span>
             <ThemeToggle showLabel />
           </div>
 
-          <div className="pt-4 border-t border-border flex flex-col gap-3 pb-8">
+          <div className="pt-4 mt-4 border-t border-border flex flex-col gap-3 pb-4">
             <Button
               href="/features"
               variant="primary"
               size="lg"
+              icon={ArrowRight}
+              iconPosition="right"
               className="w-full"
               onClick={() => setIsOpen(false)}
             >
-              Get Started
+              Get started
             </Button>
             <Button
               href={siteConfig.links.github}
@@ -119,6 +132,7 @@ export default function MobileNavigation({ navigation, siteConfig, repoMetrics }
               className="w-full"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
             >
               Star on GitHub ({repoMetrics.stargazers_count})
             </Button>

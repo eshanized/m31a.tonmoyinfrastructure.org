@@ -1,11 +1,11 @@
 [
   {
-    "id": "ann-2026-11-30-v0.2.0",
-    "title": "M31A v0.2.0: npm Release and Cross-Platform Standalone Binaries",
-    "date": "2026-11-30",
+    "id": "ann-2026-12-04-v0.2.3",
+    "title": "M31A v0.2.3: Execution-Aware Impact & History V2",
+    "date": "2026-12-04",
     "category": "Release",
     "featured": true,
-    "summary": "M31A v0.2.0 is published on npm as m31a@0.2.0 and on GitHub Releases with source tarballs, bundle archives, standalone binaries for Linux, macOS, and Windows, and SHA256SUMS.",
+    "summary": "M31A v0.2.3 ships execution-aware M31A Impact dependency and LCOV coverage analysis, branch-aware History V2 checkpoints, and grouped skill activations in the Ink UI.",
     "author": {
       "name": "Eshan Roy",
       "role": "Maintainer",
@@ -13,69 +13,69 @@
     },
     "badge": "Latest Release",
     "content": [
-      "Install globally with npm install -g m31a, or run instantly with npx m31a. Node.js 20 or newer is required.",
-      "Release artifacts include source and bundle tarballs, single-executable binaries for Linux (x64/arm64), macOS (x64/arm64), and Windows (x64), plus checksums for verification.",
-      "The sandbox container image is published as ghcr.io/eshanized/m31a-sandbox:0.2.0."
+      "Run /impact status, /impact file, /impact symbol, /impact diff, or /impact explain to trace TypeScript, JSON, and Python callers and LCOV test coverage before edits.",
+      "History V2 tracks conversation branches cleanly across /resume and /rewind, backed by local SQLite full-text search.",
+      "Available via npx m31a, npm install -g m31a, and standalone OS-native packages on GitHub Releases."
     ],
-    "tags": ["v0.2.0", "npm", "Releases", "NVIDIA NIM"],
+    "tags": ["v0.2.3", "Impact", "History V2", "Releases"],
     "action": {
       "label": "View Release Notes",
       "href": "/changelog"
     }
   },
   {
-    "id": "ann-2026-11-30-vitepress-docs",
-    "title": "Documentation Site Migrated to VitePress",
-    "date": "2026-11-30",
+    "id": "ann-2026-12-03-multi-provider-remote",
+    "title": "Multi-Provider Models & Telegram Remote Assistant",
+    "date": "2026-12-03",
     "category": "Ecosystem",
     "featured": false,
-    "summary": "The official documentation is now built with VitePress, with expanded reference coverage for the CLI, tools, architecture, policies, ACP, hub, and security.",
-    "author": {
-      "name": "M31A Docs",
-      "role": "Documentation",
-      "avatar": "/brand/m31a-logo.svg"
-    },
-    "badge": "Documentation",
-    "content": [
-      "The docs now cover the agent loop, context lifecycle, tool execution, approval modes, MCP, skills, hooks, extensions, ACP, and headless CI workflows.",
-      "Start with the quickstart, then follow the architecture guide to understand how @m31a/cli and @m31a/core fit together."
-    ],
-    "tags": ["VitePress", "Docs", "Reference"],
-    "action": {
-      "label": "Open Documentation",
-      "href": "https://eshanized.is-a.dev/M31A/"
-    }
-  },
-  {
-    "id": "ann-2026-11-30-vscode-companion",
-    "title": "VS Code Companion Extension Added",
-    "date": "2026-11-30",
-    "category": "Developer Tools",
-    "featured": false,
-    "summary": "A first-party VS Code companion extension now lives in the M31A monorepo alongside the CLI and core packages.",
+    "summary": "M31A now supports NVIDIA NIM, Groq, OpenRouter, TokenRouter, and custom OpenAI-compatible endpoints alongside m31a remote for Telegram session control.",
     "author": {
       "name": "Eshan Roy",
       "role": "Maintainer",
       "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
     },
-    "badge": "Tooling",
+    "badge": "Platform",
     "content": [
-      "The extension is developed in packages/vscode-ide-companion and follows the same workspace conventions as the rest of the monorepo.",
-      "The editor companion joins ACP and headless mode as another way to drive the same @m31a/core runtime."
+      "Switch providers and browse model catalogs interactively via /auth and /model without restarting your terminal session.",
+      "Control local coding runs from a private Telegram chat with m31a remote while source code, shell execution, and keys stay on your workstation."
     ],
-    "tags": ["VS Code", "Extensions", "ACP"],
+    "tags": ["Multi-Provider", "Telegram", "m31a remote"],
     "action": {
-      "label": "Explore Features",
-      "href": "/features"
+      "label": "Telegram Remote Guide",
+      "href": "https://eshanized.is-a.dev/M31A/docs/integrations/telegram-remote-assistant"
+    }
+  },
+  {
+    "id": "ann-2026-11-30-native-installers",
+    "title": "OS-Native Installers & Standalone SEA Binaries",
+    "date": "2026-11-30",
+    "category": "Developer Tools",
+    "featured": false,
+    "summary": "Tagged releases publish native packages for macOS (.pkg, .dmg), Linux (.deb, .rpm, Arch .pkg.tar.zst), and Windows (.exe) with embedded Node.js SEA.",
+    "author": {
+      "name": "Eshan Roy",
+      "role": "Maintainer",
+      "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
+    },
+    "badge": "Distribution",
+    "content": [
+      "Standalone installers embed ripgrep and native modules so no preinstalled Node.js is required.",
+      "Verification checksums (SHA256SUMS.txt) ship with every tagged release."
+    ],
+    "tags": ["Installers", "SEA", "macOS", "Linux", "Windows"],
+    "action": {
+      "label": "Installation Guide",
+      "href": "https://eshanized.is-a.dev/M31A/docs/getting-started/installation"
     }
   },
   {
     "id": "ann-2026-11-14-security-guidance",
-    "title": "Expanded Sandboxing and Trust Guidance",
+    "title": "Layered Sandboxing, Lightpanda WebFetch & Trust Policy",
     "date": "2026-11-14",
     "category": "Security",
     "featured": false,
-    "summary": "Updated guidance documents the layered controls that keep agent activity contained: workspace trust, four approval modes, policy rules, Seatbelt profiles, and container sandboxes.",
+    "summary": "Defense-in-depth controls combine workspace trust, four approval modes, Seatbelt/container sandboxes, and private-network-blocked Lightpanda rendering.",
     "author": {
       "name": "M31A Security",
       "role": "Security Documentation",
@@ -83,8 +83,8 @@
     },
     "badge": "Security",
     "content": [
-      "A folder must be trusted before file and shell tools act freely; approval modes range from default to plan-only, with configurable tool policies.",
-      "macOS users can choose permissive, restrictive, or strict Seatbelt profiles, while Docker and Podman provide container isolation on macOS and Linux."
+      "A folder must be trusted before file and shell tools act freely; approval modes range from default to read-only plan mode.",
+      "Optional Lightpanda rendering for web_fetch blocks private networks and enforces robots.txt."
     ],
     "tags": ["Security", "Sandboxing", "Trust", "Policy"],
     "action": {

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import {
   ArrowRight,
   Copy,
@@ -9,7 +8,6 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import Section from '@/components/ui/Section';
-import Badge from '@/components/ui/Badge';
 import { siteConfig } from '@/lib/site-config';
 
 const TABS = [
@@ -17,13 +15,13 @@ const TABS = [
     id: 'extensions',
     name: 'Skills, Hooks & Extensions',
     package: '@m31a/cli',
-    install: 'npm install -g m31a',
+    install: 'npx m31a',
     href: `${siteConfig.links.docs}docs/concepts/extension-model`,
     highlights: [
-      'SKILL.md skills activate on demand',
+      'SKILL.md skills activate on demand and group in the activity UI',
       'JSON-in/JSON-out hooks on lifecycle events',
       'Extensions bundle commands, skills, MCP, and policies',
-      'Manage everything from the CLI',
+      'Manage everything from m31a skills, hooks, and extensions',
     ],
     code: `# Manage installed agent skills
 m31a skills
@@ -39,28 +37,45 @@ m31a extensions
   },
   {
     id: 'mcp',
-    name: 'MCP, ACP & Services',
+    name: 'MCP, ACP & Hub',
     package: '@m31a/core',
-    install: 'npm install -g m31a',
+    install: 'npx m31a',
     href: `${siteConfig.links.docs}docs/guides/mcp`,
     highlights: [
-      'MCP servers expose tools, resources, and prompts',
-      'ACP mode for editor and client integrations',
-      'Local hub for background and scheduled runs',
-      'Chat connectors bridge external conversations',
+      'MCP servers expose external tools, resources, and prompts',
+      'ACP mode (--acp) for editor clients and native LSP diagnostics',
+      'Local background hub and recurring schedules',
+      'Chat connectors and Telegram remote steering',
     ],
     code: `# Configure Model Context Protocol servers
 m31a mcp
 
-# Run the local background hub
+# Run the local background hub & schedules
 m31a hub
-
-# Create and list scheduled runs
 m31a schedule
 
-# Manage chat connectors and ACP mode
-m31a connect
+# Start Agent Client Protocol stdio bridge
 m31a --acp`,
+  },
+  {
+    id: 'remote',
+    name: 'Providers & Telegram Remote',
+    package: 'm31a remote',
+    install: 'm31a models providers',
+    href: siteConfig.links.telegramGuide,
+    highlights: [
+      'Switch NVIDIA NIM, Groq, OpenRouter, or TokenRouter at runtime',
+      'Browse and search models interactively via /model and /auth',
+      'Telegram Serverless or Self-Hosted Cloud Relay backends',
+      '256-bit gateway secret with inline Telegram approvals',
+    ],
+    code: `# Inspect providers and switch models
+m31a models providers
+m31a models list --all
+
+# Pair and connect Telegram Remote Assistant
+m31a remote setup
+m31a remote connect`,
   },
 ];
 
@@ -76,21 +91,21 @@ export default function IntegrationsSection() {
 
   return (
     <Section id="extend" spacing="default" background="soft">
-      <div className="max-w-3xl mb-12 md:mb-16 animate-entrance stagger-1">
-        <Badge variant="default" className="mb-4">
+      <div className="max-w-3xl mb-10 md:mb-12">
+        <p className="text-xs font-mono text-foreground-subtle mb-3">
           Extension Points
-        </Badge>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground leading-[1.1] text-balance mb-4">
-          Extend the agent, not the loop.
+        </p>
+        <h2 className="font-display font-medium text-foreground text-balance mb-4">
+          Extend the agent, not the loop
         </h2>
-        <p className="text-sm md:text-base text-foreground-muted leading-relaxed text-balance max-w-2xl">
-          MCP servers, skills, hooks, extensions, ACP, and a background hub plug into the same core runtime through narrow interfaces.
+        <p className="text-base text-foreground-muted leading-relaxed text-pretty max-w-2xl">
+          Connect MCP servers, SKILL.md workflows, JSON hooks, multi-provider adapters, ACP editors, and Telegram remote steering through narrow interfaces.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-5 space-y-6 animate-entrance stagger-2">
-          <div className="flex items-center gap-1.5 p-1 bg-surface rounded-lg border border-border">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="lg:col-span-5 min-w-0 space-y-4">
+          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-1 p-1 bg-surface rounded-[10px] border border-border">
             {TABS.map((tab) => {
               const isActive = activeTab.id === tab.id;
               return (
@@ -98,9 +113,10 @@ export default function IntegrationsSection() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`flex-1 py-2 px-4 text-sm font-medium rounded-md transition-colors ${
+                  aria-pressed={isActive}
+                  className={`flex-1 py-2 px-3 text-xs sm:text-sm font-medium rounded-[6px] transition-colors text-center ${
                     isActive
-                      ? 'bg-foreground text-background font-semibold'
+                      ? 'bg-foreground text-background'
                       : 'text-foreground-muted hover:text-foreground'
                   }`}
                 >
@@ -110,17 +126,17 @@ export default function IntegrationsSection() {
             })}
           </div>
 
-          <div className="card p-6 bg-surface border border-border space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-mono font-medium text-accent">
-                Package: {activeTab.package}
+          <div className="card p-5 md:p-6 bg-surface border border-border space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-mono font-medium text-accent">
+                {activeTab.package}
               </span>
               <button
                 type="button"
                 onClick={() => handleCopy(activeTab.install)}
-                className="text-sm text-foreground-subtle hover:text-foreground inline-flex items-center gap-1.5 font-mono"
+                className="text-xs text-foreground-subtle hover:text-foreground inline-flex items-center gap-1.5 font-mono"
               >
-                {copied ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4" />}
+                {copied ? <Check className="w-4 h-4 text-success" strokeWidth={1.5} /> : <Copy className="w-4 h-4" strokeWidth={1.5} />}
                 <span>{activeTab.install}</span>
               </button>
             </div>
@@ -131,62 +147,45 @@ export default function IntegrationsSection() {
                   key={i}
                   className="text-sm text-foreground flex items-start gap-2.5"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
 
             <div className="pt-2">
-              <Link
+              <a
                 href={activeTab.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
               >
-                View full {activeTab.name} guide
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="card p-5 bg-surface-muted border border-border space-y-3">
-            <span className="text-sm font-medium text-foreground block">
-              Extension Seams
-            </span>
-            <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-xs text-foreground-muted">
-              <div className="p-2 rounded bg-surface border border-border text-center text-foreground">
-                MCP
-              </div>
-              <div className="p-2 rounded bg-surface border border-border text-center text-foreground">
-                Skills
-              </div>
-              <div className="p-2 rounded bg-surface border border-border text-center text-foreground">
-                ACP
-              </div>
+                Read {activeTab.name} guide
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="lg:col-span-7 animate-entrance stagger-3">
+        <div className="lg:col-span-7 min-w-0">
           <div className="terminal-window overflow-hidden">
             <div className="terminal-titlebar">
               <div className="flex items-center gap-2">
                 <span className="terminal-dot" />
                 <span className="terminal-dot" />
                 <span className="terminal-dot" />
-                <span className="text-[10px] text-gray-500 ml-1">example.sh</span>
+                <span className="text-xs text-[#7a8296] ml-1">example.sh</span>
               </div>
               <button
                 type="button"
                 onClick={() => handleCopy(activeTab.code)}
-                className="hover:text-gray-200 transition-colors inline-flex items-center gap-1 text-[10px]"
+                className="text-[#a3a9b8] hover:text-[#eef0f5] transition-colors inline-flex items-center gap-1.5 text-xs"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} /> : <Copy className="w-4 h-4" strokeWidth={1.5} />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
-            <pre className="p-4 md:p-5 text-xs font-mono text-gray-200 leading-relaxed overflow-x-auto whitespace-pre">
+            <pre className="p-4 md:p-5 text-xs font-mono text-[#eef0f5] leading-relaxed overflow-x-auto whitespace-pre">
               <code>{activeTab.code}</code>
             </pre>
           </div>

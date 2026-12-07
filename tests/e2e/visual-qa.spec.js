@@ -83,18 +83,27 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
     });
   }
 
-  test('respects prefers-reduced-motion media query on Canvas particle field', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
+  test('renders walkthrough video element with valid MP4 source', async ({ page }) => {
     await page.goto('/');
 
-    const canvas = page.locator('canvas');
-    await expect(canvas).toBeVisible();
+    const video = page.locator('video').first();
+    await expect(video).toBeVisible();
 
-    // Verify canvas rendered static particles without animation errors
-    const isRendered = await page.evaluate(() => {
-      const c = document.querySelector('canvas');
-      return c && c.width > 0 && c.height > 0;
-    });
-    expect(isRendered).toBe(true);
+    const src = await video.locator('source').getAttribute('src');
+    expect(src).toBe('/videos/intro.mp4');
+  });
+
+  test('opens mobile navigation menu cleanly at 375x812', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+
+    const openBtn = page.getByRole('button', { name: /open navigation menu/i });
+    await expect(openBtn).toBeVisible();
+    await openBtn.click();
+
+    const dialog = page.getByRole('dialog', { name: /mobile navigation/i });
+    await expect(dialog).toBeVisible();
+    const box = await dialog.boundingBox();
+    expect(box.height).toBeGreaterThan(500);
   });
 });

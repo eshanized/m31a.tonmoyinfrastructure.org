@@ -13,12 +13,12 @@ import FinalCTA from '@/components/sections/FinalCTA';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = {
-  title: 'M31A — Agentic Coding Terminal Powered by NVIDIA NIM',
+  title: 'M31A — Terminal AI Coding Agent',
   description:
-    'M31A is an open-source agentic coding terminal powered by NVIDIA NIM. Explore code, make changes, run tests, and stay in control with approval modes, sandboxing, MCP, and an Ink TUI.',
+    'M31A is an open-source terminal AI coding agent with M31A Impact static dependency analysis, multi-provider inference, History V2 checkpoints, sandboxing, and Telegram remote control.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'M31A — Agentic Coding Terminal Powered by NVIDIA NIM',
+    title: 'M31A — Terminal AI Coding Agent',
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -27,7 +27,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'M31A — Agentic Coding Terminal Powered by NVIDIA NIM',
+    title: 'M31A — Terminal AI Coding Agent',
     description: siteConfig.description,
   },
 };
@@ -38,13 +38,13 @@ export default function HomePage() {
       {/* 1. Hero */}
       <HeroSection />
 
-      {/* 2. Product Introduction */}
+      {/* 2. Product Walkthrough & Overview */}
       <Introduction />
 
       {/* 3. Product Surfaces */}
       <ProductSurfaces />
 
-      {/* 4. Agent Loop: From intent to verified change */}
+      {/* 4. Agent Loop */}
       <ExecutionWorkflow />
 
       {/* 5. Core Capabilities */}

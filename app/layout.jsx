@@ -11,21 +11,21 @@ import Footer from '@/components/footer/Footer';
 const firaCode = Fira_Code({
   subsets: ['latin'],
   variable: '--font-fira',
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500'],
   display: 'swap',
 });
 
 const geist = Geist({
   subsets: ['latin'],
   variable: '--font-geist',
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   display: 'swap',
 });
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Agentic Coding Terminal`,
+    default: `${siteConfig.name} — Terminal AI Coding Agent`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -33,12 +33,15 @@ export const metadata = {
   category: 'Developer Tools',
   keywords: [
     'M31A',
-    'agentic coding terminal',
+    'terminal AI coding agent',
+    'M31A Impact',
+    'static dependency analysis',
     'NVIDIA NIM',
-    'AI coding agent',
+    'Groq',
+    'OpenRouter',
+    'TokenRouter',
+    'Telegram remote assistant',
     'Ink terminal UI',
-    'TypeScript CLI',
-    'Fira Code',
     'MCP servers',
     'sandboxing',
     'headless CI',
@@ -61,7 +64,7 @@ export const metadata = {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: `${siteConfig.name} — Agentic Coding Terminal Powered by NVIDIA NIM`,
+    title: `${siteConfig.name} — Terminal AI Coding Agent`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -70,7 +73,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} — Agentic Coding Terminal Powered by NVIDIA NIM`,
+    title: `${siteConfig.name} — Terminal AI Coding Agent`,
     description: siteConfig.description,
     creator: '@eshanized',
   },
@@ -98,8 +101,8 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#090a0f' },
+    { media: '(prefers-color-scheme: light)', color: '#f5f7fa' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0d14' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -136,11 +139,10 @@ export default async function RootLayout({ children }) {
         <script src="/theme-script.js" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://img.shields.io" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.github.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />
       </head>
-      <body className="min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent/20 selection:text-accent">
+      <body className="min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent-subtle selection:text-accent">
         <LiveMetricsProvider initialData={initialData}>
           <Navbar />
           <main className="flex-1 w-full">{children}</main>

@@ -29,44 +29,43 @@ export default function AnnouncementsList({ announcements = [] }) {
   const featured = announcements.find((a) => a.featured) || announcements[0];
 
   return (
-    <div className="space-y-10">
-      {/* Featured Announcement Card */}
+    <div className="space-y-8">
       {featured && selectedCategory === 'All' && (
         <Card
           variant="default"
-          className="p-6 sm:p-8 bg-surface border border-border relative overflow-hidden"
+          className="p-5 sm:p-8 bg-surface border border-border relative overflow-hidden"
         >
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Badge variant="default">
+                <Badge variant="default" size="sm">
                   Featured
                 </Badge>
-                <Badge variant="accent">
+                <Badge variant="accent" size="sm">
                   {featured.badge || featured.category}
                 </Badge>
               </div>
 
               <div className="flex items-center gap-1.5 text-xs text-foreground-subtle font-mono tabular-nums">
-                <Calendar className="w-3.5 h-3.5" />
+                <Calendar className="w-4 h-4" strokeWidth={1.5} />
                 <span>{new Date(featured.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
               </div>
             </div>
 
             <div className="max-w-3xl space-y-2">
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-foreground text-balance">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-display font-medium text-foreground text-balance">
                 {featured.title}
               </h2>
-              <p className="text-xs sm:text-sm text-foreground-muted leading-relaxed">
+              <p className="text-sm text-foreground-muted leading-relaxed">
                 {featured.summary}
               </p>
             </div>
 
             {featured.content && featured.content.length > 0 && (
-              <ul className="space-y-1.5 pt-2 border-t border-border">
+              <ul className="space-y-2 pt-3 border-t border-border">
                 {featured.content.map((point, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-xs text-foreground-muted">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0 mt-1.5" />
+                  <li key={idx} className="flex items-start gap-2.5 text-sm text-foreground-muted">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0 mt-2" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -76,7 +75,7 @@ export default function AnnouncementsList({ announcements = [] }) {
             <div className="pt-3 flex flex-wrap items-center justify-between gap-4">
               {featured.author && (
                 <div className="flex items-center gap-2.5">
-                  <div className="relative w-7 h-7 rounded-full overflow-hidden border border-border bg-surface-muted">
+                  <div className="relative w-8 h-8 rounded-full overflow-hidden border border-border bg-surface-muted shrink-0">
                     <Image
                       src={avatarError ? '/brand/m31a-logo.svg' : (featured.author.avatar || '/brand/m31a-logo.svg')}
                       alt={featured.author.name}
@@ -88,7 +87,7 @@ export default function AnnouncementsList({ announcements = [] }) {
                   </div>
                   <div className="text-xs">
                     <div className="font-medium text-foreground">{featured.author.name}</div>
-                    <div className="text-foreground-subtle text-[11px]">{featured.author.role}</div>
+                    <div className="text-foreground-subtle">{featured.author.role}</div>
                   </div>
                 </div>
               )}
@@ -110,8 +109,8 @@ export default function AnnouncementsList({ announcements = [] }) {
       )}
 
       {/* Category Filter */}
-      <div className="flex flex-wrap items-center gap-1.5 border-b border-border pb-3">
-        <span className="text-xs font-mono font-medium text-foreground-subtle mr-2">Filter:</span>
+      <div className="flex flex-wrap items-center gap-2 border-b border-border pb-4">
+        <span className="text-xs font-mono text-foreground-subtle mr-1">Filter:</span>
         {categories.map((cat) => {
           const isActive = selectedCategory === cat;
           const Icon = CATEGORY_ICONS[cat];
@@ -120,15 +119,16 @@ export default function AnnouncementsList({ announcements = [] }) {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+              aria-pressed={isActive}
+              className={`inline-flex items-center gap-1.5 px-3 h-8 rounded-[6px] text-xs font-medium transition-colors cursor-pointer ${
                 isActive
-                  ? 'bg-foreground text-background font-semibold'
+                  ? 'bg-foreground text-background'
                   : 'bg-surface border border-border text-foreground-muted hover:text-foreground hover:border-border-strong'
               }`}
             >
-              {Icon && <Icon className="w-3.5 h-3.5" />}
+              {Icon && <Icon className="w-3.5 h-3.5" strokeWidth={1.5} />}
               <span>{cat}</span>
-              <span className="ml-0.5 opacity-60 text-[10px] font-mono tabular-nums">
+              <span className="opacity-70 text-xs font-mono tabular-nums">
                 {cat === 'All' ? announcements.length : announcements.filter((a) => a.category === cat).length}
               </span>
             </button>
@@ -137,7 +137,7 @@ export default function AnnouncementsList({ announcements = [] }) {
       </div>
 
       {/* Announcements List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filtered.map((item) => {
           const Icon = CATEGORY_ICONS[item.category] || Tag;
           return (
@@ -148,31 +148,30 @@ export default function AnnouncementsList({ announcements = [] }) {
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-accent-subtle text-accent text-xs font-medium border border-accent/20">
-                    <Icon className="w-3 h-3" />
-                    <span>{item.category}</span>
-                  </span>
+                  <Badge variant="accent" size="sm" icon={Icon}>
+                    {item.category}
+                  </Badge>
 
-                  <span className="text-xs text-foreground-subtle font-mono flex items-center gap-1 tabular-nums">
-                    <Calendar className="w-3 h-3" />
+                  <span className="text-xs text-foreground-subtle font-mono flex items-center gap-1.5 tabular-nums">
+                    <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>{new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-base font-semibold text-foreground leading-snug">
+                  <h3 className="text-base font-medium text-foreground leading-snug">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-foreground-muted leading-relaxed">
+                  <p className="mt-1.5 text-sm text-foreground-muted leading-relaxed">
                     {item.summary}
                   </p>
                 </div>
 
                 {item.content && item.content.length > 0 && (
-                  <div className="pt-2 border-t border-border space-y-1">
+                  <div className="pt-3 border-t border-border space-y-1.5">
                     {item.content.map((c, i) => (
-                      <div key={i} className="text-xs text-foreground-muted flex items-start gap-1.5">
-                        <span className="w-1 h-1 rounded-full bg-accent mt-1.5 shrink-0" />
+                      <div key={i} className="text-xs text-foreground-muted flex items-start gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-border-strong mt-1.5 shrink-0" />
                         <span className="line-clamp-2">{c}</span>
                       </div>
                     ))}
@@ -180,15 +179,10 @@ export default function AnnouncementsList({ announcements = [] }) {
                 )}
               </div>
 
-              <div className="mt-4 pt-3 border-t border-border flex items-center justify-between">
-                <div className="flex flex-wrap gap-1">
+              <div className="mt-4 pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-2 text-xs font-mono text-foreground-subtle">
                   {(item.tags || []).slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-muted text-foreground-subtle border border-border"
-                    >
-                      #{tag}
-                    </span>
+                    <span key={tag}>{tag}</span>
                   ))}
                 </div>
 
@@ -201,7 +195,7 @@ export default function AnnouncementsList({ announcements = [] }) {
                       className="text-xs font-medium text-accent hover:underline inline-flex items-center gap-1"
                     >
                       <span>{item.action.label}</span>
-                      <ExternalLink className="w-3 h-3" />
+                      <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </a>
                   ) : (
                     <Link
@@ -209,7 +203,7 @@ export default function AnnouncementsList({ announcements = [] }) {
                       className="text-xs font-medium text-accent hover:underline inline-flex items-center gap-1"
                     >
                       <span>{item.action.label}</span>
-                      <ArrowRight className="w-3 h-3" />
+                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </Link>
                   )
                 )}

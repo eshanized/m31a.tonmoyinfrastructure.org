@@ -13,32 +13,32 @@ export default function CodeBlock({ code, language = 'bash', filename }) {
   };
 
   return (
-    <div className="relative my-4 rounded-lg bg-[#0b0d13] border border-[#222838] overflow-hidden text-gray-200">
+    <div className="relative my-4 rounded-[14px] bg-[#0b0d14] border border-[#252c3b] overflow-hidden text-[#eef0f5]">
       {(filename || language) && (
-        <div className="flex items-center justify-between px-3.5 py-1.5 bg-[#121622] border-b border-[#222838] text-xs font-mono text-gray-400">
+        <div className="flex items-center justify-between px-4 py-2 bg-[#11141c] border-b border-[#252c3b] text-xs font-mono text-[#a3a9b8]">
           <span>{filename || language}</span>
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1.5 text-gray-400 hover:text-white transition-colors p-0.5"
+            className="flex items-center gap-2 text-[#a3a9b8] hover:text-[#eef0f5] transition-colors p-1"
             title="Copy code"
             aria-label="Copy code"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="text-[11px] text-emerald-400">Copied</span>
+                <Check className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} />
+                <span className="text-xs text-[#4cc38a]">Copied</span>
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5" />
-                <span className="text-[11px]">Copy</span>
+                <Copy className="w-4 h-4" strokeWidth={1.5} />
+                <span className="text-xs">Copy</span>
               </>
             )}
           </button>
         </div>
       )}
-      <pre className="p-3.5 text-xs font-mono leading-relaxed overflow-x-auto whitespace-pre text-gray-200">
+      <pre className="p-4 text-[13px] font-mono leading-relaxed overflow-x-auto whitespace-pre text-[#eef0f5]">
         <code>{code}</code>
       </pre>
     </div>

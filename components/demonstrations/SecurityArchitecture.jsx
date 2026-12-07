@@ -55,7 +55,7 @@ const getSecurityLayers = (version) => [
       'tools.allowed bypasses confirmation for named tools',
       'tools.confirmationRequired forces confirmation on specific tools',
       'JSON-in/JSON-out hooks run on lifecycle events',
-      'tools.exclude and tools.core restrict tool discovery',
+      'Lightpanda web_fetch enforces --block-private-networks and --obey-robots',
     ],
   },
   {
@@ -97,13 +97,13 @@ export default function SecurityArchitecture() {
   const activeLayer = securityLayers.find((l) => l.id === activeId) || securityLayers[0];
 
   return (
-    <div className="card p-6 md:p-8 bg-surface border border-border space-y-6 animate-entrance stagger-2">
+    <div className="card p-5 md:p-8 bg-surface border border-border space-y-6">
       <div className="space-y-3">
-        <h3 className="badge badge-sm badge-default">
-          Defense-in-Depth Gates
+        <h3 className="text-sm font-medium text-foreground">
+          Defense-in-depth gates
         </h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {securityLayers.map((layer, index) => {
             const Icon = layer.icon;
             const isSelected = activeLayer.id === layer.id;
@@ -112,29 +112,27 @@ export default function SecurityArchitecture() {
                 key={layer.id}
                 type="button"
                 onClick={() => setActiveId(layer.id)}
-                className={`p-4 rounded-lg text-left transition-colors border relative flex flex-col justify-between ${isSelected
+                aria-pressed={isSelected}
+                className={`p-4 rounded-[10px] text-left transition-colors border flex flex-col justify-between gap-3 ${
+                  isSelected
                     ? 'bg-accent-subtle border-accent text-accent'
                     : 'bg-surface border-border hover:border-border-strong text-foreground-muted hover:text-foreground'
-                  }`}
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-mono text-foreground-subtle">
-                      GATE 0{index + 1}
+                    <span className="text-xs font-mono text-foreground-subtle tabular-nums">
+                      0{index + 1}
                     </span>
-                    <div
-                      className={`p-1.5 rounded ${isSelected ? 'bg-accent text-white' : 'text-foreground-muted'}`}
-                    >
-                      <Icon className="w-4 h-4" aria-hidden="true" />
-                    </div>
+                    <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                   </div>
                   <h4 className="text-sm font-medium text-foreground leading-snug">
                     {layer.name}
                   </h4>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-border/50">
-                  <span className="badge badge-sm badge-default">
+                <div className="pt-2 border-t border-border/70">
+                  <span className="text-xs font-mono text-foreground-subtle block truncate">
                     {layer.status}
                   </span>
                 </div>
@@ -144,18 +142,18 @@ export default function SecurityArchitecture() {
         </div>
       </div>
 
-      <div className="card p-5 bg-surface-muted border border-border">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-border">
+      <div className="p-5 rounded-[10px] bg-surface-muted border border-border">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-border">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="badge badge-accent badge-sm">
-                Active Gate
+                Active gate
               </span>
               <h4 className="text-base font-medium text-foreground">
                 {activeLayer.name}
               </h4>
             </div>
-            <p className="text-xs font-mono text-foreground-muted mt-1">
+            <p className="text-xs font-mono text-foreground-subtle mt-1">
               Source: {activeLayer.tag}
             </p>
           </div>
@@ -171,15 +169,15 @@ export default function SecurityArchitecture() {
 
           <div className="space-y-2">
             <span className="text-sm font-medium text-foreground block">
-              Enforcement mechanisms:
+              Enforcement mechanisms
             </span>
-            <ul className="space-y-1.5">
+            <ul className="space-y-2">
               {activeLayer.mechanisms.map((mech, i) => (
                 <li
                   key={i}
-                  className="text-sm text-foreground-muted flex items-center gap-2"
+                  className="text-sm text-foreground-muted flex items-start gap-2"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-success shrink-0" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                   <span>{mech}</span>
                 </li>
               ))}
@@ -188,10 +186,10 @@ export default function SecurityArchitecture() {
         </div>
       </div>
 
-      <div className="card p-4 bg-surface border border-border flex items-start gap-3 text-sm text-foreground-muted">
-        <AlertTriangle className="w-4.5 h-4.5 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
+      <div className="p-4 rounded-[10px] bg-surface border border-border flex items-start gap-3 text-sm text-foreground-muted">
+        <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
         <p>
-          <strong>Platform note:</strong> macOS uses Seatbelt sandbox-exec profiles; Docker and Podman container sandboxes work on macOS and Linux. Tool-level sandboxing can isolate individual tools. To report a vulnerability, use the private GitHub Security Advisory form linked from the community page.
+          <strong>Platform &amp; remote key isolation:</strong> macOS uses Seatbelt sandbox-exec profiles; Docker and Podman container sandboxes run on macOS and Linux. With <code className="text-xs font-mono">m31a remote</code>, source code and API keys stay strictly on your workstation.
         </p>
       </div>
     </div>

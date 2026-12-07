@@ -63,8 +63,9 @@ export default {
     const pathname = url.pathname;
     if (pathname.startsWith('/_next/static/') ||
         pathname.startsWith('/images/') ||
+        pathname.startsWith('/videos/') ||
         pathname.startsWith('/brand/') ||
-        pathname.match(/\.(woff2?|avif|webp|png|jpg|jpeg|gif|svg|ico)$/)) {
+        pathname.match(/\.(woff2?|avif|webp|png|jpg|jpeg|gif|svg|ico|mp4)$/)) {
       newHeaders.set('Cache-Control', 'public, max-age=31536000, immutable');
     }
 

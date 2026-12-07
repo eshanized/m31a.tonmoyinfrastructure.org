@@ -1,8 +1,7 @@
-import Link from 'next/link';
 import {
   FileCode2,
-  Database,
-  Cpu,
+  Send,
+  Package,
   Layers,
   ArrowRight,
 } from 'lucide-react';
@@ -14,266 +13,203 @@ import { siteConfig } from '@/lib/site-config';
 export default function FeatureShowcase() {
   return (
     <Section id="features" spacing="default" background="surface">
-      <div className="max-w-3xl mb-12 md:mb-16 animate-entrance stagger-1">
-        <Badge variant="default" className="mb-4">
+      <div className="max-w-3xl mb-10 md:mb-12">
+        <p className="text-xs font-mono text-foreground-subtle mb-3">
           Core Engines
-        </Badge>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground leading-[1.1] text-balance mb-4">
-          Built for real codebases.
+        </p>
+        <h2 className="font-display font-medium text-foreground text-balance mb-4">
+          Built for real codebases
         </h2>
-        <p className="text-sm md:text-base text-foreground-muted leading-relaxed text-balance max-w-2xl">
-          Every capability is available interactively in the terminal or headlessly in CI, through the same TypeScript core runtime.
+        <p className="text-base text-foreground-muted leading-relaxed text-pretty max-w-2xl">
+          Static dependency analysis, multi-provider inference, branch-aware checkpoints, and strict sandboxing work identically across the TUI, headless CI, and Telegram remote control.
         </p>
       </div>
 
       <div className="space-y-6">
-        <div className="card p-6 md:p-8 flex flex-col lg:flex-row items-center gap-8 animate-entrance stagger-1">
-          <div className="flex-1 space-y-4">
-            <Badge variant="accent" className="badge-sm">
-              @m31a/core · tools
+        <div className="card p-5 md:p-8 flex flex-col lg:flex-row items-center gap-6 lg:gap-8">
+          <div className="flex-1 min-w-0 space-y-4">
+            <Badge variant="accent" size="sm">
+              @m31a/core · impact &amp; tools
             </Badge>
-            <h3 className="text-lg md:text-xl font-display font-medium text-foreground">
-              Explore and Edit Real Code
+            <h3 className="font-display font-medium text-foreground">
+              Explore, analyze impact, and patch safely
             </h3>
             <p className="text-sm text-foreground-muted leading-relaxed max-w-xl">
-              Search with ripgrep, discover files by glob, read targeted line ranges, and apply structured patches. Shell commands and background processes are first-class tools too.
+              Search with ripgrep, trace direct and transitive callers with M31A Impact, map LCOV test coverage onto affected symbols, and apply structured patches.
             </p>
-            <div className="p-4 rounded-md bg-surface-muted border border-border/50 text-sm text-foreground space-y-1">
-              <span className="font-medium text-accent block">Example:</span>
+            <div className="p-4 rounded-[8px] bg-surface-muted border border-border text-sm space-y-1">
+              <span className="font-medium text-foreground block">Blast radius before edits</span>
               <p className="text-foreground-muted">
-                One prompt leads to a plan, a reviewed patch, passing tests, and a checkpoint you can return to.
+                TypeScript AST, JSON manifest, and Python lexical parsing run locally — even in read-only plan mode.
               </p>
             </div>
-            <Link
-              href={`${siteConfig.links.docs}docs/guides/tools`}
+            <a
+              href={siteConfig.links.impactGuide}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
             >
-              Learn more about built-in tools
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
+              Read M31A Impact guide
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="w-full lg:w-[48%] terminal-window p-4 font-mono text-xs text-gray-200 overflow-x-auto">
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#222838] text-gray-400">
-              <span>m31a — interactive session</span>
-              <span className="text-emerald-400 flex items-center gap-1">
-                <span className="status-dot" style={{ width: 6, height: 6, boxShadow: '0 0 0 2px #0b0d14, 0 0 6px 2px #34d399' }} />
-                READY
-              </span>
+          <div className="w-full lg:w-[46%] min-w-0 terminal-window p-4 font-mono text-xs text-[#eef0f5] overflow-x-auto">
+            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#252c3b] text-[#a3a9b8]">
+              <span>/impact file about.ts</span>
+              <span className="text-[#ef5343] tabular-nums">MEDIUM · 34/100</span>
             </div>
             <div className="space-y-1.5">
-              <div className="text-gray-200">$ m31a "Add a health endpoint and run the tests"</div>
-              <div className="text-gray-400">◈ reading  packages/cli/src/m31a.tsx</div>
-              <div className="text-amber-300">✎ patch    src/routes/health.ts</div>
-              <div className="text-emerald-400">✓ 12 tests passed · 0 failed</div>
-              <div className="text-gray-400">◆ checkpoint saved · 3 files changed</div>
+              <div className="text-[#eef0f5]">target   acp/commands/about.ts</div>
+              <div className="text-[#a3a9b8]">depth 1  acpCommandHandler.ts (direct caller)</div>
+              <div className="text-[#a3a9b8]">depth 2  acpSession.ts (27 transitive)</div>
+              <div className="text-[#4cc38a]">lcov     42.85% measured across 28 files</div>
             </div>
           </div>
         </div>
 
-        <div className="card p-6 md:p-8 flex flex-col lg:flex-row-reverse items-center gap-8 animate-entrance stagger-2">
-          <div className="flex-1 space-y-4">
-            <Badge variant="default" className="badge-sm">
-              @m31a/core · context
+        <div className="card p-5 md:p-8 flex flex-col lg:flex-row-reverse items-center gap-6 lg:gap-8">
+          <div className="flex-1 min-w-0 space-y-4">
+            <Badge variant="default" size="sm">
+              @m31a/core · History V2
             </Badge>
-            <h3 className="text-lg md:text-xl font-display font-medium text-foreground">
-              Context That Keeps Up
+            <h3 className="font-display font-medium text-foreground">
+              Branch-aware sessions and checkpoints
             </h3>
             <p className="text-sm text-foreground-muted leading-relaxed max-w-xl">
-              Automatic compaction, checkpoints, rewind, and local session search let you work across long-running tasks without starting over.
+              History V2 stores conversation branches in SQLite with full-text search, automatic context compression, and non-destructive rewind when direction changes.
             </p>
-            <div className="p-4 rounded-md bg-surface-muted border border-border/50 text-sm text-foreground space-y-1">
-              <span className="font-medium text-foreground block">Recovery:</span>
+            <div className="p-4 rounded-[8px] bg-surface-muted border border-border text-sm space-y-1">
+              <span className="font-medium text-foreground block">Recovery without re-explaining</span>
               <p className="text-foreground-muted">
-                Jump back to a previous turn, resume the latest session, or search what the agent already learned in this repository.
+                Inspect sessions with /resume, branch conversations with /rewind, or continue from the CLI with m31a --resume latest.
               </p>
             </div>
-            <Link
+            <a
               href={`${siteConfig.links.docs}docs/concepts/context-lifecycle`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
             >
               Read the context lifecycle guide
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="w-full lg:w-[48%] terminal-window p-4 font-mono text-xs text-gray-300 overflow-x-auto">
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#222838] text-gray-400">
-              <span>Session #02402e19</span>
-              <span className="text-gray-400">128k context</span>
+          <div className="w-full lg:w-[46%] min-w-0 terminal-window p-4 font-mono text-xs text-[#eef0f5] overflow-x-auto">
+            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#252c3b] text-[#a3a9b8]">
+              <span>/resume · History V2</span>
+              <span className="text-[#7a8296]">SQLite FTS</span>
             </div>
             <div className="space-y-2">
-              <div className="p-2 rounded bg-[#121622] border border-[#222838]">
-                <div className="flex justify-between text-gray-200 font-medium">
+              <div className="p-2.5 rounded-[6px] bg-[#11141c] border border-[#252c3b]">
+                <div className="flex justify-between text-[#eef0f5] font-medium">
                   <span>Compaction</span>
-                  <span className="tabular-nums text-emerald-400">goals preserved</span>
+                  <span className="text-[#4cc38a]">goals preserved</span>
                 </div>
-                <div className="text-[10px] text-gray-400 mt-1 tabular-nums">
+                <div className="text-xs text-[#a3a9b8] mt-1">
                   Decisions and modified files kept; older turns summarized.
                 </div>
               </div>
-              <div className="p-2 rounded bg-[#121622] border border-[#222838] opacity-75">
-                <div className="flex justify-between text-gray-300">
-                  <span>Checkpoint &amp; rewind</span>
-                  <span className="tabular-nums">/rewind → turn 12</span>
+              <div className="p-2.5 rounded-[6px] bg-[#11141c] border border-[#252c3b]">
+                <div className="flex justify-between text-[#eef0f5]">
+                  <span>Branch &amp; rewind</span>
+                  <span className="tabular-nums text-[#a3a9b8]">/rewind → turn 12</span>
                 </div>
-                <div className="text-[10px] text-gray-400 mt-1 tabular-nums">
-                  Local SQLite history; resume with m31a --resume latest.
+                <div className="text-xs text-[#a3a9b8] mt-1">
+                  Resume latest with m31a --resume latest.
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="card p-6 md:p-8 flex flex-col lg:flex-row items-center gap-8 animate-entrance stagger-3">
-          <div className="flex-1 space-y-4">
-            <Badge variant="default" className="badge-sm">
-              @m31a/core · policy
+        <div className="card p-5 md:p-8 flex flex-col lg:flex-row items-center gap-6 lg:gap-8">
+          <div className="flex-1 min-w-0 space-y-4">
+            <Badge variant="default" size="sm">
+              @m31a/core · multi-provider &amp; web
             </Badge>
-            <h3 className="text-lg md:text-xl font-display font-medium text-foreground">
-              Guardrails, Not Guesswork
+            <h3 className="font-display font-medium text-foreground">
+              Four built-in providers plus web retrieval
             </h3>
             <p className="text-sm text-foreground-muted leading-relaxed max-w-xl">
-              A folder must be trusted before tools act freely. Approval modes, policy rules, hooks, and optional sandboxes bound what the agent can do.
+              Switch between NVIDIA NIM, Groq, OpenRouter, TokenRouter, and custom OpenAI-compatible endpoints mid-session via /model. Enable Exa web search and optional Lightpanda JavaScript rendering for documentation pages.
             </p>
-            <div className="p-4 rounded-md bg-surface-muted border border-border/50 text-sm text-foreground space-y-1">
-              <span className="font-medium text-foreground block">Control:</span>
+            <div className="p-4 rounded-[8px] bg-surface-muted border border-border text-sm space-y-1">
+              <span className="font-medium text-foreground block">Protected web fetching</span>
               <p className="text-foreground-muted">
-                Choose default, auto_edit, yolo, or plan; risky commands still ask for confirmation under policy rules.
+                Lightpanda runs externally with private-network blocking, robots.txt enforcement, and disabled telemetry.
               </p>
             </div>
-            <Link
-              href={`${siteConfig.links.docs}docs/guides/sandboxing`}
+            <a
+              href={`${siteConfig.links.docs}docs/getting-started/authentication`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
             >
-              Read the sandboxing guide
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
+              Read provider &amp; auth guide
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="w-full lg:w-[48%] terminal-window p-4 font-mono text-xs text-gray-300 overflow-x-auto">
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#222838] text-gray-400">
-              <span>Policy evaluation</span>
-              <span className="text-gray-300">default mode</span>
+          <div className="w-full lg:w-[46%] min-w-0 terminal-window p-4 font-mono text-xs text-[#eef0f5] overflow-x-auto">
+            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#252c3b] text-[#a3a9b8]">
+              <span>m31a models providers</span>
+              <span className="text-[#4cc38a]">4 built-in</span>
             </div>
             <div className="space-y-1.5 text-xs">
-              <div className="text-gray-300">? Trust this workspace? Yes</div>
-              <div className="text-emerald-400">✓ run_shell_command: npm test → allow</div>
-              <div className="text-amber-300">… apply_patch → awaiting approval</div>
-              <div className="text-gray-400">✓ Sandbox: seatbelt-permissive-open</div>
-            </div>
-          </div>
-        </div>
-
-        <div className="card p-6 md:p-8 flex flex-col lg:flex-row-reverse items-center gap-8 animate-entrance stagger-4">
-          <div className="flex-1 space-y-4">
-            <Badge variant="default" className="badge-sm">
-              @m31a/cli · headless
-            </Badge>
-            <h3 className="text-lg md:text-xl font-display font-medium text-foreground">
-              From TUI to CI
-            </h3>
-            <p className="text-sm text-foreground-muted leading-relaxed max-w-xl">
-              The same agent runs non-interactively with text, JSON, or streaming JSON output — ready for automated review, triage, and documentation workflows.
-            </p>
-            <div className="p-4 rounded-md bg-surface-muted border border-border/50 text-sm text-foreground space-y-1">
-              <span className="font-medium text-foreground block">Automation:</span>
-              <p className="text-foreground-muted">
-                Pipe structured events into your own tooling, or collect a final JSON result from a one-shot prompt.
-              </p>
-            </div>
-            <Link
-              href={`${siteConfig.links.docs}docs/tutorials/headless-ci`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-            >
-              Read the headless CI tutorial
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="w-full lg:w-[48%] terminal-window p-4 font-mono text-xs text-gray-300 overflow-x-auto">
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#222838] text-gray-400">
-              <span>headless output</span>
-              <span className="text-emerald-400">JSON</span>
-            </div>
-            <div className="space-y-1 text-xs">
-              <div className="text-gray-200">$ m31a -p "Review the diff" --output-format json</div>
-              <div className="text-gray-400">{'{'}</div>
-              <div className="pl-4 text-emerald-400">"status": "success",</div>
-              <div className="pl-4 text-gray-300">"findings": [],</div>
-              <div className="pl-4 text-gray-300">"filesChanged": 3</div>
-              <div className="text-gray-400">{'}'}</div>
+              <div className="text-[#eef0f5]">• NVIDIA NIM     NVIDIA_API_KEY (default)</div>
+              <div className="text-[#a3a9b8]">• Groq           GROQ_API_KEY</div>
+              <div className="text-[#a3a9b8]">• OpenRouter     OPENROUTER_API_KEY</div>
+              <div className="text-[#a3a9b8]">• TokenRouter    TOKENROUTER_API_KEY</div>
+              <div className="text-[#7a8296]">• Web Search     EXA_API_KEY + Lightpanda</div>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
           <Card variant="default" className="p-5">
-            <div className="w-9 h-9 rounded-md bg-surface-muted border border-border flex items-center justify-center text-foreground-muted mb-4">
-              <Layers className="w-4 h-4" aria-hidden="true" />
+            <div className="flex items-center justify-between mb-3">
+              <Layers className="w-4 h-4 text-foreground-muted" strokeWidth={1.5} aria-hidden="true" />
+              <span className="text-xs font-mono text-foreground-subtle">@m31a/core</span>
             </div>
-            <h4 className="text-base font-medium text-foreground mb-1">
-              MCP Servers
-            </h4>
-            <p className="text-sm text-foreground-muted leading-relaxed mb-3">
+            <h4 className="font-medium text-foreground mb-1">MCP Servers</h4>
+            <p className="text-sm text-foreground-muted leading-relaxed">
               Connect external tools, resources, and prompts through the Model Context Protocol.
             </p>
-            <span className="text-xs font-mono text-foreground-subtle">
-              @m31a/core · mcp
-            </span>
           </Card>
 
           <Card variant="default" className="p-5">
-            <div className="w-9 h-9 rounded-md bg-surface-muted border border-border flex items-center justify-center text-foreground-muted mb-4">
-              <FileCode2 className="w-4 h-4" aria-hidden="true" />
+            <div className="flex items-center justify-between mb-3">
+              <FileCode2 className="w-4 h-4 text-foreground-muted" strokeWidth={1.5} aria-hidden="true" />
+              <span className="text-xs font-mono text-foreground-subtle">@m31a/core</span>
             </div>
-            <h4 className="text-base font-medium text-foreground mb-1">
-              Skills &amp; Hooks
-            </h4>
-            <p className="text-sm text-foreground-muted leading-relaxed mb-3">
-              Package repeatable workflows as SKILL.md files and react to lifecycle events with hooks.
+            <h4 className="font-medium text-foreground mb-1">Skills &amp; Hooks</h4>
+            <p className="text-sm text-foreground-muted leading-relaxed">
+              Group active SKILL.md workflows in the UI and automate lifecycle events with JSON hooks.
             </p>
-            <span className="text-xs font-mono text-foreground-subtle">
-              @m31a/core · skills
-            </span>
           </Card>
 
           <Card variant="default" className="p-5">
-            <div className="w-9 h-9 rounded-md bg-surface-muted border border-border flex items-center justify-center text-foreground-muted mb-4">
-              <Database className="w-4 h-4" aria-hidden="true" />
+            <div className="flex items-center justify-between mb-3">
+              <Send className="w-4 h-4 text-foreground-muted" strokeWidth={1.5} aria-hidden="true" />
+              <span className="text-xs font-mono text-foreground-subtle">m31a remote</span>
             </div>
-            <h4 className="text-base font-medium text-foreground mb-1">
-              Hub &amp; Scheduling
-            </h4>
-            <p className="text-sm text-foreground-muted leading-relaxed mb-3">
-              Run recurring work through the local background daemon and manage scheduled agent runs.
+            <h4 className="font-medium text-foreground mb-1">Telegram Remote</h4>
+            <p className="text-sm text-foreground-muted leading-relaxed">
+              Approve edits and inspect sessions from Telegram via serverless or self-hosted relay.
             </p>
-            <span className="text-xs font-mono text-foreground-subtle">
-              @m31a/cli · services
-            </span>
           </Card>
 
           <Card variant="default" className="p-5">
-            <div className="w-9 h-9 rounded-md bg-surface-muted border border-border flex items-center justify-center text-foreground-muted mb-4">
-              <Cpu className="w-4 h-4" aria-hidden="true" />
+            <div className="flex items-center justify-between mb-3">
+              <Package className="w-4 h-4 text-foreground-muted" strokeWidth={1.5} aria-hidden="true" />
+              <span className="text-xs font-mono text-foreground-subtle">SEA Native</span>
             </div>
-            <h4 className="text-base font-medium text-foreground mb-1">
-              Devtools Inspector
-            </h4>
-            <p className="text-sm text-foreground-muted leading-relaxed mb-3">
-              A dedicated workspace for inspecting developer tooling alongside the core runtime.
+            <h4 className="font-medium text-foreground mb-1">OS Installers</h4>
+            <p className="text-sm text-foreground-muted leading-relaxed">
+              Native .pkg, .dmg, .deb, .rpm, Arch, and .exe packages with no Node.js required.
             </p>
-            <span className="text-xs font-mono text-foreground-subtle">
-              @m31a/devtools
-            </span>
           </Card>
         </div>
       </div>

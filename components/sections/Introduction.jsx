@@ -1,200 +1,104 @@
 import Link from 'next/link';
-import {
-  Terminal,
-  Cpu,
-  Shield,
-  Layers,
-  ArrowRight,
-  Workflow,
-} from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import Section from '@/components/ui/Section';
 import Card from '@/components/ui/Card';
-import Badge from '@/components/ui/Badge';
+
+const VIDEO_CHAPTERS = [
+  { num: '01', title: 'System complexity', detail: 'Direct callers, transitive depth, and statically linked test suites' },
+  { num: '02', title: 'Terminal-first TUI', detail: 'Launch with npx m31a or native OS packages inside any repository' },
+  { num: '03', title: 'M31A Impact', detail: 'Static dependency graph and LCOV coverage before edits land' },
+  { num: '04', title: 'Controlled execution', detail: 'Four approval modes, History V2 branches, and local checkpoints' },
+  { num: '05', title: 'Extensible ecosystem', detail: 'MCP, SKILL.md, lifecycle hooks, ACP, hub schedules, and m31a remote' },
+];
 
 export default function Introduction() {
   return (
     <Section id="introduction" spacing="default" background="soft">
-      <div className="max-w-3xl mb-12 md:mb-16 animate-entrance stagger-1">
-        <Badge variant="default" className="mb-4">
-          Architecture
-        </Badge>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground leading-[1.1] text-balance mb-4">
-          Agentic coding in your terminal.
+      <div className="max-w-3xl mb-10 md:mb-12">
+        <p className="text-xs font-mono text-foreground-subtle mb-3">
+          Overview &amp; Walkthrough
+        </p>
+        <h2 className="font-display font-medium text-foreground text-balance mb-4">
+          See M31A in 90 seconds
         </h2>
-        <p className="text-sm md:text-base text-foreground-muted leading-relaxed text-balance max-w-2xl">
-          M31A is a TypeScript monorepo using npm workspaces. A single core runtime powers the interactive TUI, headless mode, and editor integrations — with explicit controls at every step.
+        <p className="text-base text-foreground-muted leading-relaxed text-pretty max-w-2xl">
+          One TypeScript core runtime powers the interactive Ink TUI, static impact analysis, headless CI automation, and Telegram remote sessions — shipped via npm or standalone OS-native installers.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-stretch">
-        <Card
-          variant="default"
-          className="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between"
-        >
-          <div>
-            <div className="flex items-center justify-between mb-5">
-              <span className="badge badge-accent badge-sm">
-                @m31a/core
-              </span>
-              <Cpu className="w-4 h-4 text-foreground-muted" aria-hidden="true" />
-            </div>
-
-            <h3 className="text-lg md:text-xl font-display font-medium text-foreground mb-3">
-              Core Agent Runtime
-            </h3>
-
-            <p className="text-sm text-foreground-muted leading-relaxed mb-6 max-w-xl">
-              The agent loop, NVIDIA NIM client, prompt construction, typed tools, policies, hooks, skills, and services. Model output proposes tool calls — it never executes directly.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-border">
-              <div className="p-4 rounded-md bg-surface-muted border border-border/50">
-                <span className="text-sm font-medium text-foreground block mb-1">
-                  One Core, Several Front Ends
-                </span>
-                <span className="text-xs text-foreground-muted">
-                  TUI, headless mode, and ACP share @m31a/core
-                </span>
-              </div>
-              <div className="p-4 rounded-md bg-surface-muted border border-border/50">
-                <span className="text-sm font-medium text-foreground block mb-1">
-                  NIM Native
-                </span>
-                <span className="text-xs text-foreground-muted">
-                  OpenAI-compatible endpoint and configurable thinking effort
-                </span>
-              </div>
-            </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* Video showcase */}
+        <Card variant="terminal" className="lg:col-span-7 flex flex-col justify-between p-4 md:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#252c3b] text-xs font-mono text-[#a3a9b8]">
+            <span className="inline-flex items-center gap-2 text-[#eef0f5]">
+              <Play className="w-4 h-4 text-[#ef5343]" strokeWidth={1.5} aria-hidden="true" />
+              M31A Product Walkthrough
+            </span>
+            <span className="tabular-nums text-[#7a8296]">01:30 · 1080p</span>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
+          <div className="relative w-full rounded-[8px] overflow-hidden border border-[#252c3b] bg-[#0b0d14] aspect-video">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster="/images/m31a-tui-preview.png"
+              className="w-full h-full object-cover"
+              aria-label="M31A product walkthrough video"
+            >
+              <source src="/videos/intro.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-[#252c3b] flex flex-wrap items-center justify-between gap-3 text-xs text-[#a3a9b8]">
+            <span>Covers /impact explain, approval modes, History V2, and m31a remote</span>
             <Link
               href="/architecture"
-              className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
+              className="text-[#eef0f5] hover:text-[#ef5343] font-medium inline-flex items-center gap-1.5 transition-colors"
             >
-              Explore the monorepo architecture
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              Explore architecture
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
         </Card>
 
-        <Card
-          variant="terminal"
-          className="lg:col-span-5 p-6 md:p-8 flex flex-col justify-between"
-        >
+        {/* Chapter index & workspace summary */}
+        <Card variant="default" className="lg:col-span-5 p-5 md:p-6 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-5">
-              <span className="badge badge-success badge-sm">
-                @m31a/cli
-              </span>
-              <Terminal className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-            </div>
-
-            <h3 className="text-lg md:text-xl font-display font-medium text-white mb-3">
-              Ink Terminal UI
+            <h3 className="text-base font-medium text-foreground mb-4">
+              Inside the walkthrough
             </h3>
 
-            <p className="text-sm text-gray-400 leading-relaxed mb-5 max-w-xs">
-              A full-screen React interface rendered through Ink: streaming transcripts, slash commands, a command palette, model switching, and session resume.
-            </p>
-
-            <div className="font-mono text-xs bg-[#090b10] p-4 rounded border border-[#1e2434] text-gray-300 space-y-2">
-              <div className="flex items-center justify-between">
-                <span>Command palette</span>
-                <span><kbd className="px-2 py-0.5 rounded bg-[#161a26] border border-[#262e42] text-gray-300 text-[10px]">Ctrl+P</kbd></span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>Model switcher</span>
-                <span><kbd className="px-2 py-0.5 rounded bg-[#161a26] border border-[#262e42] text-gray-300 text-[10px]">Ctrl+M</kbd></span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>Sessions</span>
-                <span><kbd className="px-2 py-0.5 rounded bg-[#161a26] border border-[#262e42] text-gray-300 text-[10px]">Ctrl+R</kbd></span>
-              </div>
-            </div>
+            <ol className="divide-y divide-border">
+              {VIDEO_CHAPTERS.map((ch) => (
+                <li key={ch.num} className="py-3 first:pt-0 last:pb-0 flex items-start gap-3">
+                  <span className="text-xs font-mono text-accent tabular-nums pt-0.5 shrink-0">
+                    {ch.num}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium text-foreground">{ch.title}</div>
+                    <p className="text-xs text-foreground-muted mt-0.5 leading-relaxed">
+                      {ch.detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#1e2434]">
+          <div className="mt-6 pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-mono text-foreground-subtle">
+              @m31a/core · @m31a/cli
+            </span>
             <Link
               href="/features"
-              className="text-sm font-medium text-emerald-400 hover:underline inline-flex items-center gap-1.5"
+              className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
             >
-              Explore CLI capabilities
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              Browse all capabilities
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
-        </Card>
-
-        <Card
-          variant="default"
-          className="lg:col-span-4 p-6 flex flex-col justify-between"
-        >
-          <div>
-            <div className="w-9 h-9 rounded-md bg-surface-muted border border-border flex items-center justify-center text-foreground-muted mb-4">
-              <Workflow className="w-4 h-4" aria-hidden="true" />
-            </div>
-            <h4 className="text-base font-medium text-foreground mb-2">
-              Local Tools
-            </h4>
-            <p className="text-sm text-foreground-muted leading-relaxed">
-              Read, search with ripgrep, patch files, and run shell commands — each tool call visible and confirmable.
-            </p>
-          </div>
-          <Link
-            href="/features"
-            className="mt-4 text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-          >
-            Inspect tool catalog
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
-        </Card>
-
-        <Card
-          variant="default"
-          className="lg:col-span-4 p-6 flex flex-col justify-between"
-        >
-          <div>
-            <div className="w-9 h-9 rounded-md bg-surface-muted border border-border flex items-center justify-center text-foreground-muted mb-4">
-              <Layers className="w-4 h-4" aria-hidden="true" />
-            </div>
-            <h4 className="text-base font-medium text-foreground mb-2">
-              Context &amp; Checkpoints
-            </h4>
-            <p className="text-sm text-foreground-muted leading-relaxed">
-              Automatic compaction, checkpoints, rewind, and local session search keep long-running work on track.
-            </p>
-          </div>
-          <Link
-            href="/features"
-            className="mt-4 text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-          >
-            Explore context lifecycle
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
-        </Card>
-
-        <Card
-          variant="default"
-          className="lg:col-span-4 p-6 flex flex-col justify-between"
-        >
-          <div>
-            <div className="w-9 h-9 rounded-md bg-surface-muted border border-border flex items-center justify-center text-foreground-muted mb-4">
-              <Shield className="w-4 h-4" aria-hidden="true" />
-            </div>
-            <h4 className="text-base font-medium text-foreground mb-2">
-              Trust &amp; Approval
-            </h4>
-            <p className="text-sm text-foreground-muted leading-relaxed">
-              Folder trust, four approval modes, policy rules, hooks, and optional Seatbelt or container sandboxing.
-            </p>
-          </div>
-          <Link
-            href="/features"
-            className="mt-4 text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-          >
-            Review guardrails
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
         </Card>
       </div>
     </Section>

@@ -6,12 +6,12 @@ export default function Badge({
   className = '',
 }) {
   const baseClasses =
-    'inline-flex items-center font-mono font-medium rounded-sm tracking-tight transition-colors select-none';
+    'inline-flex items-center font-mono font-normal rounded-[6px] transition-colors select-none';
 
   const sizeClasses = {
-    sm: 'text-[11px] px-2 py-0.5 gap-1',
-    md: 'text-xs px-2.5 py-1 gap-1.5',
-    lg: 'text-xs px-3 py-1.5 gap-2 font-medium',
+    sm: 'text-xs px-2 py-0.5 gap-1.5 leading-4',
+    md: 'text-xs px-2.5 py-1 gap-1.5 leading-4',
+    lg: 'text-xs px-3 py-1 gap-2 leading-4',
   };
 
   const variantClasses = {
@@ -27,7 +27,7 @@ export default function Badge({
     <span
       className={`${baseClasses} ${sizeClasses[size] || sizeClasses.md} ${variantClasses[variant] || variantClasses.default} ${className}`}
     >
-      {Icon ? <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> : null}
+      {Icon ? <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" /> : null}
       <span>{children}</span>
     </span>
   );

@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
+import Link from 'next/link';
 import Section from '@/components/ui/Section';
 import Badge from '@/components/ui/Badge';
 import { siteConfig } from '@/lib/site-config';
@@ -9,112 +9,95 @@ export default function ProductSurfaces() {
     {
       id: 'cli',
       title: 'M31A CLI & Ink TUI',
-      badge: 'Terminal-First Interface',
+      badge: 'Terminal interface',
       badgeVariant: 'accent',
       description:
-        'An interactive terminal UI built with React and Ink, plus a full yargs CLI. The same agent is available as a conversational session or a single non-interactive command.',
+        'An interactive React and Ink terminal UI paired with a full yargs CLI. Install via npx, npm, or standalone OS-native packages with no Node.js required.',
       highlights: [
-        'Streaming transcript with slash commands and a command palette',
-        'Model switching and session resume from the keyboard',
-        'Global flags for worktrees, sandboxing, approval mode, and include directories',
-        'List models with --list-models and pick one with -m',
+        'Multi-provider switching via /auth and /model (NIM, Groq, OpenRouter, TokenRouter)',
+        'History V2 branch-aware checkpoints, /resume, and /rewind',
+        'Grouped skill activations and live tool confirmation prompts',
+        'OS-native .pkg, .dmg, .deb, .rpm, Arch, and .exe installers',
       ],
       linkText: 'Explore CLI features',
       linkHref: '/features',
-      codeSnippet: `m31a
-m31a --list-models
+      isExternal: false,
+      codeSnippet: `npx m31a
+m31a models list --all
 m31a -m nvidia/nemotron-3-ultra-550b-a55b`,
     },
     {
-      id: 'runtime',
-      title: 'M31A Core Runtime',
-      badge: '@m31a/core',
+      id: 'impact',
+      title: 'M31A Impact Engine',
+      badge: '@m31a/core · impact',
       badgeVariant: 'accent',
       description:
-        'The TypeScript runtime that powers every surface: agent loop, NVIDIA NIM client, prompt construction, typed tools, policies, hooks, skills, and local persistence.',
+        'Static code intelligence built into the core runtime. Parses TypeScript AST, JSON manifests, and Python modules into a checksum-verified local dependency graph.',
       highlights: [
-        'OpenAI-compatible NIM client with configurable thinking effort',
-        'Tool calls pass policy, approval, and hook checks before execution',
-        'Context compression, checkpoints, and SQLite session search',
-        'Workspace context from M31A.md and include directories',
+        '/impact status, /impact file, /impact symbol, /impact diff, and /impact explain',
+        'impact_analysis tool available even in read-only plan mode',
+        'Maps coverage/lcov.info line hits onto affected files and symbols',
+        'Directional conflict checks before parallel agent_team tasks',
       ],
-      linkText: 'Read architecture deep-dive',
-      linkHref: '/architecture',
-      codeSnippet: `npm install -g m31a   # Node.js >= 20
-export NVIDIA_API_KEY="nvapi-..."
-m31a --approval-mode plan`,
+      linkText: 'Read M31A Impact guide',
+      linkHref: siteConfig.links.impactGuide,
+      isExternal: true,
+      codeSnippet: `/impact explain packages/cli/src/commands/about.ts
+# Risk: MEDIUM (34/100) · 28 affected files · 42.85% LCOV`,
+    },
+    {
+      id: 'remote',
+      title: 'Telegram Remote Assistant',
+      badge: 'm31a remote',
+      badgeVariant: 'default',
+      description:
+        'Steer local coding sessions from a private Telegram chat while source code, shell execution, sandboxes, transcripts, and API keys stay strictly on your machine.',
+      highlights: [
+        'Guided onboarding with m31a remote setup and 256-bit gateway secret',
+        'Telegram Serverless or Self-Hosted Cloud Relay (m31a remote connect)',
+        'Streams ACP progress and renders inline Approve / Deny buttons',
+        'Manage sessions remotely via /pair, /new, /status, /cancel, and /model',
+      ],
+      linkText: 'Read Telegram Remote guide',
+      linkHref: siteConfig.links.telegramGuide,
+      isExternal: true,
+      codeSnippet: `m31a remote setup
+m31a remote connect
+m31a remote status`,
     },
     {
       id: 'headless',
-      title: 'Headless & CI Mode',
-      badge: 'Text · JSON · Stream',
+      title: 'Headless, CI & ACP',
+      badge: 'Automation · JSON · ACP',
       badgeVariant: 'default',
       description:
-        'Run one-shot tasks from scripts and automation. Prompt mode produces plain text, structured JSON, or a streaming JSON event sequence.',
+        'Run the exact same runtime non-interactively in CI pipelines, background schedules, or editor integrations over Agent Client Protocol stdio.',
       highlights: [
-        '-p / --prompt runs a task without the interactive UI',
-        '--output-format json returns structured results',
-        '--output-format stream-json streams events for live processing',
-        'Works with the same tools, policies, and sandbox as the TUI',
+        '-p / --prompt with plain text, JSON, or stream-json events',
+        'm31a --acp JSON-RPC stdio bridge for editor clients and native LSP checks',
+        'm31a hub and m31a schedule for local recurring tasks',
+        'Optional Exa web search and Lightpanda JS rendering for web_fetch',
       ],
-      linkText: 'Read headless CI guide',
+      linkText: 'Read headless CI tutorial',
       linkHref: `${siteConfig.links.docs}docs/tutorials/headless-ci`,
-      codeSnippet: `m31a -p "Explain this codebase"
-m31a -p "Review the diff" --output-format json
-m31a -p "Run tests" --output-format stream-json`,
-    },
-    {
-      id: 'extensions',
-      title: 'Extension Points',
-      badge: 'MCP · Skills · Hooks · ACP',
-      badgeVariant: 'default',
-      description:
-        'Attach new capabilities through narrow interfaces instead of forking the agent loop: MCP servers, skills, hooks, custom extensions, ACP, and a local background hub.',
-      highlights: [
-        'MCP servers contribute tools, resources, and prompts',
-        'SKILL.md skills activate on demand',
-        'JSON lifecycle hooks and bundled extensions',
-        'Hub, schedules, and chat connectors via CLI subcommands',
-      ],
-      linkText: 'Inspect extension model',
-      linkHref: `${siteConfig.links.docs}docs/concepts/extension-model`,
-      codeSnippet: `m31a mcp
-m31a skills
-m31a hooks
-m31a hub`,
-    },
-    {
-      id: 'ide',
-      title: 'VS Code Companion',
-      badge: 'Editor Integration',
-      badgeVariant: 'default',
-      description:
-        'A first-party companion extension lives in the monorepo at packages/vscode-ide-companion, bringing the agent closer to the editor alongside ACP integrations.',
-      highlights: [
-        'Developed in packages/vscode-ide-companion',
-        'Shares the same @m31a/core runtime as the CLI',
-        'ACP mode for editor and client integrations',
-        'Documented in the official extension guide',
-      ],
-      linkText: 'Read VS Code companion guide',
-      linkHref: `${siteConfig.links.docs}docs/guides/vscode-extension`,
-      codeSnippet: `m31a --acp
-# Extension source:
-packages/vscode-ide-companion/`,
+      isExternal: true,
+      codeSnippet: `m31a -p "Review the diff" --output-format json
+m31a -p "Run tests" --output-format stream-json
+m31a --acp`,
     },
   ];
 
   return (
     <Section id="surfaces" spacing="default" background="surface">
-      <div className="max-w-3xl mb-12 md:mb-16 animate-entrance stagger-1">
-        <Badge variant="default" className="mb-4">
+      <div className="max-w-3xl mb-10 md:mb-12">
+        <p className="text-xs font-mono text-foreground-subtle mb-3">
           Interaction Surfaces
-        </Badge>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground leading-[1.1] text-balance mb-4">
-          Multiple surfaces. One core runtime.
+        </p>
+        <h2 className="font-display font-medium text-foreground text-balance mb-4">
+          Multiple surfaces, one core runtime
         </h2>
-        <p className="text-sm md:text-base text-foreground-muted leading-relaxed text-balance max-w-2xl">
-          The interactive terminal, headless mode, editor companion, and extension seams all drive the same agent runtime.
+        <p className="text-base text-foreground-muted leading-relaxed text-pretty max-w-2xl">
+          Interactive TUI, static impact analysis, Telegram remote control, headless CI, and ACP integrations all share the same typed core.
         </p>
       </div>
 
@@ -122,14 +105,16 @@ packages/vscode-ide-companion/`,
         {surfaces.map((surface, index) => (
           <div
             key={surface.id}
-            className={`card p-6 md:p-8 flex flex-col lg:flex-row items-stretch gap-8 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''} animate-entrance ${index === 0 ? 'stagger-1' : index === 1 ? 'stagger-2' : 'stagger-3'}`}
+            className={`card p-5 md:p-8 flex flex-col lg:flex-row items-stretch gap-6 lg:gap-8 ${
+              index % 2 === 1 ? 'lg:flex-row-reverse' : ''
+            }`}
           >
-            <div className="flex-1 flex flex-col justify-between space-y-6">
+            <div className="flex-1 min-w-0 flex flex-col justify-between gap-6">
               <div>
                 <Badge variant={surface.badgeVariant} className="mb-3">
                   {surface.badge}
                 </Badge>
-                <h3 className="text-lg md:text-xl font-display font-medium text-foreground mb-3">
+                <h3 className="font-display font-medium text-foreground mb-3">
                   {surface.title}
                 </h3>
                 <p className="text-sm text-foreground-muted leading-relaxed mb-5 max-w-xl">
@@ -142,7 +127,7 @@ packages/vscode-ide-companion/`,
                       key={idx}
                       className="text-sm text-foreground flex items-start gap-2.5"
                     >
-                      <Check className="w-4 h-4 text-success shrink-0 mt-0.5" aria-hidden="true" />
+                      <Check className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                       <span>{highlight}</span>
                     </li>
                   ))}
@@ -150,27 +135,37 @@ packages/vscode-ide-companion/`,
               </div>
 
               <div>
-                <Link
-                  href={surface.linkHref}
-                  className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-                >
-                  {surface.linkText}
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
+                {surface.isExternal ? (
+                  <a
+                    href={surface.linkHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
+                  >
+                    {surface.linkText}
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <Link
+                    href={surface.linkHref}
+                    className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
+                  >
+                    {surface.linkText}
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </div>
 
-            <div className="lg:w-[48%] flex flex-col justify-center">
-              <div className="terminal-window p-4 font-mono text-xs text-gray-200 overflow-x-auto">
-                <div className="flex items-center gap-2 pb-2.5 mb-2.5 border-b border-[#222838] text-gray-400">
+            <div className="w-full lg:w-[46%] min-w-0 flex flex-col justify-center">
+              <div className="terminal-window p-4 font-mono text-xs text-[#eef0f5] overflow-x-auto">
+                <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[#252c3b] text-[#7a8296]">
                   <span className="terminal-dot" />
                   <span className="terminal-dot" />
                   <span className="terminal-dot" />
-                  <span className="text-[10px] text-gray-500 ml-1">
-                    {surface.id}.preview
-                  </span>
+                  <span className="text-xs ml-1">{surface.id}.sh</span>
                 </div>
-                <pre className="text-gray-300 leading-relaxed overflow-x-auto whitespace-pre">
+                <pre className="text-[#eef0f5] leading-relaxed overflow-x-auto whitespace-pre">
                   <code>{surface.codeSnippet}</code>
                 </pre>
               </div>

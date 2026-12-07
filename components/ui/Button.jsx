@@ -17,19 +17,19 @@ export default function Button({
   ...props
 }) {
   const baseClasses =
-    'inline-flex items-center justify-center font-display font-medium select-none rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-120 ease-out active:scale-[0.98] shrink-0 text-balance';
+    'inline-flex items-center justify-center font-display font-medium select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150 ease-out active:scale-[0.98] shrink-0';
 
   const sizeClasses = {
-    sm: 'text-xs h-8 px-3 gap-1.5',
-    md: 'text-sm h-9 px-3.5 gap-2',
-    lg: 'text-base h-11 px-5 gap-2.5',
+    sm: 'text-[13px] h-9 px-3 gap-2',
+    md: 'text-sm h-10 px-4 gap-2',
+    lg: 'text-[15px] h-11 px-5 gap-2',
   };
 
   const variantClasses = {
-    primary: 'bg-foreground text-background hover:bg-foreground/80',
-    accent: 'bg-accent text-white hover:bg-accent-hover',
+    primary: 'bg-foreground text-background hover:opacity-90',
+    accent: 'bg-accent text-accent-foreground hover:bg-accent-hover',
     crimson: 'bg-red-600 text-white hover:bg-red-700',
-    secondary: 'bg-surface-muted text-foreground hover:bg-border/60 border border-border',
+    secondary: 'bg-surface-muted text-foreground hover:border-border-strong border border-border',
     outline: 'border border-border text-foreground hover:bg-surface-muted hover:border-border-strong',
     ghost: 'text-foreground-muted hover:text-foreground hover:bg-surface-muted',
     dark: 'bg-surface-card text-foreground border border-border hover:bg-surface-muted',
@@ -40,11 +40,11 @@ export default function Button({
   const content = (
     <>
       {Icon && iconPosition === 'left' && (
-        <Icon className={size === 'sm' ? 'w-3.5 h-3.5' : size === 'lg' ? 'w-4.5 h-4.5' : 'w-4 h-4'} aria-hidden="true" />
+        <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       )}
       <span>{children}</span>
       {Icon && iconPosition === 'right' && (
-        <Icon className={size === 'sm' ? 'w-3.5 h-3.5' : size === 'lg' ? 'w-4.5 h-4.5' : 'w-4 h-4'} aria-hidden="true" />
+        <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       )}
     </>
   );

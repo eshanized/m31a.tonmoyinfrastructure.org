@@ -19,35 +19,35 @@ const WORKFLOW_STEPS = [
     label: 'User Intent',
     icon: MessageSquare,
     module: '@m31a/cli',
-    summary: 'You describe the task in the TUI composer or pass a prompt with -p.',
+    summary: 'Describe the task in the Ink TUI, pass -p headlessly, or send a prompt via Telegram.',
     detail: 'Workspace trust is resolved before file and shell tools act freely. Settings load from user, workspace, system, and admin scopes.',
   },
   {
     id: 'understanding',
     number: '02',
-    label: 'Understand',
+    label: 'Understand & Impact',
     icon: Search,
-    module: '@m31a/core · context',
-    summary: 'The agent reads M31A.md, explores files, and checks prior sessions.',
-    detail: 'list_directory, glob, grep_search (ripgrep), and read_file build context; session search surfaces relevant earlier work.',
+    module: '@m31a/core · impact',
+    summary: 'Reads M31A.md, searches with ripgrep, and queries M31A Impact for callers and risk.',
+    detail: 'grep_search, glob, read_file, and impact_analysis trace TypeScript AST, JSON manifests, Python modules, and LCOV coverage before proposing edits.',
   },
   {
     id: 'planning',
     number: '03',
     label: 'Planning',
     icon: Brain,
-    module: 'Plan Mode · NVIDIA NIM',
-    summary: 'NIM reasoning outlines the work; plan mode keeps it read-only.',
-    detail: 'Thinking effort and context limits are configurable. Switch modes with Tab; exit plan mode when you approve the approach.',
+    module: 'Plan Mode · NVIDIA NIM & Multi-Provider',
+    summary: 'Model reasoning outlines the approach while plan mode keeps the workspace read-only.',
+    detail: 'Switch between NIM, Groq, OpenRouter, TokenRouter, or custom endpoints with /model; exit plan mode with Shift+Tab when ready.',
   },
   {
     id: 'request',
     number: '04',
     label: 'Model Request',
     icon: Play,
-    module: 'NVIDIA NIM client',
-    summary: 'Prompts go to an OpenAI-compatible NVIDIA NIM endpoint.',
-    detail: 'Tokens stream into the Ink UI, or into JSON/stream-json output for headless runs. Select models with -m or --list-models.',
+    module: 'Provider Client',
+    summary: 'Prompts stream through OpenAI-compatible adapters with configurable thinking effort.',
+    detail: 'Tokens stream into the Ink UI, ACP stdio, Telegram Remote, or JSON/stream-json output for CI pipelines.',
   },
   {
     id: 'policy',
@@ -56,7 +56,7 @@ const WORKFLOW_STEPS = [
     icon: Wrench,
     module: '@m31a/core · policy',
     summary: 'Approval modes and policy rules gate every proposed tool call.',
-    detail: 'Use default, auto_edit, yolo, or plan. Commands and tools resolve to allow, prompt, or deny; hooks run on lifecycle events.',
+    detail: 'Use default, auto_edit, yolo, or plan. Tools resolve to allow, prompt, or deny; JSON hooks run on lifecycle events.',
   },
   {
     id: 'changes',
@@ -64,26 +64,26 @@ const WORKFLOW_STEPS = [
     label: 'Code Changes',
     icon: FileCode2,
     module: '@m31a/core · tools',
-    summary: 'The agent edits files with replace, write_file, or apply_patch.',
-    detail: 'Every change is visible in the transcript. Shell commands can run in the foreground or as background processes with output inspection.',
+    summary: 'Edits apply through replace, write_file, or structured apply_patch.',
+    detail: 'Every diff is visible in the transcript or inline Telegram approval prompt. Shell commands support foreground and background monitoring.',
   },
   {
     id: 'verification',
     number: '07',
     label: 'Verification',
     icon: CheckCircle2,
-    module: 'Shell · test runner',
-    summary: 'Run the tests, inspect the diff, and check for regressions.',
-    detail: 'The agent can execute your project\'s test and lint commands, then show the resulting diff before handing control back.',
+    module: 'Shell · LSP · Tests',
+    summary: 'Run tests, check native LSP diagnostics, and inspect the resulting diff.',
+    detail: 'Impact-informed checks and LCOV coverage reports confirm what ran and what remains unmeasured.',
   },
   {
     id: 'results',
     number: '08',
     label: 'Checkpoint',
     icon: Flag,
-    module: '@m31a/core · sessions',
-    summary: 'A local checkpoint records the verified result.',
-    detail: 'Resume with /resume, rewind with /rewind, or search previous sessions — all stored locally under your config directory.',
+    module: '@m31a/core · History V2',
+    summary: 'Branch-aware History V2 records the verified state locally.',
+    detail: 'Resume with /resume, branch or rewind with /rewind, or search prior sessions via SQLite full-text search.',
   },
 ];
 
@@ -91,23 +91,23 @@ export default function AgentWorkflow() {
   const [selectedStep, setSelectedStep] = useState(WORKFLOW_STEPS[0]);
 
   return (
-    <div className="card p-6 md:p-8 bg-surface border border-border relative overflow-hidden animate-entrance stagger-2">
-      <div className="flex items-center justify-between pb-4 mb-5 border-b border-border">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-mono font-medium text-foreground-subtle">
+    <div className="card p-5 md:p-8 bg-surface border border-border">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-border">
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-mono font-medium text-foreground">
             Agent Loop
           </span>
-          <span className="badge badge-success badge-sm flex items-center gap-1.5">
-            <span className="status-dot" style={{ width: 6, height: 6, boxShadow: '0 0 0 2px #fff, 0 0 6px 2px #16a34a' }} />
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-success">
+            <span className="status-dot" />
             Understand · Plan · Act · Verify
           </span>
         </div>
         <span className="text-xs text-foreground-subtle font-mono hidden sm:inline">
-          Select a phase to inspect module internals
+          Select a phase to inspect internals
         </span>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 relative">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
         {WORKFLOW_STEPS.map((step) => {
           const Icon = step.icon;
           const isSelected = selectedStep.id === step.id;
@@ -117,25 +117,18 @@ export default function AgentWorkflow() {
               type="button"
               onClick={() => setSelectedStep(step)}
               aria-label={`${step.number} ${step.label}`}
-              className={`flex flex-col items-center text-center p-3 rounded-lg transition-colors relative z-10 border text-left ${
+              aria-pressed={isSelected}
+              className={`flex flex-col items-center text-center p-3 rounded-[10px] transition-colors border ${
                 isSelected
                   ? 'bg-accent-subtle border-accent text-accent'
                   : 'bg-surface border-border hover:border-border-strong text-foreground-muted hover:text-foreground'
               }`}
             >
-              <span className="text-[10px] font-mono opacity-60 mb-1 tabular-nums">
+              <span className="text-xs font-mono opacity-75 mb-2 tabular-nums">
                 {step.number}
               </span>
-              <div
-                className={`w-8 h-8 rounded-md flex items-center justify-center mb-2 transition-colors ${
-                  isSelected
-                    ? 'bg-accent text-white'
-                    : 'bg-surface-muted border border-border text-foreground-muted'
-                }`}
-              >
-                <Icon className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <span className="text-xs font-medium leading-tight line-clamp-2">
+              <Icon className="w-4 h-4 mb-2 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <span className="text-xs font-medium leading-tight">
                 {step.label}
               </span>
             </button>
@@ -143,16 +136,16 @@ export default function AgentWorkflow() {
         })}
       </div>
 
-      <div className="mt-6 p-4 md:p-5 rounded-lg bg-surface-muted border border-border flex flex-col md:flex-row items-start justify-between gap-5">
-        <div className="space-y-2 flex-1">
+      <div className="mt-6 p-4 md:p-5 rounded-[10px] bg-surface-muted border border-border flex flex-col md:flex-row items-start justify-between gap-5">
+        <div className="space-y-2 flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="badge badge-accent badge-sm">
+            <span className="badge badge-accent badge-sm tabular-nums">
               Phase {selectedStep.number}
             </span>
-            <h4 className="text-sm font-medium text-foreground">
+            <h3 className="text-sm font-medium text-foreground">
               {selectedStep.label}
-            </h4>
-            <span className="badge badge-sm badge-default">
+            </h3>
+            <span className="text-xs font-mono text-foreground-subtle">
               Module: {selectedStep.module}
             </span>
           </div>
@@ -166,15 +159,13 @@ export default function AgentWorkflow() {
           </p>
         </div>
 
-        <div className="flex md:flex-col items-center gap-2 shrink-0 self-stretch justify-center md:border-l md:border-border md:pl-5 pt-3 md:pt-0 border-t md:border-t-0">
-          <div className="text-center">
-            <span className="block text-xs font-mono text-foreground-subtle">
-              Control Gate
-            </span>
-            <span className="badge badge-success badge-sm mt-1">
-              Confirmed &amp; Local
-            </span>
-          </div>
+        <div className="flex md:flex-col items-center justify-between md:justify-center gap-2 w-full md:w-auto shrink-0 md:border-l md:border-border md:pl-5 pt-3 md:pt-0 border-t md:border-t-0">
+          <span className="text-xs font-mono text-foreground-subtle">
+            Control gate
+          </span>
+          <span className="badge badge-success badge-sm">
+            Confirmed &amp; local
+          </span>
         </div>
       </div>
     </div>
