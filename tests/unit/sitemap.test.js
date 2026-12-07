@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/site-config';
 describe('sitemap generation', () => {
   it('includes the primary product and help routes', () => {
     const urls = sitemap().map((entry) => entry.url);
-    for (const route of ['', '/features', '/getting-started', '/use-cases', '/security', '/integrations', '/architecture', '/blog']) {
+    for (const route of ['', '/features', '/getting-started', '/use-cases', '/security', '/integrations', '/architecture', '/tutorials/telegram-remote-assistant', '/blog']) {
       expect(urls).toContain(siteConfig.url + route);
     }
   });

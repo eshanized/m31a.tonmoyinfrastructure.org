@@ -8,6 +8,7 @@ export default function sitemap() {
   const coreRoutes = [
     '', '/features', '/getting-started', '/use-cases', '/security',
     '/integrations', '/architecture', '/about', '/blog',
+    '/tutorials/telegram-remote-assistant',
     '/announcements', '/changelog', '/community',
   ].map((route) => ({ url: baseUrl + route }));
 

@@ -102,9 +102,19 @@ describe('Markdown blog content', () => {
     expect(posts.map((post) => post.slug)).toContain('2026-12-05-m31a-v023');
     expect(posts.map((post) => post.slug)).toContain('2026-12-05-m31a-impact-execution-aware-analysis');
     expect(posts.map((post) => post.slug)).toContain('2026-12-06-m31a-shell-environment-external-cli');
+    expect(posts.map((post) => post.slug)).toContain('2026-12-07-m31a-telegram-remote-assistant');
     expect(getPostBySlug('../README')).toBeNull();
     expect(getPostBySlug('2026-12-05-m31a-v023')?.featured).toBe(true);
     expect(posts.every((post) => post.readingTime >= 1)).toBe(true);
+  });
+
+  it('loads the telegram remote assistant article cover URL, alt text, and tutorial link', () => {
+    const post = getPostBySlug('2026-12-07-m31a-telegram-remote-assistant');
+    expect(post?.cover).toBe('/blog/m31a-telegram-remote-assistant-illustration.jpg');
+    expect(post?.coverAlt).toContain('encrypted lock tunnel');
+    const rendered = renderMarkdown(post?.content || '');
+    expect(rendered.html).toContain('href="/tutorials/telegram-remote-assistant"');
+    expect(rendered.html).toContain('m31a remote setup');
   });
 
   it('loads the shell article cover URL and descriptive alt text', () => {
