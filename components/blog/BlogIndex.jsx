@@ -73,7 +73,7 @@ export default function BlogIndex({ posts }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6">
           <div>
             <p className="blog-eyebrow">The archive</p>
-            <h2 id="all-articles-heading" className="text-2xl font-semibold tracking-tight text-foreground">Latest articles</h2>
+            <h2 id="all-articles-heading" className="text-2xl font-medium text-foreground">Latest articles</h2>
           </div>
           <label className="blog-search">
             <Search aria-hidden="true" />

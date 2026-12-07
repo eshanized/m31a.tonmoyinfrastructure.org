@@ -15,12 +15,12 @@ export default function BlogPage() {
   return (
     <div className="w-full bg-background py-12 md:py-16">
       <Container size="default">
-        <div className="max-w-3xl mb-10 md:mb-14">
+        <div className="max-w-3xl mb-10 md:mb-12">
           <p className="blog-eyebrow">M31A / Engineering Journal</p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-foreground text-balance">
-            Notes from the workbench.
+          <h1 className="font-display font-medium text-foreground text-balance">
+            Notes from the workbench
           </h1>
-          <p className="mt-5 text-sm sm:text-base text-foreground-muted leading-relaxed max-w-2xl">
+          <p className="mt-4 text-base text-foreground-muted leading-relaxed max-w-2xl">
             Engineering decisions, technical investigations, product releases, and lessons from building an open-source coding agent. Written by the people working on M31A.
           </p>
           <div className="flex flex-wrap items-center gap-4 mt-6 text-xs text-foreground-subtle">

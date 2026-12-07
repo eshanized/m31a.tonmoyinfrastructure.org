@@ -57,8 +57,8 @@ export default function BlogArticle({ post, html, headings }) {
 
           <footer className="blog-article-footer">
             <div>
-              <p className="text-xs uppercase tracking-[0.14em] text-foreground-subtle">Continue exploring</p>
-              <p className="text-sm text-foreground-muted mt-2">Explore the source code, read the documentation, or follow the release history.</p>
+              <p className="text-xs font-mono text-foreground-subtle">Continue exploring</p>
+              <p className="text-sm text-foreground-muted mt-1.5">Explore the source code, read the documentation, or follow the release history.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a className="blog-footer-link" href={siteConfig.links.github} target="_blank" rel="noopener noreferrer">
