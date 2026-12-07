@@ -27,7 +27,7 @@ export default function Button({
 
   const variantClasses = {
     primary: 'bg-foreground text-background hover:opacity-90',
-    accent: 'bg-accent text-accent-foreground hover:bg-accent-hover',
+    accent: 'bg-primary text-primary-foreground hover:bg-primary-hover',
     secondary: 'bg-surface-muted text-foreground hover:border-border-strong border border-border',
     outline: 'border border-border text-foreground hover:bg-surface-muted hover:border-border-strong',
     ghost: 'text-foreground-muted hover:text-foreground hover:bg-surface-muted',

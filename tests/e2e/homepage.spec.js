@@ -17,33 +17,24 @@ test.describe('M31A Homepage & Interactive Elements', () => {
     await expect(introVideo).toBeVisible();
   });
 
-  test('switches demonstration tabs in hero terminal demo', async ({ page }) => {
+  test('switches OS download targets in hero binary dock', async ({ page }) => {
     await page.goto('/');
 
-    const impactTab = page.getByRole('button', { name: /m31a impact/i });
-    await impactTab.scrollIntoViewIfNeeded();
-    await impactTab.click();
-    await expect(page.locator('text=SemanticDependencyGraph')).toBeVisible();
+    const osGroup = page.getByRole('group', { name: /Select operating system/i });
 
-    const remoteTab = page.getByRole('button', { name: /telegram remote/i });
-    await remoteTab.scrollIntoViewIfNeeded();
-    await remoteTab.click();
-    await expect(page.locator('text=Telegram Remote Assistant').first()).toBeVisible();
+    const windowsBtn = osGroup.getByRole('button', { name: /^Windows$/i });
+    await windowsBtn.click();
+    await expect(page.locator('a[href*=".exe"]').first()).toBeVisible();
 
-    const headlessTab = page.getByRole('button', { name: /headless & json/i });
-    await headlessTab.scrollIntoViewIfNeeded();
-    await headlessTab.click();
-    await expect(page.locator('text=Headless run complete')).toBeVisible();
+    const macBtn = osGroup.getByRole('button', { name: /^macOS$/i });
+    await macBtn.click();
+    await expect(page.locator('a[href*=".dmg"]').first()).toBeVisible();
 
-    const isolationTab = page.getByRole('button', { name: /worktree & sandbox/i });
-    await isolationTab.scrollIntoViewIfNeeded();
-    await isolationTab.click();
-    await expect(page.locator('text=Isolation boundaries active')).toBeVisible();
-
-    const tuiTab = page.getByRole('button', { name: /captured tui/i });
-    await tuiTab.scrollIntoViewIfNeeded();
-    await tuiTab.click();
-    await expect(page.locator('img[alt*="Ink terminal UI"]')).toBeVisible();
+    const linuxBtn = osGroup.getByRole('button', { name: /^Linux$/i });
+    await linuxBtn.click();
+    await expect(page.locator('a[href*=".deb"]').first()).toBeVisible();
+    await expect(page.locator('a[href*=".pkg.tar.zst"]').first()).toBeVisible();
+    await expect(page.locator('a[href*="SHA256SUMS"]').first()).toBeVisible();
   });
 
   test('interacts with the agent loop workflow nodes', async ({ page }) => {

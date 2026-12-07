@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Download, CheckCircle2, ArrowRight, Terminal, KeyRound, Globe } from 'lucide-react';
 import CodeBlock from '@/components/ui/CodeBlock';
-import Card from '@/components/ui/Card';
 
 const INSTALL_PLATFORMS = [
   {
@@ -108,148 +107,136 @@ export default function GettingStartedClient() {
   const [provider, setProvider] = useState(PROVIDERS[0]);
 
   return (
-    <div className="space-y-12">
-      {/* Step 01 & 02 Asymmetric Workbench */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Step 01: Install Platform Selector */}
-        <Card variant="default" className="lg:col-span-7 p-6 md:p-7 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border">
-            <div className="flex items-center gap-2.5">
-              <span className="text-xs font-mono text-accent tabular-nums">Step 01</span>
-              <h2 className="text-lg md:text-xl font-display font-medium text-foreground">
-                Install M31A
-              </h2>
+    <div className="space-y-10">
+      {/* Exposed 12-Col Setup Wizard */}
+      <div className="border border-border rounded-[10px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        {/* Left: Interactive Controls */}
+        <div className="lg:col-span-5 lg:border-r lg:border-border divide-y divide-border bg-background">
+          {/* Step 01 Selector */}
+          <div className="p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-mono text-accent">Step 01 · Choose install</span>
+              <span className="text-xs font-mono text-foreground-subtle">{platform.runtime}</span>
             </div>
-            <span className="text-xs font-mono text-foreground-subtle">{platform.runtime}</span>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5 p-1 rounded-[8px] bg-surface-muted border border-border">
-            {INSTALL_PLATFORMS.map((p) => {
-              const isSelected = p.id === platform.id;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setPlatform(p)}
-                  aria-pressed={isSelected}
-                  className={`flex-1 min-w-[76px] py-2 px-3 rounded-[6px] text-xs font-medium transition-colors ${
-                    isSelected
-                      ? 'bg-accent text-accent-foreground'
-                      : 'text-foreground-muted hover:text-foreground'
-                  }`}
-                >
-                  {p.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <p className="text-sm text-foreground-muted leading-relaxed">{platform.summary}</p>
-
-          <CodeBlock code={platform.code} language="bash" filename={platform.filename} />
-
-          {platform.downloads.length > 0 && (
-            <div className="pt-2 space-y-2">
-              <div className="text-xs font-mono text-foreground-subtle">
-                Direct v0.2.4 release assets
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {platform.downloads.map((dl) => (
-                  <a
-                    key={dl.label}
-                    href={dl.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-surface-muted border border-border hover:border-border-strong text-xs font-mono text-foreground hover:text-accent transition-colors"
+            <h2 className="text-lg font-display font-medium text-foreground">Platform &amp; distribution</h2>
+            <div className="flex flex-wrap gap-1.5">
+              {INSTALL_PLATFORMS.map((p) => {
+                const isSelected = p.id === platform.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setPlatform(p)}
+                    aria-pressed={isSelected}
+                    className={`px-3 py-1.5 rounded-[6px] text-xs font-medium border transition-colors ${
+                      isSelected
+                        ? 'bg-primary text-primary-foreground border-primary'
+                        : 'bg-surface border-border text-foreground-muted hover:text-foreground'
+                    }`}
                   >
-                    <Download className="w-3.5 h-3.5 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                    <span>{dl.label}</span>
-                  </a>
-                ))}
+                    {p.label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs sm:text-sm text-foreground-muted leading-relaxed">{platform.summary}</p>
+          </div>
+
+          {/* Step 02 Selector */}
+          <div className="p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-mono text-accent">Step 02 · Authenticate</span>
+              <KeyRound className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+            </div>
+            <h2 className="text-lg font-display font-medium text-foreground">Select model provider</h2>
+            <div className="grid grid-cols-2 gap-2">
+              {PROVIDERS.map((pr) => {
+                const isSelected = pr.id === provider.id;
+                return (
+                  <button
+                    key={pr.id}
+                    type="button"
+                    onClick={() => setProvider(pr)}
+                    aria-pressed={isSelected}
+                    className={`p-3 rounded-[8px] border text-left transition-colors ${
+                      isSelected
+                        ? 'bg-accent-subtle border-accent text-foreground'
+                        : 'bg-surface border-border hover:border-border-strong text-foreground-muted'
+                    }`}
+                  >
+                    <div className="text-xs font-medium text-foreground">{pr.name}</div>
+                    <div className="text-[11px] font-mono text-accent mt-0.5">{pr.badge}</div>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs text-foreground-muted leading-relaxed">{provider.notes}</p>
+            <div className="text-xs text-foreground-muted flex items-start gap-2 pt-1">
+              <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+              <span>
+                In-session setup: run <code className="font-mono text-accent">/auth</code> or <code className="font-mono text-accent">/model</code>.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Full-Height Dark Setup Console */}
+        <div className="lg:col-span-7 bg-[#06090e] text-[#edf3f8] p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-[#1e2938]">
+          <div className="space-y-2">
+            <div className="text-xs font-mono text-[#8ccf7e]">01 · {platform.label} setup</div>
+            <CodeBlock code={platform.code} language="bash" filename={platform.filename} />
+            {platform.downloads.length > 0 && (
+              <div className="pt-2 space-y-2">
+                <div className="text-xs font-mono text-[#99a9bd]">Direct v0.2.4 release binaries</div>
+                <div className="flex flex-wrap gap-2">
+                  {platform.downloads.map((dl) => (
+                    <a
+                      key={dl.label}
+                      href={dl.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#0d131d] border border-[#1e2938] hover:border-[#8ccf7e] text-xs font-mono text-[#edf3f8] hover:text-[#8ccf7e] transition-colors"
+                    >
+                      <Download className="w-3.5 h-3.5 text-[#8ccf7e]" strokeWidth={1.5} aria-hidden="true" />
+                      <span>{dl.label}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
-        </Card>
-
-        {/* Step 02: Provider Auth Selector */}
-        <Card variant="default" className="lg:col-span-5 p-6 md:p-7 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border">
-            <div className="flex items-center gap-2.5">
-              <span className="text-xs font-mono text-accent tabular-nums">Step 02</span>
-              <h2 className="text-lg md:text-xl font-display font-medium text-foreground">
-                Authenticate provider
-              </h2>
-            </div>
-            <KeyRound className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+            )}
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            {PROVIDERS.map((pr) => {
-              const isSelected = pr.id === provider.id;
-              return (
-                <button
-                  key={pr.id}
-                  type="button"
-                  onClick={() => setProvider(pr)}
-                  aria-pressed={isSelected}
-                  className={`p-3 rounded-[8px] border text-left transition-colors ${
-                    isSelected
-                      ? 'bg-accent-subtle border-accent text-foreground'
-                      : 'bg-surface-muted border-border hover:border-border-strong text-foreground-muted'
-                  }`}
-                >
-                  <div className="text-xs font-medium text-foreground">{pr.name}</div>
-                  <div className="text-[11px] font-mono text-accent mt-0.5">{pr.badge}</div>
-                </button>
-              );
-            })}
+          <div className="pt-4 border-t border-[#1e2938] space-y-2">
+            <div className="text-xs font-mono text-[#8ccf7e]">02 · {provider.name} credentials</div>
+            <CodeBlock code={provider.env} language="bash" filename={`${provider.id}.env`} />
           </div>
-
-          <p className="text-xs text-foreground-muted leading-relaxed">{provider.notes}</p>
-
-          <CodeBlock code={provider.env} language="bash" filename={`${provider.id}.env`} />
-
-          <div className="text-xs text-foreground-muted flex items-start gap-2">
-            <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-            <span>
-              Prefer interactive setup? Launch <code className="font-mono text-foreground">m31a</code> and run <code className="font-mono text-accent">/auth</code> or <code className="font-mono text-accent">/model</code>.
-            </span>
-          </div>
-        </Card>
+        </div>
       </div>
 
-      {/* Step 03 & Step 04: Workspace launch + Exa/Lightpanda */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card variant="default" className="p-6 md:p-7 space-y-4">
+      {/* Step 03 & Step 04 Exposed Split */}
+      <div className="border border-border rounded-[10px] overflow-hidden grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border">
+        <div className="p-6 md:p-8 space-y-4 bg-background">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
-            <div className="flex items-center gap-2.5">
-              <span className="text-xs font-mono text-accent tabular-nums">Step 03</span>
-              <h2 className="text-lg font-display font-medium text-foreground">
-                Launch &amp; define M31A.md
-              </h2>
-            </div>
+            <span className="text-xs font-mono text-accent tabular-nums">Step 03 · M31A.md</span>
             <Terminal className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
           </div>
+          <h2 className="text-lg font-display font-medium text-foreground">Launch inside any repository</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
             Run M31A inside your repository root. It indexes <code className="text-xs font-mono text-foreground">M31A Impact</code> dependencies, checks workspace trust, and loads repository rules from <code className="text-xs font-mono text-foreground">M31A.md</code>.
           </p>
           <CodeBlock
             code={`cd /path/to/your/project\nm31a\n\n# Inspect dependency blast radius in-session:\n/impact status\n/impact explain src/index.ts`}
             language="bash"
-            filename="M31A.md & quickstart"
+            filename="quickstart.sh"
           />
-        </Card>
+        </div>
 
-        <Card variant="default" className="p-6 md:p-7 space-y-4">
+        <div className="p-6 md:p-8 space-y-4 bg-background">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
-            <div className="flex items-center gap-2.5">
-              <span className="text-xs font-mono text-accent tabular-nums">Step 04</span>
-              <h2 className="text-lg font-display font-medium text-foreground">
-                Optional Exa search &amp; Lightpanda
-              </h2>
-            </div>
+            <span className="text-xs font-mono text-accent tabular-nums">Step 04 · Web Retrieval</span>
             <Globe className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
           </div>
+          <h2 className="text-lg font-display font-medium text-foreground">Optional Exa search &amp; Lightpanda</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
             Set <code className="text-xs font-mono text-foreground">EXA_API_KEY</code> for source-backed <code className="text-xs font-mono text-foreground">web_search</code>, and configure Lightpanda in <code className="text-xs font-mono text-foreground">settings.json</code> to render JS-heavy docs with <code className="text-xs font-mono text-foreground">--block-private-networks</code> and <code className="text-xs font-mono text-foreground">--obey-robots</code>.
           </p>
@@ -258,10 +245,10 @@ export default function GettingStartedClient() {
             language="json"
             filename="settings.json"
           />
-        </Card>
+        </div>
       </div>
 
-      <nav className="pt-6 border-t border-border flex flex-wrap gap-6" aria-label="Further setup documentation">
+      <nav className="pt-4 flex flex-wrap gap-6" aria-label="Further setup documentation">
         <Link className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5" href="/tutorials/telegram-remote-assistant">
           Telegram Remote Assistant tutorial <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>

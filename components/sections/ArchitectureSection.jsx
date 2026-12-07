@@ -1,7 +1,5 @@
 import Link from 'next/link';
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import Section from '@/components/ui/Section';
-import Card from '@/components/ui/Card';
 import { siteConfig } from '@/lib/site-config';
 
 const MONOREPO_PACKAGES = [
@@ -9,48 +7,44 @@ const MONOREPO_PACKAGES = [
     pkg: 'packages/cli',
     name: '@m31a/cli',
     role: 'Ink/React terminal UI, yargs CLI, slash commands (/impact, /auth, /mcp, /skills), ACP stdio server, hub & remote.',
-    link: siteConfig.links.github,
   },
   {
     pkg: 'packages/core',
     name: '@m31a/core',
     role: 'Agent loop, NIM/Groq/OpenRouter/TokenRouter clients, M31A Impact engine, tools, TOML/JSON policies, sandboxes, History V2.',
-    link: siteConfig.links.impactGuide,
   },
   {
     pkg: 'packages/genai',
     name: '@m31a/genai',
     role: 'Shared structural request and response types across supported inference providers.',
-    link: siteConfig.links.github,
   },
   {
     pkg: 'packages/devtools',
     name: '@m31a/devtools',
     role: 'Integrated developer-tools inspector alongside the core runtime.',
-    link: siteConfig.links.github,
   },
   {
     pkg: 'packages/test-utils',
     name: '@m31a/test-utils',
     role: 'Shared test utilities and harness support across monorepo workspaces.',
-    link: siteConfig.links.github,
   },
 ];
 
 const ROADMAP_MILESTONES = [
-  { num: '0', title: 'Baseline & Architecture Audit', estimate: '1–2w' },
-  { num: '1', title: 'M31A Impact Maturity', estimate: '4–6w' },
-  { num: '2', title: 'Engineering Intelligence', estimate: '3–5w' },
-  { num: '3', title: 'Autonomous Execution Runtime', estimate: '4–6w' },
-  { num: '4', title: 'Verification Intelligence', estimate: '3–5w' },
-  { num: '5', title: 'M31A Agent Orchestra', estimate: '4–6w' },
-  { num: '6', title: 'Engineering Workspace UI', estimate: '3–5w' },
+  { num: '0', title: 'Baseline & Architecture Audit', estimate: '1–2w', pct: 35 },
+  { num: '1', title: 'M31A Impact Maturity', estimate: '4–6w', pct: 90 },
+  { num: '2', title: 'Engineering Intelligence', estimate: '3–5w', pct: 75 },
+  { num: '3', title: 'Autonomous Execution Runtime', estimate: '4–6w', pct: 90 },
+  { num: '4', title: 'Verification Intelligence', estimate: '3–5w', pct: 75 },
+  { num: '5', title: 'M31A Agent Orchestra', estimate: '4–6w', pct: 90 },
+  { num: '6', title: 'Engineering Workspace UI', estimate: '3–5w', pct: 75 },
 ];
 
 export default function ArchitectureSection() {
   return (
-    <Section id="architecture" spacing="default" background="surface">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 md:mb-12">
+    <section id="architecture" className="w-full bg-background border-b border-border">
+      {/* Header Band */}
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-12 md:py-16 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="max-w-2xl">
           <p className="text-xs font-mono text-accent mb-3">
             08 · Technology Foundation
@@ -58,25 +52,26 @@ export default function ArchitectureSection() {
           <h2 className="font-display font-medium text-foreground text-balance mb-3">
             Monorepo architecture &amp; roadmap
           </h2>
-          <p className="text-base text-foreground-muted leading-relaxed text-pretty">
-            M31A stays local-first and testable: an npm-workspaces TypeScript monorepo with Ink UI, static AST indexing, SQLite History V2, and Node.js SEA packaging.
+          <p className="text-sm sm:text-base text-foreground-muted leading-relaxed text-pretty">
+            An npm-workspaces TypeScript monorepo with Ink UI, static AST indexing, SQLite History V2, and Node.js SEA native packaging.
           </p>
         </div>
 
         <Link
           href="/architecture"
-          className="shrink-0 btn btn-primary btn-sm"
+          className="shrink-0 btn btn-accent btn-sm w-fit"
         >
           View architecture
           <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left: Workspace Packages Table */}
-        <Card variant="default" className="lg:col-span-7 overflow-hidden">
-          <div className="px-5 py-4 border-b border-border flex items-center justify-between gap-2 bg-surface-muted/60">
-            <span className="text-sm font-medium text-foreground">
+      {/* Exposed 12-Col Structural Split */}
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        {/* Left: Workspace Packages Ledger */}
+        <div className="lg:col-span-7 lg:border-r lg:border-border">
+          <div className="px-6 sm:px-10 py-4 border-b border-border bg-background-soft flex items-center justify-between gap-2">
+            <span className="text-xs font-mono font-medium text-foreground">
               npm workspace packages
             </span>
             <span className="text-xs font-mono text-foreground-subtle">
@@ -86,8 +81,8 @@ export default function ArchitectureSection() {
 
           <div className="divide-y divide-border">
             {MONOREPO_PACKAGES.map((item) => (
-              <div key={item.name} className="p-4 md:px-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
-                <div className="shrink-0 sm:w-40">
+              <div key={item.name} className="px-6 sm:px-10 py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
+                <div className="shrink-0 sm:w-44">
                   <div className="text-sm font-mono font-medium text-accent">{item.name}</div>
                   <div className="text-xs font-mono text-foreground-subtle">{item.pkg}</div>
                 </div>
@@ -97,41 +92,47 @@ export default function ArchitectureSection() {
               </div>
             ))}
           </div>
-        </Card>
+        </div>
 
-        {/* Right: 7-Milestone Public Roadmap from README.md */}
-        <Card variant="default" className="lg:col-span-5 p-5 md:p-6 flex flex-col justify-between gap-5">
+        {/* Right: 7-Milestone Public Roadmap with Proportional Week Bars */}
+        <div className="lg:col-span-5 border-t lg:border-t-0 border-border flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-border">
-              <h3 className="text-sm font-medium text-foreground">
+            <div className="px-6 sm:px-10 py-4 border-b border-border bg-background-soft flex items-center justify-between gap-2">
+              <span className="text-xs font-mono font-medium text-foreground">
                 Public engineering roadmap
-              </h3>
+              </span>
               <span className="text-xs font-mono text-foreground-subtle tabular-nums">
                 7 milestones
               </span>
             </div>
 
-            <ol className="space-y-2.5">
+            <ol className="divide-y divide-border">
               {ROADMAP_MILESTONES.map((m) => (
                 <li
                   key={m.num}
-                  className="flex items-center justify-between gap-3 text-sm py-1.5 border-b border-border/60 last:border-b-0"
+                  className="px-6 sm:px-10 py-3.5 flex items-center justify-between gap-4 text-sm"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     <span className="text-xs font-mono text-accent tabular-nums w-4 shrink-0">
                       {m.num}
                     </span>
                     <span className="text-foreground truncate">{m.title}</span>
                   </div>
-                  <span className="text-xs font-mono text-foreground-subtle tabular-nums shrink-0">
-                    {m.estimate}
-                  </span>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    <div className="hidden sm:block w-16 h-1 rounded-full bg-surface-muted overflow-hidden" aria-hidden="true">
+                      <div className="h-full bg-accent" style={{ width: `${m.pct}%` }} />
+                    </div>
+                    <span className="text-xs font-mono text-foreground-subtle tabular-nums w-10 text-right">
+                      {m.estimate}
+                    </span>
+                  </div>
                 </li>
               ))}
             </ol>
           </div>
 
-          <div className="pt-3 border-t border-border flex items-center justify-between gap-3 text-xs">
+          <div className="px-6 sm:px-10 py-4 border-t border-border bg-background-soft flex items-center justify-between gap-3 text-xs">
             <span className="font-mono text-foreground-subtle">
               Indicative: 22–35 eng-weeks
             </span>
@@ -145,8 +146,8 @@ export default function ArchitectureSection() {
               <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
             </a>
           </div>
-        </Card>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

@@ -91,65 +91,47 @@ export default function AgentWorkflow() {
   const [selectedStep, setSelectedStep] = useState(WORKFLOW_STEPS[0]);
 
   return (
-    <div className="card p-5 md:p-8 bg-surface border border-border">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-border">
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-mono font-medium text-foreground">
-            Agent Loop
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-accent">
-            <span className="status-dot" />
-            Understand · Plan · Act · Verify
-          </span>
-        </div>
-        <span className="text-xs text-foreground-subtle font-mono hidden sm:inline">
-          Select a phase to inspect internals
-        </span>
-      </div>
-
-      {/* Connected pipeline nodes */}
-      <div className="relative">
-        <div
-          className="hidden lg:block absolute top-1/2 left-6 right-6 h-px bg-border -translate-y-1/2"
-          aria-hidden="true"
-        />
-        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-          {WORKFLOW_STEPS.map((step) => {
-            const Icon = step.icon;
-            const isSelected = selectedStep.id === step.id;
-            return (
-              <button
-                key={step.id}
-                type="button"
-                onClick={() => setSelectedStep(step)}
-                aria-label={`${step.number} ${step.label}`}
-                aria-pressed={isSelected}
-                className={`flex flex-col items-center text-center p-3 rounded-[10px] transition-colors border ${
-                  isSelected
-                    ? 'bg-accent-subtle border-accent text-accent'
-                    : 'bg-surface border-border hover:border-border-strong text-foreground-muted hover:text-foreground'
-                }`}
-              >
-                <span className="text-xs font-mono opacity-80 mb-2 tabular-nums">
+    <div className="border border-border rounded-[10px] overflow-hidden bg-surface">
+      {/* Top Metro Tab Strip with bottom indicator bar */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 divide-y sm:divide-y-0 sm:divide-x divide-border border-b border-border bg-background">
+        {WORKFLOW_STEPS.map((step) => {
+          const Icon = step.icon;
+          const isSelected = selectedStep.id === step.id;
+          return (
+            <button
+              key={step.id}
+              type="button"
+              onClick={() => setSelectedStep(step)}
+              aria-label={`${step.number} ${step.label}`}
+              aria-pressed={isSelected}
+              className={`flex flex-col items-start text-left p-3.5 transition-colors border-b-2 ${
+                isSelected
+                  ? 'bg-surface border-b-accent text-foreground'
+                  : 'border-b-transparent text-foreground-muted hover:text-foreground hover:bg-surface/60'
+              }`}
+            >
+              <div className="w-full flex items-center justify-between mb-2">
+                <span className={`text-xs font-mono tabular-nums ${isSelected ? 'text-accent' : 'text-foreground-subtle'}`}>
                   {step.number}
                 </span>
-                <Icon className="w-4 h-4 mb-2 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                <span className="text-xs font-medium leading-tight">
-                  {step.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                <Icon className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-accent' : ''}`} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+              <span className="text-xs font-medium leading-tight">
+                {step.label}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      <div className="mt-6 p-4 md:p-5 rounded-[10px] bg-surface-muted border border-border flex flex-col md:flex-row items-start justify-between gap-5">
-        <div className="space-y-2 flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
+      {/* Split Inspection Console */}
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        <div className="lg:col-span-8 p-6 md:p-8 space-y-3 lg:border-r lg:border-border">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="badge badge-accent badge-sm tabular-nums">
               Phase {selectedStep.number}
             </span>
-            <h3 className="text-sm font-medium text-foreground">
+            <h3 className="text-lg font-display font-medium text-foreground">
               {selectedStep.label}
             </h3>
             <span className="text-xs font-mono text-foreground-subtle">
@@ -157,7 +139,7 @@ export default function AgentWorkflow() {
             </span>
           </div>
 
-          <p className="text-sm font-medium text-foreground leading-relaxed">
+          <p className="text-base font-medium text-foreground leading-relaxed">
             {selectedStep.summary}
           </p>
 
@@ -166,13 +148,19 @@ export default function AgentWorkflow() {
           </p>
         </div>
 
-        <div className="flex md:flex-col items-center justify-between md:justify-center gap-2 w-full md:w-auto shrink-0 md:border-l md:border-border md:pl-5 pt-3 md:pt-0 border-t md:border-t-0">
-          <span className="text-xs font-mono text-foreground-subtle">
-            Control gate
-          </span>
-          <span className="badge badge-success badge-sm">
-            Confirmed &amp; local
-          </span>
+        <div className="lg:col-span-4 p-6 md:p-8 bg-background-soft flex flex-col justify-between gap-4 border-t lg:border-t-0 border-border">
+          <div className="space-y-1">
+            <span className="text-xs font-mono text-foreground-subtle block">
+              Execution invariant
+            </span>
+            <div className="text-sm font-medium text-foreground">
+              Understand · Plan · Act · Verify
+            </div>
+          </div>
+          <div className="flex items-center justify-between pt-3 border-t border-border">
+            <span className="text-xs font-mono text-foreground-subtle">Control gate</span>
+            <span className="badge badge-success badge-sm">Confirmed &amp; local</span>
+          </div>
         </div>
       </div>
     </div>

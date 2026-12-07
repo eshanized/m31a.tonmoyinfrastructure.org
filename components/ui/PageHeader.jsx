@@ -1,10 +1,3 @@
-import Container from './Container';
-
-/**
- * Unified editorial header band used across all M31A subpages.
- * Provides consistent observatory surface framing, subtle geometric hairline coordinates,
- * and optional badges, actions, or telemetry summary slots.
- */
 export default function PageHeader({
   eyebrow,
   title,
@@ -31,7 +24,7 @@ export default function PageHeader({
         <circle cx="400" cy="160" r="4" className="fill-accent" />
       </svg>
 
-      <Container size="default" className="relative z-10">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className={aside ? 'lg:col-span-8 min-w-0' : 'lg:col-span-10 min-w-0 max-w-3xl'}>
             {badges && <div className="flex flex-wrap items-center gap-2 mb-4">{badges}</div>}
@@ -59,7 +52,7 @@ export default function PageHeader({
         </div>
 
         {children && <div className="mt-8">{children}</div>}
-      </Container>
+      </div>
     </header>
   );
 }

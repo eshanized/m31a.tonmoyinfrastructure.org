@@ -1,7 +1,7 @@
 export default function Container({ children, className = '', size = 'default' }) {
   const sizeClasses = {
     narrow: 'max-w-3xl',
-    default: 'max-w-[1240px]',
+    default: 'max-w-[1440px]',
     wide: 'max-w-6xl',
     full: 'max-w-full',
   };

@@ -53,4 +53,24 @@ describe('Theme Toggle & Site Configuration', () => {
     fireEvent.click(systemBtn);
     expect(localStorage.getItem('m31a-theme')).toBe('system');
   });
+
+  it('switches from active system dark mode directly to light mode on click', () => {
+    const origMatchMedia = window.matchMedia;
+    window.matchMedia = () => ({
+      matches: true,
+      media: '(prefers-color-scheme: dark)',
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    });
+
+    try {
+      render(<ThemeToggle />);
+      const toggleBtn = screen.getByRole('button', { name: /theme/i });
+      fireEvent.click(toggleBtn);
+      expect(localStorage.getItem('m31a-theme')).toBe('light');
+      expect(document.documentElement.classList.contains('dark')).toBe(false);
+    } finally {
+      window.matchMedia = origMatchMedia;
+    }
+  });
 });

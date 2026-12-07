@@ -9,14 +9,13 @@ import {
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
 import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
-import Section from '@/components/ui/Section';
-import Card from '@/components/ui/Card';
 
 export default function CommunitySection() {
   const { repoMetrics: metrics } = useLiveMetrics();
 
   const channels = [
     {
+      num: '01',
       title: 'GitHub Repository',
       description: 'Explore the TypeScript monorepo source, submit pull requests, and audit implementations.',
       icon: GithubIcon,
@@ -24,6 +23,7 @@ export default function CommunitySection() {
       action: `Star repository (${metrics.stargazers_count})`,
     },
     {
+      num: '02',
       title: 'Issue Tracker',
       description: 'Report bugs, request CLI and runtime features, and track engineering tasks transparently.',
       icon: Bug,
@@ -31,6 +31,7 @@ export default function CommunitySection() {
       action: `Open issues (${metrics.open_issues_count})`,
     },
     {
+      num: '03',
       title: 'Contributing Guide',
       description: 'Instructions for npm workspace setup, building, testing, and preflight checks.',
       icon: BookOpen,
@@ -38,6 +39,7 @@ export default function CommunitySection() {
       action: 'Read CONTRIBUTING.md',
     },
     {
+      num: '04',
       title: 'Security Policy',
       description: 'Private vulnerability reporting through GitHub Security Advisories.',
       icon: ShieldAlert,
@@ -47,34 +49,38 @@ export default function CommunitySection() {
   ];
 
   return (
-    <Section id="community" spacing="default" background="surface">
-      <div className="max-w-3xl mb-10 md:mb-12">
-        <p className="text-xs font-mono text-accent mb-3">
-          10 · Open Source
-        </p>
-        <h2 className="font-display font-medium text-foreground text-balance mb-4">
-          Built in public
-        </h2>
-        <p className="text-base text-foreground-muted leading-relaxed text-pretty max-w-2xl">
+    <section id="community" className="w-full bg-background border-b border-border">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-12 md:py-16 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <p className="text-xs font-mono text-accent mb-3">
+            10 · Open Source
+          </p>
+          <h2 className="font-display font-medium text-foreground text-balance">
+            Built in public
+          </h2>
+        </div>
+        <p className="text-sm sm:text-base text-foreground-muted leading-relaxed max-w-xl">
           M31A is an MIT-licensed open-source project created by Eshan Roy under Tonmoy Infrastructure &amp; Vision.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
         {channels.map((chan) => {
           const Icon = chan.icon;
           return (
-            <Card
+            <div
               key={chan.title}
-              variant="default"
-              className="p-5 flex flex-col justify-between"
+              className="p-6 sm:p-8 flex flex-col justify-between gap-6"
             >
               <div>
-                <Icon className="w-4 h-4 text-accent mb-3" strokeWidth={1.5} aria-hidden="true" />
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-mono text-foreground-subtle tabular-nums">{chan.num}</span>
+                  <Icon className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                </div>
                 <h3 className="text-base font-medium text-foreground mb-2">
                   {chan.title}
                 </h3>
-                <p className="text-sm text-foreground-muted leading-relaxed mb-4">
+                <p className="text-sm text-foreground-muted leading-relaxed">
                   {chan.description}
                 </p>
               </div>
@@ -88,10 +94,10 @@ export default function CommunitySection() {
                 <span className="tabular-nums">{chan.action}</span>
                 <ExternalLink className="w-4 h-4 text-foreground-subtle shrink-0" strokeWidth={1.5} aria-hidden="true" />
               </a>
-            </Card>
+            </div>
           );
         })}
       </div>
-    </Section>
+    </section>
   );
 }

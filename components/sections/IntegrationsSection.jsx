@@ -7,7 +7,6 @@ import {
   Check,
   CheckCircle2,
 } from 'lucide-react';
-import Section from '@/components/ui/Section';
 import { siteConfig } from '@/lib/site-config';
 
 const TABS = [
@@ -23,17 +22,7 @@ const TABS = [
       'Extensions bundle commands, skills, MCP, and policies',
       'Manage everything from m31a skills, hooks, and extensions',
     ],
-    code: `# Manage installed agent skills
-m31a skills
-
-# Inspect and configure lifecycle hooks
-m31a hooks
-
-# Manage bundled extensions
-m31a extensions
-
-# In-session commands
-/skills   /hooks   /extensions`,
+    code: `# Manage installed agent skills\nm31a skills\n\n# Inspect and configure lifecycle hooks\nm31a hooks\n\n# Manage bundled extensions\nm31a extensions\n\n# In-session commands\n/skills   /hooks   /extensions`,
   },
   {
     id: 'mcp',
@@ -47,15 +36,7 @@ m31a extensions
       'Local background hub and recurring schedules',
       'Chat connectors and Telegram remote steering',
     ],
-    code: `# Configure Model Context Protocol servers
-m31a mcp
-
-# Run the local background hub & schedules
-m31a hub
-m31a schedule
-
-# Start Agent Client Protocol stdio bridge
-m31a --acp`,
+    code: `# Configure Model Context Protocol servers\nm31a mcp\n\n# Run the local background hub & schedules\nm31a hub\nm31a schedule\n\n# Start Agent Client Protocol stdio bridge\nm31a --acp`,
   },
   {
     id: 'remote',
@@ -69,13 +50,7 @@ m31a --acp`,
       'Telegram Serverless or Self-Hosted Cloud Relay backends',
       '256-bit gateway secret with inline Telegram approvals',
     ],
-    code: `# Inspect providers and switch models
-m31a models providers
-m31a models list --all
-
-# Pair and connect Telegram Remote Assistant
-m31a remote setup
-m31a remote connect`,
+    code: `# Inspect providers and switch models\nm31a models providers\nm31a models list --all\n\n# Pair and connect Telegram Remote Assistant\nm31a remote setup\nm31a remote connect`,
   },
 ];
 
@@ -102,22 +77,25 @@ export default function IntegrationsSection() {
   };
 
   return (
-    <Section id="extend" spacing="default" background="soft">
-      <div className="max-w-3xl mb-10 md:mb-12">
-        <p className="text-xs font-mono text-accent mb-3">
-          07 · Extension Points
-        </p>
-        <h2 className="font-display font-medium text-foreground text-balance mb-4">
-          Extend the agent, not the loop
-        </h2>
-        <p className="text-base text-foreground-muted leading-relaxed text-pretty max-w-2xl">
+    <section id="extend" className="w-full bg-background-soft border-b border-border">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-12 md:py-16 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <p className="text-xs font-mono text-accent mb-3">
+            07 · Extension Points
+          </p>
+          <h2 className="font-display font-medium text-foreground text-balance">
+            Extend the agent, not the loop
+          </h2>
+        </div>
+        <p className="text-sm sm:text-base text-foreground-muted leading-relaxed text-pretty max-w-xl">
           Connect MCP servers, SKILL.md workflows, JSON hooks, multi-provider adapters, ACP editors, and Telegram remote steering through narrow interfaces.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mb-8">
-        <div className="lg:col-span-5 min-w-0 space-y-4">
-          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-1 p-1 bg-surface rounded-[10px] border border-border">
+      {/* Exposed 12-Col Interactive Split */}
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-b border-border">
+        <div className="lg:col-span-5 lg:border-r lg:border-border bg-background p-6 sm:p-10 space-y-6">
+          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-1 p-1 bg-surface-muted rounded-[8px] border border-border">
             {TABS.map((tab) => {
               const isActive = activeTab.id === tab.id;
               return (
@@ -126,9 +104,9 @@ export default function IntegrationsSection() {
                   type="button"
                   onClick={() => setActiveTab(tab)}
                   aria-pressed={isActive}
-                  className={`flex-1 py-2 px-3 text-xs sm:text-sm font-medium rounded-[6px] transition-colors text-center ${
+                  className={`flex-1 py-2 px-3 text-xs font-medium rounded-[6px] transition-colors text-center ${
                     isActive
-                      ? 'bg-accent text-accent-foreground'
+                      ? 'bg-primary text-primary-foreground'
                       : 'text-foreground-muted hover:text-foreground'
                   }`}
                 >
@@ -138,8 +116,8 @@ export default function IntegrationsSection() {
             })}
           </div>
 
-          <div className="card p-5 md:p-6 bg-surface border border-border space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
               <span className="text-xs font-mono font-medium text-accent">
                 {activeTab.package}
               </span>
@@ -153,7 +131,7 @@ export default function IntegrationsSection() {
               </button>
             </div>
 
-            <ul className="space-y-2.5 pt-3 border-t border-border">
+            <ul className="space-y-2.5">
               {activeTab.highlights.map((item, i) => (
                 <li
                   key={i}
@@ -179,7 +157,7 @@ export default function IntegrationsSection() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 min-w-0">
+        <div className="lg:col-span-7 bg-[#06090e] p-6 sm:p-10 flex flex-col justify-center border-t lg:border-t-0 border-[#1e2938]">
           <div className="terminal-window overflow-hidden">
             <div className="terminal-titlebar">
               <div className="flex items-center gap-2">
@@ -197,32 +175,22 @@ export default function IntegrationsSection() {
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
-            <pre className="p-4 md:p-5 text-xs font-mono text-[#edf3f8] leading-relaxed overflow-x-auto whitespace-pre">
+            <pre className="p-5 text-xs font-mono text-[#edf3f8] leading-relaxed overflow-x-auto whitespace-pre">
               <code>{activeTab.code}</code>
             </pre>
           </div>
         </div>
       </div>
 
-      {/* CLI Subcommand Reference Strip */}
-      <div className="card p-5 md:p-6 bg-surface border border-border">
-        <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-border">
-          <span className="text-sm font-medium text-foreground">
-            CLI subcommands
-          </span>
-          <span className="text-xs font-mono text-foreground-subtle tabular-nums">
-            9 subcommands
-          </span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 text-xs">
-          {CLI_SUBCOMMANDS.map((item) => (
-            <div key={item.cmd} className="flex items-baseline gap-3">
-              <code className="font-mono text-accent font-medium shrink-0 w-32">{item.cmd}</code>
-              <span className="text-foreground-muted">{item.desc}</span>
-            </div>
-          ))}
-        </div>
+      {/* Exposed 3-Column CLI Subcommands Ledger */}
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
+        {CLI_SUBCOMMANDS.map((item) => (
+          <div key={item.cmd} className="px-6 sm:px-8 py-4 flex items-baseline gap-3 border-b border-border last:border-b-0 text-xs">
+            <code className="font-mono text-accent font-medium shrink-0 w-32">{item.cmd}</code>
+            <span className="text-foreground-muted">{item.desc}</span>
+          </div>
+        ))}
       </div>
-    </Section>
+    </section>
   );
 }

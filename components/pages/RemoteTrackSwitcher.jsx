@@ -52,7 +52,7 @@ export default function RemoteTrackSwitcher() {
               aria-pressed={isSelected}
               className={`flex-1 min-w-[220px] py-2 px-3 rounded-[6px] text-xs sm:text-sm font-medium transition-colors text-center ${
                 isSelected
-                  ? 'bg-accent text-accent-foreground'
+                  ? 'bg-primary text-primary-foreground'
                   : 'text-foreground-muted hover:text-foreground'
               }`}
             >

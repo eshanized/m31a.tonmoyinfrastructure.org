@@ -41,7 +41,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About the project"
         title="An engineering agent that works where developers already work."
-        description="M31A is an open-source, terminal-first AI coding agent and local code-intelligence CLI. It brings model-driven reasoning, repository tools, dependency analysis, and controlled execution into a workflow that developers can inspect, configure, and run from their own environment."
+        description="M31A is an open-source, terminal-first AI coding agent and local code-intelligence CLI. It brings model-driven reasoning, repository tools, dependency analysis, and controlled execution into a workflow developers inspect and run locally."
         badges={
           <>
             <Badge variant="accent" size="sm">Open source · MIT</Badge>
@@ -61,130 +61,125 @@ export default function AboutPage() {
         }
       />
 
-      <section className="py-10 md:py-14 border-b border-border bg-surface">
-        <Container size="default">
-          <div className="max-w-3xl border-l-2 border-accent pl-6 md:pl-8">
-            <p className="text-xs font-mono text-accent mb-2">A personal note about the name</p>
-            <h2 className="text-2xl md:text-3xl font-display font-medium tracking-tight text-foreground">
-              There is a story behind M31A.
-            </h2>
-            <p className="mt-4 text-sm md:text-base text-foreground-muted leading-relaxed">
-              For me, the name has a personal origin: the M comes from Mubasshira&apos;s first name, and 31 points to December 31—her birthday. It is a small part of the project&apos;s history, but an important one to me.
-            </p>
-            <Link href="/blog/story-behind-m31a" className="blog-read-link mt-5">
-              Read the story behind the M31A name <ArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-        </Container>
-      </section>
+      {/* Editorial 2-Column Broadsheet Layout */}
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-b border-border">
+        {/* Sticky Left Column: Origin Note & Quick Index */}
+        <aside className="lg:col-span-4 lg:border-r lg:border-border bg-background-soft p-6 sm:p-10">
+          <div className="lg:sticky lg:top-20 space-y-8">
+            <div className="border-l-2 border-accent pl-5 space-y-3">
+              <p className="text-xs font-mono text-accent">A personal note about the name</p>
+              <h2 className="text-xl font-display font-medium text-foreground">
+                There is a story behind M31A.
+              </h2>
+              <p className="text-sm text-foreground-muted leading-relaxed">
+                For me, the name has a personal origin: the M comes from Mubasshira&apos;s first name, and 31 points to December 31—her birthday. It is a small part of the project&apos;s history, but an important one to me.
+              </p>
+              <Link href="/blog/story-behind-m31a" className="blog-read-link pt-1">
+                Read the story behind M31A <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
 
-      <section className="py-14 md:py-20">
-        <Container size="default">
-          <div className="max-w-3xl mb-10">
-            <p className="text-xs font-mono text-accent mb-2">The problem we work on</p>
-            <h2 className="text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground">Generating code is only one part of software engineering.</h2>
-            <p className="mt-4 text-sm md:text-base text-foreground-muted leading-relaxed">
-              A useful coding agent has to understand the repository it is changing, use tools in a predictable way, preserve the developer&apos;s ability to intervene, and leave enough evidence for someone to review the result. M31A is built around that broader problem rather than treating a successful text response as proof that a task is complete.
-            </p>
+            <div className="pt-6 border-t border-border space-y-2 text-xs font-mono text-foreground-subtle">
+              <div className="text-foreground font-medium">Project metadata</div>
+              <div>License: MIT</div>
+              <div>Maintainer: Eshan Roy</div>
+              <div>Organization: Tonmoy Infrastructure &amp; Vision</div>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {capabilities.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="card p-6 md:p-7">
-                <div className="w-10 h-10 rounded-lg bg-accent-subtle border border-accent/20 flex items-center justify-center mb-5">
-                  <Icon className="w-5 h-5 text-accent" strokeWidth={1.5} aria-hidden="true" />
+        </aside>
+
+        {/* Right Column: Narrative Sections separated by crisp 1px hairlines */}
+        <div className="lg:col-span-8 divide-y divide-border border-t lg:border-t-0 border-border">
+          <section className="p-6 sm:p-10 lg:p-12 space-y-6">
+            <div>
+              <p className="text-xs font-mono text-accent mb-2">01 · The problem we work on</p>
+              <h2 className="text-2xl sm:text-3xl font-display font-medium tracking-tight text-foreground">
+                Generating code is only one part of software engineering.
+              </h2>
+              <p className="mt-4 text-sm md:text-base text-foreground-muted leading-relaxed max-w-3xl">
+                A useful coding agent has to understand the repository it is changing, use tools in a predictable way, preserve the developer&apos;s ability to intervene, and leave enough evidence for someone to review the result.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 border border-border rounded-[8px] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-border">
+              {capabilities.map(({ icon: Icon, title, description }) => (
+                <div key={title} className="p-5 bg-surface space-y-2.5">
+                  <Icon className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                  <h3 className="text-base font-medium text-foreground">{title}</h3>
+                  <p className="text-sm text-foreground-muted leading-relaxed">{description}</p>
                 </div>
-                <h3 className="text-lg font-medium text-foreground">{title}</h3>
-                <p className="mt-2 text-sm text-foreground-muted leading-relaxed">{description}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+              ))}
+            </div>
+          </section>
 
-      <section className="py-14 md:py-20 bg-background-soft border-y border-border">
-        <Container size="default">
-          <div className="max-w-3xl">
-            <p className="text-xs font-mono text-accent mb-2">How it is built</p>
-            <h2 className="text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground">One runtime, several ways to use it.</h2>
-            <p className="mt-4 text-sm md:text-base text-foreground-muted leading-relaxed">
-              The published product is a TypeScript monorepo organized as npm workspaces. The <code>@m31a/cli</code> package owns the command-line interface and React/Ink terminal experience. <code>@m31a/core</code> contains the agent runtime, model clients, context assembly, built-in tools, policy checks, persistence, Impact analysis, and execution services. <code>@m31a/genai</code> provides shared model request and response structures, while <code>@m31a/devtools</code> and <code>@m31a/test-utils</code> support development and verification.
+          <section className="p-6 sm:p-10 lg:p-12 space-y-4">
+            <p className="text-xs font-mono text-accent">02 · How it is built</p>
+            <h2 className="text-2xl sm:text-3xl font-display font-medium tracking-tight text-foreground">
+              One runtime, several ways to use it.
+            </h2>
+            <p className="text-sm md:text-base text-foreground-muted leading-relaxed max-w-3xl">
+              The published product is a TypeScript monorepo organized as npm workspaces: <code>@m31a/cli</code> owns the Ink terminal experience, <code>@m31a/core</code> contains the agent runtime, providers, M31A Impact, policy checks, and History V2, while <code>@m31a/genai</code>, <code>@m31a/devtools</code>, and <code>@m31a/test-utils</code> support shared types and testing.
             </p>
-            <p className="mt-4 text-sm md:text-base text-foreground-muted leading-relaxed">
-              M31A is distributed as the <code>m31a</code> command through npm and standalone OS-native release packages built with Node.js SEA and embedded ripgrep. The interactive terminal is the primary user experience, while the same agent runs headlessly with structured text, JSON, or streaming JSON output for CI jobs, or remotely from Telegram via <code>m31a remote</code>.
-            </p>
-            <Link href="/architecture" className="blog-read-link mt-6">
+            <Link href="/architecture" className="blog-read-link pt-2">
               Explore the architecture <ArrowRight aria-hidden="true" />
             </Link>
-          </div>
-        </Container>
-      </section>
+          </section>
 
-      <section className="py-14 md:py-20">
-        <Container size="default">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <section className="p-6 sm:p-10 lg:p-12 space-y-6">
             <div>
-              <p className="text-xs font-mono text-accent mb-2">Repository understanding</p>
-              <h2 className="text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground">M31A Impact adds a map before the change.</h2>
-              <p className="mt-4 text-sm text-foreground-muted leading-relaxed">
-                M31A Impact is a local static code-intelligence subsystem. It discovers supported source and manifest files, extracts dependency relationships, and maintains an incremental, checksum-aware graph. Current providers include TypeScript AST analysis, JSON manifest parsing, and Python lexical extraction.
-              </p>
-              <p className="mt-4 text-sm text-foreground-muted leading-relaxed">
-                Developers can query index status, files, symbols, diffs, and dependency explanations from the CLI. The model can also use the read-only <code>impact_analysis</code> tool to inspect relationships before proposing changes. The execution-aware layer reads LCOV reports and maps measured execution to affected files and symbol ranges, keeping absent coverage distinct from 0%.
+              <p className="text-xs font-mono text-accent mb-2">03 · Repository understanding</p>
+              <h2 className="text-2xl sm:text-3xl font-display font-medium tracking-tight text-foreground">
+                M31A Impact adds a map before the change.
+              </h2>
+              <p className="mt-3 text-sm md:text-base text-foreground-muted leading-relaxed max-w-3xl">
+                M31A Impact discovers TypeScript ASTs, JSON manifests, and Python modules into an incremental checksum-aware graph, mapping LCOV execution reports without misreporting unmeasured targets as 0%.
               </p>
             </div>
-            <div className="card p-6 md:p-8">
-              <p className="text-xs font-mono text-accent mb-2">A practical distinction</p>
-              <h3 className="text-xl font-medium text-foreground">Evidence is not the same as an assumption.</h3>
-              <ul className="space-y-4 mt-6">
-                {[
-                  'Known dependency: report the relationship found in the indexed graph.',
-                  'Unknown reference: keep it unresolved instead of inventing an edge.',
-                  'Measured coverage: report the actual LCOV-derived value.',
-                  'No coverage report: show unavailable, not 0%.',
-                  'Uncertain task overlap: surface uncertainty rather than approving parallel work by default.',
-                ].map((item) => (
-                  <li key={item} className="flex gap-3 text-sm text-foreground-muted leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
 
-      <section className="py-14 md:py-20 bg-background-soft border-y border-border">
-        <Container size="default">
-          <div className="max-w-3xl">
-            <p className="text-xs font-mono text-accent mb-2">Project status</p>
-            <h2 className="text-3xl md:text-4xl font-display font-medium tracking-tight text-foreground">A current release, and a roadmap that stays a roadmap.</h2>
-            <p className="mt-4 text-sm md:text-base text-foreground-muted leading-relaxed">
-              M31A v{siteConfig.version} is the current published release represented on this website—adding TokenRouter, default thinking display, host login PATH discovery, reads outside the workspace, and 18 OS-native binaries alongside M31A Impact, History V2, and Telegram Remote Assistant.
+            <div className="border border-border rounded-[8px] divide-y divide-border bg-surface">
+              {[
+                'Known dependency: report the relationship found in the indexed graph.',
+                'Unknown reference: keep it unresolved instead of inventing an edge.',
+                'Measured coverage: report the actual LCOV-derived value.',
+                'No coverage report: show unavailable, not 0%.',
+                'Uncertain task overlap: surface uncertainty rather than approving parallel work by default.',
+              ].map((item) => (
+                <div key={item} className="p-4 flex gap-3 text-sm text-foreground-muted leading-relaxed">
+                  <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="p-6 sm:p-10 lg:p-12 bg-background-soft space-y-4">
+            <p className="text-xs font-mono text-accent">04 · Project status</p>
+            <h2 className="text-2xl sm:text-3xl font-display font-medium tracking-tight text-foreground">
+              A current release, and a roadmap that stays a roadmap.
+            </h2>
+            <p className="text-sm md:text-base text-foreground-muted leading-relaxed max-w-3xl">
+              M31A v{siteConfig.version} adds TokenRouter, default thinking display, host login PATH discovery, reads outside the workspace, and 18 OS-native binaries alongside M31A Impact, History V2, and Telegram Remote Assistant.
             </p>
-            <div className="flex flex-wrap gap-3 mt-7">
+            <div className="flex flex-wrap gap-3 pt-2">
               <Link href="/changelog" className="btn btn-accent btn-md">Read the changelog <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
               <a href={siteConfig.links.roadmap} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-md">View the roadmap <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
             </div>
-          </div>
-        </Container>
-      </section>
+          </section>
+        </div>
+      </div>
 
-      <section className="py-14 md:py-20">
-        <Container size="default">
-          <div className="card p-7 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-7">
-            <div className="max-w-2xl">
-              <p className="text-xs font-mono text-accent mb-2">Built in the open</p>
-              <h2 className="text-2xl md:text-3xl font-display font-medium tracking-tight text-foreground">Follow the work. Inspect the implementation. Contribute.</h2>
-              <p className="mt-3 text-sm text-foreground-muted leading-relaxed">M31A is maintained as an MIT-licensed open-source project by Eshan Roy and contributors under Tonmoy Infrastructure &amp; Vision.</p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-md">GitHub <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
-              <a href={siteConfig.links.docs} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-md">Documentation <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
-            </div>
+      <Container size="default" className="py-12 md:py-16">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="text-xs font-mono text-accent mb-2">Built in the open</p>
+            <h2 className="text-2xl font-display font-medium tracking-tight text-foreground">Follow the work. Inspect the implementation. Contribute.</h2>
           </div>
-        </Container>
-      </section>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-md">GitHub <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
+            <a href={siteConfig.links.docs} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-md">Documentation <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
+          </div>
+        </div>
+      </Container>
     </div>
   );
 }

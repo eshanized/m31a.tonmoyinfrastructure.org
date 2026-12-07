@@ -12,16 +12,16 @@ function formatDate(value) {
   });
 }
 
-function ArticleCard({ post, featured = false }) {
+function ArticleRow({ post, featured = false }) {
   return (
     <article
       className={
         featured
-          ? 'card p-6 md:p-8 lg:p-10 bg-surface border border-border grid grid-cols-1 lg:grid-cols-12 gap-6 items-end'
-          : 'card p-6 bg-surface border border-border flex flex-col justify-between gap-5'
+          ? 'border border-border rounded-[10px] overflow-hidden bg-surface grid grid-cols-1 lg:grid-cols-12'
+          : 'p-6 sm:p-8 flex flex-col justify-between gap-5 bg-background'
       }
     >
-      <div className={featured ? 'lg:col-span-8 space-y-4 min-w-0' : 'space-y-3 min-w-0'}>
+      <div className={featured ? 'lg:col-span-8 p-6 sm:p-8 lg:p-10 space-y-4 min-w-0' : 'space-y-3 min-w-0'}>
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="blog-category">{post.category}</span>
           {featured && (
@@ -53,7 +53,7 @@ function ArticleCard({ post, featured = false }) {
       <div
         className={
           featured
-            ? 'lg:col-span-4 flex flex-col lg:items-end justify-between gap-4 border-t lg:border-t-0 lg:border-l border-border pt-4 lg:pt-0 lg:pl-6'
+            ? 'lg:col-span-4 p-6 sm:p-8 lg:p-10 bg-background-soft border-t lg:border-t-0 lg:border-l border-border flex flex-col justify-between gap-4'
             : 'flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border'
         }
       >
@@ -101,7 +101,7 @@ export default function BlogIndex({ posts }) {
 
   return (
     <div className="space-y-12">
-      {featured && <ArticleCard post={featured} featured />}
+      {featured && <ArticleRow post={featured} featured />}
 
       <section aria-labelledby="all-articles-heading">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6">
@@ -139,8 +139,12 @@ export default function BlogIndex({ posts }) {
         </div>
 
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filtered.map((post) => <ArticleCard key={post.slug} post={post} />)}
+          <div className="border border-border rounded-[10px] overflow-hidden grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
+            {filtered.map((post, idx) => (
+              <div key={post.slug} className={idx >= 2 ? 'border-t border-border' : ''}>
+                <ArticleRow post={post} />
+              </div>
+            ))}
           </div>
         ) : visiblePosts.length === 0 ? (
           <div className="blog-empty">

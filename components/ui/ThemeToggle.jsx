@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Sun, Moon, Monitor } from 'lucide-react';
 
-export default function ThemeToggle({ className = '', showLabel = false }) {
+export default function ThemeToggle({ className = '', buttonClassName = '', showLabel = false }) {
   const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState('system');
   const [isOpen, setIsOpen] = useState(false);
@@ -47,7 +47,8 @@ export default function ThemeToggle({ className = '', showLabel = false }) {
   useEffect(() => {
     if (!mounted) return;
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (e) => {
+
+    const handleMediaChange = (e) => {
       const current = localStorage.getItem('m31a-theme') || 'system';
       if (current === 'system') {
         if (e.matches) {
@@ -61,12 +62,38 @@ export default function ThemeToggle({ className = '', showLabel = false }) {
       }
     };
 
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    const handleExternalThemeChange = (e) => {
+      const nextTheme = e?.detail?.theme;
+      if (nextTheme === 'light' || nextTheme === 'dark' || nextTheme === 'system') {
+        setTheme(nextTheme);
+      }
+    };
+
+    const handleStorageChange = (e) => {
+      if (e.key === 'm31a-theme') {
+        const nextTheme = e.newValue;
+        if (nextTheme === 'light' || nextTheme === 'dark' || nextTheme === 'system') {
+          setTheme(nextTheme);
+        }
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleMediaChange);
+    window.addEventListener('theme-change', handleExternalThemeChange);
+    window.addEventListener('storage', handleStorageChange);
+    return () => {
+      mediaQuery.removeEventListener('change', handleMediaChange);
+      window.removeEventListener('theme-change', handleExternalThemeChange);
+      window.removeEventListener('storage', handleStorageChange);
+    };
   }, [mounted]);
 
+  const isDarkActive =
+    theme === 'dark' ||
+    (theme === 'system' && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
   const handleQuickToggle = () => {
-    if (theme === 'dark') {
+    if (isDarkActive) {
       applyTheme('light');
     } else {
       applyTheme('dark');
@@ -75,13 +102,12 @@ export default function ThemeToggle({ className = '', showLabel = false }) {
 
   if (!mounted) {
     return (
-      <div className={`w-9 h-9 rounded-lg border border-border bg-surface-muted ${className}`} aria-hidden="true" />
+      <div
+        className={buttonClassName || `w-9 h-9 rounded-lg border border-border bg-surface-muted ${className}`}
+        aria-hidden="true"
+      />
     );
   }
-
-  const isDarkActive =
-    theme === 'dark' ||
-    (theme === 'system' && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
   return (
     <div className={`relative inline-flex items-center ${className}`}>
@@ -94,7 +120,10 @@ export default function ThemeToggle({ className = '', showLabel = false }) {
         }}
         aria-label={`Current theme: ${theme}. Click to switch to ${isDarkActive ? 'light' : 'dark'} mode.`}
         title={`Theme: ${theme} (click to toggle, right-click for menu)`}
-        className="w-9 h-9 rounded-lg flex items-center justify-center bg-surface-muted hover:bg-surface border border-border hover:border-border-strong text-foreground-muted hover:text-foreground transition-colors"
+        className={
+          buttonClassName ||
+          'w-9 h-9 rounded-lg flex items-center justify-center bg-surface-muted hover:bg-surface border border-border hover:border-border-strong text-foreground-muted hover:text-foreground transition-colors'
+        }
       >
         <span className="sr-only">Toggle theme</span>
         {isDarkActive ? (

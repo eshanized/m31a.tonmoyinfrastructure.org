@@ -97,18 +97,10 @@ export default function SecurityArchitecture() {
   const activeLayer = securityLayers.find((l) => l.id === activeId) || securityLayers[0];
 
   return (
-    <div className="card p-5 md:p-8 bg-surface border border-border space-y-6">
-      <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-medium text-foreground">
-            Defense-in-depth gates
-          </h3>
-          <span className="text-xs font-mono text-foreground-subtle tabular-nums">
-            5 enforcement layers
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+    <div className="border border-border rounded-[10px] overflow-hidden bg-surface">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Left: Vertical Gate Stack */}
+        <div className="lg:col-span-5 divide-y divide-border lg:border-r lg:border-border bg-background">
           {securityLayers.map((layer, index) => {
             const Icon = layer.icon;
             const isSelected = activeLayer.id === layer.id;
@@ -118,84 +110,78 @@ export default function SecurityArchitecture() {
                 type="button"
                 onClick={() => setActiveId(layer.id)}
                 aria-pressed={isSelected}
-                className={`p-4 rounded-[10px] text-left transition-colors border flex flex-col justify-between gap-3 ${
+                className={`w-full p-4 sm:px-5 text-left transition-colors flex items-center justify-between gap-4 border-l-2 ${
                   isSelected
-                    ? 'bg-accent-subtle border-accent text-accent'
-                    : 'bg-surface border-border hover:border-border-strong text-foreground-muted hover:text-foreground'
+                    ? 'bg-surface border-l-accent text-foreground'
+                    : 'border-l-transparent text-foreground-muted hover:text-foreground hover:bg-surface/60'
                 }`}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-mono text-foreground-subtle tabular-nums">
-                      0{index + 1}
-                    </span>
-                    <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-                  </div>
-                  <h4 className="text-sm font-medium text-foreground leading-snug">
-                    {layer.name}
-                  </h4>
-                </div>
-
-                <div className="pt-2 border-t border-border/70">
-                  <span className="text-xs font-mono text-foreground-subtle block truncate">
-                    {layer.status}
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className={`text-xs font-mono tabular-nums shrink-0 ${isSelected ? 'text-accent' : 'text-foreground-subtle'}`}>
+                    0{index + 1}
                   </span>
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-medium text-foreground truncate">
+                      {layer.name}
+                    </h4>
+                    <span className="text-xs font-mono text-foreground-subtle block truncate mt-0.5">
+                      {layer.status}
+                    </span>
+                  </div>
                 </div>
+                <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-accent' : 'text-foreground-subtle'}`} strokeWidth={1.5} aria-hidden="true" />
               </button>
             );
           })}
         </div>
-      </div>
 
-      <div className="p-5 rounded-[10px] bg-surface-muted border border-border">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-border">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="badge badge-accent badge-sm">
-                Active gate
-              </span>
-              <h4 className="text-base font-medium text-foreground">
-                {activeLayer.name}
-              </h4>
+        {/* Right: Active Gate Specification */}
+        <div className="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-border">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="badge badge-accent badge-sm">Active gate</span>
+                  <h4 className="text-lg font-display font-medium text-foreground">
+                    {activeLayer.name}
+                  </h4>
+                </div>
+                <p className="text-xs font-mono text-foreground-subtle mt-1">
+                  Source: {activeLayer.tag}
+                </p>
+              </div>
+              <span className="badge badge-sm badge-default">{activeLayer.status}</span>
             </div>
-            <p className="text-xs font-mono text-foreground-subtle mt-1">
-              Source: {activeLayer.tag}
+
+            <p className="text-sm text-foreground leading-relaxed">
+              {activeLayer.description}
+            </p>
+
+            <div className="space-y-2.5 pt-1">
+              <span className="text-xs font-mono text-foreground-subtle block">
+                Enforcement mechanisms
+              </span>
+              <ul className="space-y-2">
+                {activeLayer.mechanisms.map((mech, i) => (
+                  <li
+                    key={i}
+                    className="text-sm text-foreground-muted flex items-start gap-2.5"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+                    <span>{mech}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-[8px] bg-background-soft border border-border flex items-start gap-3 text-xs sm:text-sm text-foreground-muted">
+            <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+            <p>
+              <strong className="text-foreground">Platform &amp; remote key isolation:</strong> macOS uses Seatbelt sandbox-exec profiles; Docker, Podman, and LXC container sandboxes run on macOS and Linux. With <code className="text-xs font-mono">m31a remote</code>, source code and API keys stay strictly on your workstation.
             </p>
           </div>
-          <span className="badge badge-sm badge-default self-start md:self-auto">
-            {activeLayer.status}
-          </span>
         </div>
-
-        <div className="mt-4 space-y-3">
-          <p className="text-sm text-foreground leading-relaxed">
-            {activeLayer.description}
-          </p>
-
-          <div className="space-y-2">
-            <span className="text-sm font-medium text-foreground block">
-              Enforcement mechanisms
-            </span>
-            <ul className="space-y-2">
-              {activeLayer.mechanisms.map((mech, i) => (
-                <li
-                  key={i}
-                  className="text-sm text-foreground-muted flex items-start gap-2"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-                  <span>{mech}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div className="p-4 rounded-[10px] bg-surface border border-border flex items-start gap-3 text-sm text-foreground-muted">
-        <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-        <p>
-          <strong>Platform &amp; remote key isolation:</strong> macOS uses Seatbelt sandbox-exec profiles; Docker, Podman, and LXC container sandboxes run on macOS and Linux. With <code className="text-xs font-mono">m31a remote</code>, source code and API keys stay strictly on your workstation.
-        </p>
       </div>
     </div>
   );

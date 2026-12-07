@@ -31,7 +31,7 @@ export default async function Image() {
               width: '16px',
               height: '16px',
               borderRadius: '4px',
-              backgroundColor: '#2dd4bf',
+              backgroundColor: '#8ccf7e',
               display: 'flex',
             }}
           />

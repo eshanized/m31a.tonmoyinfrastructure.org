@@ -8,7 +8,6 @@ import {
   Shield,
   Terminal,
 } from 'lucide-react';
-import Container from '@/components/ui/Container';
 import Badge from '@/components/ui/Badge';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
@@ -162,12 +161,39 @@ export default function TelegramRemoteAssistantTutorialPage() {
         }
       />
 
-      <div className="py-12 md:py-16">
-      <Container size="default">
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-b border-border">
+        {/* Sticky Left Tutorial Index */}
+        <aside className="lg:col-span-3 lg:border-r lg:border-border bg-background-soft p-6 sm:p-8">
+          <nav className="lg:sticky lg:top-20 space-y-2" aria-label="Tutorial sections">
+            <p className="text-xs font-mono text-accent mb-3">Guide sections</p>
+            {[
+              { href: '#architecture-heading', num: '01', label: 'Architecture & Cloud' },
+              { href: '#prereq-heading', num: '02', label: 'Credentials & Prereqs' },
+              { href: '#setup-heading', num: '03', label: 'Guided Setup' },
+              { href: '#track-a-heading', num: '04', label: 'Track A: tgcloud' },
+              { href: '#track-b-heading', num: '05', label: 'Track B: Relay' },
+              { href: '#workflow-heading', num: '06', label: 'Pairing & Workflow' },
+              { href: '#cli-ref-heading', num: '07', label: 'CLI Reference' },
+              { href: '#api-ref-heading', num: '08', label: 'Local HTTP API' },
+              { href: '#security-heading', num: '09', label: 'Security & Troubleshooting' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="flex items-center gap-2.5 py-1.5 text-xs text-foreground-muted hover:text-accent transition-colors"
+              >
+                <span className="font-mono text-foreground-subtle tabular-nums">{item.num}</span>
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </nav>
+        </aside>
+
+        <div className="lg:col-span-9 p-6 sm:p-10 lg:p-12 border-t lg:border-t-0 border-border">
 
         {/* Architecture & Ownership */}
         <section className="max-w-5xl mb-14" aria-labelledby="architecture-heading">
-          <h2 id="architecture-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4 flex items-center gap-2">
+          <h2 id="architecture-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4 flex items-center gap-2 scroll-mt-20">
             <Layers className="w-6 h-6 text-accent" aria-hidden="true" />
             1. Architecture & Cloud Ownership
           </h2>
@@ -176,28 +202,6 @@ export default function TelegramRemoteAssistantTutorialPage() {
           </p>
           <div className="mb-6">
             <RemoteTrackSwitcher />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
-            <Card className="p-6">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs text-accent">Track A · Zero Server Admin</span>
-                <Badge variant="success" size="sm">Recommended</Badge>
-              </div>
-              <h3 className="text-xl font-medium text-foreground">Telegram Serverless (<code>tgcloud</code>)</h3>
-              <p className="mt-2 text-sm text-foreground-muted leading-relaxed">
-                Bot handlers and SQLite state run inside Telegram&apos;s Serverless platform (<code>integrations/telegram-serverless</code>). Your workstation exposes loopback <code>127.0.0.1:38470</code> through your own HTTPS tunnel (<code>cloudflared</code>, Tailscale Funnel, Caddy, or Nginx).
-              </p>
-            </Card>
-            <Card className="p-6">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs text-accent">Track B · Zero Workstation Tunnel</span>
-                <Badge variant="default" size="sm">Self-Hosted VPS/Docker</Badge>
-              </div>
-              <h3 className="text-xl font-medium text-foreground">Self-Hosted Relay (<code>remote-cloud</code>)</h3>
-              <p className="mt-2 text-sm text-foreground-muted leading-relaxed">
-                Deploy <code>integrations/remote-cloud</code> once on your own Docker host, VPS, Fly.io, or Cloud Run. Workstations behind NAT/firewalls open an outbound WebSocket via <code>m31a remote connect</code>—no <code>cloudflared</code> or inbound ports required on laptops.
-              </p>
-            </Card>
           </div>
           <Card variant="terminal" className="p-5 overflow-x-auto">
             <pre className="text-xs md:text-sm font-mono leading-relaxed text-[#edf3f8]">{`Telegram App (Private Direct Chat)
@@ -535,7 +539,7 @@ m31a remote pair
             M31A GitHub Repository
           </a>
         </nav>
-      </Container>
+        </div>
       </div>
     </div>
   );

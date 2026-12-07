@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── CSS Custom Properties (Observatory Slate ramp + Phosphor Teal accent) ─── */
+/* ─── CSS Custom Properties (Observatory Slate ramp + #8ccf7e Sage Primary) ─── */
 :root {
   /* Light — Blueprint Mineral Paper */
   --background: 244 246 248;        /* #f4f6f8 */
@@ -23,13 +23,18 @@
   --border-subtle: 226 232 240;     /* #e2e8f0 */
   --border-dark: 30 41 56;
 
-  --accent: 15 118 110;             /* #0f766e — deep observatory teal (5.4:1 on white) */
-  --accent-hover: 17 94 89;         /* #115e59 */
-  --accent-subtle: 230 247 245;     /* #e6f7f5 */
-  --accent-foreground: 255 255 255;
+  /* Primary #8ccf7e for filled primary surfaces; deep #2b6e22 for WCAG-AA small text on light */
+  --primary: 140 207 126;           /* #8ccf7e */
+  --primary-hover: 122 191 108;     /* #7abf6c */
+  --primary-foreground: 9 13 20;    /* #090d14 */
 
-  --success: 22 163 74;             /* #16a34a */
-  --success-subtle: 220 252 231;    /* #dcfce7 */
+  --accent: 43 110 34;              /* #2b6e22 — accessible forest green on light surfaces (6.1:1) */
+  --accent-hover: 34 89 27;         /* #22591b */
+  --accent-subtle: 232 246 229;     /* #e8f6e5 */
+  --accent-foreground: 255 255 255; /* high contrast when paired directly with bg-accent */
+
+  --success: 43 110 34;             /* #2b6e22 */
+  --success-subtle: 232 246 229;    /* #e8f6e5 */
   --warning: 180 83 9;              /* #b45309 */
   --warning-subtle: 254 243 199;    /* #fef3c7 */
 
@@ -38,7 +43,7 @@
   --radius-lg: 14px;
   --radius-xl: 18px;
 
-  --container-width: 1240px;
+  --container-width: 1440px;
 
   /* Spacing scale (4px base) */
   --space-1: 4px;
@@ -77,13 +82,17 @@ html.dark {
   --border-subtle: 21 30 43;        /* #151e2b */
   --border-dark: 48 64 86;
 
-  --accent: 45 212 191;             /* #2dd4bf — phosphor cyan-teal */
-  --accent-hover: 94 234 212;       /* #5eead4 */
-  --accent-subtle: 14 42 44;        /* #0e2a2c */
-  --accent-foreground: 6 9 14;      /* #06090e */
+  --primary: 140 207 126;           /* #8ccf7e */
+  --primary-hover: 163 224 151;     /* #a3e097 */
+  --primary-foreground: 9 13 20;    /* #090d14 */
 
-  --success: 76 195 138;            /* #4cc38a */
-  --success-subtle: 16 42 33;       /* #102a21 */
+  --accent: 140 207 126;            /* #8ccf7e — primary brand green */
+  --accent-hover: 163 224 151;      /* #a3e097 */
+  --accent-subtle: 20 38 22;        /* #142616 */
+  --accent-foreground: 9 13 20;     /* #090d14 */
+
+  --success: 140 207 126;           /* #8ccf7e */
+  --success-subtle: 20 38 22;       /* #142616 */
   --warning: 234 179 8;             /* #eab308 */
   --warning-subtle: 44 35 12;       /* #2c230c */
 }
@@ -112,7 +121,7 @@ html.dark {
   body {
     min-height: 100vh;
     overflow-x: hidden;
-    font-family: var(--font-geist), 'Geist', system-ui, sans-serif;
+    font-family: var(--font-work-sans), 'Work Sans', system-ui, sans-serif;
     font-size: 0.9375rem; /* 15px */
     line-height: 1.55;
     letter-spacing: 0;
@@ -120,7 +129,7 @@ html.dark {
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-geist), 'Geist', system-ui, sans-serif;
+    font-family: var(--font-work-sans), 'Work Sans', system-ui, sans-serif;
     font-weight: 500;
     color: rgb(var(--foreground));
   }
@@ -157,7 +166,7 @@ html.dark {
   }
 
   code, pre, kbd, samp {
-    font-family: var(--font-fira), 'Fira Code', monospace;
+    font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
     font-feature-settings: 'liga' 1, 'calt' 1;
   }
 
@@ -228,7 +237,7 @@ html.dark {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    font-family: var(--font-geist), 'Geist', system-ui, sans-serif;
+    font-family: var(--font-work-sans), 'Work Sans', system-ui, sans-serif;
     font-weight: 500;
     border-radius: var(--radius-md);
     transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -256,11 +265,11 @@ html.dark {
   .btn-primary:hover { opacity: 0.9; }
 
   .btn-accent {
-    background-color: rgb(var(--accent));
-    color: rgb(var(--accent-foreground));
+    background-color: rgb(var(--primary));
+    color: rgb(var(--primary-foreground));
   }
 
-  .btn-accent:hover { background-color: rgb(var(--accent-hover)); }
+  .btn-accent:hover { background-color: rgb(var(--primary-hover)); }
 
   .btn-secondary {
     background-color: rgb(var(--surface-muted));
@@ -289,7 +298,7 @@ html.dark {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    font-family: var(--font-fira), 'Fira Code', monospace;
+    font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
     font-weight: 400;
     border-radius: var(--radius-sm);
     border: 1px solid rgb(var(--border));
@@ -333,7 +342,7 @@ html.dark {
     border: 1px solid #1e2938;
     box-shadow: inset 0 1px 0 rgba(237, 243, 248, 0.06);
     overflow: hidden;
-    font-family: var(--font-fira), 'Fira Code', monospace;
+    font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
     font-size: 0.8125rem;
     line-height: 1.55;
   }
@@ -357,7 +366,7 @@ html.dark {
   }
 
   .terminal-content { padding: 1rem; color: #edf3f8; }
-  .terminal-prompt { color: #2dd4bf; font-weight: 500; }
+  .terminal-prompt { color: #8ccf7e; font-weight: 500; }
   .terminal-output { color: #99a9bd; margin-top: 0.5rem; }
 
   /* Single restrained hero entrance */
@@ -387,8 +396,8 @@ html.dark {
   .text-balance { text-wrap: balance; }
   .text-pretty { text-wrap: pretty; }
 
-  .font-mono { font-family: var(--font-fira), 'Fira Code', monospace; }
-  .font-display { font-family: var(--font-geist), 'Geist', system-ui, sans-serif; }
+  .font-mono { font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace; }
+  .font-display { font-family: var(--font-work-sans), 'Work Sans', system-ui, sans-serif; }
 
   .bg-surface { background-color: rgb(var(--surface)); }
   .bg-surface-muted { background-color: rgb(var(--surface-muted)); }
@@ -403,7 +412,7 @@ html.dark {
 .blog-eyebrow {
   margin-bottom: 0.75rem;
   color: rgb(var(--foreground-subtle));
-  font-family: var(--font-fira), 'Fira Code', monospace;
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
   font-size: 0.75rem;
   font-weight: 400;
   line-height: 1.5;
@@ -418,7 +427,7 @@ html.dark {
   padding: 0.25rem 0.5rem;
   color: rgb(var(--foreground-muted));
   background: rgb(var(--surface-muted));
-  font-family: var(--font-fira), 'Fira Code', monospace;
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
   font-size: 0.75rem;
   line-height: 1.33;
 }
@@ -434,7 +443,7 @@ html.dark {
   align-items: center;
   gap: 0.375rem;
   color: rgb(var(--foreground-subtle));
-  font-family: var(--font-fira), 'Fira Code', monospace;
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
   font-size: 0.75rem;
   line-height: 1.5;
 }
@@ -468,7 +477,7 @@ html.dark {
 .blog-card-title,
 .blog-featured-title {
   color: rgb(var(--foreground));
-  font-family: var(--font-geist), 'Geist', system-ui, sans-serif;
+  font-family: var(--font-work-sans), 'Work Sans', system-ui, sans-serif;
   font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -585,9 +594,9 @@ html.dark {
 }
 
 .blog-filter.is-active {
-  border-color: rgb(var(--accent));
-  background: rgb(var(--accent));
-  color: rgb(var(--accent-foreground));
+  border-color: rgb(var(--primary));
+  background: rgb(var(--primary));
+  color: rgb(var(--primary-foreground));
 }
 
 .blog-empty {
@@ -617,7 +626,7 @@ html.dark {
 }
 
 .blog-article-title {
-  font-family: var(--font-geist), 'Geist', system-ui, sans-serif;
+  font-family: var(--font-work-sans), 'Work Sans', system-ui, sans-serif;
   font-size: clamp(1.875rem, 4.5vw, 3.5rem);
   font-weight: 500;
   letter-spacing: -0.025em;
@@ -720,7 +729,7 @@ html.dark {
 .blog-prose h4 {
   scroll-margin-top: 5.5rem;
   color: rgb(var(--foreground));
-  font-family: var(--font-geist), 'Geist', system-ui, sans-serif;
+  font-family: var(--font-work-sans), 'Work Sans', system-ui, sans-serif;
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -763,7 +772,7 @@ html.dark {
   border-bottom: 1px solid #1e2938;
   padding: 0.5rem 1rem;
   color: #99a9bd;
-  font-family: var(--font-fira), 'Fira Code', monospace;
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
   font-size: 0.75rem;
 }
 
@@ -773,7 +782,7 @@ html.dark {
   -webkit-overflow-scrolling: touch;
   padding: 1rem;
   color: #edf3f8;
-  font-family: var(--font-fira), 'Fira Code', monospace;
+  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
   font-size: 0.8125rem;
   line-height: 1.65;
   tab-size: 2;

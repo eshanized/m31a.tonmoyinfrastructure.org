@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Check, ArrowRight, Network, Cpu, Send, Terminal, History, Shield, Layers, Package } from 'lucide-react';
-import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { siteConfig } from '@/lib/site-config';
@@ -156,126 +155,135 @@ const GROUPS = [
 
 export default function FeaturesExplorer() {
   const [group, setGroup] = useState('all');
-
   const visible = group === 'all' ? FEATURES : FEATURES.filter((f) => f.group === group);
 
   return (
-    <div className="space-y-8">
-      {/* Filter bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border">
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter capabilities">
-          {GROUPS.map((g) => {
-            const active = g.id === group;
-            return (
-              <button
-                key={g.id}
-                type="button"
-                onClick={() => setGroup(g.id)}
-                aria-pressed={active}
-                className={`px-3 py-1.5 rounded-[6px] text-xs font-medium transition-colors ${
-                  active
-                    ? 'bg-accent text-accent-foreground'
-                    : 'bg-surface border border-border text-foreground-muted hover:text-foreground hover:border-border-strong'
-                }`}
-              >
-                {g.label}
-              </button>
-            );
-          })}
-        </div>
-        <span className="text-xs font-mono text-foreground-subtle tabular-nums">
-          {visible.length} subsystems
-        </span>
-      </div>
+    <div className="border border-border rounded-[10px] overflow-hidden bg-background">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Sticky Left Rail: Filter & Subsystem Index */}
+        <aside className="lg:col-span-3 lg:border-r lg:border-border bg-background-soft p-5 sm:p-6 space-y-6">
+          <div className="lg:sticky lg:top-20 space-y-6">
+            <div>
+              <p className="text-xs font-mono text-accent mb-3">Filter by domain</p>
+              <div className="flex flex-wrap lg:flex-col gap-1.5" role="group" aria-label="Filter capabilities">
+                {GROUPS.map((g) => {
+                  const active = g.id === group;
+                  return (
+                    <button
+                      key={g.id}
+                      type="button"
+                      onClick={() => setGroup(g.id)}
+                      aria-pressed={active}
+                      className={`px-3 py-2 rounded-[6px] text-xs font-medium text-left transition-colors border ${
+                        active
+                          ? 'bg-primary text-primary-foreground border-primary'
+                          : 'bg-surface border-border text-foreground-muted hover:text-foreground hover:border-border-strong'
+                      }`}
+                    >
+                      {g.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-      {/* 2-column Bento grid (featured first card spans 2 columns on desktop when showing all) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {visible.map((feat, idx) => {
-          const Icon = feat.icon;
-          const isAnchor = group === 'all' && idx === 0;
-          return (
-            <Card
-              key={feat.id}
-              id={feat.id}
-              variant="default"
-              className={`p-6 md:p-7 bg-surface border border-border flex flex-col justify-between gap-5 scroll-mt-24 ${
-                isAnchor ? 'lg:col-span-2' : ''
-              }`}
-            >
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-[6px] bg-accent-subtle border border-accent/20 flex items-center justify-center">
-                      <Icon className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <Badge variant="accent" size="sm">{feat.tag}</Badge>
-                        <span className="text-xs font-mono text-foreground-subtle">{feat.module}</span>
-                      </div>
-                    </div>
+            <div className="hidden lg:block pt-4 border-t border-border space-y-2">
+              <p className="text-xs font-mono text-foreground-subtle mb-2">Index ({visible.length})</p>
+              <nav className="space-y-1" aria-label="Subsystem index">
+                {visible.map((f, i) => (
+                  <a
+                    key={f.id}
+                    href={`#${f.id}`}
+                    className="flex items-center gap-2 text-xs text-foreground-muted hover:text-accent py-1 transition-colors"
+                  >
+                    <span className="font-mono text-foreground-subtle tabular-nums">0{i + 1}</span>
+                    <span className="truncate">{f.tag}</span>
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </div>
+        </aside>
+
+        {/* Right: Exposed Hairline Subsystem Specifications */}
+        <div className="lg:col-span-9 divide-y divide-border border-t lg:border-t-0 border-border">
+          {visible.map((feat, idx) => {
+            const Icon = feat.icon;
+            return (
+              <article
+                key={feat.id}
+                id={feat.id}
+                className="p-6 sm:p-8 lg:p-10 space-y-5 scroll-mt-20"
+              >
+                <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-mono text-accent tabular-nums">0{idx + 1}</span>
+                    <Icon className="w-4 h-4 text-accent shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <Badge variant="accent" size="sm">{feat.tag}</Badge>
+                    <span className="text-xs font-mono text-foreground-subtle">{feat.module}</span>
                   </div>
-                  <div className="rounded-[6px] bg-[#06090e] border border-[#1e2938] px-3 py-1.5 font-mono text-xs text-[#2dd4bf] max-w-full overflow-x-auto">
+
+                  <div className="rounded-[6px] bg-[#06090e] border border-[#1e2938] px-3 py-1.5 font-mono text-xs text-[#8ccf7e] max-w-full overflow-x-auto self-start xl:self-auto">
                     <span className="whitespace-nowrap">$ {feat.command}</span>
                   </div>
                 </div>
 
-                <div>
-                  <h2 className="text-xl font-display font-medium text-foreground mb-2">
+                <div className="max-w-3xl">
+                  <h2 className="text-xl sm:text-2xl font-display font-medium text-foreground mb-2">
                     {feat.title}
                   </h2>
-                  <p className="text-sm text-foreground-muted leading-relaxed max-w-3xl">
+                  <p className="text-sm text-foreground-muted leading-relaxed">
                     {feat.description}
                   </p>
                 </div>
 
-                <div className={`grid gap-2.5 ${isAnchor ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'}`}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                   {feat.capabilities.map((cap, i) => (
                     <div
                       key={i}
-                      className="flex items-start gap-2.5 text-sm text-foreground bg-surface-muted p-3 rounded-[8px] border border-border"
+                      className="flex items-start gap-2.5 text-sm text-foreground bg-surface p-3 rounded-[8px] border border-border"
                     >
                       <Check className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                       <span>{cap}</span>
                     </div>
                   ))}
                 </div>
-              </div>
-            </Card>
-          );
-        })}
-      </div>
+              </article>
+            );
+          })}
 
-      <div className="p-6 sm:p-8 rounded-[14px] bg-surface-muted border border-border flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <h3 className="text-lg sm:text-xl font-medium text-foreground mb-1">
-            Ready to run M31A in your repository
-          </h3>
-          <p className="text-sm text-foreground-muted max-w-xl">
-            Launch immediately with npx m31a, download a native OS installer, or browse the full CLI reference.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <Button
-            href={`${siteConfig.links.docs}docs/getting-started/quickstart`}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="accent"
-            size="md"
-            icon={ArrowRight}
-            iconPosition="right"
-          >
-            Quickstart guide
-          </Button>
-          <Button
-            href={`${siteConfig.links.docs}docs/reference/cli`}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="outline"
-            size="md"
-          >
-            CLI reference
-          </Button>
+          <div className="p-6 sm:p-10 bg-background-soft flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h3 className="text-lg font-medium text-foreground mb-1">
+                Ready to run M31A in your repository
+              </h3>
+              <p className="text-sm text-foreground-muted max-w-xl">
+                Launch immediately with npx m31a, download a native OS installer, or browse the full CLI reference.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Button
+                href={`${siteConfig.links.docs}docs/getting-started/quickstart`}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="accent"
+                size="md"
+                icon={ArrowRight}
+                iconPosition="right"
+              >
+                Quickstart guide
+              </Button>
+              <Button
+                href={`${siteConfig.links.docs}docs/reference/cli`}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outline"
+                size="md"
+              >
+                CLI reference
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

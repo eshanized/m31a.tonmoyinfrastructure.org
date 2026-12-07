@@ -43,6 +43,11 @@ export default {
           subtle: withOpacity('--border-subtle'),
           dark: withOpacity('--border-dark'),
         },
+        primary: {
+          DEFAULT: withOpacity('--primary'),
+          hover: withOpacity('--primary-hover'),
+          foreground: withOpacity('--primary-foreground'),
+        },
         accent: {
           DEFAULT: withOpacity('--accent'),
           hover: withOpacity('--accent-hover'),
@@ -64,9 +69,9 @@ export default {
         large: '14px',
       },
       fontFamily: {
-        sans: ['var(--font-geist)', 'Geist', 'system-ui', 'sans-serif'],
-        display: ['var(--font-geist)', 'Geist', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-fira)', 'Fira Code', 'monospace'],
+        sans: ['var(--font-work-sans)', 'Work Sans', 'system-ui', 'sans-serif'],
+        display: ['var(--font-work-sans)', 'Work Sans', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
       },
       maxWidth: {
         container: '1240px',

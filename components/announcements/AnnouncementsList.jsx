@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, Tag, ArrowRight, ExternalLink, Shield, Cpu, Code2 } from 'lucide-react';
-import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 
@@ -29,30 +28,20 @@ export default function AnnouncementsList({ announcements = [] }) {
   const featured = announcements.find((a) => a.featured) || announcements[0];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {featured && selectedCategory === 'All' && (
-        <Card
-          variant="default"
-          className="p-5 sm:p-8 bg-surface border border-border relative overflow-hidden"
-        >
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <Badge variant="default" size="sm">
-                  Featured
-                </Badge>
-                <Badge variant="accent" size="sm">
-                  {featured.badge || featured.category}
-                </Badge>
-              </div>
-
-              <div className="flex items-center gap-1.5 text-xs text-foreground-subtle font-mono tabular-nums">
-                <Calendar className="w-4 h-4" strokeWidth={1.5} />
-                <span>{new Date(featured.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
-              </div>
+        <div className="border border-border rounded-[10px] overflow-hidden bg-surface grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-8 p-6 sm:p-8 space-y-5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Badge variant="default" size="sm">Featured</Badge>
+              <Badge variant="accent" size="sm">{featured.badge || featured.category}</Badge>
+              <span className="inline-flex items-center gap-1.5 text-xs text-foreground-subtle font-mono tabular-nums">
+                <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
+                {new Date(featured.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+              </span>
             </div>
 
-            <div className="max-w-3xl space-y-2">
+            <div className="space-y-2">
               <h2 className="text-xl sm:text-2xl md:text-3xl font-display font-medium text-foreground text-balance">
                 {featured.title}
               </h2>
@@ -71,41 +60,42 @@ export default function AnnouncementsList({ announcements = [] }) {
                 ))}
               </ul>
             )}
-
-            <div className="pt-3 flex flex-wrap items-center justify-between gap-4">
-              {featured.author && (
-                <div className="flex items-center gap-2.5">
-                  <div className="relative w-8 h-8 rounded-full overflow-hidden border border-border bg-surface-muted shrink-0">
-                    <Image
-                      src={avatarError ? '/brand/m31a-logo.svg' : (featured.author.avatar || '/brand/m31a-logo.svg')}
-                      alt={featured.author.name}
-                      fill
-                      unoptimized
-                      className="object-cover"
-                      onError={() => setAvatarError(true)}
-                    />
-                  </div>
-                  <div className="text-xs">
-                    <div className="font-medium text-foreground">{featured.author.name}</div>
-                    <div className="text-foreground-subtle">{featured.author.role}</div>
-                  </div>
-                </div>
-              )}
-
-              {featured.action && (
-                <Button
-                  href={featured.action.href}
-                  variant="accent"
-                  size="sm"
-                  icon={ArrowRight}
-                  iconPosition="right"
-                >
-                  {featured.action.label}
-                </Button>
-              )}
-            </div>
           </div>
-        </Card>
+
+          <div className="lg:col-span-4 p-6 sm:p-8 bg-background-soft border-t lg:border-t-0 lg:border-l border-border flex flex-col justify-between gap-6">
+            {featured.author && (
+              <div className="flex items-center gap-3">
+                <div className="relative w-9 h-9 rounded-full overflow-hidden border border-border bg-surface shrink-0">
+                  <Image
+                    src={avatarError ? '/brand/m31a-logo.svg' : (featured.author.avatar || '/brand/m31a-logo.svg')}
+                    alt={featured.author.name}
+                    fill
+                    unoptimized
+                    className="object-cover"
+                    onError={() => setAvatarError(true)}
+                  />
+                </div>
+                <div className="text-xs">
+                  <div className="font-medium text-foreground">{featured.author.name}</div>
+                  <div className="text-foreground-subtle">{featured.author.role}</div>
+                </div>
+              </div>
+            )}
+
+            {featured.action && (
+              <Button
+                href={featured.action.href}
+                variant="accent"
+                size="md"
+                icon={ArrowRight}
+                iconPosition="right"
+                className="w-fit"
+              >
+                {featured.action.label}
+              </Button>
+            )}
+          </div>
+        </div>
       )}
 
       {/* Category Filter */}
@@ -122,7 +112,7 @@ export default function AnnouncementsList({ announcements = [] }) {
               aria-pressed={isActive}
               className={`inline-flex items-center gap-1.5 px-3 h-8 rounded-[6px] text-xs font-medium transition-colors cursor-pointer ${
                 isActive
-                  ? 'bg-accent text-accent-foreground'
+                  ? 'bg-primary text-primary-foreground'
                   : 'bg-surface border border-border text-foreground-muted hover:text-foreground hover:border-border-strong'
               }`}
             >
@@ -136,15 +126,14 @@ export default function AnnouncementsList({ announcements = [] }) {
         })}
       </div>
 
-      {/* Announcements List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {filtered.map((item) => {
+      {/* Exposed 2-Column Dispatch Ledger */}
+      <div className="border border-border rounded-[10px] overflow-hidden grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border bg-surface">
+        {filtered.map((item, idx) => {
           const Icon = CATEGORY_ICONS[item.category] || Tag;
           return (
-            <Card
+            <article
               key={item.id}
-              variant="default"
-              className="p-5 sm:p-6 bg-surface border border-border flex flex-col justify-between"
+              className={`p-6 flex flex-col justify-between gap-5 ${idx >= 2 ? 'border-t border-border' : ''}`}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -179,7 +168,7 @@ export default function AnnouncementsList({ announcements = [] }) {
                 )}
               </div>
 
-              <div className="mt-4 pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2">
+              <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-2 text-xs font-mono text-foreground-subtle">
                   {(item.tags || []).slice(0, 3).map((tag) => (
                     <span key={tag}>{tag}</span>
@@ -208,7 +197,7 @@ export default function AnnouncementsList({ announcements = [] }) {
                   )
                 )}
               </div>
-            </Card>
+            </article>
           );
         })}
       </div>

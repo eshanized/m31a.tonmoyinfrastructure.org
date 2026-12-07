@@ -11,8 +11,6 @@ import {
   ArrowRight,
   Terminal,
 } from 'lucide-react';
-import Section from '@/components/ui/Section';
-import Card from '@/components/ui/Card';
 import { siteConfig } from '@/lib/site-config';
 
 const USE_CASES = [
@@ -100,22 +98,25 @@ export default function UseCases() {
   const [selectedCase, setSelectedCase] = useState(USE_CASES[0]);
 
   return (
-    <Section id="use-cases" spacing="default" background="surface">
-      <div className="max-w-3xl mb-10 md:mb-12">
-        <p className="text-xs font-mono text-accent mb-3">
-          06 · Practical Workflows
-        </p>
-        <h2 className="font-display font-medium text-foreground text-balance mb-4">
-          Real engineering workflows
-        </h2>
-        <p className="text-base text-foreground-muted leading-relaxed text-pretty max-w-2xl">
+    <section id="use-cases" className="w-full bg-background border-b border-border">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-12 md:py-16 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <p className="text-xs font-mono text-accent mb-3">
+            06 · Practical Workflows
+          </p>
+          <h2 className="font-display font-medium text-foreground text-balance">
+            Real engineering workflows
+          </h2>
+        </div>
+        <p className="text-sm sm:text-base text-foreground-muted leading-relaxed text-pretty max-w-xl">
           From dependency impact tracing and remote Telegram steering to isolated worktree refactors and headless CI reviews.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        <div className="lg:col-span-5 min-w-0 space-y-2">
-          {USE_CASES.map((item) => {
+      {/* Exposed Split Grid */}
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <div className="lg:col-span-5 divide-y divide-border lg:border-r lg:border-border">
+          {USE_CASES.map((item, idx) => {
             const Icon = item.icon;
             const isSelected = selectedCase.id === item.id;
             return (
@@ -124,21 +125,16 @@ export default function UseCases() {
                 type="button"
                 onClick={() => setSelectedCase(item)}
                 aria-pressed={isSelected}
-                className={`w-full text-left p-4 rounded-[10px] border transition-colors flex items-center gap-3 ${
+                className={`w-full text-left px-6 sm:px-8 py-4 transition-colors flex items-center gap-4 border-l-2 ${
                   isSelected
-                    ? 'bg-surface border-accent'
-                    : 'bg-surface-muted border-border hover:border-border-strong text-foreground-muted'
+                    ? 'bg-surface border-l-accent text-foreground'
+                    : 'border-l-transparent hover:bg-surface/60 text-foreground-muted'
                 }`}
               >
-                <div
-                  className={`w-9 h-9 rounded-[8px] flex items-center justify-center shrink-0 ${
-                    isSelected
-                      ? 'bg-accent text-accent-foreground'
-                      : 'bg-surface border border-border text-foreground-muted'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                </div>
+                <span className={`text-xs font-mono tabular-nums shrink-0 ${isSelected ? 'text-accent' : 'text-foreground-subtle'}`}>
+                  0{idx + 1}
+                </span>
+                <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-accent' : 'text-foreground-subtle'}`} strokeWidth={1.5} aria-hidden="true" />
                 <div className="flex-1 min-w-0">
                   <h3 className={`text-sm font-medium truncate ${isSelected ? 'text-foreground' : 'text-foreground-muted'}`}>
                     {item.title}
@@ -152,13 +148,13 @@ export default function UseCases() {
           })}
         </div>
 
-        <div className="lg:col-span-7 min-w-0">
-          <Card variant="default" className="p-5 md:p-8 bg-surface border border-border space-y-6">
+        <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 bg-surface flex flex-col justify-between gap-6 border-t lg:border-t-0 border-border">
+          <div className="space-y-6">
             <div>
               <span className="badge badge-accent badge-sm">
                 Workflow specification
               </span>
-              <h3 className="font-display font-medium text-foreground mt-3">
+              <h3 className="text-xl sm:text-2xl font-display font-medium text-foreground mt-3">
                 {selectedCase.title}
               </h3>
               <p className="text-sm text-foreground-muted mt-2 leading-relaxed">
@@ -171,13 +167,13 @@ export default function UseCases() {
                 <span>Command</span>
                 <Terminal className="w-4 h-4 text-[#6c7d94]" strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <div className="text-[#2dd4bf] break-all leading-relaxed text-sm">
+              <div className="text-[#8ccf7e] break-all leading-relaxed text-sm">
                 $ {selectedCase.command}
               </div>
             </div>
 
             <div className="space-y-3">
-              <span className="text-sm font-medium text-foreground block">
+              <span className="text-xs font-mono text-foreground-subtle block">
                 Execution steps
               </span>
               <ol className="space-y-2.5">
@@ -194,21 +190,21 @@ export default function UseCases() {
                 ))}
               </ol>
             </div>
+          </div>
 
-            <div className="pt-4 border-t border-border flex items-center justify-between">
-              <a
-                href={`${siteConfig.links.docs}docs/getting-started/quickstart`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-              >
-                Try this workflow in Quickstart
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-              </a>
-            </div>
-          </Card>
+          <div className="pt-4 border-t border-border flex items-center justify-between">
+            <a
+              href={`${siteConfig.links.docs}docs/getting-started/quickstart`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
+            >
+              Try this workflow in Quickstart
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

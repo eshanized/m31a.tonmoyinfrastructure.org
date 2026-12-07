@@ -1,5 +1,5 @@
 import '@/styles/globals.css';
-import { Fira_Code, Geist } from 'next/font/google';
+import { JetBrains_Mono, Work_Sans } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
 import { getStructuredData } from '@/lib/seo';
 import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
@@ -8,16 +8,16 @@ import { LiveMetricsProvider } from '@/components/providers/LiveMetricsProvider'
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
 
-const firaCode = Fira_Code({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-fira',
+  variable: '--font-jetbrains-mono',
   weight: ['400', '500'],
   display: 'swap',
 });
 
-const geist = Geist({
+const workSans = Work_Sans({
   subsets: ['latin'],
-  variable: '--font-geist',
+  variable: '--font-work-sans',
   weight: ['400', '500', '600'],
   display: 'swap',
 });
@@ -133,7 +133,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${firaCode.variable} ${geist.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${jetbrainsMono.variable} ${workSans.variable}`}>
       <head>
         <script
           type="application/ld+json"

@@ -1,19 +1,62 @@
+'use client';
+
+import { useState } from 'react';
 import { ArrowRight, Check, Network, Send, Terminal, Cpu } from 'lucide-react';
 import Link from 'next/link';
-import Section from '@/components/ui/Section';
 import Badge from '@/components/ui/Badge';
 import { siteConfig } from '@/lib/site-config';
 
-const IMPACT_GRAPH_ROWS = [
-  { depth: 'target', file: 'packages/cli/src/commands/about.ts', callers: 'Root module', lcov: '68.4%' },
-  { depth: 'depth 1', file: 'acpCommandHandler.ts', callers: '1 direct caller', lcov: '51.2%' },
-  { depth: 'depth 2', file: 'acpSession.ts', callers: '27 transitive callers', lcov: '42.85%' },
-  { depth: 'depth 6', file: 'packages/cli/src/m31a.tsx', callers: 'Entrypoint boundary', lcov: 'Unmeasured' },
+const IMPACT_NODES = [
+  {
+    id: 'about',
+    depth: 'target',
+    file: 'packages/cli/src/commands/about.ts',
+    callers: 'Root edited module',
+    risk: 34,
+    riskLabel: 'MEDIUM · 34/100',
+    lcov: 68.4,
+    lcovLabel: '68.4%',
+    note: 'Direct AST exports checked before applying edits.',
+  },
+  {
+    id: 'handler',
+    depth: 'depth 1',
+    file: 'acpCommandHandler.ts',
+    callers: '1 direct caller',
+    risk: 28,
+    riskLabel: 'LOW · 28/100',
+    lcov: 51.2,
+    lcovLabel: '51.2%',
+    note: 'Command dispatcher invoking about handler directly.',
+  },
+  {
+    id: 'session',
+    depth: 'depth 2',
+    file: 'acpSession.ts',
+    callers: '27 transitive callers',
+    risk: 46,
+    riskLabel: 'MEDIUM · 46/100',
+    lcov: 42.85,
+    lcovLabel: '42.85%',
+    note: 'Core ACP session bridge referenced by 27 callers across the CLI.',
+  },
+  {
+    id: 'entrypoint',
+    depth: 'depth 6',
+    file: 'packages/cli/src/m31a.tsx',
+    callers: 'Entrypoint boundary',
+    risk: 19,
+    riskLabel: 'UNMEASURED',
+    lcov: 0,
+    lcovLabel: 'Unmeasured',
+    note: 'Kept distinct from 0% coverage so unmeasured files are never misreported.',
+  },
 ];
 
 const SECONDARY_SURFACES = [
   {
     id: 'cli',
+    num: '01',
     icon: Terminal,
     title: 'M31A CLI & Ink TUI',
     badge: 'Terminal interface',
@@ -31,6 +74,7 @@ const SECONDARY_SURFACES = [
   },
   {
     id: 'remote',
+    num: '02',
     icon: Send,
     title: 'Telegram Remote Assistant',
     badge: 'm31a remote',
@@ -48,6 +92,7 @@ const SECONDARY_SURFACES = [
   },
   {
     id: 'headless',
+    num: '03',
     icon: Cpu,
     title: 'Headless, CI & ACP',
     badge: 'Automation · ACP',
@@ -66,24 +111,29 @@ const SECONDARY_SURFACES = [
 ];
 
 export default function ProductSurfaces() {
+  const [activeNode, setActiveNode] = useState(IMPACT_NODES[2]);
+
   return (
-    <Section id="surfaces" spacing="default" background="surface">
-      <div className="max-w-3xl mb-10 md:mb-12">
-        <p className="text-xs font-mono text-accent mb-3">
-          02 · Interaction Surfaces
-        </p>
-        <h2 className="font-display font-medium text-foreground text-balance mb-4">
-          Multiple surfaces, one core runtime
-        </h2>
-        <p className="text-base text-foreground-muted leading-relaxed text-pretty max-w-2xl">
+    <section id="surfaces" className="w-full bg-background border-b border-border">
+      {/* Top Header Band */}
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-12 md:py-16 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <p className="text-xs font-mono text-accent mb-3">
+            02 · Interaction Surfaces
+          </p>
+          <h2 className="font-display font-medium text-foreground text-balance">
+            Multiple surfaces, one core runtime
+          </h2>
+        </div>
+        <p className="text-sm sm:text-base text-foreground-muted leading-relaxed text-pretty max-w-xl">
           Static impact intelligence, the Ink terminal UI, Telegram remote control, headless CI, and ACP editor bridges all share the same typed <code className="text-xs font-mono text-foreground">@m31a/core</code> engine.
         </p>
       </div>
 
-      {/* Featured Anchor: M31A Impact Static Dependency Graph */}
-      <div className="card p-6 md:p-8 mb-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 space-y-4">
+      {/* Interactive Blast-Radius Blueprint (Full-Width Exposed Split) */}
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-b border-border">
+        <div className="lg:col-span-5 p-6 sm:p-10 lg:p-12 lg:border-r lg:border-border space-y-5 flex flex-col justify-between">
+          <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="accent" size="sm" icon={Network}>
                 @m31a/core · impact
@@ -93,20 +143,19 @@ export default function ProductSurfaces() {
               </span>
             </div>
 
-            <h3 className="text-2xl font-display font-medium text-foreground tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-display font-medium text-foreground tracking-tight">
               M31A Impact Engine
             </h3>
 
             <p className="text-sm text-foreground-muted leading-relaxed">
-              Before a single line changes, M31A builds a checksum-verified <code className="text-xs font-mono text-foreground">SemanticDependencyGraph</code> across TypeScript ASTs, JSON manifests, and Python modules — mapping LCOV test hits directly onto affected callers.
+              Before editing, M31A indexes TypeScript ASTs, JSON manifests, and Python modules into a checksum-verified <code className="text-xs font-mono text-foreground">SemanticDependencyGraph</code> — mapping LCOV coverage directly onto callers.
             </p>
 
-            <ul className="space-y-2.5 pt-1">
+            <ul className="space-y-2.5 pt-2">
               {[
-                '/impact status, /impact index, /impact file, /impact symbol, /impact diff, and /impact explain',
-                'impact_analysis tool available even in read-only plan mode',
-                'Keeps unmeasured files distinct from 0% LCOV coverage during planning',
-                'Bidirectional dependency conflict checks before parallel agent_team runs',
+                '/impact status, index, file, symbol, diff, and explain',
+                'impact_analysis available even in read-only plan mode',
+                'Bidirectional conflict checks before parallel agent_team runs',
               ].map((item) => (
                 <li key={item} className="text-sm text-foreground flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
@@ -114,90 +163,98 @@ export default function ProductSurfaces() {
                 </li>
               ))}
             </ul>
-
-            <div className="pt-2">
-              <a
-                href={siteConfig.links.impactGuide}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-              >
-                Read M31A Impact guide
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-              </a>
-            </div>
           </div>
 
-          {/* Visual blast-radius table & coverage moment */}
-          <div className="lg:col-span-6 terminal-window">
-            <div className="terminal-titlebar">
-              <div className="flex items-center gap-2">
-                <span className="terminal-dot" />
-                <span className="terminal-dot" />
-                <span className="terminal-dot" />
-                <span className="text-xs text-[#99a9bd] ml-1">/impact explain about.ts</span>
-              </div>
-              <span className="text-xs font-mono text-[#eab308] tabular-nums">
-                Risk: MEDIUM · 34/100
-              </span>
-            </div>
+          <a
+            href={siteConfig.links.impactGuide}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5 w-fit"
+          >
+            Read M31A Impact guide
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+          </a>
+        </div>
 
-            <div className="p-4 space-y-4">
-              <div className="grid grid-cols-3 gap-3 text-xs">
-                <div className="p-3 rounded-[8px] bg-[#0d131d] border border-[#1e2938]">
-                  <div className="text-lg font-medium text-[#edf3f8] tabular-nums">28</div>
-                  <div className="text-[#99a9bd] mt-0.5">Affected files</div>
-                </div>
-                <div className="p-3 rounded-[8px] bg-[#0d131d] border border-[#1e2938]">
-                  <div className="text-lg font-medium text-[#2dd4bf] tabular-nums">6</div>
-                  <div className="text-[#99a9bd] mt-0.5">Max caller depth</div>
-                </div>
-                <div className="p-3 rounded-[8px] bg-[#0d131d] border border-[#1e2938]">
-                  <div className="text-lg font-medium text-[#4cc38a] tabular-nums">42.85%</div>
-                  <div className="text-[#99a9bd] mt-0.5">LCOV measured</div>
-                </div>
-              </div>
+        {/* Interactive Dependency Graph Table & Proportional LCOV Meters */}
+        <div className="lg:col-span-7 bg-[#06090e] text-[#edf3f8] p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-[#1e2938]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#1e2938] text-xs font-mono">
+            <span className="text-[#99a9bd]">/impact explain packages/cli/src/commands/about.ts</span>
+            <span className="text-[#eab308] tabular-nums">{activeNode.riskLabel}</span>
+          </div>
 
-              <div className="rounded-[8px] border border-[#1e2938] bg-[#0d131d] divide-y divide-[#1e2938] text-xs">
-                {IMPACT_GRAPH_ROWS.map((row) => (
-                  <div key={row.depth} className="px-3 py-2.5 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="text-[#2dd4bf] w-14 shrink-0 tabular-nums">{row.depth}</span>
-                      <span className="text-[#edf3f8] truncate">{row.file}</span>
-                    </div>
-                    <div className="flex items-center gap-3 shrink-0 text-[#99a9bd] tabular-nums">
-                      <span className="hidden sm:inline">{row.callers}</span>
-                      <span className={row.lcov === 'Unmeasured' ? 'text-[#6c7d94]' : 'text-[#4cc38a]'}>
-                        {row.lcov}
-                      </span>
-                    </div>
+          <div className="divide-y divide-[#1e2938] border border-[#1e2938] rounded-[8px] overflow-hidden bg-[#0a0f17]">
+            {IMPACT_NODES.map((node) => {
+              const isSelected = activeNode.id === node.id;
+              return (
+                <button
+                  key={node.id}
+                  type="button"
+                  onClick={() => setActiveNode(node)}
+                  aria-pressed={isSelected}
+                  className={`w-full text-left px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors font-mono text-xs ${
+                    isSelected ? 'bg-[#121c2a]' : 'hover:bg-[#0d131d]'
+                  }`}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className={`w-16 shrink-0 tabular-nums ${isSelected ? 'text-[#8ccf7e]' : 'text-[#6c7d94]'}`}>
+                      {node.depth}
+                    </span>
+                    <span className="text-[#edf3f8] truncate">{node.file}</span>
                   </div>
-                ))}
-              </div>
+
+                  <div className="flex items-center gap-4 shrink-0">
+                    <span className="text-[#99a9bd] hidden sm:inline">{node.callers}</span>
+                    <div className="w-24 h-1.5 rounded-full bg-[#1e2938] overflow-hidden" aria-hidden="true">
+                      <div
+                        className="h-full bg-[#8ccf7e]"
+                        style={{ width: `${node.lcov}%` }}
+                      />
+                    </div>
+                    <span className={`w-20 text-right tabular-nums ${node.lcov === 0 ? 'text-[#6c7d94]' : 'text-[#4cc38a]'}`}>
+                      {node.lcovLabel}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 font-mono text-xs">
+            <div className="p-3.5 rounded-[8px] bg-[#0d131d] border border-[#1e2938]">
+              <div className="text-2xl font-medium text-[#edf3f8] tabular-nums">28</div>
+              <div className="text-[#99a9bd] mt-1">Affected files</div>
+            </div>
+            <div className="p-3.5 rounded-[8px] bg-[#0d131d] border border-[#1e2938]">
+              <div className="text-2xl font-medium text-[#8ccf7e] tabular-nums">42.85%</div>
+              <div className="text-[#99a9bd] mt-1">LCOV measured</div>
+            </div>
+            <div className="p-3.5 rounded-[8px] bg-[#0d131d] border border-[#1e2938] text-[#99a9bd] font-sans leading-relaxed">
+              {activeNode.note}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Secondary 3-column bento row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {/* Bottom 3-Column Exposed Architectural Grid (No card boxes) */}
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-border">
         {SECONDARY_SURFACES.map((surface) => {
           const Icon = surface.icon;
           return (
             <div
               key={surface.id}
-              className="card p-6 flex flex-col justify-between gap-6"
+              className="p-6 sm:p-10 flex flex-col justify-between gap-6 bg-background"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <Badge variant="default" size="sm">
-                    {surface.badge}
-                  </Badge>
+                  <span className="text-xs font-mono text-accent tabular-nums">
+                    {surface.num} · {surface.badge}
+                  </span>
                   <Icon className="w-4 h-4 text-accent shrink-0" strokeWidth={1.5} aria-hidden="true" />
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-display font-medium text-foreground mb-2">
+                  <h3 className="text-xl font-display font-medium text-foreground mb-2">
                     {surface.title}
                   </h3>
                   <p className="text-sm text-foreground-muted leading-relaxed">
@@ -216,7 +273,7 @@ export default function ProductSurfaces() {
               </div>
 
               <div className="space-y-4">
-                <pre className="p-3 rounded-[8px] bg-[#06090e] border border-[#1e2938] text-[#edf3f8] font-mono text-xs leading-relaxed overflow-x-auto whitespace-pre">
+                <pre className="p-3.5 rounded-[8px] bg-[#06090e] border border-[#1e2938] text-[#edf3f8] font-mono text-xs leading-relaxed overflow-x-auto whitespace-pre">
                   <code>{surface.snippet}</code>
                 </pre>
 
@@ -244,6 +301,6 @@ export default function ProductSurfaces() {
           );
         })}
       </div>
-    </Section>
+    </section>
   );
 }
