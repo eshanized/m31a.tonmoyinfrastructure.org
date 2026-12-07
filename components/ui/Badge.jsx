@@ -18,7 +18,7 @@ export default function Badge({
     default: 'bg-surface-muted text-foreground-muted border border-border',
     accent: 'bg-accent-subtle text-accent border border-accent/30',
     success: 'bg-success-subtle text-success border border-success/30',
-    warning: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20',
+    warning: 'bg-warning-subtle text-warning border border-warning/30',
     outline: 'border border-border text-foreground bg-transparent',
     dark: 'bg-surface-card text-foreground-muted border border-border',
   };

@@ -2,34 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── CSS Custom Properties (ink-tinted ramp + M31A vermilion accent) ─── */
+/* ─── CSS Custom Properties (Observatory Slate ramp + Phosphor Teal accent) ─── */
 :root {
-  /* Light — ink tinted */
-  --background: 245 247 250;        /* #f5f7fa */
-  --background-soft: 236 239 245;   /* #eceff5 */
-  --foreground: 17 24 39;           /* #111827 */
-  --foreground-muted: 75 85 101;    /* #4b5565 */
-  --foreground-subtle: 107 116 135; /* #6b7487 */
-  --foreground-inverse: 245 247 250;
+  /* Light — Blueprint Mineral Paper */
+  --background: 244 246 248;        /* #f4f6f8 */
+  --background-soft: 234 239 244;   /* #eaeff4 */
+  --foreground: 11 19 30;           /* #0b131e */
+  --foreground-muted: 66 82 104;    /* #425268 */
+  --foreground-subtle: 96 113 136;  /* #607188 */
+  --foreground-inverse: 244 246 248;
 
   --surface: 255 255 255;           /* #ffffff */
-  --surface-muted: 236 239 244;     /* #eceff4 */
-  --surface-subtle: 229 234 242;    /* #e5eaf2 */
+  --surface-muted: 235 240 245;     /* #ebf0f5 */
+  --surface-subtle: 226 232 240;    /* #e2e8f0 */
   --surface-card: 255 255 255;
-  --surface-dark: 17 20 28;
+  --surface-dark: 9 13 20;
 
-  --border: 218 224 234;            /* #dae0ea */
-  --border-strong: 189 197 212;     /* #bdc5d4 */
-  --border-subtle: 232 236 243;     /* #e8ecf3 */
-  --border-dark: 37 44 59;
+  --border: 211 220 230;            /* #d3dce6 */
+  --border-strong: 176 190 207;     /* #b0becf */
+  --border-subtle: 226 232 240;     /* #e2e8f0 */
+  --border-dark: 30 41 56;
 
-  --accent: 214 58 44;              /* #d63a2c — accessible on light */
-  --accent-hover: 185 45 33;        /* #b92d21 */
-  --accent-subtle: 253 239 237;     /* #fdefed */
+  --accent: 15 118 110;             /* #0f766e — deep observatory teal (5.4:1 on white) */
+  --accent-hover: 17 94 89;         /* #115e59 */
+  --accent-subtle: 230 247 245;     /* #e6f7f5 */
   --accent-foreground: 255 255 255;
 
   --success: 22 163 74;             /* #16a34a */
   --success-subtle: 220 252 231;    /* #dcfce7 */
+  --warning: 180 83 9;              /* #b45309 */
+  --warning-subtle: 254 243 199;    /* #fef3c7 */
 
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -56,32 +58,34 @@
 
 html.dark {
   color-scheme: dark;
-  /* Dark — ink tinted */
-  --background: 11 13 20;           /* #0b0d14 */
-  --background-soft: 15 18 27;      /* #0f121b */
-  --foreground: 238 240 245;        /* #eef0f5 */
-  --foreground-muted: 163 169 184;  /* #a3a9b8 */
-  --foreground-subtle: 122 130 150; /* #7a8296 */
-  --foreground-inverse: 11 13 20;
+  /* Dark — Nocturnal Observatory Slate */
+  --background: 9 13 20;            /* #090d14 */
+  --background-soft: 13 19 29;      /* #0d131d */
+  --foreground: 237 243 248;        /* #edf3f8 */
+  --foreground-muted: 153 169 189;  /* #99a9bd */
+  --foreground-subtle: 108 125 148; /* #6c7d94 */
+  --foreground-inverse: 9 13 20;
 
-  --surface: 17 20 28;              /* #11141c */
-  --surface-muted: 26 30 40;        /* #1a1e28 */
-  --surface-subtle: 33 38 51;       /* #212633 */
-  --surface-card: 17 20 28;
-  --surface-dark: 11 13 20;
+  --surface: 16 23 34;              /* #101722 */
+  --surface-muted: 23 33 48;        /* #172130 */
+  --surface-subtle: 31 44 64;       /* #1f2c40 */
+  --surface-card: 16 23 34;
+  --surface-dark: 6 9 14;
 
-  --border: 37 44 59;               /* #252c3b */
-  --border-strong: 56 66 88;        /* #384258 */
-  --border-subtle: 26 31 43;        /* #1a1f2b */
-  --border-dark: 56 66 88;
+  --border: 30 41 56;               /* #1e2938 */
+  --border-strong: 48 64 86;        /* #304056 */
+  --border-subtle: 21 30 43;        /* #151e2b */
+  --border-dark: 48 64 86;
 
-  --accent: 239 83 67;              /* #ef5343 — M31A vermilion */
-  --accent-hover: 244 108 94;       /* #f46c5e */
-  --accent-subtle: 41 23 26;        /* #29171a */
-  --accent-foreground: 11 13 20;
+  --accent: 45 212 191;             /* #2dd4bf — phosphor cyan-teal */
+  --accent-hover: 94 234 212;       /* #5eead4 */
+  --accent-subtle: 14 42 44;        /* #0e2a2c */
+  --accent-foreground: 6 9 14;      /* #06090e */
 
   --success: 76 195 138;            /* #4cc38a */
-  --success-subtle: 18 44 34;       /* #122c22 */
+  --success-subtle: 16 42 33;       /* #102a21 */
+  --warning: 234 179 8;             /* #eab308 */
+  --warning-subtle: 44 35 12;       /* #2c230c */
 }
 
 @layer base {
@@ -325,8 +329,9 @@ html.dark {
   /* Terminal window */
   .terminal-window {
     border-radius: var(--radius-lg);
-    background-color: #0b0d14;
-    border: 1px solid #252c3b;
+    background-color: #06090e;
+    border: 1px solid #1e2938;
+    box-shadow: inset 0 1px 0 rgba(237, 243, 248, 0.06);
     overflow: hidden;
     font-family: var(--font-fira), 'Fira Code', monospace;
     font-size: 0.8125rem;
@@ -339,8 +344,8 @@ html.dark {
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.75rem 1rem;
-    background-color: #11141c;
-    border-bottom: 1px solid #252c3b;
+    background-color: #0d131d;
+    border-bottom: 1px solid #1e2938;
   }
 
   .terminal-dots { display: flex; gap: 0.375rem; }
@@ -348,12 +353,12 @@ html.dark {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
-    background-color: #384258;
+    background-color: #304056;
   }
 
-  .terminal-content { padding: 1rem; color: #eef0f5; }
-  .terminal-prompt { color: #4cc38a; font-weight: 500; }
-  .terminal-output { color: #a3a9b8; margin-top: 0.5rem; }
+  .terminal-content { padding: 1rem; color: #edf3f8; }
+  .terminal-prompt { color: #2dd4bf; font-weight: 500; }
+  .terminal-output { color: #99a9bd; margin-top: 0.5rem; }
 
   /* Single restrained hero entrance */
   @keyframes entrance {
@@ -580,9 +585,9 @@ html.dark {
 }
 
 .blog-filter.is-active {
-  border-color: rgb(var(--foreground));
-  background: rgb(var(--foreground));
-  color: rgb(var(--background));
+  border-color: rgb(var(--accent));
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-foreground));
 }
 
 .blog-empty {
@@ -748,16 +753,16 @@ html.dark {
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #252c3b;
+  border: 1px solid #1e2938;
   border-radius: var(--radius-md);
-  background: #0b0d14;
+  background: #06090e;
 }
 
 .blog-code-language {
   display: block;
-  border-bottom: 1px solid #252c3b;
+  border-bottom: 1px solid #1e2938;
   padding: 0.5rem 1rem;
-  color: #a3a9b8;
+  color: #99a9bd;
   font-family: var(--font-fira), 'Fira Code', monospace;
   font-size: 0.75rem;
 }
@@ -767,7 +772,7 @@ html.dark {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding: 1rem;
-  color: #eef0f5;
+  color: #edf3f8;
   font-family: var(--font-fira), 'Fira Code', monospace;
   font-size: 0.8125rem;
   line-height: 1.65;

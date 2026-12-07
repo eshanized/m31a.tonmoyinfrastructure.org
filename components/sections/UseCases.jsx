@@ -102,8 +102,8 @@ export default function UseCases() {
   return (
     <Section id="use-cases" spacing="default" background="surface">
       <div className="max-w-3xl mb-10 md:mb-12">
-        <p className="text-xs font-mono text-foreground-subtle mb-3">
-          Practical Workflows
+        <p className="text-xs font-mono text-accent mb-3">
+          06 · Practical Workflows
         </p>
         <h2 className="font-display font-medium text-foreground text-balance mb-4">
           Real engineering workflows
@@ -166,12 +166,12 @@ export default function UseCases() {
               </p>
             </div>
 
-            <div className="terminal-window p-4 font-mono text-xs text-[#eef0f5]">
-              <div className="text-[#7a8296] mb-2 flex items-center justify-between text-xs">
+            <div className="terminal-window p-4 font-mono text-xs text-[#edf3f8]">
+              <div className="text-[#6c7d94] mb-2 flex items-center justify-between text-xs">
                 <span>Command</span>
-                <Terminal className="w-4 h-4 text-[#7a8296]" strokeWidth={1.5} aria-hidden="true" />
+                <Terminal className="w-4 h-4 text-[#6c7d94]" strokeWidth={1.5} aria-hidden="true" />
               </div>
-              <div className="text-[#4cc38a] break-all leading-relaxed text-sm">
+              <div className="text-[#2dd4bf] break-all leading-relaxed text-sm">
                 $ {selectedCase.command}
               </div>
             </div>

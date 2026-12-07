@@ -12,6 +12,8 @@ import Container from '@/components/ui/Container';
 import Badge from '@/components/ui/Badge';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import PageHeader from '@/components/ui/PageHeader';
+import RemoteTrackSwitcher from '@/components/pages/RemoteTrackSwitcher';
 import JsonLd from '@/components/seo/JsonLd';
 import { createPageMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
@@ -125,70 +127,80 @@ const HTTP_ENDPOINTS = [
 
 export default function TelegramRemoteAssistantTutorialPage() {
   return (
-    <div className="w-full bg-background py-12 md:py-16">
+    <div className="w-full bg-background">
       <JsonLd data={structuredData} />
-      <Container size="default">
-        <header className="max-w-4xl mb-12">
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            <Badge variant="accent">Complete Tutorial</Badge>
-            <Badge variant="default">User-Hosted Cloud</Badge>
-            <Badge variant="default">ACP over stdio</Badge>
-          </div>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-foreground text-balance">
-            M31A Remote Assistant: Complete Setup & Reference Guide
-          </h1>
-          <p className="mt-5 text-base md:text-lg text-foreground-muted leading-relaxed">
-            Control your locally running M31A coding agent from Telegram while keeping all source code, shell commands, sandbox rules, provider credentials, and ACP sessions strictly on your own workstation. You choose and operate your own Telegram bot backend—either{' '}
+
+      <PageHeader
+        eyebrow="Tutorial · m31a remote"
+        title="M31A Remote Assistant: Complete Setup & Reference Guide"
+        description={
+          <>
+            Control your locally running M31A coding agent from Telegram while keeping all source code, shell commands, sandbox rules, provider credentials, and ACP sessions strictly on your own workstation. Choose{' '}
             <strong className="text-foreground">Telegram Serverless</strong> or the{' '}
             <strong className="text-foreground">Self-Hosted WebSocket Relay</strong>.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button href="#guided-setup" variant="primary" size="md">
+          </>
+        }
+        badges={
+          <>
+            <Badge variant="accent" size="sm">Complete Tutorial</Badge>
+            <Badge variant="default" size="sm">User-Hosted Cloud</Badge>
+            <Badge variant="default" size="sm">ACP over stdio</Badge>
+          </>
+        }
+        actions={
+          <>
+            <Button href="#guided-setup" variant="accent" size="md" icon={ArrowRight} iconPosition="right">
               Start with m31a remote setup
-              <ArrowRight className="w-4 h-4 ml-1" aria-hidden="true" />
             </Button>
             <Link
               href="/blog/2026-12-07-m31a-telegram-remote-assistant"
-              className="inline-flex items-center px-4 py-2 rounded-md border border-border bg-surface text-sm font-medium text-foreground hover:border-border-strong transition-colors"
+              className="btn btn-outline btn-md bg-surface"
             >
-              Read the Engineering Architecture Deep Dive
+              Architecture Deep Dive
             </Link>
-          </div>
-        </header>
+          </>
+        }
+      />
+
+      <div className="py-12 md:py-16">
+      <Container size="default">
 
         {/* Architecture & Ownership */}
         <section className="max-w-5xl mb-14" aria-labelledby="architecture-heading">
-          <h2 id="architecture-heading" className="text-2xl md:text-3xl font-semibold text-foreground mb-4 flex items-center gap-2">
+          <h2 id="architecture-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4 flex items-center gap-2">
             <Layers className="w-6 h-6 text-accent" aria-hidden="true" />
             1. Architecture & Cloud Ownership
           </h2>
           <p className="text-sm md:text-base text-foreground-muted leading-relaxed mb-5">
             M31A maintainers do not operate a hosted multi-tenant SaaS proxy holding user tokens or workspace access. You create your own Telegram bot via <code>@BotFather</code> and pick one of two user-owned deployment models:
           </p>
+          <div className="mb-6">
+            <RemoteTrackSwitcher />
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
             <Card className="p-6">
               <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-accent">Track A · Zero Server Admin</span>
+                <span className="font-mono text-xs text-accent">Track A · Zero Server Admin</span>
                 <Badge variant="success" size="sm">Recommended</Badge>
               </div>
-              <h3 className="text-xl font-semibold text-foreground">Telegram Serverless (<code>tgcloud</code>)</h3>
+              <h3 className="text-xl font-medium text-foreground">Telegram Serverless (<code>tgcloud</code>)</h3>
               <p className="mt-2 text-sm text-foreground-muted leading-relaxed">
                 Bot handlers and SQLite state run inside Telegram&apos;s Serverless platform (<code>integrations/telegram-serverless</code>). Your workstation exposes loopback <code>127.0.0.1:38470</code> through your own HTTPS tunnel (<code>cloudflared</code>, Tailscale Funnel, Caddy, or Nginx).
               </p>
             </Card>
             <Card className="p-6">
               <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-accent">Track B · Zero Workstation Tunnel</span>
+                <span className="font-mono text-xs text-accent">Track B · Zero Workstation Tunnel</span>
                 <Badge variant="default" size="sm">Self-Hosted VPS/Docker</Badge>
               </div>
-              <h3 className="text-xl font-semibold text-foreground">Self-Hosted Relay (<code>remote-cloud</code>)</h3>
+              <h3 className="text-xl font-medium text-foreground">Self-Hosted Relay (<code>remote-cloud</code>)</h3>
               <p className="mt-2 text-sm text-foreground-muted leading-relaxed">
                 Deploy <code>integrations/remote-cloud</code> once on your own Docker host, VPS, Fly.io, or Cloud Run. Workstations behind NAT/firewalls open an outbound WebSocket via <code>m31a remote connect</code>—no <code>cloudflared</code> or inbound ports required on laptops.
               </p>
             </Card>
           </div>
           <Card variant="terminal" className="p-5 overflow-x-auto">
-            <pre className="text-xs md:text-sm font-mono leading-relaxed text-gray-200">{`Telegram App (Private Direct Chat)
+            <pre className="text-xs md:text-sm font-mono leading-relaxed text-[#edf3f8]">{`Telegram App (Private Direct Chat)
         |
         v
 Your Telegram Bot (@YourM31ABot)
@@ -212,7 +224,7 @@ Managed M31A ACP Subprocess (m31a --acp) --> M31A Core Tools, Sandbox, Policies 
 
         {/* Prerequisites & Credentials */}
         <section className="max-w-5xl mb-14" aria-labelledby="prereq-heading">
-          <h2 id="prereq-heading" className="text-2xl md:text-3xl font-semibold text-foreground mb-4 flex items-center gap-2">
+          <h2 id="prereq-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4 flex items-center gap-2">
             <KeyRound className="w-6 h-6 text-accent" aria-hidden="true" />
             2. Prerequisites & Four-Credential Separation
           </h2>
@@ -226,9 +238,9 @@ Managed M31A ACP Subprocess (m31a --acp) --> M31A Core Tools, Sandbox, Policies 
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-border bg-surface-muted/60">
-                  <th className="p-3.5 font-semibold text-foreground">Credential</th>
-                  <th className="p-3.5 font-semibold text-foreground">Where It Lives</th>
-                  <th className="p-3.5 font-semibold text-foreground">Responsibility</th>
+                  <th className="p-3.5 font-medium text-foreground">Credential</th>
+                  <th className="p-3.5 font-medium text-foreground">Where It Lives</th>
+                  <th className="p-3.5 font-medium text-foreground">Responsibility</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -246,7 +258,7 @@ Managed M31A ACP Subprocess (m31a --acp) --> M31A Core Tools, Sandbox, Policies 
 
         {/* Fast Guided Setup */}
         <section id="guided-setup" className="max-w-5xl mb-14 scroll-mt-20" aria-labelledby="setup-heading">
-          <h2 id="setup-heading" className="text-2xl md:text-3xl font-semibold text-foreground mb-4 flex items-center gap-2">
+          <h2 id="setup-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4 flex items-center gap-2">
             <Terminal className="w-6 h-6 text-accent" aria-hidden="true" />
             3. Fastest Start: <code>m31a remote setup</code>
           </h2>
@@ -254,7 +266,7 @@ Managed M31A ACP Subprocess (m31a --acp) --> M31A Core Tools, Sandbox, Policies 
             Run the guided wizard inside the repository you want to control remotely. It checks/generates your 256-bit gateway secret, authorizes the workspace, configures your chosen cloud backend, and prints exact commands plus a single-use pairing code:
           </p>
           <Card variant="terminal" className="p-5 overflow-x-auto mb-4">
-            <pre className="text-xs md:text-sm font-mono leading-relaxed text-gray-200">{`cd /path/to/your/project
+            <pre className="text-xs md:text-sm font-mono leading-relaxed text-[#edf3f8]">{`cd /path/to/your/project
 m31a remote setup
 
 # Non-interactive serverless setup example (auto-writes tgcloud/lib/config.js):
@@ -275,13 +287,13 @@ m31a remote setup \\
 
         {/* Track A */}
         <section className="max-w-5xl mb-14" aria-labelledby="track-a-heading">
-          <h2 id="track-a-heading" className="text-2xl md:text-3xl font-semibold text-foreground mb-4">
+          <h2 id="track-a-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4">
             4. Track A Tutorial: User-Hosted Telegram Serverless (<code>tgcloud</code>)
           </h2>
           <div className="space-y-6">
             <Card className="p-6">
-              <p className="text-xs font-mono text-accent mb-1">STEP 1 · TELEGRAM BOT &amp; SERVERLESS TOKEN</p>
-              <h3 className="text-lg font-semibold text-foreground">Create your bot and enable Telegram Serverless</h3>
+              <p className="text-xs font-mono text-accent mb-1">Step 01 · Telegram bot &amp; serverless token</p>
+              <h3 className="text-lg font-medium text-foreground">Create your bot and enable Telegram Serverless</h3>
               <ol className="mt-2 list-decimal pl-5 space-y-1.5 text-sm text-foreground-muted">
                 <li>Message <code>@BotFather</code> in Telegram, run <code>/newbot</code>, and copy the Bot API token.</li>
                 <li>Enable Telegram Serverless for your bot following <a className="underline underline-offset-4 text-foreground" href="https://core.telegram.org/bots/serverless" target="_blank" rel="noopener noreferrer">core.telegram.org/bots/serverless</a> and export your Serverless CLI token as <code>TGCLOUD_TOKEN</code>.</li>
@@ -289,9 +301,9 @@ m31a remote setup \\
             </Card>
 
             <Card className="p-6">
-              <p className="text-xs font-mono text-accent mb-1">STEP 2 · LOCAL GATEWAY &amp; HTTPS TUNNEL</p>
-              <h3 className="text-lg font-semibold text-foreground">Initialize M31A Remote Gateway &amp; expose <code>127.0.0.1:38470</code></h3>
-              <pre className="mt-3 overflow-x-auto rounded-lg border border-border bg-background p-4 text-xs md:text-sm font-mono">{`# Store Bot API token in OS keychain (for progress & approval button updates)
+              <p className="text-xs font-mono text-accent mb-1">Step 02 · Local gateway &amp; HTTPS tunnel</p>
+              <h3 className="text-lg font-medium text-foreground">Initialize M31A Remote Gateway &amp; expose <code>127.0.0.1:38470</code></h3>
+              <pre className="mt-3 overflow-x-auto rounded-[8px] border border-[#1e2938] bg-[#06090e] text-[#edf3f8] p-4 text-xs md:text-sm font-mono">{`# Store Bot API token in OS keychain (for progress & approval button updates)
 m31a remote config set-bot-token
 
 # Generate gateway bearer secret & register an authorized workspace
@@ -313,9 +325,9 @@ cloudflared tunnel --url http://127.0.0.1:38470`}</pre>
             </Card>
 
             <Card className="p-6">
-              <p className="text-xs font-mono text-accent mb-1">STEP 3 · DEPLOY TELEGRAM SERVERLESS HANDLERS</p>
-              <h3 className="text-lg font-semibold text-foreground">Push code and apply SQLite migrations</h3>
-              <pre className="mt-3 overflow-x-auto rounded-lg border border-border bg-background p-4 text-xs md:text-sm font-mono">{`cd integrations/telegram-serverless
+              <p className="text-xs font-mono text-accent mb-1">Step 03 · Deploy Telegram Serverless handlers</p>
+              <h3 className="text-lg font-medium text-foreground">Push code and apply SQLite migrations</h3>
+              <pre className="mt-3 overflow-x-auto rounded-[8px] border border-[#1e2938] bg-[#06090e] text-[#edf3f8] p-4 text-xs md:text-sm font-mono">{`cd integrations/telegram-serverless
 cp tgcloud/lib/config.example.js tgcloud/lib/config.js
 
 # Print your local bearer secret so you can paste it into config.js:
@@ -342,7 +354,7 @@ npx tgcloud migrate`}</pre>
 
         {/* Track B */}
         <section className="max-w-5xl mb-14" aria-labelledby="track-b-heading">
-          <h2 id="track-b-heading" className="text-2xl md:text-3xl font-semibold text-foreground mb-4 flex items-center gap-2">
+          <h2 id="track-b-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4 flex items-center gap-2">
             <Server className="w-6 h-6 text-accent" aria-hidden="true" />
             5. Track B Tutorial: Self-Hosted Cloud Relay (<code>integrations/remote-cloud</code>)
           </h2>
@@ -350,7 +362,7 @@ npx tgcloud migrate`}</pre>
             If your workstation sits behind strict corporate NAT where running <code>cloudflared</code> is inconvenient, deploy <code>integrations/remote-cloud</code> once on a small VPS or container host you control:
           </p>
           <Card className="p-6 mb-4">
-            <pre className="overflow-x-auto rounded-lg border border-border bg-background p-4 text-xs md:text-sm font-mono">{`# On your server / VPS / Docker host:
+            <pre className="overflow-x-auto rounded-[8px] border border-[#1e2938] bg-[#06090e] text-[#edf3f8] p-4 text-xs md:text-sm font-mono">{`# On your server / VPS / Docker host:
 cd integrations/remote-cloud
 docker build -t m31a-remote-cloud .
 docker run -d --name m31a-cloud \\
@@ -365,7 +377,7 @@ docker run -d --name m31a-cloud \\
             <p className="mt-3 text-sm text-foreground-muted leading-relaxed">
               Then, on any development workstation (zero <code>@BotFather</code> token required on the laptop):
             </p>
-            <pre className="mt-3 overflow-x-auto rounded-lg border border-border bg-background p-4 text-xs md:text-sm font-mono">{`cd /path/to/your/project
+            <pre className="mt-3 overflow-x-auto rounded-[8px] border border-[#1e2938] bg-[#06090e] text-[#edf3f8] p-4 text-xs md:text-sm font-mono">{`cd /path/to/your/project
 m31a remote connect --cloud-url https://relay.yourdomain.com`}</pre>
             <p className="mt-3 text-xs text-foreground-muted leading-relaxed">
               <code>m31a remote connect</code> opens a persistent WebSocket to <code>wss://relay.yourdomain.com/ws/tunnel</code> using a TOFU SHA-256-registered <code>gatewayId</code> + <code>tunnelSecret</code>, forwards requests into local <code>127.0.0.1</code>, routes notifications back through the relay strictly scoped to your paired <code>chat_id</code>, and prints a one-click <code>https://t.me/&lt;Bot&gt;?start=pair_...</code> deep link.
@@ -375,11 +387,11 @@ m31a remote connect --cloud-url https://relay.yourdomain.com`}</pre>
 
         {/* Daily Telegram Workflow */}
         <section className="max-w-5xl mb-14" aria-labelledby="workflow-heading">
-          <h2 id="workflow-heading" className="text-2xl md:text-3xl font-semibold text-foreground mb-4">
+          <h2 id="workflow-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4">
             6. Pairing & Daily Telegram Workflow
           </h2>
           <Card className="p-6 mb-6">
-            <pre className="overflow-x-auto rounded-lg border border-border bg-background p-4 text-xs md:text-sm font-mono">{`# 1. Generate a single-use pairing code on your workstation (or use the link from connect/setup):
+            <pre className="overflow-x-auto rounded-[8px] border border-[#1e2938] bg-[#06090e] text-[#edf3f8] p-4 text-xs md:text-sm font-mono">{`# 1. Generate a single-use pairing code on your workstation (or use the link from connect/setup):
 m31a remote pair
 
 # 2. In a private Telegram chat with your bot:
@@ -392,8 +404,8 @@ m31a remote pair
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-border bg-surface-muted/60">
-                  <th className="p-3.5 font-semibold text-foreground">Command</th>
-                  <th className="p-3.5 font-semibold text-foreground">Behavior</th>
+                  <th className="p-3.5 font-medium text-foreground">Command</th>
+                  <th className="p-3.5 font-medium text-foreground">Behavior</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -407,7 +419,7 @@ m31a remote pair
             </table>
           </div>
           <Card variant="soft" className="p-5">
-            <h3 className="text-base font-semibold text-foreground mb-2">How Interactive Tool Approvals & Concurrency Work</h3>
+            <h3 className="text-base font-medium text-foreground mb-2">How Interactive Tool Approvals & Concurrency Work</h3>
             <ul className="list-disc pl-5 space-y-1.5 text-sm text-foreground-muted">
               <li>When M31A requests <code>session/request_permission</code> over ACP, the task enters <code>waiting_approval</code> and Telegram sends an approval card with operation type, redacted target, truncated diff/command preview, and inline <strong>Allow once</strong> (<code>ap:a:...</code>) / <strong>Reject</strong> (<code>ap:r:...</code>) buttons.</li>
               <li>Unanswered approval requests automatically expire after 5 minutes (<code>DEFAULT_APPROVAL_TIMEOUT_MS</code>) and resolve with <code>cancelled</code> (fail-closed).</li>
@@ -418,16 +430,16 @@ m31a remote pair
 
         {/* CLI Reference */}
         <section className="max-w-5xl mb-14" aria-labelledby="cli-ref-heading">
-          <h2 id="cli-ref-heading" className="text-2xl md:text-3xl font-semibold text-foreground mb-4">
+          <h2 id="cli-ref-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4">
             7. Complete <code>m31a remote</code> CLI Reference
           </h2>
           <div className="overflow-x-auto rounded-lg border border-border bg-surface">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-border bg-surface-muted/60">
-                  <th className="p-3.5 font-semibold text-foreground">Subcommand</th>
-                  <th className="p-3.5 font-semibold text-foreground">Key Options & Arguments</th>
-                  <th className="p-3.5 font-semibold text-foreground">Purpose</th>
+                  <th className="p-3.5 font-medium text-foreground">Subcommand</th>
+                  <th className="p-3.5 font-medium text-foreground">Key Options & Arguments</th>
+                  <th className="p-3.5 font-medium text-foreground">Purpose</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -445,7 +457,7 @@ m31a remote pair
 
         {/* HTTP API Reference */}
         <section className="max-w-5xl mb-14" aria-labelledby="api-ref-heading">
-          <h2 id="api-ref-heading" className="text-2xl md:text-3xl font-semibold text-foreground mb-4">
+          <h2 id="api-ref-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4">
             8. Versioned Local Gateway HTTP API (<code>/v1</code>)
           </h2>
           <p className="text-sm text-foreground-muted mb-4 leading-relaxed">
@@ -455,9 +467,9 @@ m31a remote pair
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-border bg-surface-muted/60">
-                  <th className="p-3.5 font-semibold text-foreground">Method & Endpoint</th>
-                  <th className="p-3.5 font-semibold text-foreground">Auth</th>
-                  <th className="p-3.5 font-semibold text-foreground">Behavior</th>
+                  <th className="p-3.5 font-medium text-foreground">Method & Endpoint</th>
+                  <th className="p-3.5 font-medium text-foreground">Auth</th>
+                  <th className="p-3.5 font-medium text-foreground">Behavior</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -477,13 +489,13 @@ m31a remote pair
 
         {/* Security, State & Troubleshooting */}
         <section className="max-w-5xl mb-12" aria-labelledby="security-heading">
-          <h2 id="security-heading" className="text-2xl md:text-3xl font-semibold text-foreground mb-4 flex items-center gap-2">
+          <h2 id="security-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4 flex items-center gap-2">
             <Shield className="w-6 h-6 text-accent" aria-hidden="true" />
             9. Security Invariants, Local State & Troubleshooting
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <Card className="p-6">
-              <h3 className="text-lg font-semibold text-foreground mb-2">Operational State Layout</h3>
+              <h3 className="text-lg font-medium text-foreground mb-2">Operational State Layout</h3>
               <p className="text-xs font-mono text-foreground-muted mb-3">Default directory: ~/.m31a/remote/ (override: --data-dir or M31A_REMOTE_DATA_DIR)</p>
               <ul className="space-y-1.5 text-sm text-foreground-muted">
                 <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" aria-hidden="true" /><span><code>gateway.lock.json</code> — Exclusive PID + claimId lock preventing duplicate daemons</span></li>
@@ -493,7 +505,7 @@ m31a remote pair
               </ul>
             </Card>
             <Card className="p-6">
-              <h3 className="text-lg font-semibold text-foreground mb-2">Quick Troubleshooting</h3>
+              <h3 className="text-lg font-medium text-foreground mb-2">Quick Troubleshooting</h3>
               <ul className="space-y-2 text-sm text-foreground-muted">
                 <li><strong>Run diagnostics first:</strong> <code>m31a remote doctor</code> flags missing keychain tokens, non-HTTPS URLs, provider auth errors, and untrusted workspaces.</li>
                 <li><strong>Gateway unreachable from Telegram:</strong> Confirm <code>m31a remote status</code> reports running on <code>127.0.0.1:38470</code> and verify your tunnel/reverse proxy forwards HTTPS traffic without stripping <code>Authorization</code>.</li>
@@ -524,6 +536,7 @@ m31a remote pair
           </a>
         </nav>
       </Container>
+      </div>
     </div>
   );
 }

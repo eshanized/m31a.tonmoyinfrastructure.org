@@ -73,7 +73,7 @@ export default function NavigationDropdown({ label, items = [], href = '#' }) {
         <div
           role="menu"
           aria-label={`${label} submenu`}
-          className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[320px] p-1.5 bg-surface rounded-lg border border-border shadow-lg z-50 animate-fade-in"
+          className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-[320px] p-1.5 bg-surface rounded-lg border border-border-strong z-50 animate-fade-in"
         >
           <div className="grid grid-cols-1 gap-0.5">
             {items.map((item) => {

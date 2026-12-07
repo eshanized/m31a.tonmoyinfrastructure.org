@@ -1,0 +1,277 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { Download, CheckCircle2, ArrowRight, Terminal, KeyRound, Globe } from 'lucide-react';
+import CodeBlock from '@/components/ui/CodeBlock';
+import Card from '@/components/ui/Card';
+
+const INSTALL_PLATFORMS = [
+  {
+    id: 'npm',
+    label: 'npx / npm',
+    runtime: 'Requires Node.js 20+',
+    summary: 'Run immediately in any repository with npx or install globally with npm.',
+    code: `# Launch without global installation\nnpx m31a\n\n# Or install globally\nnpm install --global m31a`,
+    filename: 'install-npm.sh',
+    downloads: [],
+  },
+  {
+    id: 'macos',
+    label: 'macOS',
+    runtime: 'No Node.js required (SEA Native)',
+    summary: 'Standalone Apple Silicon and Intel .dmg / .pkg installers embed Node.js SEA and ripgrep.',
+    code: `# Verify checksums after download\nshasum -a 256 -c SHA256SUMS.txt --ignore-missing\n\n# Launch inside any project\ncd /path/to/your/project && m31a`,
+    filename: 'install-macos.sh',
+    downloads: [
+      { label: 'Apple Silicon .dmg', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-darwin-arm64.dmg' },
+      { label: 'Apple Silicon .pkg', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-darwin-arm64.pkg' },
+      { label: 'Intel x64 .dmg', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-darwin-x64.dmg' },
+      { label: 'Intel x64 .pkg', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-darwin-x64.pkg' },
+    ],
+  },
+  {
+    id: 'linux',
+    label: 'Linux',
+    runtime: 'glibc >= 2.28 (SEA Native)',
+    summary: 'Native .deb, .rpm, Arch .pkg.tar.zst, and standalone tarballs for x86_64 and ARM64.',
+    code: `# Debian / Ubuntu\nsudo dpkg -i m31a_0.2.4_amd64.deb\n\n# Arch Linux\nsudo pacman -U m31a-0.2.4-x86_64.pkg.tar.zst`,
+    filename: 'install-linux.sh',
+    downloads: [
+      { label: 'x86_64 .deb', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a_0.2.4_amd64.deb' },
+      { label: 'x86_64 .rpm', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-0.2.4.x86_64.rpm' },
+      { label: 'Arch .pkg.tar.zst', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-0.2.4-x86_64.pkg.tar.zst' },
+      { label: 'ARM64 .deb', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a_0.2.4_arm64.deb' },
+      { label: 'ARM64 .rpm', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-0.2.4.aarch64.rpm' },
+    ],
+  },
+  {
+    id: 'windows',
+    label: 'Windows',
+    runtime: 'No Node.js required (SEA Native)',
+    summary: 'Portable standalone Windows x64 executable and zip archive with embedded ripgrep.',
+    code: `# Run from PowerShell or Windows Terminal\n.\\m31a-v0.2.4-win32-x64.exe`,
+    filename: 'install-windows.ps1',
+    downloads: [
+      { label: 'Windows x64 .exe', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-win32-x64.exe' },
+      { label: 'Windows x64 .zip', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-win32-x64.zip' },
+      { label: 'SHA256SUMS.txt', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/SHA256SUMS.txt' },
+    ],
+  },
+  {
+    id: 'source',
+    label: 'Source',
+    runtime: 'Node.js 20+ & npm workspaces',
+    summary: 'Clone the TypeScript monorepo, install dependencies, and bundle locally.',
+    code: `git clone https://github.com/eshanized/M31A.git\ncd M31A\nnpm install && npm run bundle`,
+    filename: 'build-source.sh',
+    downloads: [
+      { label: 'm31a-0.2.4.tgz', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-0.2.4.tgz' },
+      { label: 'bundle.tar.gz', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-bundle.tar.gz' },
+    ],
+  },
+];
+
+const PROVIDERS = [
+  {
+    id: 'nim',
+    name: 'NVIDIA NIM',
+    badge: 'Default',
+    env: `export NVIDIA_API_KEY="nvapi-..."\nm31a -m nvidia/nemotron-3-ultra-550b-a55b`,
+    notes: 'Default provider supporting Nemotron, DeepSeek, Llama, and Qwen models with configurable thinking effort.',
+  },
+  {
+    id: 'groq',
+    name: 'Groq',
+    badge: 'Built-in',
+    env: `export GROQ_API_KEY="gsk_..."\nm31a models list --all`,
+    notes: 'Low-latency inference selectable directly in-session via /model or /auth.',
+  },
+  {
+    id: 'openrouter',
+    name: 'OpenRouter',
+    badge: 'Built-in',
+    env: `export OPENROUTER_API_KEY="sk-or-..."\nm31a models providers`,
+    notes: 'Unified catalog with live fuzzy model search and favorites in the Ink TUI.',
+  },
+  {
+    id: 'tokenrouter',
+    name: 'TokenRouter',
+    badge: 'Added in v0.2.4',
+    env: `export TOKENROUTER_API_KEY="tr-..."\nexport TOKENROUTER_MODEL="z-ai/glm-5.2"\n# Optional: export TOKENROUTER_BASE_URL="https://api.tokenrouter.com/v1"`,
+    notes: 'First-class built-in provider introduced in M31A v0.2.4 alongside custom OpenAI-compatible endpoints.',
+  },
+];
+
+export default function GettingStartedClient() {
+  const [platform, setPlatform] = useState(INSTALL_PLATFORMS[0]);
+  const [provider, setProvider] = useState(PROVIDERS[0]);
+
+  return (
+    <div className="space-y-12">
+      {/* Step 01 & 02 Asymmetric Workbench */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Step 01: Install Platform Selector */}
+        <Card variant="default" className="lg:col-span-7 p-6 md:p-7 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border">
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs font-mono text-accent tabular-nums">Step 01</span>
+              <h2 className="text-lg md:text-xl font-display font-medium text-foreground">
+                Install M31A
+              </h2>
+            </div>
+            <span className="text-xs font-mono text-foreground-subtle">{platform.runtime}</span>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 p-1 rounded-[8px] bg-surface-muted border border-border">
+            {INSTALL_PLATFORMS.map((p) => {
+              const isSelected = p.id === platform.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setPlatform(p)}
+                  aria-pressed={isSelected}
+                  className={`flex-1 min-w-[76px] py-2 px-3 rounded-[6px] text-xs font-medium transition-colors ${
+                    isSelected
+                      ? 'bg-accent text-accent-foreground'
+                      : 'text-foreground-muted hover:text-foreground'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="text-sm text-foreground-muted leading-relaxed">{platform.summary}</p>
+
+          <CodeBlock code={platform.code} language="bash" filename={platform.filename} />
+
+          {platform.downloads.length > 0 && (
+            <div className="pt-2 space-y-2">
+              <div className="text-xs font-mono text-foreground-subtle">
+                Direct v0.2.4 release assets
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {platform.downloads.map((dl) => (
+                  <a
+                    key={dl.label}
+                    href={dl.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-surface-muted border border-border hover:border-border-strong text-xs font-mono text-foreground hover:text-accent transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                    <span>{dl.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </Card>
+
+        {/* Step 02: Provider Auth Selector */}
+        <Card variant="default" className="lg:col-span-5 p-6 md:p-7 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border">
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs font-mono text-accent tabular-nums">Step 02</span>
+              <h2 className="text-lg md:text-xl font-display font-medium text-foreground">
+                Authenticate provider
+              </h2>
+            </div>
+            <KeyRound className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            {PROVIDERS.map((pr) => {
+              const isSelected = pr.id === provider.id;
+              return (
+                <button
+                  key={pr.id}
+                  type="button"
+                  onClick={() => setProvider(pr)}
+                  aria-pressed={isSelected}
+                  className={`p-3 rounded-[8px] border text-left transition-colors ${
+                    isSelected
+                      ? 'bg-accent-subtle border-accent text-foreground'
+                      : 'bg-surface-muted border-border hover:border-border-strong text-foreground-muted'
+                  }`}
+                >
+                  <div className="text-xs font-medium text-foreground">{pr.name}</div>
+                  <div className="text-[11px] font-mono text-accent mt-0.5">{pr.badge}</div>
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="text-xs text-foreground-muted leading-relaxed">{provider.notes}</p>
+
+          <CodeBlock code={provider.env} language="bash" filename={`${provider.id}.env`} />
+
+          <div className="text-xs text-foreground-muted flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+            <span>
+              Prefer interactive setup? Launch <code className="font-mono text-foreground">m31a</code> and run <code className="font-mono text-accent">/auth</code> or <code className="font-mono text-accent">/model</code>.
+            </span>
+          </div>
+        </Card>
+      </div>
+
+      {/* Step 03 & Step 04: Workspace launch + Exa/Lightpanda */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card variant="default" className="p-6 md:p-7 space-y-4">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs font-mono text-accent tabular-nums">Step 03</span>
+              <h2 className="text-lg font-display font-medium text-foreground">
+                Launch &amp; define M31A.md
+              </h2>
+            </div>
+            <Terminal className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+          </div>
+          <p className="text-sm text-foreground-muted leading-relaxed">
+            Run M31A inside your repository root. It indexes <code className="text-xs font-mono text-foreground">M31A Impact</code> dependencies, checks workspace trust, and loads repository rules from <code className="text-xs font-mono text-foreground">M31A.md</code>.
+          </p>
+          <CodeBlock
+            code={`cd /path/to/your/project\nm31a\n\n# Inspect dependency blast radius in-session:\n/impact status\n/impact explain src/index.ts`}
+            language="bash"
+            filename="M31A.md & quickstart"
+          />
+        </Card>
+
+        <Card variant="default" className="p-6 md:p-7 space-y-4">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs font-mono text-accent tabular-nums">Step 04</span>
+              <h2 className="text-lg font-display font-medium text-foreground">
+                Optional Exa search &amp; Lightpanda
+              </h2>
+            </div>
+            <Globe className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+          </div>
+          <p className="text-sm text-foreground-muted leading-relaxed">
+            Set <code className="text-xs font-mono text-foreground">EXA_API_KEY</code> for source-backed <code className="text-xs font-mono text-foreground">web_search</code>, and configure Lightpanda in <code className="text-xs font-mono text-foreground">settings.json</code> to render JS-heavy docs with <code className="text-xs font-mono text-foreground">--block-private-networks</code> and <code className="text-xs font-mono text-foreground">--obey-robots</code>.
+          </p>
+          <CodeBlock
+            code={`{\n  "web": {\n    "renderer": "auto",\n    "lightpanda": { "executable": "lightpanda", "timeoutMs": 20000 }\n  }\n}`}
+            language="json"
+            filename="settings.json"
+          />
+        </Card>
+      </div>
+
+      <nav className="pt-6 border-t border-border flex flex-wrap gap-6" aria-label="Further setup documentation">
+        <Link className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5" href="/tutorials/telegram-remote-assistant">
+          Telegram Remote Assistant tutorial <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </Link>
+        <Link className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5" href="/features">
+          Full capabilities catalog <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </Link>
+        <Link className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5" href="/security">
+          Security &amp; trust model <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </Link>
+      </nav>
+    </div>
+  );
+}

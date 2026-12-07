@@ -92,12 +92,12 @@ export default function AgentWorkflow() {
 
   return (
     <div className="card p-5 md:p-8 bg-surface border border-border">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-border">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-border">
         <div className="flex items-center gap-3">
           <span className="text-xs font-mono font-medium text-foreground">
             Agent Loop
           </span>
-          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-success">
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-accent">
             <span className="status-dot" />
             Understand · Plan · Act · Verify
           </span>
@@ -107,33 +107,40 @@ export default function AgentWorkflow() {
         </span>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-        {WORKFLOW_STEPS.map((step) => {
-          const Icon = step.icon;
-          const isSelected = selectedStep.id === step.id;
-          return (
-            <button
-              key={step.id}
-              type="button"
-              onClick={() => setSelectedStep(step)}
-              aria-label={`${step.number} ${step.label}`}
-              aria-pressed={isSelected}
-              className={`flex flex-col items-center text-center p-3 rounded-[10px] transition-colors border ${
-                isSelected
-                  ? 'bg-accent-subtle border-accent text-accent'
-                  : 'bg-surface border-border hover:border-border-strong text-foreground-muted hover:text-foreground'
-              }`}
-            >
-              <span className="text-xs font-mono opacity-75 mb-2 tabular-nums">
-                {step.number}
-              </span>
-              <Icon className="w-4 h-4 mb-2 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              <span className="text-xs font-medium leading-tight">
-                {step.label}
-              </span>
-            </button>
-          );
-        })}
+      {/* Connected pipeline nodes */}
+      <div className="relative">
+        <div
+          className="hidden lg:block absolute top-1/2 left-6 right-6 h-px bg-border -translate-y-1/2"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+          {WORKFLOW_STEPS.map((step) => {
+            const Icon = step.icon;
+            const isSelected = selectedStep.id === step.id;
+            return (
+              <button
+                key={step.id}
+                type="button"
+                onClick={() => setSelectedStep(step)}
+                aria-label={`${step.number} ${step.label}`}
+                aria-pressed={isSelected}
+                className={`flex flex-col items-center text-center p-3 rounded-[10px] transition-colors border ${
+                  isSelected
+                    ? 'bg-accent-subtle border-accent text-accent'
+                    : 'bg-surface border-border hover:border-border-strong text-foreground-muted hover:text-foreground'
+                }`}
+              >
+                <span className="text-xs font-mono opacity-80 mb-2 tabular-nums">
+                  {step.number}
+                </span>
+                <Icon className="w-4 h-4 mb-2 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                <span className="text-xs font-medium leading-tight">
+                  {step.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="mt-6 p-4 md:p-5 rounded-[10px] bg-surface-muted border border-border flex flex-col md:flex-row items-start justify-between gap-5">

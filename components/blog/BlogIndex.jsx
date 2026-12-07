@@ -14,29 +14,62 @@ function formatDate(value) {
 
 function ArticleCard({ post, featured = false }) {
   return (
-    <article className={featured ? 'blog-featured-card' : 'blog-card'}>
-      <div className="flex flex-wrap items-center gap-2 mb-4">
-        <span className="blog-category">{post.category}</span>
-        <span className="blog-meta"><CalendarDays aria-hidden="true" />{formatDate(post.date)}</span>
-      </div>
-      <h2 className={featured ? 'blog-featured-title' : 'blog-card-title'}>
-        <Link href={'/blog/' + post.slug}>{post.title}</Link>
-      </h2>
-      <p className="blog-card-description">{post.description}</p>
-      <div className="flex flex-wrap items-center gap-4 mt-5">
-        <span className="blog-meta"><Clock3 aria-hidden="true" />{post.readingTime} min read</span>
-        <span className="blog-meta">{post.author}</span>
-      </div>
-      {post.tags?.length > 0 && (
-        <div className="flex flex-wrap gap-2 mt-5">
-          {post.tags.slice(0, featured ? 5 : 3).map((tag) => (
-            <span key={tag} className="blog-tag">{tag}</span>
-          ))}
+    <article
+      className={
+        featured
+          ? 'card p-6 md:p-8 lg:p-10 bg-surface border border-border grid grid-cols-1 lg:grid-cols-12 gap-6 items-end'
+          : 'card p-6 bg-surface border border-border flex flex-col justify-between gap-5'
+      }
+    >
+      <div className={featured ? 'lg:col-span-8 space-y-4 min-w-0' : 'space-y-3 min-w-0'}>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="blog-category">{post.category}</span>
+          {featured && (
+            <span className="text-xs font-mono text-foreground-subtle px-2 py-0.5 rounded-[4px] border border-border bg-surface-muted">
+              Featured dispatch
+            </span>
+          )}
+          <span className="blog-meta tabular-nums">
+            <CalendarDays aria-hidden="true" />
+            {formatDate(post.date)}
+          </span>
         </div>
-      )}
-      <Link href={'/blog/' + post.slug} className="blog-read-link mt-6">
-        Read article <ArrowRight aria-hidden="true" />
-      </Link>
+
+        <h2 className={featured ? 'blog-featured-title' : 'blog-card-title'}>
+          <Link href={'/blog/' + post.slug}>{post.title}</Link>
+        </h2>
+
+        <p className="blog-card-description">{post.description}</p>
+
+        {post.tags?.length > 0 && (
+          <div className="flex flex-wrap gap-2 pt-1">
+            {post.tags.slice(0, featured ? 5 : 3).map((tag) => (
+              <span key={tag} className="blog-tag">{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div
+        className={
+          featured
+            ? 'lg:col-span-4 flex flex-col lg:items-end justify-between gap-4 border-t lg:border-t-0 lg:border-l border-border pt-4 lg:pt-0 lg:pl-6'
+            : 'flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border'
+        }
+      >
+        <div className="flex flex-wrap items-center gap-3 text-xs text-foreground-subtle font-mono">
+          <span className="blog-meta tabular-nums">
+            <Clock3 aria-hidden="true" />
+            {post.readingTime} min read
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>{post.author}</span>
+        </div>
+
+        <Link href={'/blog/' + post.slug} className="blog-read-link">
+          Read article <ArrowRight aria-hidden="true" />
+        </Link>
+      </div>
     </article>
   );
 }
@@ -69,12 +102,16 @@ export default function BlogIndex({ posts }) {
   return (
     <div className="space-y-12">
       {featured && <ArticleCard post={featured} featured />}
+
       <section aria-labelledby="all-articles-heading">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6">
           <div>
-            <p className="blog-eyebrow">The archive</p>
-            <h2 id="all-articles-heading" className="text-2xl font-medium text-foreground">Latest articles</h2>
+            <p className="text-xs font-mono text-accent mb-2">The archive</p>
+            <h2 id="all-articles-heading" className="text-2xl font-display font-medium text-foreground">
+              Latest articles
+            </h2>
           </div>
+
           <label className="blog-search">
             <Search aria-hidden="true" />
             <span className="sr-only">Search articles</span>
@@ -82,11 +119,12 @@ export default function BlogIndex({ posts }) {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search articles, topics, tags…"
+              placeholder="Search articles, topics, tags"
             />
           </label>
         </div>
-        <div className="flex flex-wrap gap-2 mb-7" aria-label="Filter articles by category">
+
+        <div className="flex flex-wrap gap-2 mb-8 pb-4 border-b border-border" aria-label="Filter articles by category">
           {categories.map((item) => (
             <button
               key={item}
@@ -99,11 +137,12 @@ export default function BlogIndex({ posts }) {
             </button>
           ))}
         </div>
+
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filtered.map((post) => <ArticleCard key={post.slug} post={post} />)}
           </div>
-        ) : (
+        ) : visiblePosts.length === 0 ? (
           <div className="blog-empty">
             <BookOpen aria-hidden="true" />
             <p className="font-medium text-foreground">No articles match this search.</p>
@@ -116,7 +155,7 @@ export default function BlogIndex({ posts }) {
               Clear filters <ArrowRight aria-hidden="true" />
             </button>
           </div>
-        )}
+        ) : null}
       </section>
     </div>
   );

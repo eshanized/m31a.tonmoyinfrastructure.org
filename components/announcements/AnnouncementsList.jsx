@@ -95,7 +95,7 @@ export default function AnnouncementsList({ announcements = [] }) {
               {featured.action && (
                 <Button
                   href={featured.action.href}
-                  variant="primary"
+                  variant="accent"
                   size="sm"
                   icon={ArrowRight}
                   iconPosition="right"
@@ -122,7 +122,7 @@ export default function AnnouncementsList({ announcements = [] }) {
               aria-pressed={isActive}
               className={`inline-flex items-center gap-1.5 px-3 h-8 rounded-[6px] text-xs font-medium transition-colors cursor-pointer ${
                 isActive
-                  ? 'bg-foreground text-background'
+                  ? 'bg-accent text-accent-foreground'
                   : 'bg-surface border border-border text-foreground-muted hover:text-foreground hover:border-border-strong'
               }`}
             >

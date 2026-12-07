@@ -4,6 +4,7 @@ import { ExternalLink } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
 import Container from '@/components/ui/Container';
+import QuickInstallPill from '@/components/hero/QuickInstallPill';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -64,24 +65,32 @@ export default function Footer() {
   return (
     <footer className="w-full bg-background-soft border-t border-border mt-auto">
       <Container size="default" className="py-12 md:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-10">
-          <div className="col-span-2 md:col-span-1 flex flex-col gap-3">
-            <Link href="/" className="flex items-center gap-2">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-8 lg:gap-10">
+          <div className="col-span-2 flex flex-col gap-4 pr-0 lg:pr-6">
+            <Link href="/" className="flex items-center gap-2.5 w-fit">
               <Image
                 src="/brand/m31a-logo.svg"
                 alt="M31A Logo"
-                width={20}
-                height={20}
-                className="w-5 h-5 object-contain shrink-0"
+                width={22}
+                height={22}
+                className="w-5.5 h-5.5 object-contain shrink-0"
               />
-              <span className="font-display font-medium text-sm text-foreground tracking-tight">
+              <span className="font-display font-medium text-base text-foreground tracking-tight">
                 M31A
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-accent">
+                <span className="status-dot" aria-hidden="true" />
+                MIT
               </span>
             </Link>
 
-            <p className="text-xs text-foreground-muted leading-relaxed">
-              Open-source terminal AI coding agent with static impact analysis, multi-provider support, and Telegram remote control.
+            <p className="text-sm text-foreground-muted leading-relaxed max-w-xs">
+              Open-source terminal AI coding agent with M31A Impact static dependency analysis, multi-provider inference, History V2, and Telegram remote control.
             </p>
+
+            <div className="pt-1">
+              <QuickInstallPill command={siteConfig.installCommand} />
+            </div>
 
             <div className="flex items-center gap-2 pt-1">
               <a
@@ -89,16 +98,22 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Repository"
-                className="w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center text-foreground-muted hover:text-foreground hover:border-border-strong transition-colors"
+                className="w-9 h-9 rounded-lg bg-surface border border-border flex items-center justify-center text-foreground-muted hover:text-accent hover:border-border-strong transition-colors"
               >
                 <GithubIcon className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/feed.xml"
+                className="h-9 px-3 rounded-lg bg-surface border border-border inline-flex items-center text-xs font-mono text-foreground-muted hover:text-accent hover:border-border-strong transition-colors"
+              >
+                RSS feed
               </a>
             </div>
           </div>
 
           {footerGroups.map((group) => (
             <div key={group.title} className="flex flex-col gap-3">
-              <h3 className="text-xs font-medium text-foreground">
+              <h3 className="text-xs font-mono font-medium text-foreground">
                 {group.title}
               </h3>
               <ul className="space-y-2">
@@ -109,15 +124,15 @@ export default function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs text-foreground-muted hover:text-foreground transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs text-foreground-muted hover:text-accent transition-colors"
                       >
                         <span>{link.label}</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-foreground-subtle shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        <ExternalLink className="w-3 h-3 text-foreground-subtle shrink-0" strokeWidth={1.5} aria-hidden="true" />
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-xs text-foreground-muted hover:text-foreground transition-colors"
+                        className="text-xs text-foreground-muted hover:text-accent transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -129,11 +144,11 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-foreground-subtle">
+        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-foreground-subtle">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span>© {currentYear} Tonmoy Infrastructure &amp; Vision. MIT Licensed.</span>
             <span aria-hidden="true">·</span>
-            <span>Terminal AI Coding Agent</span>
+            <span className="font-mono">Terminal AI Coding Agent</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -142,7 +157,7 @@ export default function Footer() {
               href="https://github.com/eshanized"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground-muted hover:text-foreground font-medium inline-flex items-center gap-2 transition-colors"
+              className="text-foreground-muted hover:text-accent font-medium inline-flex items-center gap-2 transition-colors"
             >
               <span className="relative w-5 h-5 rounded-full overflow-hidden border border-border inline-block shrink-0">
                 <Image

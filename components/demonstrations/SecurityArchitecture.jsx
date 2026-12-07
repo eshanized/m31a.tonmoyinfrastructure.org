@@ -99,9 +99,14 @@ export default function SecurityArchitecture() {
   return (
     <div className="card p-5 md:p-8 bg-surface border border-border space-y-6">
       <div className="space-y-3">
-        <h3 className="text-sm font-medium text-foreground">
-          Defense-in-depth gates
-        </h3>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-sm font-medium text-foreground">
+            Defense-in-depth gates
+          </h3>
+          <span className="text-xs font-mono text-foreground-subtle tabular-nums">
+            5 enforcement layers
+          </span>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           {securityLayers.map((layer, index) => {
@@ -187,9 +192,9 @@ export default function SecurityArchitecture() {
       </div>
 
       <div className="p-4 rounded-[10px] bg-surface border border-border flex items-start gap-3 text-sm text-foreground-muted">
-        <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+        <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
         <p>
-          <strong>Platform &amp; remote key isolation:</strong> macOS uses Seatbelt sandbox-exec profiles; Docker and Podman container sandboxes run on macOS and Linux. With <code className="text-xs font-mono">m31a remote</code>, source code and API keys stay strictly on your workstation.
+          <strong>Platform &amp; remote key isolation:</strong> macOS uses Seatbelt sandbox-exec profiles; Docker, Podman, and LXC container sandboxes run on macOS and Linux. With <code className="text-xs font-mono">m31a remote</code>, source code and API keys stay strictly on your workstation.
         </p>
       </div>
     </div>

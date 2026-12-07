@@ -17,7 +17,7 @@ export default function QuickInstallPill({ command = siteConfig.installCommand }
     <button
       type="button"
       onClick={handleCopy}
-      className="group inline-flex max-w-full min-w-0 items-center gap-2.5 h-10 px-3 text-xs text-foreground-muted font-mono bg-surface-muted hover:bg-surface rounded-lg border border-border hover:border-border-strong transition-colors cursor-pointer select-none"
+      className="group inline-flex max-w-full min-w-0 items-center gap-2.5 h-11 px-3.5 text-xs text-foreground-muted font-mono bg-surface hover:bg-surface-muted rounded-lg border border-border hover:border-border-strong transition-colors cursor-pointer select-none"
       title="Click to copy install command"
       aria-label="Click to copy install command"
     >

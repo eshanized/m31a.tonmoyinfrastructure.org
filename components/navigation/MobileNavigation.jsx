@@ -115,7 +115,7 @@ export default function MobileNavigation({ navigation, siteConfig, repoMetrics }
           <div className="pt-4 mt-4 border-t border-border flex flex-col gap-3 pb-4">
             <Button
               href="/features"
-              variant="primary"
+              variant="accent"
               size="lg"
               icon={ArrowRight}
               iconPosition="right"

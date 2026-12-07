@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Tag, Calendar, ExternalLink, ArrowRight, Download, ChevronDown } from 'lucide-react';
+import { Tag, Calendar, ExternalLink, ArrowRight, Download } from 'lucide-react';
 import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 import { siteConfig } from '@/lib/site-config';
 import Section from '@/components/ui/Section';
@@ -29,9 +29,26 @@ function classifyAsset(name) {
   return 'npm / Bundle';
 }
 
+function getPlatformGroup(name) {
+  if (name.includes('darwin')) return 'macos';
+  if (name.includes('deb') || name.includes('rpm') || name.includes('pkg.tar.zst') || name.includes('linux')) {
+    return 'linux';
+  }
+  if (name.includes('win32')) return 'windows';
+  return 'other';
+}
+
+const PLATFORM_FILTERS = [
+  { id: 'featured', label: 'Top installers' },
+  { id: 'macos', label: 'macOS' },
+  { id: 'linux', label: 'Linux' },
+  { id: 'windows', label: 'Windows' },
+  { id: 'all', label: 'All assets' },
+];
+
 export default function LatestUpdates() {
   const { latestRelease: release } = useLiveMetrics();
-  const [showAllAssets, setShowAllAssets] = useState(false);
+  const [platformFilter, setPlatformFilter] = useState('featured');
 
   const releaseDate = release.published_at
     ? new Date(release.published_at).toLocaleDateString('en-US', {
@@ -52,13 +69,19 @@ export default function LatestUpdates() {
     return 10;
   };
   const sortedAssets = [...assets].sort((a, b) => featuredOrder(a.name) - featuredOrder(b.name));
-  const visibleAssets = showAllAssets ? sortedAssets : sortedAssets.slice(0, 6);
+
+  const visibleAssets =
+    platformFilter === 'featured'
+      ? sortedAssets.slice(0, 6)
+      : platformFilter === 'all'
+        ? sortedAssets
+        : sortedAssets.filter((a) => getPlatformGroup(a.name) === platformFilter || a.name === 'SHA256SUMS.txt');
 
   return (
     <Section id="updates" spacing="default" background="soft">
       <div className="max-w-3xl mb-10 md:mb-12">
-        <p className="text-xs font-mono text-foreground-subtle mb-3">
-          Releases &amp; Binaries
+        <p className="text-xs font-mono text-accent mb-3">
+          09 · Releases &amp; Binaries
         </p>
         <h2 className="font-display font-medium text-foreground text-balance mb-4">
           Native installers and releases
@@ -70,7 +93,7 @@ export default function LatestUpdates() {
 
       <Card
         variant="default"
-        className="p-5 md:p-8 bg-surface border border-border max-w-4xl"
+        className="p-5 md:p-8 bg-surface border border-border"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-border">
           <div>
@@ -94,34 +117,40 @@ export default function LatestUpdates() {
         </div>
 
         <div className="py-5 text-sm text-foreground-muted leading-relaxed border-b border-border">
-          <div className="whitespace-pre-line break-words">
+          <div className="whitespace-pre-line break-words max-w-4xl">
             {release.body || 'CLI improvements, workflow updates, and stability enhancements.'}
           </div>
         </div>
 
         {assets.length > 0 && (
           <div className="py-5 space-y-4 border-b border-border">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm font-medium text-foreground">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-sm font-medium text-foreground tabular-nums">
                 Binaries &amp; installers ({assets.length})
               </span>
-              {assets.length > 6 && (
-                <button
-                  type="button"
-                  onClick={() => setShowAllAssets((prev) => !prev)}
-                  className="text-xs font-medium text-accent hover:underline inline-flex items-center gap-1"
-                >
-                  <span>{showAllAssets ? 'Show top installers' : `Show all ${assets.length} assets`}</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform ${showAllAssets ? 'rotate-180' : ''}`}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                </button>
-              )}
+              <div className="flex flex-wrap items-center gap-1 p-1 rounded-[8px] bg-surface-muted border border-border">
+                {PLATFORM_FILTERS.map((filter) => {
+                  const isActive = platformFilter === filter.id;
+                  return (
+                    <button
+                      key={filter.id}
+                      type="button"
+                      onClick={() => setPlatformFilter(filter.id)}
+                      aria-pressed={isActive}
+                      className={`px-2.5 py-1 rounded-[6px] text-xs font-medium transition-colors ${
+                        isActive
+                          ? 'bg-surface text-foreground border border-border'
+                          : 'text-foreground-muted hover:text-foreground border border-transparent'
+                      }`}
+                    >
+                      {filter.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-mono">
               {visibleAssets.map((asset) => {
                 const href = asset.browser_download_url || release.html_url || siteConfig.links.releases;
                 return (

@@ -16,7 +16,7 @@ export default function Navbar() {
   const { repoMetrics, version } = useLiveMetrics();
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background transition-colors">
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/90 backdrop-blur-md transition-colors">
       <Container size="default" className="flex items-center justify-between h-16">
         {/* Brand Logo */}
         <Link

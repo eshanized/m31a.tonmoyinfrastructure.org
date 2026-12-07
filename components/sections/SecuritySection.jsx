@@ -5,8 +5,8 @@ export default function SecuritySection() {
   return (
     <Section id="security" spacing="default" background="soft">
       <div className="max-w-3xl mb-10 md:mb-12">
-        <p className="text-xs font-mono text-foreground-subtle mb-3">
-          Containment
+        <p className="text-xs font-mono text-accent mb-3">
+          05 · Containment
         </p>
         <h2 className="font-display font-medium text-foreground text-balance mb-4">
           Autonomy with boundaries

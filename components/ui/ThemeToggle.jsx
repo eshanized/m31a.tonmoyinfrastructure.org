@@ -117,7 +117,7 @@ export default function ThemeToggle({ className = '', showLabel = false }) {
             onClick={() => setIsOpen(false)}
             aria-hidden="true"
           />
-          <div className="absolute right-0 top-full mt-2 z-50 w-32 rounded-[10px] bg-surface border border-border shadow-md p-1 animate-fade-in flex flex-col gap-1">
+          <div className="absolute right-0 top-full mt-2 z-50 w-32 rounded-[10px] bg-surface border border-border-strong p-1 animate-fade-in flex flex-col gap-1">
             <button
               type="button"
               onClick={() => {

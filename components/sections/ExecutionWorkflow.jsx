@@ -5,8 +5,8 @@ export default function ExecutionWorkflow() {
   return (
     <Section id="workflow" spacing="default" background="soft">
       <div className="max-w-3xl mb-10 md:mb-12">
-        <p className="text-xs font-mono text-foreground-subtle mb-3">
-          Lifecycle Pipeline
+        <p className="text-xs font-mono text-accent mb-3">
+          03 · Lifecycle Pipeline
         </p>
         <h2 className="font-display font-medium text-foreground text-balance mb-4">
           From intent to verified execution

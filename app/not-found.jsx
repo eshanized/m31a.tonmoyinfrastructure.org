@@ -27,7 +27,7 @@ export default function NotFound() {
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <Button href="/" variant="primary" size="md" icon={Home}>
+          <Button href="/" variant="accent" size="md" icon={Home}>
             Return home
           </Button>
           <Button href="/features" variant="outline" size="md" icon={BookOpen}>

@@ -79,6 +79,18 @@ m31a remote connect`,
   },
 ];
 
+const CLI_SUBCOMMANDS = [
+  { cmd: 'm31a mcp', desc: 'Add, remove, enable, disable, and list MCP servers' },
+  { cmd: 'm31a skills', desc: 'List and manage reusable SKILL.md Agent Skills' },
+  { cmd: 'm31a hooks', desc: 'Migrate and manage JSON lifecycle hooks' },
+  { cmd: 'm31a extensions', desc: 'Install and manage bundled M31A extensions' },
+  { cmd: 'm31a models', desc: 'Inspect providers (NIM, Groq, OpenRouter, TokenRouter)' },
+  { cmd: 'm31a remote', desc: 'Guided Telegram setup, pairing, and gateway daemon' },
+  { cmd: 'm31a hub', desc: 'Manage the local background hub daemon' },
+  { cmd: 'm31a schedule', desc: 'Create, list, trigger, and delete scheduled runs' },
+  { cmd: 'm31a connect', desc: 'Manage chat connector integrations' },
+];
+
 export default function IntegrationsSection() {
   const [activeTab, setActiveTab] = useState(TABS[0]);
   const [copied, setCopied] = useState(false);
@@ -92,8 +104,8 @@ export default function IntegrationsSection() {
   return (
     <Section id="extend" spacing="default" background="soft">
       <div className="max-w-3xl mb-10 md:mb-12">
-        <p className="text-xs font-mono text-foreground-subtle mb-3">
-          Extension Points
+        <p className="text-xs font-mono text-accent mb-3">
+          07 · Extension Points
         </p>
         <h2 className="font-display font-medium text-foreground text-balance mb-4">
           Extend the agent, not the loop
@@ -103,7 +115,7 @@ export default function IntegrationsSection() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mb-8">
         <div className="lg:col-span-5 min-w-0 space-y-4">
           <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-1 p-1 bg-surface rounded-[10px] border border-border">
             {TABS.map((tab) => {
@@ -116,7 +128,7 @@ export default function IntegrationsSection() {
                   aria-pressed={isActive}
                   className={`flex-1 py-2 px-3 text-xs sm:text-sm font-medium rounded-[6px] transition-colors text-center ${
                     isActive
-                      ? 'bg-foreground text-background'
+                      ? 'bg-accent text-accent-foreground'
                       : 'text-foreground-muted hover:text-foreground'
                   }`}
                 >
@@ -174,21 +186,41 @@ export default function IntegrationsSection() {
                 <span className="terminal-dot" />
                 <span className="terminal-dot" />
                 <span className="terminal-dot" />
-                <span className="text-xs text-[#7a8296] ml-1">example.sh</span>
+                <span className="text-xs text-[#6c7d94] ml-1">example.sh</span>
               </div>
               <button
                 type="button"
                 onClick={() => handleCopy(activeTab.code)}
-                className="text-[#a3a9b8] hover:text-[#eef0f5] transition-colors inline-flex items-center gap-1.5 text-xs"
+                className="text-[#99a9bd] hover:text-[#edf3f8] transition-colors inline-flex items-center gap-1.5 text-xs"
               >
                 {copied ? <Check className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} /> : <Copy className="w-4 h-4" strokeWidth={1.5} />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
-            <pre className="p-4 md:p-5 text-xs font-mono text-[#eef0f5] leading-relaxed overflow-x-auto whitespace-pre">
+            <pre className="p-4 md:p-5 text-xs font-mono text-[#edf3f8] leading-relaxed overflow-x-auto whitespace-pre">
               <code>{activeTab.code}</code>
             </pre>
           </div>
+        </div>
+      </div>
+
+      {/* CLI Subcommand Reference Strip */}
+      <div className="card p-5 md:p-6 bg-surface border border-border">
+        <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-border">
+          <span className="text-sm font-medium text-foreground">
+            CLI subcommands
+          </span>
+          <span className="text-xs font-mono text-foreground-subtle tabular-nums">
+            9 subcommands
+          </span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3 text-xs">
+          {CLI_SUBCOMMANDS.map((item) => (
+            <div key={item.cmd} className="flex items-baseline gap-3">
+              <code className="font-mono text-accent font-medium shrink-0 w-32">{item.cmd}</code>
+              <span className="text-foreground-muted">{item.desc}</span>
+            </div>
+          ))}
         </div>
       </div>
     </Section>

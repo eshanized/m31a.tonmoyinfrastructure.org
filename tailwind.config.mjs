@@ -22,7 +22,7 @@ export default {
         background: {
           DEFAULT: withOpacity('--background'),
           soft: withOpacity('--background-soft'),
-          dark: '#0b0d14',
+          dark: '#090d14',
         },
         surface: {
           DEFAULT: withOpacity('--surface'),
@@ -52,6 +52,10 @@ export default {
         success: {
           DEFAULT: withOpacity('--success'),
           subtle: withOpacity('--success-subtle'),
+        },
+        warning: {
+          DEFAULT: withOpacity('--warning'),
+          subtle: withOpacity('--warning-subtle'),
         },
       },
       borderRadius: {

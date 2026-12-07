@@ -30,7 +30,7 @@ export default function FinalCTA() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mb-6">
           <Button
             href="/getting-started"
-            variant="primary"
+            variant="accent"
             size="lg"
             icon={ArrowRight}
             iconPosition="right"

@@ -49,8 +49,8 @@ export default function CommunitySection() {
   return (
     <Section id="community" spacing="default" background="surface">
       <div className="max-w-3xl mb-10 md:mb-12">
-        <p className="text-xs font-mono text-foreground-subtle mb-3">
-          Open Source
+        <p className="text-xs font-mono text-accent mb-3">
+          10 · Open Source
         </p>
         <h2 className="font-display font-medium text-foreground text-balance mb-4">
           Built in public
@@ -70,7 +70,7 @@ export default function CommunitySection() {
               className="p-5 flex flex-col justify-between"
             >
               <div>
-                <Icon className="w-4 h-4 text-foreground-muted mb-3" strokeWidth={1.5} aria-hidden="true" />
+                <Icon className="w-4 h-4 text-accent mb-3" strokeWidth={1.5} aria-hidden="true" />
                 <h3 className="text-base font-medium text-foreground mb-2">
                   {chan.title}
                 </h3>

@@ -1,217 +1,250 @@
+'use client';
+
+import { useState } from 'react';
 import {
   FileCode2,
   Send,
   Package,
   Layers,
   ArrowRight,
+  Globe,
+  History,
 } from 'lucide-react';
 import Section from '@/components/ui/Section';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import { siteConfig } from '@/lib/site-config';
 
+const PROVIDERS = [
+  {
+    id: 'nim',
+    name: 'NVIDIA NIM',
+    role: 'Default provider',
+    env: 'NVIDIA_API_KEY="nvapi-..."',
+    models: 'Nemotron 3 Ultra 550B, DeepSeek, Llama, Qwen',
+    note: 'OpenAI-compatible endpoint with configurable thinking effort and live model search via /model.',
+  },
+  {
+    id: 'groq',
+    name: 'Groq',
+    role: 'High-speed inference',
+    env: 'GROQ_API_KEY="gsk_..."',
+    models: 'Llama, Qwen & fast tool-calling endpoints',
+    note: 'Switch into Groq mid-session without restarting via /model or /auth.',
+  },
+  {
+    id: 'openrouter',
+    name: 'OpenRouter',
+    role: 'Multi-model routing',
+    env: 'OPENROUTER_API_KEY="sk-or-..."',
+    models: 'Unified catalog across frontier & open weights',
+    note: 'Browse favorites and provider-grouped models interactively inside the Ink TUI.',
+  },
+  {
+    id: 'tokenrouter',
+    name: 'TokenRouter',
+    role: 'Built-in in v0.2.4',
+    env: 'TOKENROUTER_API_KEY="tr-..."\nTOKENROUTER_MODEL="z-ai/glm-5.2"',
+    models: 'z-ai/glm-5.2 and custom base URL routing',
+    note: 'Added in M31A v0.2.4 alongside default thinking display and host login PATH discovery.',
+  },
+];
+
 export default function FeatureShowcase() {
+  const [activeProvider, setActiveProvider] = useState(PROVIDERS[0]);
+
   return (
     <Section id="features" spacing="default" background="surface">
       <div className="max-w-3xl mb-10 md:mb-12">
-        <p className="text-xs font-mono text-foreground-subtle mb-3">
-          Core Engines
+        <p className="text-xs font-mono text-accent mb-3">
+          04 · Core Engines
         </p>
         <h2 className="font-display font-medium text-foreground text-balance mb-4">
           Built for real codebases
         </h2>
         <p className="text-base text-foreground-muted leading-relaxed text-pretty max-w-2xl">
-          Static dependency analysis, multi-provider inference, branch-aware checkpoints, and strict sandboxing work identically across the TUI, headless CI, and Telegram remote control.
+          Multi-provider inference, source-backed web retrieval, History V2 SQLite checkpoints, and repository <code className="text-xs font-mono text-foreground">M31A.md</code> conventions work identically across the TUI, headless CI, and Telegram remote control.
         </p>
       </div>
 
-      <div className="space-y-6">
-        <div className="card p-5 md:p-8 flex flex-col lg:flex-row items-center gap-6 lg:gap-8">
-          <div className="flex-1 min-w-0 space-y-4">
-            <Badge variant="accent" size="sm">
-              @m31a/core · impact &amp; tools
-            </Badge>
-            <h3 className="font-display font-medium text-foreground">
-              Explore, analyze impact, and patch safely
+      {/* Top asymmetric split: Provider & Web Retrieval (7) + History V2 & M31A.md (5) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+        <Card variant="default" className="lg:col-span-7 p-6 md:p-7 flex flex-col justify-between gap-6">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Badge variant="accent" size="sm">
+                @m31a/core · providers &amp; web
+              </Badge>
+              <span className="text-xs font-mono text-foreground-subtle">
+                Switch mid-session via /model
+              </span>
+            </div>
+
+            <h3 className="text-xl font-display font-medium text-foreground">
+              Four built-in providers plus Exa &amp; Lightpanda web retrieval
             </h3>
-            <p className="text-sm text-foreground-muted leading-relaxed max-w-xl">
-              Search with ripgrep, trace direct and transitive callers with M31A Impact, map LCOV test coverage onto affected symbols, and apply structured patches.
-            </p>
-            <div className="p-4 rounded-[8px] bg-surface-muted border border-border text-sm space-y-1">
-              <span className="font-medium text-foreground block">Blast radius before edits</span>
-              <p className="text-foreground-muted">
-                TypeScript AST, JSON manifest, and Python lexical parsing run locally — even in read-only plan mode.
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {PROVIDERS.map((p) => {
+                const isSelected = activeProvider.id === p.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setActiveProvider(p)}
+                    aria-pressed={isSelected}
+                    className={`px-3 py-2.5 rounded-[8px] border text-left transition-colors ${
+                      isSelected
+                        ? 'bg-accent-subtle border-accent text-foreground'
+                        : 'bg-surface-muted border-border hover:border-border-strong text-foreground-muted'
+                    }`}
+                  >
+                    <div className="text-xs font-medium text-foreground">{p.name}</div>
+                    <div className="text-[11px] font-mono text-foreground-subtle mt-0.5 truncate">
+                      {p.role}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="p-4 rounded-[8px] bg-[#06090e] border border-[#1e2938] text-xs font-mono space-y-2">
+              <div className="flex items-center justify-between text-[#99a9bd]">
+                <span>{activeProvider.models}</span>
+                <span className="text-[#2dd4bf]">m31a models providers</span>
+              </div>
+              <pre className="text-[#edf3f8] overflow-x-auto whitespace-pre">
+                <code>{activeProvider.env}</code>
+              </pre>
+              <p className="text-[#99a9bd] font-sans text-xs pt-1 border-t border-[#1e2938]">
+                {activeProvider.note}
               </p>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-[8px] bg-surface-muted border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <Globe className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+              <div className="text-xs leading-relaxed">
+                <span className="font-medium text-foreground block">
+                  Protected web search &amp; Lightpanda JS rendering
+                </span>
+                <span className="text-foreground-muted">
+                  Exa <code className="font-mono">web_search</code> + optional Lightpanda <code className="font-mono">web_fetch</code> with <code className="font-mono">--block-private-networks</code>, <code className="font-mono">--obey-robots</code>, and telemetry disabled.
+                </span>
+              </div>
             </div>
             <a
-              href={siteConfig.links.impactGuide}
+              href={`${siteConfig.links.docs}docs/getting-started/authentication`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
+              className="text-xs font-medium text-accent hover:underline inline-flex items-center gap-1 shrink-0"
             >
-              Read M31A Impact guide
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+              Auth guide
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
             </a>
           </div>
+        </Card>
 
-          <div className="w-full lg:w-[46%] min-w-0 terminal-window p-4 font-mono text-xs text-[#eef0f5] overflow-x-auto">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#252c3b] text-[#a3a9b8]">
-              <span>/impact file about.ts</span>
-              <span className="text-[#ef5343] tabular-nums">MEDIUM · 34/100</span>
-            </div>
-            <div className="space-y-1.5">
-              <div className="text-[#eef0f5]">target   acp/commands/about.ts</div>
-              <div className="text-[#a3a9b8]">depth 1  acpCommandHandler.ts (direct caller)</div>
-              <div className="text-[#a3a9b8]">depth 2  acpSession.ts (27 transitive)</div>
-              <div className="text-[#4cc38a]">lcov     42.85% measured across 28 files</div>
-            </div>
-          </div>
-        </div>
+        {/* Right: History V2 & M31A.md */}
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          <Card variant="default" className="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <Badge variant="default" size="sm" icon={History}>
+                  @m31a/core · History V2
+                </Badge>
+                <span className="text-xs font-mono text-foreground-subtle">SQLite FTS</span>
+              </div>
 
-        <div className="card p-5 md:p-8 flex flex-col lg:flex-row-reverse items-center gap-6 lg:gap-8">
-          <div className="flex-1 min-w-0 space-y-4">
-            <Badge variant="default" size="sm">
-              @m31a/core · History V2
-            </Badge>
-            <h3 className="font-display font-medium text-foreground">
-              Branch-aware sessions and checkpoints
-            </h3>
-            <p className="text-sm text-foreground-muted leading-relaxed max-w-xl">
-              History V2 stores conversation branches in SQLite with full-text search, automatic context compression, and non-destructive rewind when direction changes.
-            </p>
-            <div className="p-4 rounded-[8px] bg-surface-muted border border-border text-sm space-y-1">
-              <span className="font-medium text-foreground block">Recovery without re-explaining</span>
-              <p className="text-foreground-muted">
-                Inspect sessions with /resume, branch conversations with /rewind, or continue from the CLI with m31a --resume latest.
+              <h3 className="text-lg font-display font-medium text-foreground">
+                Branch-aware sessions and checkpoints
+              </h3>
+
+              <p className="text-sm text-foreground-muted leading-relaxed">
+                History V2 stores conversation branches in SQLite with full-text search, automatic context compression, and non-destructive rewind when direction changes.
               </p>
+
+              <div className="grid grid-cols-2 gap-2.5 pt-1 text-xs font-mono">
+                <div className="p-3 rounded-[8px] bg-surface-muted border border-border">
+                  <div className="text-foreground font-medium">/resume</div>
+                  <div className="text-foreground-subtle font-sans mt-0.5">SQLite session browser</div>
+                </div>
+                <div className="p-3 rounded-[8px] bg-surface-muted border border-border">
+                  <div className="text-foreground font-medium">/rewind</div>
+                  <div className="text-foreground-subtle font-sans mt-0.5">Branch from any turn</div>
+                </div>
+              </div>
             </div>
+
             <a
               href={`${siteConfig.links.docs}docs/concepts/context-lifecycle`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
             >
-              Read the context lifecycle guide
+              Context lifecycle guide
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </a>
-          </div>
-
-          <div className="w-full lg:w-[46%] min-w-0 terminal-window p-4 font-mono text-xs text-[#eef0f5] overflow-x-auto">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#252c3b] text-[#a3a9b8]">
-              <span>/resume · History V2</span>
-              <span className="text-[#7a8296]">SQLite FTS</span>
-            </div>
-            <div className="space-y-2">
-              <div className="p-2.5 rounded-[6px] bg-[#11141c] border border-[#252c3b]">
-                <div className="flex justify-between text-[#eef0f5] font-medium">
-                  <span>Compaction</span>
-                  <span className="text-[#4cc38a]">goals preserved</span>
-                </div>
-                <div className="text-xs text-[#a3a9b8] mt-1">
-                  Decisions and modified files kept; older turns summarized.
-                </div>
-              </div>
-              <div className="p-2.5 rounded-[6px] bg-[#11141c] border border-[#252c3b]">
-                <div className="flex justify-between text-[#eef0f5]">
-                  <span>Branch &amp; rewind</span>
-                  <span className="tabular-nums text-[#a3a9b8]">/rewind → turn 12</span>
-                </div>
-                <div className="text-xs text-[#a3a9b8] mt-1">
-                  Resume latest with m31a --resume latest.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="card p-5 md:p-8 flex flex-col lg:flex-row items-center gap-6 lg:gap-8">
-          <div className="flex-1 min-w-0 space-y-4">
-            <Badge variant="default" size="sm">
-              @m31a/core · multi-provider &amp; web
-            </Badge>
-            <h3 className="font-display font-medium text-foreground">
-              Four built-in providers plus web retrieval
-            </h3>
-            <p className="text-sm text-foreground-muted leading-relaxed max-w-xl">
-              Switch between NVIDIA NIM, Groq, OpenRouter, TokenRouter, and custom OpenAI-compatible endpoints mid-session via /model. Enable Exa web search and optional Lightpanda JavaScript rendering for documentation pages.
-            </p>
-            <div className="p-4 rounded-[8px] bg-surface-muted border border-border text-sm space-y-1">
-              <span className="font-medium text-foreground block">Protected web fetching</span>
-              <p className="text-foreground-muted">
-                Lightpanda runs externally with private-network blocking, robots.txt enforcement, and disabled telemetry.
-              </p>
-            </div>
-            <a
-              href={`${siteConfig.links.docs}docs/getting-started/authentication`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-            >
-              Read provider &amp; auth guide
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="w-full lg:w-[46%] min-w-0 terminal-window p-4 font-mono text-xs text-[#eef0f5] overflow-x-auto">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#252c3b] text-[#a3a9b8]">
-              <span>m31a models providers</span>
-              <span className="text-[#4cc38a]">4 built-in</span>
-            </div>
-            <div className="space-y-1.5 text-xs">
-              <div className="text-[#eef0f5]">• NVIDIA NIM     NVIDIA_API_KEY (default)</div>
-              <div className="text-[#a3a9b8]">• Groq           GROQ_API_KEY</div>
-              <div className="text-[#a3a9b8]">• OpenRouter     OPENROUTER_API_KEY</div>
-              <div className="text-[#a3a9b8]">• TokenRouter    TOKENROUTER_API_KEY</div>
-              <div className="text-[#7a8296]">• Web Search     EXA_API_KEY + Lightpanda</div>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
-          <Card variant="default" className="p-5">
-            <div className="flex items-center justify-between mb-3">
-              <Layers className="w-4 h-4 text-foreground-muted" strokeWidth={1.5} aria-hidden="true" />
-              <span className="text-xs font-mono text-foreground-subtle">@m31a/core</span>
-            </div>
-            <h4 className="font-medium text-foreground mb-1">MCP Servers</h4>
-            <p className="text-sm text-foreground-muted leading-relaxed">
-              Connect external tools, resources, and prompts through the Model Context Protocol.
-            </p>
           </Card>
 
-          <Card variant="default" className="p-5">
-            <div className="flex items-center justify-between mb-3">
-              <FileCode2 className="w-4 h-4 text-foreground-muted" strokeWidth={1.5} aria-hidden="true" />
-              <span className="text-xs font-mono text-foreground-subtle">@m31a/core</span>
+          <Card variant="terminal" className="p-5 space-y-2.5">
+            <div className="flex items-center justify-between text-xs font-mono text-[#99a9bd]">
+              <span className="text-[#edf3f8]">M31A.md</span>
+              <span className="text-[#2dd4bf]">Project context</span>
             </div>
-            <h4 className="font-medium text-foreground mb-1">Skills &amp; Hooks</h4>
-            <p className="text-sm text-foreground-muted leading-relaxed">
-              Group active SKILL.md workflows in the UI and automate lifecycle events with JSON hooks.
-            </p>
-          </Card>
-
-          <Card variant="default" className="p-5">
-            <div className="flex items-center justify-between mb-3">
-              <Send className="w-4 h-4 text-foreground-muted" strokeWidth={1.5} aria-hidden="true" />
-              <span className="text-xs font-mono text-foreground-subtle">m31a remote</span>
-            </div>
-            <h4 className="font-medium text-foreground mb-1">Telegram Remote</h4>
-            <p className="text-sm text-foreground-muted leading-relaxed">
-              Approve edits and inspect sessions from Telegram via serverless or self-hosted relay.
-            </p>
-          </Card>
-
-          <Card variant="default" className="p-5">
-            <div className="flex items-center justify-between mb-3">
-              <Package className="w-4 h-4 text-foreground-muted" strokeWidth={1.5} aria-hidden="true" />
-              <span className="text-xs font-mono text-foreground-subtle">SEA Native</span>
-            </div>
-            <h4 className="font-medium text-foreground mb-1">OS Installers</h4>
-            <p className="text-sm text-foreground-muted leading-relaxed">
-              Native .pkg, .dmg, .deb, .rpm, Arch, and .exe packages with no Node.js required.
-            </p>
+            <pre className="text-xs font-mono text-[#99a9bd] leading-relaxed overflow-x-auto whitespace-pre">
+              <code>{`# Project context\n- Use npm workspaces; keep dist/ untouched.\n- Run npm run preflight before completion.`}</code>
+            </pre>
           </Card>
         </div>
+      </div>
+
+      {/* Compact 4-item capability strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <Card variant="default" className="p-5">
+          <div className="flex items-center justify-between mb-3">
+            <Layers className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-xs font-mono text-foreground-subtle">@m31a/core</span>
+          </div>
+          <h4 className="font-medium text-foreground mb-1">MCP Servers</h4>
+          <p className="text-sm text-foreground-muted leading-relaxed">
+            Connect external tools, resources, and prompts through the Model Context Protocol.
+          </p>
+        </Card>
+
+        <Card variant="default" className="p-5">
+          <div className="flex items-center justify-between mb-3">
+            <FileCode2 className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-xs font-mono text-foreground-subtle">@m31a/core</span>
+          </div>
+          <h4 className="font-medium text-foreground mb-1">Skills &amp; Hooks</h4>
+          <p className="text-sm text-foreground-muted leading-relaxed">
+            Group active SKILL.md workflows in the UI and automate lifecycle events with JSON hooks.
+          </p>
+        </Card>
+
+        <Card variant="default" className="p-5">
+          <div className="flex items-center justify-between mb-3">
+            <Send className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-xs font-mono text-foreground-subtle">m31a remote</span>
+          </div>
+          <h4 className="font-medium text-foreground mb-1">Telegram Remote</h4>
+          <p className="text-sm text-foreground-muted leading-relaxed">
+            Approve edits and inspect sessions from Telegram via serverless or self-hosted relay.
+          </p>
+        </Card>
+
+        <Card variant="default" className="p-5">
+          <div className="flex items-center justify-between mb-3">
+            <Package className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-xs font-mono text-foreground-subtle">SEA Native</span>
+          </div>
+          <h4 className="font-medium text-foreground mb-1">OS Installers</h4>
+          <p className="text-sm text-foreground-muted leading-relaxed">
+            Native .pkg, .dmg, .deb, .rpm, Arch, and .exe packages with embedded ripgrep.
+          </p>
+        </Card>
       </div>
     </Section>
   );
