@@ -52,6 +52,7 @@ export default function Footer() {
     {
       title: 'Ecosystem',
       links: [
+        { label: 'Extension Catalogue', href: '/extensions' },
         { label: 'Telegram Remote Docs', href: siteConfig.links.telegramGuide, external: true },
         { label: 'ACP & Editors', href: siteConfig.links.acpGuide, external: true },
         { label: 'NVIDIA NIM Catalog', href: siteConfig.links.nvidiaNim, external: true },

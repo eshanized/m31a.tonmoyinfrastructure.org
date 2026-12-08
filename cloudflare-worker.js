@@ -79,6 +79,12 @@ export default {
       newHeaders.set('Cache-Control', 'public, max-age=3600');
     }
 
+    // Mutable extension registry JSON - short cache with revalidation
+    if (pathname === '/extensions/registry.json') {
+      newHeaders.set('Cache-Control', 'public, max-age=300, must-revalidate');
+      newHeaders.set('Content-Type', 'application/json; charset=utf-8');
+    }
+
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,

@@ -6,10 +6,12 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/validate-extensions.mjs",
     "build": "next build",
     "postbuild": "node scripts/inject-jsonld.mjs",
     "start": "next start",
     "lint": "eslint .",
+    "validate:extensions": "node scripts/validate-extensions.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test"

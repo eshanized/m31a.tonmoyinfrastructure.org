@@ -52,3 +52,7 @@
 
 /indexnow.txt
   Cache-Control: public, max-age=3600
+
+# Mutable extension registry JSON - short cache with revalidation
+/extensions/registry.json
+  Cache-Control: public, max-age=300, must-revalidate

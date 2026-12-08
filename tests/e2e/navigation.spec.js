@@ -19,6 +19,10 @@ test.describe('Navigation, Theme Toggle & Core Page Traversal', () => {
     await expect(page).toHaveURL(/\/features$/);
     await expect(page.locator('h1')).toContainText(/guardrails you control/i);
 
+    await followPrimaryNavigation(page, 'Extensions');
+    await expect(page).toHaveURL(/\/extensions$/);
+    await expect(page.locator('h1')).toContainText(/M31A extensions/i);
+
     await followPrimaryNavigation(page, 'Architecture');
     await expect(page).toHaveURL(/\/architecture$/);
     await expect(page.locator('h1')).toContainText(/One core runtime/i);

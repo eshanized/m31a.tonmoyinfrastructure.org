@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 const ROUTES = [
   { path: '/', titleExpected: /M31A/i },
   { path: '/features', titleExpected: /Features/i },
+  { path: '/extensions', titleExpected: /Extensions Catalogue/i },
   { path: '/getting-started', titleExpected: /Getting Started/i },
   { path: '/use-cases', titleExpected: /Developer Workflows/i },
   { path: '/security', titleExpected: /Security/i },

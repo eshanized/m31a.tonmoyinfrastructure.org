@@ -18,6 +18,23 @@ function copyIfMissing(source, destination) {
   console.log(`Copied ${path.basename(source)} to static export.`);
 }
 
+function cleanupEmptyExtensionSentinel() {
+  const registryFile = path.join(OUT_DIR, 'extensions', 'registry.json');
+  if (!fs.existsSync(registryFile)) return;
+  const entries = JSON.parse(fs.readFileSync(registryFile, 'utf8'));
+  if (!Array.isArray(entries) || entries.length > 0) return;
+
+  for (const target of [
+    path.join(OUT_DIR, 'extensions', '__empty__'),
+    path.join(OUT_DIR, 'extensions', '__empty__.html'),
+    path.join(OUT_DIR, 'extensions', '__empty__.txt'),
+  ]) {
+    if (fs.existsSync(target)) {
+      fs.rmSync(target, { recursive: true, force: true });
+    }
+  }
+}
+
 function main() {
   if (!fs.existsSync(OUT_DIR)) {
     console.log('No static export directory found; skipping static-export post-processing.');
@@ -26,6 +43,7 @@ function main() {
 
   copyIfMissing(path.join(__dirname, '..', 'public', 'indexnow.txt'), path.join(OUT_DIR, 'indexnow.txt'));
   copyIfMissing(path.join(__dirname, '..', 'app', 'theme-script.js'), path.join(OUT_DIR, 'theme-script.js'));
+  cleanupEmptyExtensionSentinel();
   console.log('Static-export post-processing complete.');
 }
 

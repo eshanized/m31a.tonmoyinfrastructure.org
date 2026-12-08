@@ -19,6 +19,7 @@ describe('Theme Toggle & Site Configuration', () => {
 
     const navNames = siteConfig.navigation.map((n) => n.name);
     expect(navNames).toContain('Features');
+    expect(navNames).toContain('Extensions');
     expect(navNames).toContain('Architecture');
     expect(navNames).toContain('Announcements');
     expect(navNames).toContain('Changelog');
