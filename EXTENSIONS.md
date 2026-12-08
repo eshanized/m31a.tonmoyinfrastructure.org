@@ -63,8 +63,9 @@ To be eligible for listing in the official catalogue, an extension must:
      pnpm build
      ```
    - Open a pull request describing the extension, its repository URL, and its capabilities.
-2. **Issue / Discussion**:
-   - Open an issue on `https://github.com/eshanized/M31A/issues` or `https://github.com/eshanized/m31a.tonmoyinfrastructure.org/issues` to request adding, updating, or removing a catalogue entry.
+2. **GitHub Issue Forms**:
+   - Submit a new extension using the [Submit Extension to Catalogue](https://github.com/eshanized/m31a.tonmoyinfrastructure.org/issues/new?template=extension_submission.yml) form.
+   - Request a version update, metadata correction, or removal using the [Update or Remove Listed Extension](https://github.com/eshanized/m31a.tonmoyinfrastructure.org/issues/new?template=extension_update_removal.yml) form.
 
 ## Maintenance Tiers & Security Notice
 

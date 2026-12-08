@@ -1,0 +1,63 @@
+name: Update or Remove Listed Extension
+description: Update version/metadata or request deprecation/removal for an extension already listed in public/extensions/registry.json
+title: "[EXT-UPDATE] "
+labels: ["extension", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to update metadata for an existing listing in `public/extensions/registry.json` or request deprecation, transfer, or removal (including broken or unsafe repository reports).
+
+  - type: dropdown
+    id: request-type
+    attributes:
+      label: Request Type
+      options:
+        - Update extension version or metadata
+        - Transfer or rename repository URL
+        - Deprecate or remove my extension listing
+        - Report broken links, license mismatch, or safety concern
+    validations:
+      required: true
+
+  - type: input
+    id: extension-id
+    attributes:
+      label: Catalogue Extension ID or Slug
+      description: Existing `id` or `slug` shown on `https://m31a.tonmoyinfrastructure.org/extensions/<slug>`.
+      placeholder: m31a-engineering-workflow
+    validations:
+      required: true
+
+  - type: input
+    id: repo-url
+    attributes:
+      label: Current or New Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: textarea
+    id: requested-changes
+    attributes:
+      label: Requested Changes / Reason
+      description: Specify updated fields (version, capabilities, compatibility, description, documentation) or detailed justification for removal/takedown.
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification-evidence
+    attributes:
+      label: Verification Evidence
+      description: Paste `m31a extensions validate` output for version/capability updates, or reproduction/evidence for broken or unsafe listings.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I am the repository maintainer OR I am reporting a verifiable broken/license/security issue with concrete evidence.
+          required: true

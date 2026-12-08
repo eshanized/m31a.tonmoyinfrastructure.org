@@ -1,0 +1,192 @@
+name: Submit Extension to Catalogue
+description: Submit a public M31A extension repository for listing in public/extensions/registry.json
+title: "[EXT] "
+labels: ["extension", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a community or official extension to the [M31A Extension Catalogue](https://m31a.tonmoyinfrastructure.org/extensions).
+
+        - **Registry source of truth**: `public/extensions/registry.json`
+        - **Full specification & rules**: Read [EXTENSIONS.md](https://github.com/eshanized/m31a.tonmoyinfrastructure.org/blob/master/EXTENSIONS.md) before submitting.
+        - Prefer opening a Pull Request directly against `public/extensions/registry.json`? Use [Submit via Pull Request](https://github.com/eshanized/m31a.tonmoyinfrastructure.org/blob/master/EXTENSIONS.md#submitting-updating-or-removing-an-entry).
+
+  - type: input
+    id: repo-url
+    attributes:
+      label: Public Git Repository URL
+      description: Full HTTPS URL to the public repository installable via `m31a extensions install <url>`.
+      placeholder: https://github.com/owner/m31a-my-extension
+    validations:
+      required: true
+
+  - type: input
+    id: full-name
+    attributes:
+      label: Repository Full Name (owner/repo)
+      description: Canonical `owner/name` slug (`fullName` in `registry.json`).
+      placeholder: owner/m31a-my-extension
+    validations:
+      required: true
+
+  - type: input
+    id: extension-name
+    attributes:
+      label: Extension Name (`m31a-extension.json` `name`)
+      description: Exact `name` declared in the root `m31a-extension.json` manifest (lowercase letters, digits, hyphens).
+      placeholder: m31a-my-extension
+    validations:
+      required: true
+
+  - type: input
+    id: extension-version
+    attributes:
+      label: Extension Version (`m31a-extension.json` `version`)
+      description: Semantic version declared in `m31a-extension.json`.
+      placeholder: 1.0.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: extension-description
+    attributes:
+      label: Extension Description
+      description: Concise summary for `extensionDescription` in the catalogue card and detail page (1-2 sentences).
+      placeholder: What the extension provides, key workflows, and any upstream attribution if adapted.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: license-key
+    attributes:
+      label: OSI License (`licenseKey`)
+      description: License included in the repository root (`LICENSE` file) and declared in `registry.json`.
+      options:
+        - mit
+        - apache-2.0
+        - bsd-3-clause
+        - bsd-2-clause
+        - isc
+        - mpl-2.0
+        - gpl-3.0
+        - other-osi
+    validations:
+      required: true
+
+  - type: input
+    id: author
+    attributes:
+      label: Author / Maintainer Attribution
+      description: Extension author name (and upstream author attribution if adapted from an upstream project).
+      placeholder: Your Name (or Upstream Author, packaged by Your Name)
+    validations:
+      required: true
+
+  - type: input
+    id: author-url
+    attributes:
+      label: Author or Upstream URL
+      description: Profile or upstream source URL (`authorUrl`).
+      placeholder: https://github.com/owner
+    validations:
+      required: false
+
+  - type: input
+    id: documentation-url
+    attributes:
+      label: Documentation URL
+      description: Link to README anchor or documentation site (`documentation`, optional).
+      placeholder: https://github.com/owner/m31a-my-extension#readme
+    validations:
+      required: false
+
+  - type: input
+    id: compatibility
+    attributes:
+      label: M31A Compatibility
+      description: Supported M31A CLI version range (`compatibility`).
+      placeholder: ">=0.2.4"
+      value: ">=0.2.4"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: capabilities
+    attributes:
+      label: Extension Capabilities
+      description: Select every capability actually shipped in this repository. Do not select capabilities that are absent.
+      options:
+        - label: "hasSkills — Agent Skills (`skills/*/SKILL.md`)"
+        - label: "hasMCP — Model Context Protocol servers (`mcpServers` in `m31a-extension.json`)"
+        - label: "hasAgents — Custom subagents (`agents/`)"
+        - label: "hasHooks — Lifecycle event hooks (`hooks/hooks.json`)"
+        - label: "hasCustomCommands — Custom slash commands (`commands/*.toml`)"
+        - label: "hasContext — Context instructions (`contextFileName` / `M31A.md`)"
+        - label: "hasPolicies — Policy rules (`policies/`)"
+        - label: "hasThemes — Custom themes (`themes` in `m31a-extension.json`)"
+
+  - type: input
+    id: categories-tags
+    attributes:
+      label: Categories & Tags
+      description: Comma-separated catalogue categories and searchable tags.
+      placeholder: "Categories: Engineering, Testing | Tags: tdd, workflow, skills"
+    validations:
+      required: true
+
+  - type: textarea
+    id: configuration-env
+    attributes:
+      label: Prerequisites, Configuration & Environment Variables
+      description: List any required external binaries, settings (`m31a extensions config`), or environment variables (`envVars`, noting sensitive values). Write "None" if self-contained.
+      placeholder: "None"
+    validations:
+      required: true
+
+  - type: textarea
+    id: validation-output
+    attributes:
+      label: Local M31A Validation Output
+      description: Paste output from `m31a extensions validate <path>` and an isolated test of `m31a extensions install <url>`.
+      render: bash
+      placeholder: |
+        $ m31a extensions validate ./m31a-my-extension
+        Extension ./m31a-my-extension has been successfully validated.
+    validations:
+      required: true
+
+  - type: textarea
+    id: registry-json
+    attributes:
+      label: Proposed `public/extensions/registry.json` Entry (Optional)
+      description: Optional JSON object conforming to EXTENSIONS.md to speed up review.
+      render: json
+      placeholder: |
+        {
+          "id": "m31a-my-extension",
+          "url": "https://github.com/owner/m31a-my-extension",
+          "fullName": "owner/m31a-my-extension",
+          "extensionName": "m31a-my-extension",
+          "extensionVersion": "1.0.0",
+          "licenseKey": "mit"
+        }
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: preflight-checklist
+    attributes:
+      label: Required Verification & Safety Attestation
+      description: All items below are mandatory for catalogue review.
+      options:
+        - label: The repository is public, has an explicit OSI-approved `LICENSE` file matching `licenseKey`, and preserves upstream copyright/attribution if adapted.
+          required: true
+        - label: A valid `m31a-extension.json` exists at the repository root and passed `m31a extensions validate`.
+          required: true
+        - label: Fresh installation via `m31a extensions install <repository-url>` succeeded and all bundled assets/skills/commands were tested.
+          required: true
+        - label: The extension contains no credential exfiltration, hidden network telemetry, obfuscated binaries/scripts, or prompt instructions bypassing user consent/approval controls.
+          required: true
+        - label: All reported metadata (`stars`, `lastUpdated`, capabilities, prerequisites) is factual and not fabricated.
+          required: true

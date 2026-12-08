@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: M31A CLI & Core Runtime Issues
+    url: https://github.com/eshanized/M31A/issues/new/choose
+    about: Report CLI bugs, tool failures, sandbox issues, or core feature requests in eshanized/M31A.
+  - name: Extension Catalogue Guide & Schema (EXTENSIONS.md)
+    url: https://github.com/eshanized/m31a.tonmoyinfrastructure.org/blob/master/EXTENSIONS.md
+    about: Read requirements, RegistryExtension JSON schema, and PR submission instructions before submitting an extension.
+  - name: Security Vulnerability Reporting
+    url: https://github.com/eshanized/M31A/blob/master/SECURITY.md
+    about: Follow responsible disclosure instructions for security vulnerabilities in M31A.

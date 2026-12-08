@@ -396,7 +396,7 @@ export default function ExtensionsCatalogue({
                   Submit via Pull Request
                 </Button>
                 <Button
-                  href={siteConfig.links.issues}
+                  href={siteConfig.links.extensionSubmissionIssue}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="outline"
