@@ -189,7 +189,7 @@ export default function TelegramRemoteAssistantTutorialPage() {
           </nav>
         </aside>
 
-        <div className="lg:col-span-9 p-6 sm:p-10 lg:p-12 border-t lg:border-t-0 border-border">
+        <div className="lg:col-span-9 min-w-0 p-6 sm:p-10 lg:p-12 border-t lg:border-t-0 border-border [&_code]:break-words">
 
         {/* Architecture & Ownership */}
         <section className="max-w-5xl mb-14" aria-labelledby="architecture-heading">
@@ -358,9 +358,11 @@ npx tgcloud migrate`}</pre>
 
         {/* Track B */}
         <section className="max-w-5xl mb-14" aria-labelledby="track-b-heading">
-          <h2 id="track-b-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4 flex items-center gap-2">
-            <Server className="w-6 h-6 text-accent" aria-hidden="true" />
-            5. Track B Tutorial: Self-Hosted Cloud Relay (<code>integrations/remote-cloud</code>)
+          <h2 id="track-b-heading" className="text-2xl md:text-3xl font-medium text-foreground mb-4 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <Server className="w-6 h-6 text-accent shrink-0" aria-hidden="true" />
+            <span>
+              5. Track B Tutorial: Self-Hosted Cloud Relay (<code className="break-all">integrations/remote-cloud</code>)
+            </span>
           </h2>
           <p className="text-sm md:text-base text-foreground-muted leading-relaxed mb-4">
             If your workstation sits behind strict corporate NAT where running <code>cloudflared</code> is inconvenient, deploy <code>integrations/remote-cloud</code> once on a small VPS or container host you control:
