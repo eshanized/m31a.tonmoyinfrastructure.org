@@ -126,6 +126,20 @@ describe('Markdown blog content', () => {
     expect(rendered.html).toContain('src="/blog/m31a-shell-environment-security-illustration.webp"');
   });
 
+  it('publishes the OpenCode session continuation article with transparent feature status', () => {
+    const post = getPostBySlug('2026-12-09-m31a-opencode-session-continuation');
+    expect(post?.title).toContain('OpenCode Sessions');
+    expect(post?.description).toContain('session history');
+    expect(post?.draft).toBe(false);
+    expect(post?.wordCount).toBeGreaterThan(1200);
+
+    const rendered = renderMarkdown(post?.content || '');
+    expect(rendered.html).toContain('not a claim that OpenCode session importing is already available');
+    expect(rendered.html).toContain('read-only historical information');
+    expect(rendered.html).toContain('Engineering Workspace');
+    expect(rendered.html).toContain('OpenCode session API');
+  });
+
   it('normalizes heading names without losing Unicode letters or numbers', () => {
     expect(slugifyHeading('M31A Impact: What Changed?')).toBe('m31a-impact-what-changed');
     expect(slugifyHeading('Überprüfung')).toBe('uberprufung');
