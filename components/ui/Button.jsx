@@ -17,7 +17,7 @@ export default function Button({
   ...props
 }) {
   const baseClasses =
-    'inline-flex items-center justify-center font-display font-medium select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150 ease-out active:scale-[0.98] shrink-0';
+    'inline-flex items-center justify-center font-sans font-medium select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150 ease-out active:scale-[0.98] shrink-0';
 
   const sizeClasses = {
     sm: 'text-[13px] h-9 px-3 gap-2',
