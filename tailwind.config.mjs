@@ -69,9 +69,9 @@ export default {
         large: '14px',
       },
       fontFamily: {
-        sans: ['var(--font-work-sans)', 'Work Sans', 'system-ui', 'sans-serif'],
-        display: ['var(--font-work-sans)', 'Work Sans', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
+        sans: ['var(--font-instrument-sans)', 'Instrument Sans', 'system-ui', 'sans-serif'],
+        display: ['var(--font-bricolage-grotesque)', 'Bricolage Grotesque', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-ibm-plex-mono)', 'IBM Plex Mono', 'monospace'],
       },
       maxWidth: {
         container: '1240px',

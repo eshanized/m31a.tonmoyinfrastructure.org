@@ -1,5 +1,5 @@
 import '@/styles/globals.css';
-import { JetBrains_Mono, Work_Sans } from 'next/font/google';
+import { Bricolage_Grotesque, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
 import { getStructuredData } from '@/lib/seo';
 import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
@@ -8,17 +8,25 @@ import { LiveMetricsProvider } from '@/components/providers/LiveMetricsProvider'
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
 
-const jetbrainsMono = JetBrains_Mono({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  weight: ['400', '500'],
+  variable: '--font-bricolage-grotesque',
+  weight: 'variable',
+  axes: ['opsz', 'wdth'],
   display: 'swap',
 });
 
-const workSans = Work_Sans({
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
-  variable: '--font-work-sans',
-  weight: ['400', '500', '600'],
+  variable: '--font-instrument-sans',
+  weight: 'variable',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  variable: '--font-ibm-plex-mono',
+  weight: ['400', '500'],
   display: 'swap',
 });
 
@@ -133,7 +141,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${jetbrainsMono.variable} ${workSans.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${bricolageGrotesque.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
