@@ -113,7 +113,7 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
       await page.goto('/blog');
 
       await expect(page.locator('h1')).toContainText(/Engineering,/i);
-      await expect(page.getByRole('heading', { name: /Featured dispatch/i })).toHaveCount(0);
+      await expect(page.locator('.blog-featured')).toContainText(/Featured dispatch/i);
       await expect(page.locator('.blog-featured')).toBeVisible();
       await expect(page.locator('.blog-article-list')).toBeVisible();
 
@@ -139,7 +139,7 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
     await search.fill('');
     await page.getByRole('button', { name: /^Release/ }).click();
     await expect(page.getByRole('heading', { name: /Matching articles/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /M31A v0\\.2\\.4/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /M31A v0\.2\.4/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Continue OpenCode Sessions/i })).toHaveCount(0);
 
     await page.getByRole('button', { name: /^All/ }).click();
