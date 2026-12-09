@@ -15,7 +15,7 @@ Content is aligned to the authoritative upstream sources:
 
 - **Framework**: Next.js 16 (App Router)
 - **Library**: React 19
-- **Typography**: Google Font **Fira Code** across the entire website (UI, headings and terminal/code blocks)
+- **Typography**: Bricolage Grotesque for brand/display headings, Instrument Sans for interface and reading text, and IBM Plex Mono for code and technical details; loaded through `next/font` and self-hosted at build time
 - **Language**: **Pure JavaScript (ESM)** — *no TypeScript in the website repository*
 - **Product Alignment**: M31A v0.2.3 (npm package `m31a`, Node.js >= 20, npm workspaces)
 - **Directory Structure**: Root-level App Router (`app/`, `components/`, `lib/`, `styles/`, `tests/`) — *no `src/` directory*
@@ -31,6 +31,14 @@ Content is aligned to the authoritative upstream sources:
 ---
 
 ## Design System
+
+The signature typography system has three deliberate roles:
+
+- **Bricolage Grotesque** — M31A wordmark, page and section headings, and editorial article titles.
+- **Instrument Sans** — navigation, buttons, interface labels, descriptions, and long-form reading.
+- **IBM Plex Mono** — commands, code, version identifiers, technical labels, and metadata.
+
+Use the semantic Tailwind families (`font-display`, `font-sans`, and `font-mono`) rather than selecting font families ad hoc.
 
 The visual design uses a restrained industrial palette with a deep, high-contrast dark theme:
 
