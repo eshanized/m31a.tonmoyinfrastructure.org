@@ -201,7 +201,7 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
     await page.goto('/');
 
     const roles = await page.evaluate(() => {
-      const root = getComputedStyle(document.documentElement);
+      const root = window.getComputedStyle(document.documentElement);
       const clean = (value) => value.replace(/["']/g, '').trim();
       const heading = document.querySelector('h1');
       const technicalLabel = document.querySelector('.font-mono');
@@ -210,9 +210,9 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
         displayToken: clean(root.getPropertyValue('--font-bricolage-grotesque')),
         sansToken: clean(root.getPropertyValue('--font-instrument-sans')),
         monoToken: clean(root.getPropertyValue('--font-ibm-plex-mono')),
-        bodyFamily: clean(getComputedStyle(document.body).fontFamily),
-        headingFamily: heading ? clean(getComputedStyle(heading).fontFamily) : '',
-        technicalFamily: technicalLabel ? clean(getComputedStyle(technicalLabel).fontFamily) : '',
+        bodyFamily: clean(window.getComputedStyle(document.body).fontFamily),
+        headingFamily: heading ? clean(window.getComputedStyle(heading).fontFamily) : '',
+        technicalFamily: technicalLabel ? clean(window.getComputedStyle(technicalLabel).fontFamily) : '',
       };
     });
 
