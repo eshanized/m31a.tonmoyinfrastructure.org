@@ -153,4 +153,47 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
     await expect(cover).toHaveAttribute('alt', /mobile messaging client/i);
   });
 
+
+  test('renders the redesigned single-article reading experience', async ({ page }) => {
+    const articleRoutes = [
+      '/blog/2026-12-07-m31a-telegram-remote-assistant',
+      '/blog/2026-12-09-m31a-opencode-session-continuation',
+    ];
+
+    for (const route of articleRoutes) {
+      for (const vp of VIEWPORTS) {
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+        await page.goto(route);
+
+        await expect(page.locator('.blog-article-breadcrumb')).toBeVisible();
+        await expect(page.locator('.blog-article-byline')).toBeVisible();
+        await expect(page.locator('.blog-article-cover-frame')).toBeVisible();
+        await expect(page.locator('.blog-reading-main')).toBeVisible();
+        await expect(page.locator('.blog-prose-editorial')).toBeVisible();
+        await expect(page.locator('.blog-article-author-card')).toBeVisible();
+
+        const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
+        expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 2);
+
+        await page.screenshot({
+          path: 'test-results/screenshots/' + vp.name + '-article-' + route.split('/').pop() + '.png',
+          fullPage: true,
+        });
+      }
+    }
+  });
+
+  test('article table of contents navigates to the selected section', async ({ page }) => {
+    await page.goto('/blog/2026-12-07-m31a-telegram-remote-assistant');
+
+    const firstTocLink = page.locator('.blog-toc-editorial a').first();
+    await expect(firstTocLink).toBeVisible();
+    const targetId = await firstTocLink.getAttribute('href');
+    expect(targetId).toMatch(/^#/);
+    await firstTocLink.click();
+    await expect(page).toHaveURL(new RegExp(targetId.replace('#', '#')));
+    await expect(page.locator(targetId)).toBeVisible();
+  });
+
 });
