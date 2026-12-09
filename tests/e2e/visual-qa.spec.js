@@ -196,4 +196,32 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
     await expect(page.locator(targetId)).toBeVisible();
   });
 
+
+  test('applies the M31A signature fonts to their intended roles', async ({ page }) => {
+    await page.goto('/');
+
+    const roles = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      const clean = (value) => value.replace(/["']/g, '').trim();
+      const heading = document.querySelector('h1');
+      const technicalLabel = document.querySelector('.font-mono');
+
+      return {
+        displayToken: clean(root.getPropertyValue('--font-bricolage-grotesque')),
+        sansToken: clean(root.getPropertyValue('--font-instrument-sans')),
+        monoToken: clean(root.getPropertyValue('--font-ibm-plex-mono')),
+        bodyFamily: clean(getComputedStyle(document.body).fontFamily),
+        headingFamily: heading ? clean(getComputedStyle(heading).fontFamily) : '',
+        technicalFamily: technicalLabel ? clean(getComputedStyle(technicalLabel).fontFamily) : '',
+      };
+    });
+
+    expect(roles.displayToken).toBeTruthy();
+    expect(roles.sansToken).toBeTruthy();
+    expect(roles.monoToken).toBeTruthy();
+    expect(roles.bodyFamily).toContain(roles.sansToken);
+    expect(roles.headingFamily).toContain(roles.displayToken);
+    expect(roles.technicalFamily).toContain(roles.monoToken);
+  });
+
 });
