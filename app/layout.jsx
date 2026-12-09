@@ -11,7 +11,7 @@ import Footer from '@/components/footer/Footer';
 const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-bricolage-grotesque',
-  weight: '400 800',
+  weight: 'variable',
   axes: ['opsz', 'wdth'],
   display: 'swap',
 });
@@ -19,7 +19,7 @@ const bricolageGrotesque = Bricolage_Grotesque({
 const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
   variable: '--font-instrument-sans',
-  weight: '400 700',
+  weight: 'variable',
   display: 'swap',
 });
 
