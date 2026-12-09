@@ -192,7 +192,7 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
     const targetId = await firstTocLink.getAttribute('href');
     expect(targetId).toMatch(/^#/);
     await firstTocLink.click();
-    await expect(page).toHaveURL(new RegExp(targetId.replace('#', '#')));
+    await expect(page).toHaveURL((url) => url.hash === targetId);
     await expect(page.locator(targetId)).toBeVisible();
   });
 

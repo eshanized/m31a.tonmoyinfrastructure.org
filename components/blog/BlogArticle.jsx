@@ -48,12 +48,11 @@ function ArticleCover({ post }) {
           <span className="blog-article-cover-index">FIELD NOTES · {String(post.date).slice(0, 4)}</span>
         </div>
       )}
-      {post.coverAlt && <figcaption>{post.coverAlt}</figcaption>}
     </figure>
   );
 }
 
-function ArticleTableOfContents({ headings, post }) {
+function ArticleTableOfContents({ headings }) {
   return (
     <aside className="blog-reading-sidebar" aria-label="Article navigation">
       <div className="blog-reading-sidebar-inner">
@@ -155,11 +154,11 @@ export default function BlogArticle({ post, html, headings }) {
         </Container>
       </header>
 
-      <main className="blog-reading-section">
+      <section className="blog-reading-section" aria-label="Article content">
         <Container size="default">
           <div className={tableOfContents.length ? 'blog-reading-layout' : 'blog-reading-layout no-toc'}>
             {tableOfContents.length > 0 && (
-              <ArticleTableOfContents headings={tableOfContents} post={post} />
+              <ArticleTableOfContents headings={tableOfContents} />
             )}
 
             <div className="blog-reading-main">
@@ -178,7 +177,7 @@ export default function BlogArticle({ post, html, headings }) {
                 <span aria-hidden="true" />
               </div>
 
-              <footer className="blog-article-author-card">
+              <section className="blog-article-author-card" aria-label="About the author">
                 <span className="blog-article-avatar blog-article-avatar-large">
                   <Image
                     src={siteConfig.author.avatar}
