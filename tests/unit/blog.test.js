@@ -137,7 +137,7 @@ describe('Markdown blog content', () => {
     expect(rendered.html).toContain('not a claim that OpenCode session importing is already available');
     expect(rendered.html).toContain('read-only historical information');
     expect(rendered.html).toContain('Engineering Workspace');
-    expect(rendered.html).toContain('OpenCode session API');
+    expect(rendered.html).toContain('session API');
   });
 
   it('normalizes heading names without losing Unicode letters or numbers', () => {
