@@ -195,7 +195,7 @@ export default function BlogArticle({ post, html, headings }) {
                 <a href={siteConfig.author.url} target="_blank" rel="noopener noreferrer" aria-label="Visit author profile">
                   <ArrowUpRight aria-hidden="true" />
                 </a>
-              </footer>
+              </section>
 
               <footer className="blog-article-footer blog-article-footer-editorial">
                 <div>
@@ -215,7 +215,7 @@ export default function BlogArticle({ post, html, headings }) {
             </div>
           </div>
         </Container>
-      </main>
+      </section>
     </div>
   );
 }
