@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, CalendarDays, Clock3 } from 'lucide-react';
 import Container from '@/components/ui/Container';
@@ -14,10 +15,9 @@ export default function BlogArticle({ post, html, headings }) {
 
   return (
     <div className="w-full bg-background">
-      {/* Observatory Article Header Band */}
-      <header className="w-full bg-background-soft border-b border-border py-10 md:py-14">
+      <header className="blog-article-masthead w-full bg-background-soft border-b border-border py-10 md:py-14">
         <Container size="default">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <Link href="/blog" className="blog-back-link mb-6">
               <ArrowLeft aria-hidden="true" /> Back to the journal
             </Link>
@@ -53,13 +53,28 @@ export default function BlogArticle({ post, html, headings }) {
                 {post.tags.map((tag) => <span key={tag} className="blog-tag">{tag}</span>)}
               </div>
             )}
+
+            {post.cover && (
+              <figure className="blog-article-cover">
+                <div className="blog-article-cover-frame">
+                  <Image
+                    src={post.cover}
+                    alt={post.coverAlt || post.title}
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 100vw, 960px"
+                    className="blog-article-cover-image"
+                  />
+                </div>
+              </figure>
+            )}
           </div>
         </Container>
       </header>
 
       <div className="py-10 md:py-14">
         <Container size="default">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <div className={tableOfContents.length ? 'blog-article-layout' : 'blog-article-layout no-toc'}>
               {tableOfContents.length > 0 && (
                 <aside className="blog-toc" aria-label="On this page">

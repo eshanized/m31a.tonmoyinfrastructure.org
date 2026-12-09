@@ -1,38 +1,68 @@
 import Container from '@/components/ui/Container';
-import Badge from '@/components/ui/Badge';
-import PageHeader from '@/components/ui/PageHeader';
 import BlogIndex from '@/components/blog/BlogIndex';
 import { getPosts } from '@/lib/blog';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
   title: 'M31A Engineering Journal',
-  description: 'Technical articles, engineering notes, release deep-dives, and research from the people building M31A.',
+  description: 'Engineering notes, release deep-dives, technical investigations, and field reports from the people building M31A.',
   path: '/blog',
 });
 
+function formatDate(value) {
+  if (!value) return 'No publications yet';
+  return new Date(value + 'T00:00:00').toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
 export default function BlogPage() {
   const posts = getPosts().map(({ content, draft, wordCount, ...post }) => post);
+  const latestPost = posts[0];
 
   return (
     <div className="w-full bg-background">
-      <PageHeader
-        eyebrow="M31A / Engineering Journal"
-        title="Notes from the workbench"
-        description="Engineering decisions, technical investigations, product releases, and lessons from building an open-source coding agent."
-        badges={
-          <>
-            <Badge variant="accent" size="sm" className="tabular-nums">
-              {posts.length} published {posts.length === 1 ? 'article' : 'articles'}
-            </Badge>
-            <a href="/feed.xml" className="badge badge-sm hover:border-border-strong">
-              RSS feed
-            </a>
-          </>
-        }
-      />
+      <header className="blog-journal-hero">
+        <div className="blog-journal-hero-inner">
+          <div className="blog-journal-intro">
+            <p className="blog-journal-eyebrow">
+              <span aria-hidden="true" className="blog-journal-status" />
+              M31A <span aria-hidden="true">/</span> ENGINEERING JOURNAL
+            </p>
+            <h1 className="blog-journal-title">
+              <span>Engineering,</span>
+              <span>in the open.</span>
+            </h1>
+            <p className="blog-journal-description">
+              The thinking behind the code. Engineering decisions, technical investigations,
+              release notes, and lessons from building M31A in public.
+            </p>
+          </div>
 
-      <div className="py-12 md:py-16">
+          <aside className="blog-journal-overview" aria-label="Journal details">
+            <div className="blog-journal-count">
+              <span className="blog-journal-overview-label">Published writing</span>
+              <strong>{String(posts.length).padStart(2, '0')}</strong>
+              <span className="blog-journal-overview-note">
+                {posts.length === 1 ? 'article in the journal' : 'articles in the journal'}
+              </span>
+            </div>
+            <div className="blog-journal-latest">
+              <span className="blog-journal-overview-label">Latest dispatch</span>
+              <time dateTime={latestPost?.date || undefined}>
+                {formatDate(latestPost?.date)}
+              </time>
+            </div>
+            <a href="/feed.xml" className="blog-journal-rss">
+              Subscribe via RSS <span aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        </div>
+      </header>
+
+      <section className="blog-journal-content" aria-label="M31A engineering articles">
         <Container size="default">
           {posts.length > 0 ? (
             <BlogIndex posts={posts} />
@@ -43,7 +73,7 @@ export default function BlogPage() {
             </div>
           )}
         </Container>
-      </div>
+      </section>
     </div>
   );
 }
