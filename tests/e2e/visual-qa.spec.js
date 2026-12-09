@@ -106,4 +106,94 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
     const box = await dialog.boundingBox();
     expect(box.height).toBeGreaterThan(500);
   });
+
+  test('renders the engineering journal cleanly at every supported viewport', async ({ page }) => {
+    for (const vp of VIEWPORTS) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.goto('/blog');
+
+      await expect(page.locator('h1')).toContainText(/Engineering,/i);
+      await expect(page.locator('.blog-featured')).toContainText(/Featured dispatch/i);
+      await expect(page.locator('.blog-featured')).toBeVisible();
+      await expect(page.locator('.blog-article-list')).toBeVisible();
+
+      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
+      expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 2);
+
+      await page.screenshot({
+        path: 'test-results/screenshots/' + vp.name + '-blog.png',
+        fullPage: true,
+      });
+    }
+  });
+
+  test('search and category filters update the journal archive', async ({ page }) => {
+    await page.goto('/blog');
+
+    const search = page.getByRole('searchbox', { name: 'Search journal articles' });
+    await search.fill('OpenCode');
+    await expect(page.getByRole('heading', { name: /Continue OpenCode Sessions/i })).toBeVisible();
+    await expect(page.locator('.blog-featured')).toHaveCount(0);
+
+    await search.fill('');
+    await page.getByRole('button', { name: /^Release/ }).click();
+    await expect(page.getByRole('heading', { name: /Matching articles/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /M31A v0\.2\.4/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Continue OpenCode Sessions/i })).toHaveCount(0);
+
+    await page.getByRole('button', { name: /^All/ }).click();
+    await expect(page.locator('.blog-featured')).toBeVisible();
+  });
+
+  test('renders available cover artwork on article detail pages', async ({ page }) => {
+    await page.goto('/blog/2026-12-07-m31a-telegram-remote-assistant');
+    const cover = page.locator('.blog-article-cover img');
+    await expect(cover).toBeVisible();
+    await expect(cover).toHaveAttribute('alt', /mobile messaging client/i);
+  });
+
+
+  test('renders the redesigned single-article reading experience', async ({ page }) => {
+    const articleRoutes = [
+      '/blog/2026-12-07-m31a-telegram-remote-assistant',
+      '/blog/2026-12-09-m31a-opencode-session-continuation',
+    ];
+
+    for (const route of articleRoutes) {
+      for (const vp of VIEWPORTS) {
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+        await page.goto(route);
+
+        await expect(page.locator('.blog-article-breadcrumb')).toBeVisible();
+        await expect(page.locator('.blog-article-byline')).toBeVisible();
+        await expect(page.locator('.blog-article-cover-frame')).toBeVisible();
+        await expect(page.locator('.blog-reading-main')).toBeVisible();
+        await expect(page.locator('.blog-prose-editorial')).toBeVisible();
+        await expect(page.locator('.blog-article-author-card')).toBeVisible();
+
+        const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
+        expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 2);
+
+        await page.screenshot({
+          path: 'test-results/screenshots/' + vp.name + '-article-' + route.split('/').pop() + '.png',
+          fullPage: true,
+        });
+      }
+    }
+  });
+
+  test('article table of contents navigates to the selected section', async ({ page }) => {
+    await page.goto('/blog/2026-12-07-m31a-telegram-remote-assistant');
+
+    const firstTocLink = page.locator('.blog-toc-editorial a').first();
+    await expect(firstTocLink).toBeVisible();
+    const targetId = await firstTocLink.getAttribute('href');
+    expect(targetId).toMatch(/^#/);
+    await firstTocLink.click();
+    await expect(page).toHaveURL((url) => url.hash === targetId);
+    await expect(page.locator(targetId)).toBeVisible();
+  });
+
 });
