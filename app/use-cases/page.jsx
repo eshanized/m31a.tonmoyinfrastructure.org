@@ -27,12 +27,13 @@ const structuredData = {
 };
 
 const SLASH_COMMANDS = [
-  { cmd: '/impact', desc: 'Inspect static dependency graph (status, index, file, symbol, diff, explain)' },
-  { cmd: '/auth', desc: 'Configure NVIDIA NIM, Groq, OpenRouter, or TokenRouter authentication interactively' },
+  { cmd: '/impact', desc: 'Run deterministic dependency graph analysis + AI interpretation (status, index, file, symbol, diff, explain)' },
+  { cmd: '/space', desc: 'Open Engineering Workspace views (Overview, Specs & ADRs, Delivery & Tasks, Quality)' },
+  { cmd: '/auth', desc: 'Configure NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, or Cloudflare Workers AI' },
   { cmd: '/model', desc: 'Search models, pin favorites, and switch providers without restarting' },
   { cmd: '/mcp', desc: 'Inspect connected Model Context Protocol servers, tools, and prompts' },
   { cmd: '/skills', desc: 'Discover and activate SKILL.md Agent Skills grouped in the activity UI' },
-  { cmd: '/resume & /rewind', desc: 'Browse History V2 sessions with SQLite FTS or branch from any prior turn' },
+  { cmd: '/resume & /opencode', desc: 'Browse History V2 sessions with SQLite FTS, rewind branches, or continue OpenCode sessions' },
 ];
 
 export default function UseCasesPage() {
@@ -65,19 +66,19 @@ export default function UseCasesPage() {
             </h2>
           </div>
 
-          <div className="ticked overflow-hidden rounded-large border border-[#37444a] bg-[#141b1e]">
-            <div className="flex items-center justify-between gap-2 border-b border-[#333e42] px-4 py-2.5 font-mono text-[10px] text-[#8b9799] sm:px-6">
-              <span className="inline-flex items-center gap-2 text-[#b3b9b8]">
-                <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
+          <div className="ticked overflow-hidden rounded-large border border-[#2d383c] bg-[#121719]">
+            <div className="flex items-center justify-between gap-2 border-b border-[#2d383c] px-4 py-2.5 font-mono text-[10px] text-[#7f8d90] sm:px-6">
+              <span className="inline-flex items-center gap-2 text-[#aeb8b7]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8ccf7e]" aria-hidden="true" />
                 in-session control surface
               </span>
               <span>type / to open</span>
             </div>
-            <div className="divide-y divide-[#333e42]">
+            <div className="divide-y divide-[#2d383c]">
               {SLASH_COMMANDS.map((item) => (
-                <div key={item.cmd} className="group p-4 md:px-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6 transition-colors hover:bg-[#2a3336]">
-                  <code className="text-sm font-mono font-medium text-[#e57474] sm:w-44 shrink-0">{item.cmd}</code>
-                  <p className="text-sm text-[#b3b9b8] flex-1">{item.desc}</p>
+                <div key={item.cmd} className="group p-4 md:px-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6 transition-colors hover:bg-[#1e2629]">
+                  <code className="text-sm font-mono font-medium text-[#8ccf7e] sm:w-48 shrink-0">{item.cmd}</code>
+                  <p className="text-sm text-[#aeb8b7] flex-1">{item.desc}</p>
                 </div>
               ))}
             </div>

@@ -96,8 +96,8 @@ export default function Footer() {
             <p className="font-mono text-[11px] tracking-[0.04em] text-accent">{siteConfig.fullName}</p>
 
             <p className="max-w-xs text-sm leading-relaxed text-foreground-muted">
-              Open-source terminal AI coding agent with static dependency impact analysis,
-              multi-provider inference, History V2 checkpoints, and Telegram remote control.
+              Open-source terminal AI coding agent with M31A Impact, Engineering Workspace,
+              7 inference providers, History V2 checkpoints, and Telegram remote control.
             </p>
 
             <div>

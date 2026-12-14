@@ -20,7 +20,7 @@ const getSecurityLayers = (version) => [
     tag: '@m31a/cli · trust',
     status: 'Prompt on first use',
     description:
-      'A folder must be trusted before file and shell tools act freely. Trust is explicit, local, and easy to control.',
+      'A folder must be trusted before file and shell tools act freely. Built-in provider API keys can load safely while untrusted project env overrides stay restricted.',
     mechanisms: [
       'Interactive trust prompt; /permissions trust to trust interactively',
       '--skip-trust trusts the workspace for the current session only',
@@ -45,32 +45,32 @@ const getSecurityLayers = (version) => [
   },
   {
     id: 'policy',
-    name: '3. Tool Policy & Hooks',
+    name: '3. Policy, Hooks & Clarifications',
     icon: Lock,
     tag: '@m31a/core · tools',
     status: 'allow / prompt / deny',
     description:
-      'Every tool call is evaluated against policy rules and lifecycle hooks before it touches the workspace.',
+      'Every tool call is evaluated against policy rules and lifecycle hooks. Delegated agents needing user decisions stop as NEEDS_CLARIFICATION instead of guessing.',
     mechanisms: [
-      'tools.allowed bypasses confirmation for named tools',
-      'tools.confirmationRequired forces confirmation on specific tools',
-      'JSON-in/JSON-out hooks run on lifecycle events',
+      'tools.allowed & tools.confirmationRequired enforce per-tool control',
+      'ClarificationHandoffRegistry binds answers to exact delegation IDs',
+      'Remote A2A clarification payloads are schema-validated before state creation',
       'Lightpanda web_fetch enforces --block-private-networks and --obey-robots',
     ],
   },
   {
     id: 'seatbelt',
-    name: '4. macOS Seatbelt',
+    name: '4. macOS Seatbelt & Windows AppContainer',
     icon: Server,
-    tag: '@m31a/cli · sandbox',
-    status: 'sandbox-exec profiles',
+    tag: '@m31a/cli · os sandbox',
+    status: 'Fail-closed OS isolation',
     description:
-      'On macOS, M31A uses sandbox-exec with selectable profiles that constrain reads, writes, and network access.',
+      'On macOS, M31A uses sandbox-exec profiles; on Windows with networkAccess: false, commands run inside a capability-less AppContainer that fails closed.',
     mechanisms: [
-      'permissive-*, restrictive-*, and strict-* profile groups',
-      '-open allows outbound networking; -proxied routes through a proxy',
-      'SEATBELT_PROFILE selects a built-in or custom profile',
-      'Custom profiles live in .m31a/sandbox-macos-<profile>.sb',
+      'macOS permissive-*, restrictive-*, and strict-* Seatbelt profiles',
+      'Windows AppContainer + Firewall rules block inbound, outbound & loopback traffic',
+      'Forbidden roots sever DACL inheritance; expanded credential deny-list (.npmrc, .pypirc, .git-credentials)',
+      'Launch aborts immediately if the OS security boundary cannot be established',
     ],
   },
   {
@@ -80,12 +80,12 @@ const getSecurityLayers = (version) => [
     tag: '@m31a/cli · sandboxConfig',
     status: 'Docker · Podman · LXC',
     description:
-      'Container isolation is available on macOS and Linux. The sandbox starts and is removed automatically around each session.',
+      'Container isolation separates sanitized configuration from persistent runtime state so session transcripts and checkpoints survive across runs.',
     mechanisms: [
       'M31A_SANDBOX=true|docker|podman selects the provider',
       `Image: ghcr.io/eshanized/m31a-sandbox:${version}`,
-      'Project and temp directories mounted read-write; new files mapped to your user',
-      'SANDBOX_MOUNTS, SANDBOX_PORTS, and SANDBOX_ENV customize the container',
+      'Persistent runtime mounted at ~/.m31a/sandbox-runtime (M31A_RUNTIME_DIR)',
+      'Host ~/.m31a credentials stay isolated outside the container mount',
     ],
   },
 ];
@@ -96,14 +96,14 @@ function VaultReticle() {
       aria-hidden="true"
       viewBox="0 0 480 480"
       fill="none"
-      className="pointer-events-none absolute -right-16 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 text-[#475458] opacity-50"
+      className="pointer-events-none absolute -right-16 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 text-[#415056] opacity-50"
     >
       <circle cx="240" cy="240" r="96" stroke="currentColor" strokeWidth="1" />
       <circle cx="240" cy="240" r="150" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />
       <circle cx="240" cy="240" r="206" stroke="currentColor" strokeWidth="1" />
       <line x1="0" y1="240" x2="480" y2="240" stroke="currentColor" strokeWidth="1" />
       <line x1="240" y1="0" x2="240" y2="480" stroke="currentColor" strokeWidth="1" />
-      <circle cx="240" cy="240" r="3" fill="#e57474" />
+      <circle cx="240" cy="240" r="3" fill="#8ccf7e" />
       <circle cx="240" cy="34" r="2" fill="currentColor" />
       <circle cx="240" cy="446" r="2" fill="currentColor" />
     </svg>
@@ -123,7 +123,7 @@ export default function SecurityArchitecture() {
           <span className="status-dot" aria-hidden="true" />
           policy engine / every tool call
         </span>
-        <span>allow · prompt · deny</span>
+        <span>allow · prompt · deny · fail-closed</span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -176,40 +176,40 @@ export default function SecurityArchitecture() {
           })}
         </div>
 
-        <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-[#141b1e] p-6 text-[#dadada] md:p-8 lg:col-span-7">
+        <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-[#121719] p-6 text-[#e1e6e5] md:p-8 lg:col-span-7">
           <VaultReticle />
 
           <div className="relative space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#333e42] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2d383c] pb-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="badge badge-accent badge-sm">Active gate</span>
-                  <h4 className="text-lg font-display font-medium text-[#dadada]">
+                  <h4 className="text-lg font-display font-medium text-[#e1e6e5]">
                     {activeLayer.name}
                   </h4>
                 </div>
-                <p className="mt-1 font-mono text-[10px] text-[#8b9799]">
+                <p className="mt-1 font-mono text-[10px] text-[#7f8d90]">
                   source · {activeLayer.tag}
                 </p>
               </div>
-              <span className="rounded border border-[#475458] px-2 py-1 font-mono text-[10px] text-[#e57474]">
+              <span className="rounded border border-[#415056] px-2 py-1 font-mono text-[10px] text-[#8ccf7e]">
                 {activeLayer.status}
               </span>
             </div>
 
-            <p className="max-w-xl text-sm leading-relaxed text-[#dadada]">
+            <p className="max-w-xl text-sm leading-relaxed text-[#e1e6e5]">
               {activeLayer.description}
             </p>
 
             <div className="space-y-2.5 pt-1">
-              <span className="block font-mono text-[10px] text-[#8b9799]">
+              <span className="block font-mono text-[10px] text-[#7f8d90]">
                 enforcement mechanisms
               </span>
               <ul className="space-y-2">
                 {activeLayer.mechanisms.map((mech, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-[13px] text-[#b3b9b8]">
+                  <li key={i} className="flex items-start gap-2.5 text-[13px] text-[#aeb8b7]">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#e57474]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#8ccf7e]"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
@@ -220,19 +220,19 @@ export default function SecurityArchitecture() {
             </div>
           </div>
 
-          <div className="relative flex items-start gap-3 border-t border-[#333e42] pt-4 text-xs text-[#b3b9b8]">
+          <div className="relative flex items-start gap-3 border-t border-[#2d383c] pt-4 text-xs text-[#aeb8b7]">
             <AlertTriangle
-              className="mt-0.5 h-4 w-4 shrink-0 text-[#eeb862]"
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#e5c76b]"
               strokeWidth={1.5}
               aria-hidden="true"
             />
             <p className="leading-relaxed">
-              <strong className="font-medium text-[#dadada]">
+              <strong className="font-medium text-[#e1e6e5]">
                 Platform &amp; remote key isolation:
               </strong>{' '}
-              macOS uses Seatbelt sandbox-exec profiles; Docker, Podman, and LXC container
-              sandboxes run on macOS and Linux. With{' '}
-              <code className="font-mono text-[11px] text-[#dadada]">m31a remote</code>, source
+              macOS uses Seatbelt sandbox-exec, Windows fails closed inside AppContainer, and Docker,
+              Podman, and LXC run on macOS and Linux. With{' '}
+              <code className="font-mono text-[11px] text-[#e1e6e5]">m31a remote</code>, source
               code and API keys stay strictly on your workstation.
             </p>
           </div>

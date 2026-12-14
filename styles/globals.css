@@ -3,58 +3,59 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   M31A — Everblush
-   Built on the Everblush palette (github.com/everblush): soft charcoal-teal
-   surfaces #141b1e / #232a2d, paper white #dadada, and the signature accents
-   red #e57474, green #8ccf7e, yellow #e5c76b, blue #67b0e8, magenta #c47fd5,
-   cyan #6cbfbf. Red is the primary ink; the other accents appear only where
-   colour carries meaning (dependency graph depths, syntax moments, markers).
-   Dark is the native Everblush state; light is a daylight adaptation of the
-   same hues on warm paper, with deepened derivatives for text contrast.
+   M31A — Sage Phosphor & Graphite Terminal System
+   Rooted directly in the upstream M31A Ink TUI and dimensional sage-green
+   M31A.svg brand mark (#8ccf7e / #66b36b / #3f8756).
+   Dark mode renders native graphite terminal surfaces (#121719 / #1e2629);
+   light mode pairs warm drafting paper (#f4f1ea) with deep forest-sage ink
+   (#266b3a) for WCAG AA contrast. Semantic accents: amber (#e5c76b) for
+   auto-edit / caution, cyan (#6cbfbf) & blue (#67b0e8) for AST / protocol
+   paths, and redline (#e57474 / #b42318) reserved strictly for risk & errors.
    ───────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Light — Everblush daylight on warm paper */
-  --background: 242 239 233;        /* #f2efe9 */
-  --background-soft: 233 228 216;   /* #e9e4d8 */
-  --foreground: 35 42 45;           /* #232a2d */
-  --foreground-muted: 76 90 94;     /* #4c5a5e */
-  --foreground-subtle: 88 102 101;  /* #586665 */
-  --foreground-inverse: 242 239 233;
+  /* Light — Warm drafting paper + deep forest-sage ink */
+  --background: 244 241 234;        /* #f4f1ea */
+  --background-soft: 234 229 218;   /* #eae5da */
+  --foreground: 26 35 38;           /* #1a2326 */
+  --foreground-muted: 72 86 90;     /* #48565a */
+  --foreground-subtle: 93 108 112;  /* #5d6c70 */
+  --foreground-inverse: 244 241 234;
 
-  --surface: 250 248 243;           /* #faf8f3 */
-  --surface-muted: 236 231 218;     /* #ece7da */
-  --surface-subtle: 222 215 196;    /* #ded7c4 */
-  --surface-card: 250 248 243;
-  --surface-dark: 20 27 30;
+  --surface: 251 249 245;           /* #fbf9f5 */
+  --surface-muted: 237 232 220;     /* #ede8dc */
+  --surface-subtle: 223 216 200;    /* #dfd8c8 */
+  --surface-card: 251 249 245;
+  --surface-dark: 18 23 25;         /* #121719 */
 
-  --border: 216 211 196;            /* #d8d3c4 */
-  --border-strong: 184 178 158;     /* #b8b29e */
-  --border-subtle: 230 224 208;     /* #e6e0d0 */
-  --border-dark: 51 62 66;
+  --border: 215 209 195;            /* #d7d1c3 */
+  --border-strong: 179 171 152;     /* #b3ab98 */
+  --border-subtle: 229 224 211;     /* #e5e0d3 */
+  --border-dark: 45 56 60;          /* #2d383c */
 
-  /* Signal red #e57474 for filled primary surfaces (dark text on red = 6.4:1) */
-  --primary: 229 116 116;           /* #e57474 */
-  --primary-hover: 214 96 96;       /* #d66060 */
-  --primary-foreground: 28 13 14;
+  /* M31A Sage Green #8ccf7e for filled primary actions (dark ink #0f1a11 = 9.8:1) */
+  --primary: 140 207 126;           /* #8ccf7e */
+  --primary-hover: 118 190 104;     /* #76be68 */
+  --primary-foreground: 15 26 17;   /* #0f1a11 */
 
-  --accent: 169 50 50;              /* #a93232 — deepened derivative, 5.7:1 on paper */
-  --accent-hover: 156 43 43;        /* #9c2b2b */
-  --accent-subtle: 250 230 228;     /* #fae6e4 */
-  --accent-foreground: 255 247 245;
+  /* Deep forest-sage ink for light-surface links/eyebrows (5.8:1 on paper) */
+  --accent: 38 107 58;              /* #266b3a */
+  --accent-hover: 30 87 47;         /* #1e572f */
+  --accent-subtle: 228 241 230;     /* #e4f1e6 */
+  --accent-foreground: 247 251 248;
 
-  /* Redline — annotation ink only: risk notes, corrections, checkpoints */
-  --redline: 180 35 24;             /* #b42318 — 5.7:1 on vellum */
+  /* Redline — risk, blast-radius alerts, deletions, deny states only */
+  --redline: 180 35 24;             /* #b42318 — 5.7:1 on paper */
   --redline-hover: 145 26 18;       /* #911a12 */
   --redline-subtle: 254 235 232;    /* #feebe8 */
   --redline-foreground: 255 253 251;
 
-  --success: 61 122 68;             /* #3d7a44 */
-  --success-subtle: 227 239 224;    /* #e3efe0 */
+  --success: 38 107 58;             /* #266b3a */
+  --success-subtle: 228 241 230;    /* #e4f1e6 */
   --warning: 150 84 14;             /* #96540e */
   --warning-subtle: 247 236 210;    /* #f7ecd2 */
 
-  /* Everblush syntax accents (graph depths, markers, syntax moments) */
+  /* Everblush syntax accents */
   --eb-red: 229 116 116;            /* #e57474 */
   --eb-green: 140 207 126;          /* #8ccf7e */
   --eb-yellow: 229 199 107;         /* #e5c76b */
@@ -64,15 +65,15 @@
 
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 
   --container-width: 1440px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --panel-shadow: 0 24px 56px -44px rgb(20 24 18 / 0.55);
-  --panel-highlight: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  --panel-shadow: 0 22px 48px -36px rgb(18 23 25 / 0.25);
+  --panel-highlight: inset 0 1px 0 rgb(255 255 255 / 0.65);
 
   /* JetBrains Mono everywhere: display, interface and code share one family */
   --font-display: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
@@ -97,46 +98,46 @@
 
 html.dark {
   color-scheme: dark;
-  /* Dark — Everblush native */
-  --background: 20 27 30;           /* #141b1e */
-  --background-soft: 27 35 38;      /* #1b2326 */
-  --foreground: 218 218 218;        /* #dadada */
-  --foreground-muted: 179 185 184;  /* #b3b9b8 */
-  --foreground-subtle: 139 151 153; /* #8b9799 */
-  --foreground-inverse: 20 27 30;
+  /* Dark — Native M31A Graphite Terminal */
+  --background: 18 23 25;           /* #121719 */
+  --background-soft: 24 31 34;      /* #181f22 */
+  --foreground: 225 230 229;        /* #e1e6e5 */
+  --foreground-muted: 174 184 183;  /* #aeb8b7 */
+  --foreground-subtle: 127 141 144; /* #7f8d90 */
+  --foreground-inverse: 18 23 25;
 
-  --surface: 35 42 45;              /* #232a2d */
-  --surface-muted: 42 51 54;        /* #2a3336 */
-  --surface-subtle: 50 60 64;       /* #323c40 */
-  --surface-card: 35 42 45;
-  --surface-dark: 16 22 24;
+  --surface: 30 38 41;              /* #1e2629 */
+  --surface-muted: 38 48 52;        /* #263034 */
+  --surface-subtle: 48 60 65;       /* #303c41 */
+  --surface-card: 30 38 41;
+  --surface-dark: 14 19 21;
 
-  --border: 51 62 66;               /* #333e42 */
-  --border-strong: 71 84 88;        /* #475458 */
-  --border-subtle: 38 47 50;        /* #262f32 */
-  --border-dark: 71 84 88;
+  --border: 45 56 60;               /* #2d383c */
+  --border-strong: 65 80 86;        /* #415056 */
+  --border-subtle: 34 43 46;        /* #222b2e */
+  --border-dark: 65 80 86;
 
-  --primary: 229 116 116;           /* #e57474 — signal red, dark text 6.4:1 */
-  --primary-hover: 244 154 154;     /* #f49a9a */
-  --primary-foreground: 28 13 14;
+  --primary: 140 207 126;           /* #8ccf7e — M31A Sage Green */
+  --primary-hover: 164 221 151;     /* #a4dd97 */
+  --primary-foreground: 15 26 17;   /* #0f1a11 */
 
-  --accent: 229 116 116;            /* #e57474 — 6.4:1 on Everblush */
-  --accent-hover: 244 154 154;      /* #f49a9a */
-  --accent-subtle: 46 32 34;        /* #2e2022 */
-  --accent-foreground: 28 13 14;
+  --accent: 140 207 126;            /* #8ccf7e — 9.1:1 on #121719 */
+  --accent-hover: 164 221 151;      /* #a4dd97 */
+  --accent-subtle: 28 45 33;        /* #1c2d21 */
+  --accent-foreground: 15 26 17;
 
-  --redline: 255 107 97;            /* #ff6b61 — annotation coral */
-  --redline-hover: 255 138 128;     /* #ff8a80 */
+  --redline: 229 116 116;           /* #e57474 — risk / deletion coral */
+  --redline-hover: 244 154 154;
   --redline-subtle: 54 26 26;       /* #361a1a */
   --redline-foreground: 28 13 14;
 
-  --success: 140 207 126;           /* #8ccf7e — Everblush green */
-  --success-subtle: 34 48 31;       /* #22301f */
-  --warning: 229 199 107;           /* #e5c76b — Everblush yellow */
+  --success: 140 207 126;           /* #8ccf7e */
+  --success-subtle: 28 45 33;
+  --warning: 229 199 107;           /* #e5c76b */
   --warning-subtle: 51 46 28;
 
-  --panel-shadow: 0 32px 72px -48px rgb(0 0 0 / 0.75);
-  --panel-highlight: inset 0 1px 0 rgb(218 218 218 / 0.05);
+  --panel-shadow: 0 28px 64px -44px rgb(0 0 0 / 0.85);
+  --panel-highlight: inset 0 1px 0 rgb(225 230 229 / 0.05);
 }
 
 @layer base {
@@ -330,9 +331,9 @@ html.dark {
   }
 
   .panel-night {
-    border-color: #37444a;
-    background-color: #141b1e;
-    color: #dadada;
+    border-color: #2d383c;
+    background-color: #121719;
+    color: #e1e6e5;
   }
 
   .card {
@@ -507,16 +508,16 @@ html.dark {
   /* ── Terminal surfaces ─────────────────────────────────────────────────── */
   .terminal-window {
     border-radius: var(--radius-lg);
-    background-color: #141b1e;
-    border: 1px solid #37444a;
+    background-color: #121719;
+    border: 1px solid #2d383c;
     box-shadow:
-      inset 0 1px 0 rgb(245 238 238 / 0.06),
+      inset 0 1px 0 rgb(225 230 229 / 0.05),
       0 30px 70px -40px rgb(0 0 0 / 0.9);
     overflow: hidden;
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     line-height: 1.55;
-    color: #dadada;
+    color: #e1e6e5;
   }
 
   .terminal-titlebar {
@@ -525,8 +526,8 @@ html.dark {
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.6875rem 1rem;
-    background-color: #232a2d;
-    border-bottom: 1px solid #333e42;
+    background-color: #1b2225;
+    border-bottom: 1px solid #2d383c;
   }
 
   .terminal-dots { display: flex; gap: 0.375rem; }
@@ -534,12 +535,12 @@ html.dark {
     width: 0.4375rem;
     height: 0.4375rem;
     border-radius: 50%;
-    background-color: #475458;
+    background-color: #415056;
   }
 
-  .terminal-content { padding: 1rem; color: #dadada; }
-  .terminal-prompt { color: #e57474; font-weight: 500; }
-  .terminal-output { color: #b3b9b8; margin-top: 0.5rem; }
+  .terminal-content { padding: 1rem; color: #e1e6e5; }
+  .terminal-prompt { color: #8ccf7e; font-weight: 500; }
+  .terminal-output { color: #aeb8b7; margin-top: 0.5rem; }
 
   .keycap {
     display: inline-flex;
@@ -688,10 +689,10 @@ html.dark {
   align-items: center;
   gap: 0.375rem;
   height: 2rem;
-  padding: 0 0.75rem;
-  border-radius: 6px;
+  padding: 0 0.5625rem;
+  border-radius: 999px;
   color: rgb(var(--foreground-muted));
-  font-size: 0.8125rem;
+  font-size: 0.78125rem;
   line-height: 1;
   transition: color 180ms var(--ease), background-color 180ms var(--ease);
 }
@@ -778,8 +779,9 @@ html.dark {
 }
 
 .hero-scene-stage {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 100%;
+  min-height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1059,14 +1061,14 @@ html.dark {
 
 /* Night band (always dark, for the impact terminal and closing scene) */
 .night {
-  background: #141b1e;
-  color: #dadada;
-  border-color: #333e42;
+  background: #121719;
+  color: #e1e6e5;
+  border-color: #2d383c;
 }
 
 .night .coordinate,
-.night .mono-label { color: #8b9799; }
-.night .eyebrow { color: #e57474; }
+.night .mono-label { color: #7f8d90; }
+.night .eyebrow { color: #8ccf7e; }
 
 /* Footer wordmark */
 .footer-mark {
@@ -3533,17 +3535,19 @@ html.dark .drafting-backdrop { opacity: 0.7; }
 .btn-accent:hover::after,
 .btn-primary:hover::after { transform: translateX(120%); }
 
-/* Cards lift a measured 3px and warm their ruling */
+/* Cards highlight their hairline cleanly on hover without bouncy motion */
 .card {
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card:hover {
-  transform: translate3d(0, -3px, 0);
-  box-shadow: 0 18px 40px -28px rgb(6 17 32 / 0.45);
+  box-shadow: 0 12px 28px -22px rgb(18 23 25 / 0.32);
 }
 
-html.dark .card:hover { box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.8); }
+html.dark .card:hover { box-shadow: 0 14px 32px -24px rgb(0 0 0 / 0.75); }
 
 /* Nav link underline draws in from the left */
 .nav-link::before {
@@ -3556,7 +3560,7 @@ html.dark .card:hover { box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.8); }
   background: rgb(var(--accent));
   transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-link:hover::before { transform: scaleX(1); }
@@ -3569,19 +3573,16 @@ html.dark .card:hover { box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.8); }
   background-repeat: repeat-x;
 }
 
-/* Reveal: rise, settle, and un-blur slightly for a drawn-on feel */
+/* Reveal: crisp GPU-composited entrance without blurry filter slop */
 .reveal {
-  transform: translate3d(0, 26px, 0) scale(0.99);
-  filter: blur(3px);
+  transform: translate3d(0, 16px, 0);
   transition:
-    opacity 760ms var(--ease-out) var(--reveal-delay, 0ms),
-    transform 760ms var(--ease-out) var(--reveal-delay, 0ms),
-    filter 760ms var(--ease-out) var(--reveal-delay, 0ms);
+    opacity 540ms var(--ease) var(--reveal-delay, 0ms),
+    transform 540ms var(--ease) var(--reveal-delay, 0ms);
 }
 
 .reveal.is-in {
-  transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0);
+  transform: translate3d(0, 0, 0);
 }
 
 /* Giant outlined sheet wordmark */
@@ -3804,9 +3805,9 @@ html.dark .card:hover { box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.8); }
   .blog-prose-editorial h3::after { transition: none; }
 }
 
-/* ─── Everblush layout system ────────────────────────────────────────────────
-   Soft dots instead of graph ruling, pill controls, floating nav shell, and
-   the Everblush tri-dot signature. Overrides the drafting-lab layer above. */
+/* ─── M31A Terminal Workbench Surface System ─────────────────────────────────
+   Precision dot-grid matrix, unified control radii, floating nav pill,
+   kinetic terminal workbench, and sage/graphite semantic chrome. */
 
 .btn { border-radius: 999px; }
 
@@ -3821,49 +3822,63 @@ html.dark .card:hover { box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.8); }
 }
 
 .nav-shell {
-  box-shadow: 0 16px 44px -28px rgb(0 0 0 / 0.5);
-  transition: box-shadow 300ms var(--ease), background-color 300ms var(--ease);
+  box-shadow: 0 14px 36px -26px rgb(18 23 25 / 0.42);
+  transition: box-shadow 260ms var(--ease), background-color 260ms var(--ease);
 }
 
 .site-header[data-scrolled='true'] .nav-shell {
-  box-shadow: 0 22px 54px -28px rgb(0 0 0 / 0.65);
+  box-shadow: 0 20px 46px -26px rgb(18 23 25 / 0.6);
 }
 
 .drafting-backdrop {
-  background-image: radial-gradient(rgb(var(--foreground) / 0.08) 1px, transparent 1.5px);
-  background-size: 26px 26px;
+  background-image: radial-gradient(rgb(var(--foreground) / 0.075) 1px, transparent 1.25px);
+  background-size: 24px 24px;
   background-position: -1px -1px;
-  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 80%);
-  mask-image: radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 80%);
-  opacity: 0.6;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 82%);
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 82%);
+  opacity: 0.55;
 }
 
-html.dark .drafting-backdrop { opacity: 0.75; }
+html.dark .drafting-backdrop { opacity: 0.72; }
 
 .sheet-frame,
 .hero-ruler { display: none; }
 
+/* Crisp drafting lines without radial color-blob slop */
 .hero {
+  background-color: rgb(var(--background));
   background-image:
-    radial-gradient(55% 55% at 82% 0%, rgb(var(--eb-red) / 0.09), transparent 62%),
-    radial-gradient(45% 45% at 8% 100%, rgb(var(--eb-green) / 0.07), transparent 60%);
+    linear-gradient(to right, rgb(var(--border) / 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border) / 0.25) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
 }
 
 .page-header-glow {
   background-image:
-    radial-gradient(38% 90% at 88% 0%, rgb(var(--eb-red) / 0.10), transparent 62%),
-    radial-gradient(34% 80% at 62% 110%, rgb(var(--eb-blue) / 0.08), transparent 62%),
-    radial-gradient(30% 70% at 4% 20%, rgb(var(--eb-green) / 0.07), transparent 60%);
+    linear-gradient(to right, rgb(var(--border) / 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border) / 0.22) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
 }
 
 .hero-terminal-stack {
   transform:
-    rotateX(calc(2deg + (var(--py, 0) * -2deg)))
-    rotateY(calc(-5deg + (var(--px, 0) * 3deg)))
-    translateY(calc(var(--py, 0) * -4px));
+    rotateX(calc(1.5deg + (var(--py, 0) * -1.8deg)))
+    rotateY(calc(-3.5deg + (var(--px, 0) * 2.5deg)))
+    translateY(calc(var(--py, 0) * -3px));
 }
 
-/* Everblush tri-dot signature */
+/* Remove decorative bobbing/pulsing on static chips and nodes */
+.hero-chip {
+  animation: none;
+}
+
+.node-pulse {
+  animation: none;
+}
+
+/* Everblush tri-dot signature — used intentionally in terminal/header chrome */
 .eb-tri { display: inline-flex; align-items: center; gap: 5px; flex: none; }
 .eb-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
 .eb-dot--red { background: rgb(var(--eb-red)); }
@@ -3873,8 +3888,49 @@ html.dark .drafting-backdrop { opacity: 0.75; }
 .eb-dot--magenta { background: rgb(var(--eb-magenta)); }
 .eb-dot--cyan { background: rgb(var(--eb-cyan)); }
 
+/* Kinetic tab indicator & terminal prompt line reveal */
+@keyframes tui-line-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tui-line-in {
+  animation: tui-line-in 260ms var(--ease) both;
+}
+
+/* Command palette dialog */
+.cmd-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgb(12 16 18 / 0.65);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 1rem 2rem;
+}
+
+.cmd-palette-panel {
+  width: 100%;
+  max-width: 620px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgb(var(--border-strong));
+  background: rgb(var(--surface));
+  box-shadow: 0 32px 72px -24px rgb(0 0 0 / 0.55);
+  overflow: hidden;
+  animation: tui-line-in 180ms var(--ease) both;
+}
+
 /* FAQ accordion */
-.faq-item { border: 1px solid rgb(var(--border)); border-radius: 16px; background: rgb(var(--surface)); transition: border-color 200ms var(--ease), background-color 200ms var(--ease); }
+.faq-item { border: 1px solid rgb(var(--border)); border-radius: 14px; background: rgb(var(--surface)); transition: border-color 200ms var(--ease), background-color 200ms var(--ease); }
 .faq-item:hover { border-color: rgb(var(--border-strong)); }
 .faq-item[open] { border-color: rgb(var(--accent) / 0.45); background: rgb(var(--surface-muted) / 0.55); }
 .faq-summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.125rem 1.25rem; cursor: pointer; list-style: none; }
@@ -3883,5 +3939,10 @@ html.dark .drafting-backdrop { opacity: 0.75; }
 .faq-item[open] .faq-icon { transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) {
-  .faq-icon { transition: none; }
+  .faq-icon,
+  .tui-line-in,
+  .cmd-palette-panel {
+    transition: none;
+    animation: none;
+  }
 }

@@ -19,8 +19,8 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#141b1e',
-          color: '#dadada',
+          backgroundColor: '#121719',
+          color: '#e1e6e5',
           padding: '72px',
           fontFamily: 'sans-serif',
         }}
@@ -31,7 +31,7 @@ export default async function Image() {
               width: '16px',
               height: '16px',
               borderRadius: '4px',
-              backgroundColor: '#e57474',
+              backgroundColor: '#8ccf7e',
               display: 'flex',
             }}
           />
@@ -45,8 +45,8 @@ export default async function Image() {
           <div style={{ fontSize: '74px', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.05 }}>
             Terminal AI coding agent.
           </div>
-          <div style={{ fontSize: '28px', color: '#b3b9b8', lineHeight: 1.35 }}>
-            Static dependency impact, multi-provider models, sandboxed execution, and Telegram remote control.
+          <div style={{ fontSize: '28px', color: '#aeb8b7', lineHeight: 1.35 }}>
+            M31A Impact, Engineering Workspace, 7 model providers, sandboxed execution, and Telegram remote control.
           </div>
         </div>
 

@@ -20,7 +20,7 @@ const WORKFLOW_STEPS = [
     icon: MessageSquare,
     module: '@m31a/cli',
     summary: 'Describe the task in the Ink TUI, pass -p headlessly, or send a prompt via Telegram.',
-    detail: 'Workspace trust is resolved before file and shell tools act freely. Settings load from user, workspace, system, and admin scopes.',
+    detail: 'Workspace trust is resolved before file and shell tools act freely. Settings load from user, workspace, system, and admin scopes, alongside Engineering Workspace context in .m31a/.space/.',
   },
   {
     id: 'understanding',
@@ -28,8 +28,8 @@ const WORKFLOW_STEPS = [
     label: 'Understand & Impact',
     icon: Search,
     module: '@m31a/core · impact',
-    summary: 'Reads M31A.md, searches with ripgrep, and queries M31A Impact for callers and risk.',
-    detail: 'grep_search, glob, read_file, and impact_analysis trace TypeScript AST, JSON manifests, Python modules, and LCOV coverage before proposing edits.',
+    summary: 'Reads M31A.md, searches with ripgrep, inspects native LSP diagnostics, and queries M31A Impact.',
+    detail: 'grep_search, glob, read_file, lsp, and impact_analysis trace TypeScript AST, JSON manifests, Python modules, and LCOV coverage before proposing edits.',
   },
   {
     id: 'planning',
@@ -38,25 +38,25 @@ const WORKFLOW_STEPS = [
     icon: Brain,
     module: 'Plan Mode · NVIDIA NIM & Multi-Provider',
     summary: 'Model reasoning outlines the approach while plan mode keeps the workspace read-only.',
-    detail: 'Switch between NIM, Groq, OpenRouter, TokenRouter, or custom endpoints with /model; exit plan mode with Shift+Tab when ready.',
+    detail: 'Switch between NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, or custom endpoints with /model; exit plan mode with Shift+Tab when ready.',
   },
   {
     id: 'request',
     number: '04',
     label: 'Model Request',
     icon: Play,
-    module: 'Provider Client',
-    summary: 'Prompts stream through OpenAI-compatible adapters with configurable thinking effort.',
-    detail: 'Tokens stream into the Ink UI, ACP stdio, Telegram Remote, or JSON/stream-json output for CI pipelines.',
+    module: 'Provider Resolver',
+    summary: 'Provider-aware resolution preserves { providerId, modelId } identity and tool-calling capability.',
+    detail: 'Tokens stream into the Ink UI, ACP stdio, Telegram Remote, or JSON/stream-json output for CI pipelines without leaking NIM-specific parameters to other providers.',
   },
   {
     id: 'policy',
     number: '05',
-    label: 'Policy & Approval',
+    label: 'Policy & Clarification',
     icon: Wrench,
     module: '@m31a/core · policy',
-    summary: 'Approval modes and policy rules gate every proposed tool call.',
-    detail: 'Use default, auto_edit, yolo, or plan. Tools resolve to allow, prompt, or deny; JSON hooks run on lifecycle events.',
+    summary: 'Approval modes, policy rules, and NEEDS_CLARIFICATION handoffs gate every proposed tool call.',
+    detail: 'Use default, auto_edit, yolo, or plan. If a delegated agent needs a material user decision, it pauses as blocked in ClarificationHandoffRegistry rather than guessing.',
   },
   {
     id: 'changes',
@@ -65,16 +65,16 @@ const WORKFLOW_STEPS = [
     icon: FileCode2,
     module: '@m31a/core · tools',
     summary: 'Edits apply through replace, write_file, or structured apply_patch.',
-    detail: 'Every diff is visible in the transcript or inline Telegram approval prompt. Shell commands support foreground and background monitoring.',
+    detail: 'Every diff is visible in the transcript or inline Telegram approval prompt. Shell commands support foreground and background monitoring inside optional sandboxes.',
   },
   {
     id: 'verification',
     number: '07',
     label: 'Verification',
     icon: CheckCircle2,
-    module: 'Shell · LSP · Tests',
-    summary: 'Run tests, check native LSP diagnostics, and inspect the resulting diff.',
-    detail: 'Impact-informed checks and LCOV coverage reports confirm what ran and what remains unmeasured.',
+    module: 'Shell · LSP · /space',
+    summary: 'Run tests, check native LSP diagnostics, and verify acceptance criteria in Engineering Workspace.',
+    detail: 'Impact-informed checks, LCOV coverage reports, and .m31a/.space/ validation fingerprints confirm what ran and detect stale validations automatically.',
   },
   {
     id: 'results',
@@ -82,8 +82,8 @@ const WORKFLOW_STEPS = [
     label: 'Checkpoint',
     icon: Flag,
     module: '@m31a/core · History V2',
-    summary: 'Branch-aware History V2 records the verified state locally.',
-    detail: 'Resume with /resume, branch or rewind with /rewind, or search prior sessions via SQLite full-text search.',
+    summary: 'Branch-aware History V2 records the verified state locally, preserving <clarification_state>.',
+    detail: 'Resume with /resume, branch or rewind with /rewind, import OpenCode sessions via /opencode, or search prior sessions via SQLite full-text search.',
   },
 ];
 
@@ -202,13 +202,13 @@ export default function AgentWorkflow() {
 
           <div className="space-y-3 border-t border-border pt-4">
             <div className="flex items-center justify-between gap-3">
-              <span className="mono-label">control gate</span>
-              <span className="badge badge-success badge-sm">Confirmed &amp; local</span>
+              <span className="mono-label">clarification state</span>
+              <span className="badge badge-success badge-sm">NEEDS_CLARIFICATION</span>
             </div>
             <div className="flex items-center justify-between gap-3">
               <span className="mono-label">checkpoint</span>
               <span className="font-mono text-[11px] tabular-nums text-foreground-muted">
-                history v2 · local
+                history v2 · .m31a/.space/
               </span>
             </div>
           </div>

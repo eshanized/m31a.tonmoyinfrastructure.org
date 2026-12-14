@@ -5,10 +5,10 @@ import Reveal from '@/components/fx/Reveal';
 
 const VIDEO_CHAPTERS = [
   { num: '01', time: '00:00', title: 'System complexity', detail: 'Direct callers, transitive depth, and statically linked test suites' },
-  { num: '02', time: '00:18', title: 'Terminal-first TUI', detail: 'Launch with npx m31a or standalone OS-native packages in any repository' },
-  { num: '03', time: '00:36', title: 'M31A Impact', detail: 'Static dependency graph and LCOV coverage before edits land' },
-  { num: '04', time: '00:54', title: 'Controlled execution', detail: 'Four approval modes, History V2 branches, and local checkpoints' },
-  { num: '05', time: '01:12', title: 'Extensible ecosystem', detail: 'MCP, SKILL.md, lifecycle hooks, ACP, hub schedules, and m31a remote' },
+  { num: '02', time: '00:18', title: 'Terminal-first TUI', detail: 'Launch with npx m31a or native .msi, .exe, .dmg, .deb, .rpm, and Arch packages' },
+  { num: '03', time: '00:36', title: 'M31A Impact & /space', detail: 'Static dependency graph, LCOV hits, and Engineering Workspace artifacts' },
+  { num: '04', time: '00:54', title: 'Controlled execution', detail: 'Four approval modes, explicit clarifications, History V2, and OpenCode resume' },
+  { num: '05', time: '01:12', title: 'Extensible ecosystem', detail: 'MCP, SKILL.md, lifecycle hooks, ACP, native LSP, and m31a remote' },
 ];
 
 export default function Introduction() {
@@ -19,21 +19,21 @@ export default function Introduction() {
           index="02"
           label="walkthrough / 01:30"
           title="See M31A in 90 seconds"
-          description="One TypeScript core runtime powers the interactive Ink TUI, static impact analysis, headless CI automation, and Telegram remote sessions."
+          description="One TypeScript core runtime powers the interactive Ink TUI, static impact analysis, Engineering Workspace, headless CI automation, and Telegram remote sessions."
         />
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal className="min-w-0 lg:col-span-8">
-            <div className="ticked overflow-hidden rounded-large border border-[#37444a] bg-[#141b1e]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#333e42] px-4 py-2.5 font-mono text-[10px] text-[#8b9799]">
-                <span className="inline-flex items-center gap-2 text-[#dadada]">
-                  <Play className="h-3 w-3 text-[#e57474]" strokeWidth={1.5} aria-hidden="true" />
+            <div className="ticked overflow-hidden rounded-large border border-[#2d383c] bg-[#121719]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2d383c] bg-[#1b2225] px-4 py-2.5 font-mono text-[10px] text-[#7f8d90]">
+                <span className="inline-flex items-center gap-2 text-[#e1e6e5]">
+                  <Play className="h-3 w-3 text-[#8ccf7e]" strokeWidth={1.5} aria-hidden="true" />
                   m31a product walkthrough
                 </span>
                 <span className="tabular-nums">01:30 · 1920 × 1080</span>
               </div>
 
-              <div className="relative aspect-video w-full bg-[#141b1e]">
+              <div className="relative aspect-video w-full bg-[#121719]">
                 <video
                   controls
                   playsInline
@@ -47,12 +47,12 @@ export default function Introduction() {
                 </video>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#333e42] px-4 py-2.5 font-mono text-[10px] text-[#8b9799]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2d383c] bg-[#161c1f] px-4 py-2.5 font-mono text-[10px] text-[#7f8d90]">
                 <span className="inline-flex items-center gap-2">
                   <span className="status-dot" aria-hidden="true" />
                   captured from the Ink terminal UI
                 </span>
-                <span className="hidden sm:inline">covers /impact · approvals · history v2 · remote</span>
+                <span className="hidden sm:inline">covers /impact · /space · approvals · history v2 · remote</span>
               </div>
             </div>
           </Reveal>

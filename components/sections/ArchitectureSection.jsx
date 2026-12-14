@@ -8,12 +8,12 @@ const MONOREPO_PACKAGES = [
   {
     pkg: 'packages/cli',
     name: '@m31a/cli',
-    role: 'Ink/React terminal UI, yargs CLI, slash commands (/impact, /auth, /mcp, /skills), ACP stdio server, hub & remote.',
+    role: 'Ink/React terminal UI, yargs CLI, slash commands (/impact, /space, /auth, /mcp, /skills), ACP stdio server, hub & remote.',
   },
   {
     pkg: 'packages/core',
     name: '@m31a/core',
-    role: 'Agent loop, NIM/Groq/OpenRouter/TokenRouter clients, M31A Impact engine, tools, TOML/JSON policies, sandboxes, History V2.',
+    role: 'Agent loop, 7 provider resolvers, M31A Impact engine, Engineering Workspace, ClarificationHandoffRegistry, sandboxes, History V2.',
   },
   {
     pkg: 'packages/genai',
@@ -33,13 +33,13 @@ const MONOREPO_PACKAGES = [
 ];
 
 const ROADMAP_MILESTONES = [
-  { num: '0', title: 'Baseline & Architecture Audit', estimate: '1–2w', pct: 35 },
+  { num: '0', title: 'Baseline & Architecture Audit', estimate: '1–2w', pct: 100 },
   { num: '1', title: 'M31A Impact Maturity', estimate: '4–6w', pct: 90 },
-  { num: '2', title: 'Engineering Intelligence', estimate: '3–5w', pct: 75 },
+  { num: '2', title: 'Engineering Intelligence', estimate: '3–5w', pct: 85 },
   { num: '3', title: 'Autonomous Execution Runtime', estimate: '4–6w', pct: 90 },
-  { num: '4', title: 'Verification Intelligence', estimate: '3–5w', pct: 75 },
-  { num: '5', title: 'M31A Agent Orchestra', estimate: '4–6w', pct: 90 },
-  { num: '6', title: 'Engineering Workspace UI', estimate: '3–5w', pct: 75 },
+  { num: '4', title: 'Verification Intelligence', estimate: '3–5w', pct: 80 },
+  { num: '5', title: 'M31A Agent Orchestra', estimate: '4–6w', pct: 75 },
+  { num: '6', title: 'Engineering Workspace UI', estimate: '3–5w', pct: 85 },
 ];
 
 export default function ArchitectureSection() {
@@ -50,7 +50,7 @@ export default function ArchitectureSection() {
           index="09"
           label="technology foundation / monorepo"
           title="Monorepo architecture & roadmap"
-          description="An npm-workspaces TypeScript monorepo with Ink UI, static AST indexing, SQLite History V2, and Node.js SEA native packaging."
+          description="An npm-workspaces TypeScript monorepo with Ink UI, static AST indexing, Engineering Workspace state, SQLite History V2, and Node.js SEA native packaging."
           action={
             <Link href="/architecture" className="btn btn-accent btn-sm w-fit">
               View architecture

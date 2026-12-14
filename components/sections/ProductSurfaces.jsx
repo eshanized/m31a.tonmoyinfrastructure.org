@@ -2,11 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Network, Send, Terminal, Cpu } from 'lucide-react';
+import { ArrowRight, Check, Network, Send, Terminal, Cpu, FolderKanban } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/fx/Reveal';
-import Tilt from '@/components/fx/Tilt';
 import Counter from '@/components/fx/Counter';
 import { siteConfig } from '@/lib/site-config';
 
@@ -77,11 +76,11 @@ const SECONDARY_SURFACES = [
     title: 'M31A CLI & Ink TUI',
     badge: 'terminal interface',
     description:
-      'Interactive React/Ink terminal UI paired with a yargs CLI. Switch providers with /model, branch sessions via History V2, and ship via npx or native SEA packages.',
+      'Interactive React/Ink terminal UI paired with a yargs CLI, bundled Cascadia Mono NF font, and 7 built-in model providers.',
     highlights: [
-      'Multi-provider switching (/auth, /model) across NIM, Groq, OpenRouter, TokenRouter',
-      'History V2 branch-aware checkpoints, /resume, and /rewind',
-      'OS-native .pkg, .dmg, .deb, .rpm, Arch, and .exe installers',
+      'Runtime provider switching via /auth and /model',
+      'History V2 checkpoints, /resume, /rewind, and /opencode import',
+      'Native .msi, .exe, .dmg, .pkg, .deb, .rpm, Arch, and Chocolatey',
     ],
     snippet: 'npx m31a\nm31a -m nvidia/nemotron-3-ultra-550b-a55b',
     linkText: 'Explore CLI features',
@@ -89,13 +88,31 @@ const SECONDARY_SURFACES = [
     isExternal: false,
   },
   {
-    id: 'remote',
+    id: 'space',
     num: '02',
+    icon: FolderKanban,
+    title: 'Engineering Workspace',
+    badge: '.m31a/.space/ · /space',
+    description:
+      'Keep charters, technical requirements, ADRs, milestones, tasks, and validation fingerprints right inside the repository.',
+    highlights: [
+      'm31a space discover, init, status, consistency, and stale',
+      'Four TUI views: Overview, Specs & ADRs, Delivery, Quality',
+      'Detects stale validation after code changes and tracks acceptance',
+    ],
+    snippet: 'm31a space init --depth standard\nm31a space status',
+    linkText: 'Read workspace guide',
+    linkHref: siteConfig.links.workspaceGuide,
+    isExternal: true,
+  },
+  {
+    id: 'remote',
+    num: '03',
     icon: Send,
     title: 'Telegram Remote Assistant',
     badge: 'm31a remote',
     description:
-      'Trigger tasks, inspect workspace status, and approve or deny tool calls from Telegram while source code, shell runs, and LLM keys stay local.',
+      'Trigger tasks, inspect workspace status, and approve or deny tool calls from Telegram while source code, shell runs, and keys stay local.',
     highlights: [
       'Telegram Serverless (tgcloud) or Self-Hosted Cloud Relay',
       '256-bit gateway secret + explicit local workspace allowlist',
@@ -108,16 +125,16 @@ const SECONDARY_SURFACES = [
   },
   {
     id: 'headless',
-    num: '03',
+    num: '04',
     icon: Cpu,
-    title: 'Headless, CI & ACP',
+    title: 'Headless, CI, ACP & Hub',
     badge: 'automation · acp',
     description:
-      'Run the exact same core runtime non-interactively in CI pipelines, background schedules, or editor integrations over Agent Client Protocol stdio.',
+      'Run the same core runtime non-interactively in CI pipelines, recurring local schedules, or editor integrations over ACP stdio.',
     highlights: [
       '-p / --prompt with text, JSON, or stream-json events',
-      'm31a --acp JSON-RPC stdio bridge + native LSP checks',
-      'm31a hub & m31a schedule for recurring local automation',
+      'm31a --acp JSON-RPC stdio bridge + native LSP tool',
+      'm31a hub & m31a schedule for background automation',
     ],
     snippet: 'm31a -p "Review the diff" --output-format json\nm31a --acp',
     linkText: 'Read headless tutorial',
@@ -132,9 +149,9 @@ function ImpactMap() {
 
   return (
     <div className="relative min-w-0">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#333e42] pb-2 font-mono text-[10px] text-[#8b9799]">
-        <span className="truncate text-[#b3b9b8]">/impact explain packages/cli/src/commands/about.ts</span>
-        <span className="tabular-nums text-[#eeb862]">{active.riskLabel}</span>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#2d383c] pb-2 font-mono text-[10px] text-[#7f8d90]">
+        <span className="truncate text-[#aeb8b7]">/impact explain packages/cli/src/commands/about.ts</span>
+        <span className="tabular-nums text-[#e5c76b]">{active.riskLabel}</span>
       </div>
 
       <div className="impact-stage">
@@ -158,15 +175,15 @@ function ImpactMap() {
               y1={center.y}
               x2={node.x}
               y2={node.y}
-              stroke={active.id === node.id ? 'rgba(229,116,116,0.8)' : 'rgba(159,179,204,0.22)'}
-              strokeWidth="0.4"
+              stroke={active.id === node.id ? 'rgba(140,207,126,0.85)' : 'rgba(127,141,144,0.28)'}
+              strokeWidth="0.45"
               strokeDasharray={active.id === node.id ? '1.5 1.5' : undefined}
               vectorEffect="non-scaling-stroke"
             />
           ))}
         </svg>
 
-        {IMPACT_NODES.map((node, index) => {
+        {IMPACT_NODES.map((node) => {
           const isActive = active.id === node.id;
           return (
             <button
@@ -180,7 +197,7 @@ function ImpactMap() {
               style={{ left: `${node.x}%`, top: `${node.y}%` }}
             >
               <span className="impact-node-dot" aria-hidden="true" />
-              <span className="min-w-0 truncate">{index === 0 ? node.short : node.short}</span>
+              <span className="min-w-0 truncate">{node.short}</span>
               <span className="ml-1 hidden shrink-0 tabular-nums opacity-70 sm:inline">
                 {node.depth}
               </span>
@@ -188,29 +205,29 @@ function ImpactMap() {
           );
         })}
 
-        <span className="coordinate absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-8 translate-y-[3.25rem] text-[#5c6e73]">
+        <span className="coordinate absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-[3.25rem] text-[#7f8d90]">
           search radius · 28 files
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-px overflow-hidden border border-[#333e42] bg-[#333e42] sm:grid-cols-3">
-        <div className="bg-[#1b2326] p-3">
-          <div className="font-mono text-[9px] text-[#8b9799]">affected files</div>
-          <div className="mt-1 font-display text-2xl text-[#dadada] tabular-nums"><Counter value={28} /></div>
+      <div className="grid grid-cols-1 gap-px overflow-hidden border border-[#2d383c] bg-[#2d383c] sm:grid-cols-3">
+        <div className="bg-[#181f22] p-3">
+          <div className="font-mono text-[9px] text-[#7f8d90]">affected files</div>
+          <div className="mt-1 font-display text-2xl text-[#e1e6e5] tabular-nums"><Counter value={28} /></div>
         </div>
-        <div className="bg-[#1b2326] p-3">
-          <div className="font-mono text-[9px] text-[#8b9799]">lcov measured</div>
-          <div className="mt-1 font-display text-2xl text-[#e57474] tabular-nums"><Counter value={42.85} decimals={2} suffix="%" /></div>
+        <div className="bg-[#181f22] p-3">
+          <div className="font-mono text-[9px] text-[#7f8d90]">lcov measured</div>
+          <div className="mt-1 font-display text-2xl text-[#8ccf7e] tabular-nums"><Counter value={42.85} decimals={2} suffix="%" /></div>
         </div>
-        <div className="bg-[#1b2326] p-3">
-          <div className="font-mono text-[9px] text-[#8b9799]">{active.depth} · risk</div>
-          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#333e42]">
+        <div className="bg-[#181f22] p-3">
+          <div className="font-mono text-[9px] text-[#7f8d90]">{active.depth} · risk</div>
+          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#2d383c]">
             <div
-              className="h-full rounded-full bg-[#e57474] transition-[width] duration-500"
+              className={`h-full rounded-full transition-[width] duration-500 ${active.risk >= 40 ? 'bg-[#e57474]' : 'bg-[#8ccf7e]'}`}
               style={{ width: `${Math.max(4, active.risk)}%` }}
             />
           </div>
-          <div className="mt-1.5 font-mono text-[10px] text-[#b3b9b8]">{active.note}</div>
+          <div className="mt-1.5 font-mono text-[10px] text-[#aeb8b7]">{active.note}</div>
         </div>
       </div>
     </div>
@@ -223,9 +240,9 @@ export default function ProductSurfaces() {
       <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 md:py-20 lg:px-12">
         <SectionHeading
           index="03"
-          label="impact intelligence"
+          label="impact intelligence & surfaces"
           title="Every edit, mapped before it lands"
-          description="Before touching a file, M31A traces the static dependency blast radius — direct callers, transitive depth, risk, and LCOV coverage — so the agent plans against the whole system, not one file."
+          description="Before touching a file, M31A traces the static dependency blast radius with deterministic analysis and AI interpretation — then pairs it with Engineering Workspace, headless CI, and Telegram remote control."
           action={
             <a
               href={siteConfig.links.impactGuide}
@@ -240,59 +257,59 @@ export default function ProductSurfaces() {
         />
 
         <Reveal className="mt-8">
-          <div className="ticked grid grid-cols-1 overflow-hidden rounded-large border border-[#37444a] bg-[#141b1e] text-[#dadada] lg:grid-cols-12">
-            <div className="flex min-w-0 flex-col justify-between gap-6 border-b border-[#333e42] p-5 sm:p-7 lg:col-span-6 lg:border-b-0 lg:border-r lg:p-9">
+          <div className="ticked grid grid-cols-1 overflow-hidden rounded-large border border-[#2d383c] bg-[#121719] text-[#e1e6e5] lg:grid-cols-12">
+            <div className="flex min-w-0 flex-col justify-between gap-6 border-b border-[#2d383c] p-5 sm:p-7 lg:col-span-6 lg:border-b-0 lg:border-r lg:p-9">
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="terminal" size="sm" icon={Network}>
                     @m31a/core · impact
                   </Badge>
-                  <span className="font-mono text-[10px] text-[#8b9799]">static code intelligence</span>
+                  <span className="font-mono text-[10px] text-[#7f8d90]">deterministic + AI analyst</span>
                 </div>
 
-                <h3 className="max-w-sm font-display text-2xl leading-[1.05] tracking-[-0.03em] text-[#dadada] sm:text-3xl">
+                <h3 className="max-w-sm font-display text-2xl leading-[1.05] tracking-[-0.03em] text-[#e1e6e5] sm:text-3xl">
                   M31A Impact Engine
                 </h3>
 
-                <p className="max-w-md text-[13px] leading-relaxed text-[#b3b9b8]">
-                  A checksum-verified <span className="font-mono text-[#dadada]">SemanticDependencyGraph</span>{' '}
-                  indexes TypeScript ASTs, JSON manifests, and Python modules, then maps
-                  coverage directly onto callers.
+                <p className="max-w-md text-[13px] leading-relaxed text-[#aeb8b7]">
+                  A checksum-verified <span className="font-mono text-[#e1e6e5]">SemanticDependencyGraph</span>{' '}
+                  indexes TypeScript ASTs, JSON manifests, and Python modules, maps LCOV line hits, and
+                  lets you ask natural-language follow-up questions with <code className="text-[#8ccf7e]">/impact</code>.
                 </p>
 
-                <ul className="space-y-2.5 border-t border-[#333e42] pt-4">
+                <ul className="space-y-2.5 border-t border-[#2d383c] pt-4">
                   {[
-                    '/impact status, index, file, symbol, diff, and explain',
+                    '/impact runs deterministic engine first, then AI assessment (--json for raw)',
                     'impact_analysis available even in read-only plan mode',
-                    'Bidirectional conflict checks before parallel agent_team runs',
+                    'Bounded dependency checks prevent unsafe parallel agent_team runs',
                   ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-[12px] leading-relaxed text-[#b3b9b8]">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#e57474]" strokeWidth={1.5} aria-hidden="true" />
+                    <li key={item} className="flex items-start gap-2.5 text-[12px] leading-relaxed text-[#aeb8b7]">
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8ccf7e]" strokeWidth={1.5} aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#333e42] bg-[#333e42] sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#2d383c] bg-[#2d383c] sm:grid-cols-4">
                   {[
                     ['affected', '28 files'],
                     ['max depth', '6'],
                     ['lcov', '42.85%'],
                     ['index', '38ms'],
                   ].map(([label, value]) => (
-                    <div key={label} className="bg-[#1b2326] px-3 py-2.5">
-                      <div className="font-mono text-[9px] text-[#8b9799]">{label}</div>
-                      <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#dadada]">
+                    <div key={label} className="bg-[#181f22] px-3 py-2.5">
+                      <div className="font-mono text-[9px] text-[#7f8d90]">{label}</div>
+                      <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#e1e6e5]">
                         {value}
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="space-y-2 rounded border border-[#333e42] bg-[#1b2326] p-3.5 font-mono text-[10px]">
-                  <div className="flex items-center justify-between gap-2 text-[#8b9799]">
+                <div className="space-y-2 rounded border border-[#2d383c] bg-[#181f22] p-3.5 font-mono text-[10px]">
+                  <div className="flex items-center justify-between gap-2 text-[#7f8d90]">
                     <span>traversal · about.ts</span>
-                    <span className="text-[#e57474]">depth-bounded</span>
+                    <span className="text-[#8ccf7e]">depth-bounded</span>
                   </div>
                   {[
                     ['depth 0', 'about.ts', 'target'],
@@ -301,20 +318,20 @@ export default function ProductSurfaces() {
                     ['depth 6', 'm31a.tsx', 'entrypoint'],
                   ].map(([depth, file, meta]) => (
                     <div key={depth} className="flex items-baseline justify-between gap-2">
-                      <span className="w-14 shrink-0 text-[#8b9799]">{depth}</span>
-                      <span className="min-w-0 flex-1 truncate text-[#dadada]">{file}</span>
-                      <span className="shrink-0 text-[#8b9799]">{meta}</span>
+                      <span className="w-14 shrink-0 text-[#7f8d90]">{depth}</span>
+                      <span className="min-w-0 flex-1 truncate text-[#e1e6e5]">{file}</span>
+                      <span className="shrink-0 text-[#7f8d90]">{meta}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-[#333e42] pt-4">
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] text-[#e57474]">
+              <div className="flex items-center justify-between gap-3 border-t border-[#2d383c] pt-4">
+                <span className="inline-flex items-center gap-2 font-mono text-[10px] text-[#8ccf7e]">
                   <span className="status-dot" aria-hidden="true" />
                   graph indexed · 38ms
                 </span>
-                <span className="font-mono text-[10px] text-[#8b9799]">read-only</span>
+                <span className="font-mono text-[10px] text-[#7f8d90]">read-only</span>
               </div>
             </div>
 
@@ -324,67 +341,65 @@ export default function ProductSurfaces() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 border-t border-border md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 border-t border-border md:grid-cols-2 xl:grid-cols-4">
           {SECONDARY_SURFACES.map((surface, index) => {
             const Icon = surface.icon;
             return (
-              <Reveal key={surface.id} delay={index * 80} className="min-w-0">
-                <Tilt max={2.4} scale={1.004} className="h-full">
-                  <div className="flex h-full flex-col justify-between gap-7 border-b border-border px-0 py-8 md:border-b-0 md:px-7 md:py-9 md:[&:not(:first-child)]:border-l md:first:pl-0 md:last:pr-0">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] text-foreground-subtle">
-                          <span className="text-accent">{surface.num}</span> / {surface.badge}
-                        </span>
-                        <span className="flex h-7 w-7 items-center justify-center rounded border border-border text-foreground-muted">
-                          <Icon className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                        </span>
-                      </div>
-
-                      <h3 className="font-display text-lg leading-tight tracking-[-0.02em] text-foreground">
-                        {surface.title}
-                      </h3>
-                      <p className="text-[12px] leading-relaxed text-foreground-muted">
-                        {surface.description}
-                      </p>
-
-                      <ul className="space-y-2 border-t border-border pt-3.5">
-                        {surface.highlights.map((highlight) => (
-                          <li key={highlight} className="flex items-start gap-2 text-[11px] leading-relaxed text-foreground-muted">
-                            <Check className="mt-0.5 h-3 w-3 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                            <span>{highlight}</span>
-                          </li>
-                        ))}
-                      </ul>
+              <Reveal key={surface.id} delay={index * 70} className="min-w-0">
+                <div className="flex h-full flex-col justify-between gap-6 border-b border-border px-0 py-8 md:px-6 md:py-9 xl:border-b-0 xl:[&:not(:first-child)]:border-l xl:first:pl-0 xl:last:pr-0">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[10px] text-foreground-subtle">
+                        <span className="text-accent">{surface.num}</span> / {surface.badge}
+                      </span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded border border-border text-foreground-muted">
+                        <Icon className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                      </span>
                     </div>
 
-                    <div className="space-y-3">
-                      <pre className="overflow-x-auto whitespace-pre rounded border border-[#37444a] bg-[#141b1e] p-3 font-mono text-[10px] leading-relaxed text-[#b3b9b8]">
-                        <code>{surface.snippet}</code>
-                      </pre>
+                    <h3 className="font-display text-lg leading-tight tracking-[-0.02em] text-foreground">
+                      {surface.title}
+                    </h3>
+                    <p className="text-[12px] leading-relaxed text-foreground-muted">
+                      {surface.description}
+                    </p>
 
-                      {surface.isExternal ? (
-                        <a
-                          href={surface.linkHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[12px] font-medium text-accent transition-colors hover:text-accent-hover"
-                        >
-                          {surface.linkText}
-                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <Link
-                          href={surface.linkHref}
-                          className="inline-flex items-center gap-1.5 text-[12px] font-medium text-accent transition-colors hover:text-accent-hover"
-                        >
-                          {surface.linkText}
-                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                        </Link>
-                      )}
-                    </div>
+                    <ul className="space-y-2 border-t border-border pt-3.5">
+                      {surface.highlights.map((highlight) => (
+                        <li key={highlight} className="flex items-start gap-2 text-[11px] leading-relaxed text-foreground-muted">
+                          <Check className="mt-0.5 h-3 w-3 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </Tilt>
+
+                  <div className="space-y-3">
+                    <pre className="overflow-x-auto whitespace-pre rounded border border-[#2d383c] bg-[#121719] p-3 font-mono text-[10px] leading-relaxed text-[#aeb8b7]">
+                      <code>{surface.snippet}</code>
+                    </pre>
+
+                    {surface.isExternal ? (
+                      <a
+                        href={surface.linkHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[12px] font-medium text-accent transition-colors hover:text-accent-hover"
+                      >
+                        {surface.linkText}
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <Link
+                        href={surface.linkHref}
+                        className="inline-flex items-center gap-1.5 text-[12px] font-medium text-accent transition-colors hover:text-accent-hover"
+                      >
+                        {surface.linkText}
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                      </Link>
+                    )}
+                  </div>
+                </div>
               </Reveal>
             );
           })}

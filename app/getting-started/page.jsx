@@ -11,9 +11,9 @@ import { siteConfig } from '@/lib/site-config';
 export const metadata = createPageMetadata({
   title: 'Getting Started with M31A',
   description:
-    'Install M31A via OS-native binaries or npm, configure NVIDIA NIM, Groq, OpenRouter, or TokenRouter, and start your first terminal coding-agent session.',
+    'Install M31A via OS-native binaries (.msi, .exe, .dmg, .pkg, .deb, .rpm, Arch), Chocolatey, or npm, configure NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, or Cloudflare Workers AI, and start your first terminal coding-agent session.',
   path: '/getting-started',
-  keywords: ['install M31A', 'M31A quickstart', 'M31A binaries', 'TokenRouter', 'terminal AI coding agent'],
+  keywords: ['install M31A', 'M31A quickstart', 'M31A binaries', 'TokenRouter', 'OrcaRouter', 'Cloudflare Workers AI', 'terminal AI coding agent'],
 });
 
 const structuredData = {
@@ -33,7 +33,7 @@ export default function GettingStartedPage() {
       <JsonLd data={structuredData} />
 
       <PageHeader
-        eyebrow="Quickstart · v0.2.4"
+        eyebrow={`Quickstart · v${siteConfig.version}`}
         title="Start using M31A in your terminal"
         description="Install via npx, npm, or an OS-native package, authenticate your model provider, and launch M31A inside any repository."
         badges={

@@ -32,7 +32,7 @@ export function generateArchitectureStructuredData() {
     datePublished: '2026-11-30',
     dateModified: '2026-12-08',
     articleSection: 'Software Architecture',
-    keywords: 'M31A, TypeScript, monorepo, npm workspaces, M31A Impact, NVIDIA NIM, Groq, OpenRouter, TokenRouter, Ink TUI',
+    keywords: 'M31A, TypeScript, monorepo, npm workspaces, M31A Impact, Engineering Workspace, NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, Ink TUI',
     about: {
       '@type': 'SoftwareApplication',
       name: 'M31A',
@@ -86,15 +86,15 @@ const ARCHITECTURE_LAYERS = [
       { name: '@m31a/core', desc: 'Agent loop, multi-provider adapters, prompt construction, tools, policies, hooks, skills, and services.' },
       { name: 'M31A Impact', desc: 'Checksum-verified SemanticDependencyGraph across TypeScript AST, JSON manifests, Python, and LCOV.' },
       { name: 'Policy engine', desc: 'Approval modes, allow/prompt/deny rules, and confirmation requirements before execution.' },
-      { name: 'Context & Web', desc: 'Context compression, Exa web search, and optional Lightpanda JS rendering for web_fetch.' },
+      { name: 'Context & Web', desc: 'Context compression preserving <clarification_state>, Lightpanda web_fetch, and experimental Chrome Browser Agent.' },
     ],
   },
   {
     layer: '3. Providers & Authentication',
     items: [
       { name: 'NVIDIA NIM', desc: 'Default OpenAI-compatible provider with configurable thinking effort and context limits.' },
-      { name: 'Groq & OpenRouter', desc: 'Built-in multi-provider adapters switchable at runtime via /model and /auth.' },
-      { name: 'TokenRouter & Custom', desc: 'TokenRouter and custom OpenAI-compatible endpoints via env vars or interactive setup.' },
+      { name: 'Groq & OpenRouter', desc: 'Built-in multi-provider adapters with live OpenRouter daily quota & RPM telemetry.' },
+      { name: 'TokenRouter, OrcaRouter & Cloudflare', desc: 'First-class adapters plus custom OpenAI-compatible endpoints and independent embeddings.' },
       { name: 'Model discovery', desc: 'Interactive catalog search, favorites, m31a models providers, and m31a models list --all.' },
     ],
   },
@@ -102,8 +102,8 @@ const ARCHITECTURE_LAYERS = [
     layer: '4. Security & Isolation',
     items: [
       { name: 'Workspace trust', desc: 'Folders must be trusted before file and shell tools act freely.' },
-      { name: 'macOS Seatbelt', desc: 'Permissive, restrictive, and strict sandbox-exec profiles, with proxied network variants.' },
-      { name: 'Container sandbox', desc: <LiveVersionText prefix="Docker, Podman, or LXC isolation using ghcr.io/eshanized/m31a-sandbox:" suffix="." /> },
+      { name: 'Windows AppContainer', desc: 'Fail-closed capability-less AppContainer profile and Firewall denial when networkAccess is false.' },
+      { name: 'Container sandbox', desc: <LiveVersionText prefix="Docker, Podman, or LXC isolation with persistent ~/.m31a/sandbox-runtime via ghcr.io/eshanized/m31a-sandbox:" suffix="." /> },
       { name: 'Local key isolation', desc: 'Telegram remote uses a 256-bit gateway secret while keys and source stay on your workstation.' },
     ],
   },
@@ -168,40 +168,40 @@ export default function ArchitecturePage() {
         <Container size="default">
           <Reveal>
           <div className="panel-night ticked mb-10 overflow-hidden rounded-large border p-5 sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#333e42] pb-3 mb-4">
-              <h2 className="text-lg font-display font-medium text-[#dadada] flex items-center gap-2">
-                <Workflow className="w-4 h-4 text-[#e57474]" strokeWidth={1.5} />
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2d383c] pb-3 mb-4">
+              <h2 className="text-lg font-display font-medium text-[#e1e6e5] flex items-center gap-2">
+                <Workflow className="w-4 h-4 text-[#8ccf7e]" strokeWidth={1.5} />
                 Runtime flow
               </h2>
-              <span className="font-mono text-[10px] text-[#8b9799]">signal path · interface → core → boundaries</span>
+              <span className="font-mono text-[10px] text-[#7f8d90]">signal path · interface → core → boundaries</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
-              <div className="p-4 rounded-large bg-[#2a3336] border border-[#3a474d] space-y-1.5">
-                <span className="font-medium text-[#dadada] block text-xs">
+              <div className="p-4 rounded-large bg-[#1e2629] border border-[#2d383c] space-y-1.5">
+                <span className="font-medium text-[#e1e6e5] block text-xs">
                   Interaction
                 </span>
-                <p className="text-[#b3b9b8]">m31a CLI (Ink TUI)</p>
-                <p className="text-[#b3b9b8]">Headless text / JSON / stream-json</p>
-                <p className="text-[#b3b9b8]">Telegram Remote · ACP</p>
+                <p className="text-[#aeb8b7]">m31a CLI (Ink TUI &amp; /space)</p>
+                <p className="text-[#aeb8b7]">Headless text / JSON / stream-json</p>
+                <p className="text-[#aeb8b7]">Telegram Remote · ACP</p>
               </div>
 
-              <div className="p-4 rounded-large bg-[#2e2022] border border-[#e57474]/50 space-y-1.5">
-                <span className="font-medium text-[#e57474] block text-xs">
+              <div className="p-4 rounded-large bg-[#1c2d21] border border-[#8ccf7e]/50 space-y-1.5">
+                <span className="font-medium text-[#8ccf7e] block text-xs">
                   Core runtime
                 </span>
-                <p className="text-[#dadada]">@m31a/core agent loop</p>
-                <p className="text-[#dadada]">M31A Impact dependency graph</p>
-                <p className="text-[#dadada]">NIM · Groq · OpenRouter · TokenRouter</p>
+                <p className="text-[#e1e6e5]">@m31a/core agent loop</p>
+                <p className="text-[#e1e6e5]">M31A Impact &amp; ClarificationHandoffRegistry</p>
+                <p className="text-[#e1e6e5]">NIM · Groq · OpenRouter · TokenRouter · Orca · CF</p>
               </div>
 
-              <div className="p-4 rounded-large bg-[#2a3336] border border-[#3a474d] space-y-1.5">
-                <span className="font-medium text-[#dadada] block text-xs">
+              <div className="p-4 rounded-large bg-[#1e2629] border border-[#2d383c] space-y-1.5">
+                <span className="font-medium text-[#e1e6e5] block text-xs">
                   Boundaries &amp; state
                 </span>
-                <p className="text-[#b3b9b8]">Trust · approval modes · sandbox</p>
-                <p className="text-[#b3b9b8]">SQLite History V2 &amp; checkpoints</p>
-                <p className="text-[#b3b9b8]">MCP · skills · hooks · hub</p>
+                <p className="text-[#aeb8b7]">Trust · AppContainer · Seatbelt · Docker</p>
+                <p className="text-[#aeb8b7]">SQLite History V2 &amp; OpenCode import</p>
+                <p className="text-[#aeb8b7]">MCP · skills · hooks · hub</p>
               </div>
             </div>
           </div>

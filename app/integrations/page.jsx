@@ -11,9 +11,9 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
   title: 'M31A Providers and Integrations',
-  description: 'Explore M31A model providers, OpenAI-compatible provider configuration, Model Context Protocol servers, Agent Skills, hooks, extensions, Exa search, Lightpanda rendering, and Agent Client Protocol.',
+  description: 'Explore M31A model providers (NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI), independent embeddings, MCP servers, Agent Skills, hooks, Engineering Workspace, Lightpanda WebFetch, and Agent Client Protocol.',
   path: '/integrations',
-  keywords: ['M31A integrations', 'MCP coding agent', 'AI model providers', 'Agent Client Protocol', 'TokenRouter'],
+  keywords: ['M31A integrations', 'MCP coding agent', 'AI model providers', 'Agent Client Protocol', 'TokenRouter', 'OrcaRouter', 'Cloudflare Workers AI'],
 });
 
 const structuredData = {
@@ -30,16 +30,16 @@ const structuredData = {
 const integrations = [
   {
     tag: 'Inference',
-    title: 'Model providers (NIM, Groq, OpenRouter, TokenRouter)',
+    title: 'Model providers (NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare)',
     description:
-      'NVIDIA NIM is the default provider. M31A also includes built-in Groq, OpenRouter, and TokenRouter provider configurations plus custom OpenAI-compatible endpoints switchable at runtime via /model and /auth.',
+      'NVIDIA NIM is the default provider. M31A includes built-in Groq, OpenRouter (with live quota & RPM telemetry), TokenRouter, OrcaRouter, and Cloudflare Workers AI adapters plus custom endpoints and independent embedding configuration.',
     details: [
       'NVIDIA NIM (Nemotron, DeepSeek, Llama, Qwen)',
-      'Groq, OpenRouter & TokenRouter (v0.2.4)',
-      'Interactive model search & favorites via /model',
-      'CLI inspection via m31a models providers & m31a models list --all',
+      'Groq, OpenRouter, TokenRouter, OrcaRouter & Cloudflare Workers AI',
+      'Independent embedding provider via M31A_EMBEDDING_PROVIDER / MODEL',
+      'CLI inspection via m31a models list & m31a models providers',
     ],
-    command: 'm31a models providers\nm31a models list --all',
+    command: 'm31a models list\nm31a models providers',
     filename: 'providers.sh',
   },
   {
@@ -69,16 +69,16 @@ const integrations = [
     filename: 'extensions.sh',
   },
   {
-    tag: 'Web Retrieval',
-    title: 'Exa web search & Lightpanda WebFetch',
+    tag: 'Web & Browser',
+    title: 'Lightpanda WebFetch, Chrome Browser Agent & Voice',
     description:
-      'Use EXA_API_KEY for source-backed web_search, and optionally configure Lightpanda to render JavaScript-heavy documentation shells in web_fetch with strict local guardrails.',
+      'Retrieve explicit HTTP/HTTPS URLs with web_fetch (bundled Lightpanda renders JS-heavy docs in SEA builds), automate interactive web tasks with the experimental Chrome Browser Agent, or dictate locally via whisper.cpp.',
     details: [
-      'ExaSearchProvider behind EXA_API_KEY',
-      'Bounded web_fetch responses via M31A_WEB_FETCH_MAX_BYTES',
-      'Lightpanda auto mode with --block-private-networks and --obey-robots',
+      'web_fetch supports up to 20 URLs per request with M31A_WEB_FETCH_MAX_BYTES',
+      'Bundled Lightpanda renderer with --block-private-networks and --obey-robots',
+      'Experimental Chrome Browser Agent via isolated DevTools & domain allowlist',
     ],
-    command: 'export EXA_API_KEY="exa-..."\nexport M31A_WEB_FETCH_MAX_BYTES=10485760',
+    command: 'export M31A_WEB_FETCH_MAX_BYTES=10485760',
     filename: 'web.sh',
   },
   {
@@ -120,8 +120,8 @@ export default function IntegrationsPage() {
         description="M31A combines multi-provider model routing with open protocols and local extension points without altering the core agent loop."
         badges={
           <>
-            <Badge variant="accent" size="sm">NIM · Groq · OpenRouter · TokenRouter</Badge>
-            <Badge variant="default" size="sm">MCP · ACP · Telegram</Badge>
+            <Badge variant="accent" size="sm">NIM · Groq · OpenRouter · TokenRouter · Orca · Cloudflare</Badge>
+            <Badge variant="default" size="sm">MCP · ACP · LSP · Telegram</Badge>
           </>
         }
       />

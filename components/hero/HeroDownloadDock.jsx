@@ -37,6 +37,7 @@ export default function HeroDownloadDock() {
   const releaseUrl = latestRelease?.html_url || siteConfig.links.releases;
 
   const platforms = useMemo(() => {
+    const winMsi = findAsset(assets, (n) => n.endsWith('win32-x64.msi'));
     const winExe = findAsset(assets, (n) => n.endsWith('win32-x64.exe'));
     const winZip = findAsset(assets, (n) => n.endsWith('win32-x64.zip'));
 
@@ -56,9 +57,10 @@ export default function HeroDownloadDock() {
         id: 'windows',
         label: 'Windows',
         primaryLabel: 'Download for Windows',
-        primaryExt: '.exe · x64',
-        primaryAsset: winExe,
+        primaryExt: winMsi ? '.msi · x64' : '.exe · x64',
+        primaryAsset: winMsi || winExe,
         variants: [
+          { label: 'Windows .msi (x64)', asset: winMsi },
           { label: 'Windows .exe (x64)', asset: winExe },
           { label: 'Portable .zip (x64)', asset: winZip },
         ].filter((v) => v.asset),
@@ -95,8 +97,11 @@ export default function HeroDownloadDock() {
   const active = platforms[selectedOS] || platforms.linux;
   const primaryHref = active.primaryAsset?.browser_download_url || releaseUrl;
 
+  const activeCliCommand =
+    selectedOS === 'windows' ? 'choco install m31a' : siteConfig.installCommand;
+
   const handleCopy = () => {
-    navigator.clipboard?.writeText(siteConfig.installCommand);
+    navigator.clipboard?.writeText(activeCliCommand);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -126,14 +131,16 @@ export default function HeroDownloadDock() {
       <button
         type="button"
         onClick={handleCopy}
-        className="flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-surface/55 px-3 font-mono text-[11px] text-foreground-muted transition-colors hover:border-border-strong hover:text-foreground"
+        className="flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-surface/70 px-3 font-mono text-[11px] text-foreground-muted transition-colors hover:border-border-strong hover:text-foreground"
         title="Click to copy install command"
         aria-label="Click to copy install command"
       >
         <span className="inline-flex min-w-0 items-center gap-2">
           <span className="shrink-0 text-accent" aria-hidden="true">$</span>
-          <span className="truncate">{siteConfig.installCommand}</span>
-          <span className="hidden shrink-0 text-foreground-subtle sm:inline">· run without installing</span>
+          <span className="truncate">{activeCliCommand}</span>
+          <span className="hidden shrink-0 text-foreground-subtle sm:inline">
+            · {selectedOS === 'windows' ? 'or npx m31a' : 'run without installing'}
+          </span>
         </span>
         {copied ? (
           <span className="inline-flex shrink-0 items-center gap-1 text-success">
@@ -145,7 +152,7 @@ export default function HeroDownloadDock() {
         )}
       </button>
 
-      <div className="ticked rounded-md border border-border bg-surface/55 p-3 backdrop-blur-sm">
+      <div className="ticked rounded-md border border-border bg-surface/65 p-3 backdrop-blur-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div
             className="flex items-center gap-0.5 rounded border border-border bg-background/60 p-0.5"
@@ -163,7 +170,7 @@ export default function HeroDownloadDock() {
                   aria-pressed={isSelected}
                   className={`rounded-[3px] px-2.5 py-1 text-[11px] font-medium transition-colors ${
                     isSelected
-                      ? 'bg-accent text-[rgb(var(--primary-foreground))]'
+                      ? 'bg-primary text-[rgb(var(--primary-foreground))]'
                       : 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
                   }`}
                 >
@@ -174,7 +181,7 @@ export default function HeroDownloadDock() {
           </div>
 
           <span className="font-mono text-[10px] text-foreground-subtle">
-            sea native v{version} · no node.js
+            sea native v{version} · cascadia mono nf
           </span>
         </div>
 

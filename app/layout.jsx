@@ -38,6 +38,10 @@ export const metadata = {
     'Groq',
     'OpenRouter',
     'TokenRouter',
+    'OrcaRouter',
+    'Cloudflare Workers AI',
+    'Engineering Workspace',
+    'Native LSP',
     'Telegram remote assistant',
     'Ink terminal UI',
     'MCP servers',
@@ -102,8 +106,8 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f2efe9' },
-    { media: '(prefers-color-scheme: dark)', color: '#141b1e' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f1ea' },
+    { media: '(prefers-color-scheme: dark)', color: '#121719' },
   ],
   width: 'device-width',
   initialScale: 1,

@@ -2,8 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Download, CheckCircle2, ArrowRight, Terminal, KeyRound, Globe } from 'lucide-react';
+import { Download, CheckCircle2, ArrowRight, Terminal, Globe, KeyRound } from 'lucide-react';
 import CodeBlock from '@/components/ui/CodeBlock';
+
+const V251 = 'https://github.com/eshanized/M31A/releases/download/v2.5.1';
 
 const INSTALL_PLATFORMS = [
   {
@@ -19,14 +21,14 @@ const INSTALL_PLATFORMS = [
     id: 'macos',
     label: 'macOS',
     runtime: 'No Node.js required (SEA Native)',
-    summary: 'Standalone Apple Silicon and Intel .dmg / .pkg installers embed Node.js SEA and ripgrep.',
+    summary: 'Standalone Apple Silicon and Intel .dmg / .pkg installers embed Node.js SEA, ripgrep, and Cascadia Mono NF.',
     code: `# Verify checksums after download\nshasum -a 256 -c SHA256SUMS.txt --ignore-missing\n\n# Launch inside any project\ncd /path/to/your/project && m31a`,
     filename: 'install-macos.sh',
     downloads: [
-      { label: 'Apple Silicon .dmg', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-darwin-arm64.dmg' },
-      { label: 'Apple Silicon .pkg', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-darwin-arm64.pkg' },
-      { label: 'Intel x64 .dmg', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-darwin-x64.dmg' },
-      { label: 'Intel x64 .pkg', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-darwin-x64.pkg' },
+      { label: 'Apple Silicon .dmg', url: `${V251}/m31a-v2.5.1-darwin-arm64.dmg` },
+      { label: 'Apple Silicon .pkg', url: `${V251}/m31a-v2.5.1-darwin-arm64.pkg` },
+      { label: 'Intel x64 .dmg', url: `${V251}/m31a-v2.5.1-darwin-x64.dmg` },
+      { label: 'Intel x64 .pkg', url: `${V251}/m31a-v2.5.1-darwin-x64.pkg` },
     ],
   },
   {
@@ -34,27 +36,28 @@ const INSTALL_PLATFORMS = [
     label: 'Linux',
     runtime: 'glibc >= 2.28 (SEA Native)',
     summary: 'Native .deb, .rpm, Arch .pkg.tar.zst, and standalone tarballs for x86_64 and ARM64.',
-    code: `# Debian / Ubuntu\nsudo dpkg -i m31a_0.2.4_amd64.deb\n\n# Arch Linux\nsudo pacman -U m31a-0.2.4-x86_64.pkg.tar.zst`,
+    code: `# Debian / Ubuntu\nsudo dpkg -i m31a_2.5.1_amd64.deb\n\n# Arch Linux\nsudo pacman -U m31a-2.5.1-x86_64.pkg.tar.zst`,
     filename: 'install-linux.sh',
     downloads: [
-      { label: 'x86_64 .deb', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a_0.2.4_amd64.deb' },
-      { label: 'x86_64 .rpm', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-0.2.4.x86_64.rpm' },
-      { label: 'Arch .pkg.tar.zst', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-0.2.4-x86_64.pkg.tar.zst' },
-      { label: 'ARM64 .deb', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a_0.2.4_arm64.deb' },
-      { label: 'ARM64 .rpm', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-0.2.4.aarch64.rpm' },
+      { label: 'x86_64 .deb', url: `${V251}/m31a_2.5.1_amd64.deb` },
+      { label: 'x86_64 .rpm', url: `${V251}/m31a-2.5.1.x86_64.rpm` },
+      { label: 'Arch .pkg.tar.zst', url: `${V251}/m31a-2.5.1-x86_64.pkg.tar.zst` },
+      { label: 'ARM64 .deb', url: `${V251}/m31a_2.5.1_arm64.deb` },
+      { label: 'ARM64 .rpm', url: `${V251}/m31a-2.5.1.aarch64.rpm` },
     ],
   },
   {
     id: 'windows',
     label: 'Windows',
-    runtime: 'No Node.js required (SEA Native)',
-    summary: 'Portable standalone Windows x64 executable and zip archive with embedded ripgrep.',
-    code: `# Run from PowerShell or Windows Terminal\n.\\m31a-v0.2.4-win32-x64.exe`,
+    runtime: 'No Node.js required (MSI / Choco / SEA)',
+    summary: 'Per-machine .msi installer (adds PATH & ARP entry), Chocolatey package, standalone .exe, and portable .zip.',
+    code: `# Install via Chocolatey\nchoco install m31a\n\n# Or run the standalone executable\n.\\m31a-v2.5.1-win32-x64.exe`,
     filename: 'install-windows.ps1',
     downloads: [
-      { label: 'Windows x64 .exe', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-win32-x64.exe' },
-      { label: 'Windows x64 .zip', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-win32-x64.zip' },
-      { label: 'SHA256SUMS.txt', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/SHA256SUMS.txt' },
+      { label: 'Windows x64 .msi', url: `${V251}/m31a-v2.5.1-win32-x64.msi` },
+      { label: 'Windows x64 .exe', url: `${V251}/m31a-v2.5.1-win32-x64.exe` },
+      { label: 'Windows x64 .zip', url: `${V251}/m31a-v2.5.1-win32-x64.zip` },
+      { label: 'SHA256SUMS.txt', url: `${V251}/SHA256SUMS.txt` },
     ],
   },
   {
@@ -65,8 +68,8 @@ const INSTALL_PLATFORMS = [
     code: `git clone https://github.com/eshanized/M31A.git\ncd M31A\nnpm install && npm run bundle`,
     filename: 'build-source.sh',
     downloads: [
-      { label: 'm31a-0.2.4.tgz', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-0.2.4.tgz' },
-      { label: 'bundle.tar.gz', url: 'https://github.com/eshanized/M31A/releases/download/v0.2.4/m31a-v0.2.4-bundle.tar.gz' },
+      { label: 'm31a-2.5.1.tgz', url: `${V251}/m31a-2.5.1.tgz` },
+      { label: 'bundle.tar.gz', url: `${V251}/m31a-v2.5.1-bundle.tar.gz` },
     ],
   },
 ];
@@ -83,22 +86,36 @@ const PROVIDERS = [
     id: 'groq',
     name: 'Groq',
     badge: 'Built-in',
-    env: `export GROQ_API_KEY="gsk_..."\nm31a models list --all`,
+    env: `export GROQ_API_KEY="gsk_..."\nm31a --provider groq`,
     notes: 'Low-latency inference selectable directly in-session via /model or /auth.',
   },
   {
     id: 'openrouter',
     name: 'OpenRouter',
-    badge: 'Built-in',
-    env: `export OPENROUTER_API_KEY="sk-or-..."\nm31a models providers`,
-    notes: 'Unified catalog with live fuzzy model search and favorites in the Ink TUI.',
+    badge: 'Quota HUD',
+    env: `export OPENROUTER_API_KEY="sk-or-..."\nm31a --provider openrouter`,
+    notes: 'Unified catalog with live daily free-model quota and observed RPM telemetry in the sidebar.',
   },
   {
     id: 'tokenrouter',
     name: 'TokenRouter',
-    badge: 'Added in v0.2.4',
-    env: `export TOKENROUTER_API_KEY="tr-..."\nexport TOKENROUTER_MODEL="z-ai/glm-5.2"\n# Optional: export TOKENROUTER_BASE_URL="https://api.tokenrouter.com/v1"`,
-    notes: 'First-class built-in provider introduced in M31A v0.2.4 alongside custom OpenAI-compatible endpoints.',
+    badge: 'Built-in',
+    env: `export TOKENROUTER_API_KEY="tr-..."\nexport TOKENROUTER_MODEL="z-ai/glm-5.2"`,
+    notes: 'First-class built-in provider alongside OrcaRouter and custom OpenAI-compatible endpoints.',
+  },
+  {
+    id: 'orcarouter',
+    name: 'OrcaRouter',
+    badge: 'Built-in',
+    env: `export ORCAROUTER_API_KEY="orca-..."\nm31a models list`,
+    notes: 'Built-in gateway discovered across m31a models list and ACP authentication.',
+  },
+  {
+    id: 'cloudflare',
+    name: 'Cloudflare Workers AI',
+    badge: 'Built-in',
+    env: `export CLOUDFLARE_API_TOKEN="cf-..."\nexport CLOUDFLARE_ACCOUNT_ID="..."\nm31a --provider cloudflare-workers-ai`,
+    notes: 'Uses both API token and Account ID, plus optional independent embedding settings via M31A_EMBEDDING_*.',
   },
 ];
 
@@ -183,20 +200,20 @@ export default function GettingStartedClient() {
         </div>
 
         {/* Right: Full-Height Dark Setup Console */}
-        <div className="lg:col-span-7 bg-[#171f23] text-[#dadada] p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-[#3a474d]">
+        <div className="lg:col-span-7 bg-[#121719] text-[#e1e6e5] p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-[#2d383c]">
           <div className="space-y-2">
-            <div className="flex items-center justify-between gap-3 border-b border-[#333e42] pb-2.5 font-mono text-[10px] text-[#8b9799]">
-              <span className="inline-flex items-center gap-2 text-[#b3b9b8]">
-                <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
+            <div className="flex items-center justify-between gap-3 border-b border-[#2d383c] pb-2.5 font-mono text-[10px] text-[#7f8d90]">
+              <span className="inline-flex items-center gap-2 text-[#aeb8b7]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8ccf7e]" aria-hidden="true" />
                 setup console
               </span>
               <span>{platform.runtime}</span>
             </div>
-            <div className="text-xs font-mono text-[#e57474]">01 · {platform.label} setup</div>
+            <div className="text-xs font-mono text-[#8ccf7e]">01 · {platform.label} setup</div>
             <CodeBlock code={platform.code} language="bash" filename={platform.filename} />
             {platform.downloads.length > 0 && (
               <div className="pt-2 space-y-2">
-                <div className="text-xs font-mono text-[#b3b9b8]">Direct v0.2.4 release binaries</div>
+                <div className="text-xs font-mono text-[#aeb8b7]">Direct v2.5.1 release binaries</div>
                 <div className="flex flex-wrap gap-2">
                   {platform.downloads.map((dl) => (
                     <a
@@ -204,9 +221,9 @@ export default function GettingStartedClient() {
                       href={dl.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#2a3336] border border-[#3a474d] hover:border-[#e57474] text-xs font-mono text-[#dadada] hover:text-[#e57474] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#1e2629] border border-[#2d383c] hover:border-[#8ccf7e] text-xs font-mono text-[#e1e6e5] hover:text-[#8ccf7e] transition-colors"
                     >
-                      <Download className="w-3.5 h-3.5 text-[#e57474]" strokeWidth={1.5} aria-hidden="true" />
+                      <Download className="w-3.5 h-3.5 text-[#8ccf7e]" strokeWidth={1.5} aria-hidden="true" />
                       <span>{dl.label}</span>
                     </a>
                   ))}
@@ -215,8 +232,8 @@ export default function GettingStartedClient() {
             )}
           </div>
 
-          <div className="pt-4 border-t border-[#3a474d] space-y-2">
-            <div className="text-xs font-mono text-[#e57474]">02 · {provider.name} credentials</div>
+          <div className="pt-4 border-t border-[#2d383c] space-y-2">
+            <div className="text-xs font-mono text-[#8ccf7e]">02 · {provider.name} credentials</div>
             <CodeBlock code={provider.env} language="bash" filename={`${provider.id}.env`} />
           </div>
         </div>
@@ -227,15 +244,15 @@ export default function GettingStartedClient() {
         <div className="relative overflow-hidden p-6 md:p-8 space-y-4 bg-background">
           <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-5 select-none font-display text-[6rem] leading-none tracking-[-0.06em] text-foreground/[0.04]">03</span>
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
-            <span className="text-xs font-mono text-accent tabular-nums">Step 03 · M31A.md</span>
+            <span className="text-xs font-mono text-accent tabular-nums">Step 03 · /space &amp; /impact</span>
             <Terminal className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
           </div>
           <h2 className="text-lg font-display font-medium text-foreground">Launch inside any repository</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
-            Run M31A inside your repository root. It indexes <code className="text-xs font-mono text-foreground">M31A Impact</code> dependencies, checks workspace trust, and loads repository rules from <code className="text-xs font-mono text-foreground">M31A.md</code>.
+            Run M31A inside your repository root. Initialize an <code className="text-xs font-mono text-foreground">Engineering Workspace</code> in <code className="text-xs font-mono text-foreground">.m31a/.space/</code>, check workspace trust, and trace dependencies with <code className="text-xs font-mono text-foreground">/impact</code>.
           </p>
           <CodeBlock
-            code={`cd /path/to/your/project\nm31a\n\n# Inspect dependency blast radius in-session:\n/impact status\n/impact explain src/index.ts`}
+            code={`cd /path/to/your/project\nm31a space init --depth standard\nm31a\n\n# Inspect dependency blast radius in-session:\n/impact status\n/impact explain src/index.ts`}
             language="bash"
             filename="quickstart.sh"
           />
@@ -244,15 +261,15 @@ export default function GettingStartedClient() {
         <div className="relative overflow-hidden p-6 md:p-8 space-y-4 bg-background">
           <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-5 select-none font-display text-[6rem] leading-none tracking-[-0.06em] text-foreground/[0.04]">04</span>
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
-            <span className="text-xs font-mono text-accent tabular-nums">Step 04 · Web Retrieval</span>
+            <span className="text-xs font-mono text-accent tabular-nums">Step 04 · WebFetch &amp; Embeddings</span>
             <Globe className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
           </div>
-          <h2 className="text-lg font-display font-medium text-foreground">Optional Exa search &amp; Lightpanda</h2>
+          <h2 className="text-lg font-display font-medium text-foreground">Optional Lightpanda &amp; independent embeddings</h2>
           <p className="text-sm text-foreground-muted leading-relaxed">
-            Set <code className="text-xs font-mono text-foreground">EXA_API_KEY</code> for source-backed <code className="text-xs font-mono text-foreground">web_search</code>, and configure Lightpanda in <code className="text-xs font-mono text-foreground">settings.json</code> to render JS-heavy docs with <code className="text-xs font-mono text-foreground">--block-private-networks</code> and <code className="text-xs font-mono text-foreground">--obey-robots</code>.
+            Configure Lightpanda in <code className="text-xs font-mono text-foreground">settings.json</code> to render JS-heavy docs in <code className="text-xs font-mono text-foreground">web_fetch</code> (bundled automatically in SEA native builds), and set <code className="text-xs font-mono text-foreground">M31A_EMBEDDING_PROVIDER</code> independently from chat.
           </p>
           <CodeBlock
-            code={`{\n  "web": {\n    "renderer": "auto",\n    "lightpanda": { "executable": "lightpanda", "timeoutMs": 20000 }\n  }\n}`}
+            code={`{\n  "web": {\n    "renderer": "auto",\n    "lightpanda": { "executable": "lightpanda", "timeoutMs": 20000 }\n  },\n  "model": { "embeddingProvider": "nvidia-nim" }\n}`}
             language="json"
             filename="settings.json"
           />

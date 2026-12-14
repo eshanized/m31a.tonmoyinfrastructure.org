@@ -11,24 +11,24 @@ export default function PageHeader({
 }) {
   return (
     <header className="relative w-full overflow-hidden border-b border-border bg-background-soft">
-      {/* Everblush ambience: soft accent glows over a sparse starfield */}
-      <div aria-hidden="true" className="page-header-glow pointer-events-none absolute inset-0" />
+      {/* Subtle architectural ruling over a calm starfield */}
+      <div aria-hidden="true" className="page-header-glow pointer-events-none absolute inset-0 opacity-70" />
       <Starfield
-        className="absolute inset-0 h-full w-full opacity-40 [mask-image:radial-gradient(90%_120%_at_82%_20%,#000_25%,transparent_72%)]"
+        className="absolute inset-0 h-full w-full opacity-35 [mask-image:radial-gradient(90%_120%_at_82%_20%,#000_25%,transparent_72%)]"
         density={0.45}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-everblush-red via-everblush-yellow/60 to-everblush-green/50"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-accent/60 via-everblush-cyan/40 to-transparent"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-12 pt-10 sm:px-8 md:pb-16 md:pt-14 lg:px-12">
         <div className="flex items-center justify-between gap-4">
           <span className="coordinate inline-flex items-center gap-2.5">
             <span aria-hidden="true" className="eb-tri">
-              <span className="eb-dot eb-dot--red" />
-              <span className="eb-dot eb-dot--yellow" />
               <span className="eb-dot eb-dot--green" />
+              <span className="eb-dot eb-dot--yellow" />
+              <span className="eb-dot eb-dot--cyan" />
             </span>
             m31a — mubasshira 31 autonomous
           </span>

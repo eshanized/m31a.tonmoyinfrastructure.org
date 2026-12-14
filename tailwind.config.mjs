@@ -22,7 +22,7 @@ export default {
         background: {
           DEFAULT: withOpacity('--background'),
           soft: withOpacity('--background-soft'),
-          dark: '#050806',
+          dark: '#121719',
         },
         surface: {
           DEFAULT: withOpacity('--surface'),

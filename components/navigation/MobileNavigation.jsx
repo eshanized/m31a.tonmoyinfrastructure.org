@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronRight, ArrowUpRight, ArrowRight, Star } from 'lucide-react';
@@ -61,13 +62,15 @@ export default function MobileNavigation({ navigation, siteConfig, repoMetrics }
         )}
       </button>
 
-      {isOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation"
-          className="fixed inset-x-0 bottom-0 top-[76px] z-50 flex flex-col overflow-y-auto border-t border-border bg-background px-5 pb-8 pt-4"
-        >
+      {isOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation"
+            className="fixed inset-x-0 bottom-0 top-[76px] z-50 flex flex-col overflow-y-auto border-t border-border bg-background px-5 pb-8 pt-4"
+          >
           <div className="flex items-center justify-between border-b border-border pb-3">
             <span className="coordinate">navigation / m31a</span>
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-accent">
@@ -169,8 +172,9 @@ export default function MobileNavigation({ navigation, siteConfig, repoMetrics }
               Star on GitHub ({repoMetrics.stargazers_count})
             </Button>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </div>
   );
 }

@@ -14,13 +14,8 @@ export default function SectionHeading({
         <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent-subtle/60 px-2.5 py-1 font-mono text-[11px] tabular-nums text-accent">
           {index}
         </span>
-        <span className="font-mono text-[11px] tracking-[0.08em] text-foreground-subtle">
+        <span className="font-mono text-[11px] tracking-[0.06em] text-foreground-subtle">
           {label}
-        </span>
-        <span aria-hidden="true" className="eb-tri ml-auto">
-          <span className="eb-dot eb-dot--red" />
-          <span className="eb-dot eb-dot--yellow" />
-          <span className="eb-dot eb-dot--green" />
         </span>
       </div>
       <h2 className="mt-6 max-w-3xl text-balance">{title}</h2>

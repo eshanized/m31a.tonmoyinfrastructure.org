@@ -14,29 +14,29 @@ import { siteConfig } from '@/lib/site-config';
 const TABS = [
   {
     id: 'extensions',
-    name: 'Skills, Hooks & Extensions',
+    name: 'Skills, Hooks & Workspace',
     package: '@m31a/cli',
     install: 'npx m31a',
     href: `${siteConfig.links.docs}docs/concepts/extension-model`,
     highlights: [
       'SKILL.md skills activate on demand and group in the activity UI',
       'JSON-in/JSON-out hooks on lifecycle events',
-      'Extensions bundle commands, skills, MCP, and policies',
-      'Manage everything from m31a skills, hooks, and extensions',
+      'Engineering Workspace (.m31a/.space/) tracks specs, ADRs & validation',
+      'Manage everything from m31a skills, hooks, space, and extensions',
     ],
-    code: `# Manage installed agent skills\nm31a skills\n\n# Inspect and configure lifecycle hooks\nm31a hooks\n\n# Manage bundled extensions\nm31a extensions\n\n# In-session commands\n/skills   /hooks   /extensions`,
+    code: `# Initialize Engineering Workspace\nm31a space init --depth standard\nm31a space status\n\n# Manage skills, hooks, and extensions\nm31a skills\nm31a hooks\nm31a extensions`,
   },
   {
     id: 'mcp',
-    name: 'MCP, ACP & Hub',
+    name: 'MCP, ACP, LSP & Hub',
     package: '@m31a/core',
-    install: 'npx m31a',
+    install: 'm31a --acp',
     href: `${siteConfig.links.docs}docs/guides/mcp`,
     highlights: [
       'MCP servers expose external tools, resources, and prompts',
-      'ACP mode (--acp) for editor clients and native LSP diagnostics',
-      'Local background hub and recurring schedules',
-      'Chat connectors and Telegram remote steering',
+      'ACP mode (--acp) advertises multi-provider auth for editor clients',
+      'Native LSP client connects to installed language servers',
+      'Local background hub and recurring schedules via m31a hub / schedule',
     ],
     code: `# Configure Model Context Protocol servers\nm31a mcp\n\n# Run the local background hub & schedules\nm31a hub\nm31a schedule\n\n# Start Agent Client Protocol stdio bridge\nm31a --acp`,
   },
@@ -44,24 +44,25 @@ const TABS = [
     id: 'remote',
     name: 'Providers & Telegram Remote',
     package: 'm31a remote',
-    install: 'm31a models providers',
+    install: 'm31a models list',
     href: siteConfig.links.telegramGuide,
     highlights: [
-      'Switch NVIDIA NIM, Groq, OpenRouter, or TokenRouter at runtime',
-      'Browse and search models interactively via /model and /auth',
+      'Switch NIM, Groq, OpenRouter, TokenRouter, OrcaRouter & Cloudflare AI',
+      'Configure independent embedding providers via M31A_EMBEDDING_*',
       'Telegram Serverless or Self-Hosted Cloud Relay backends',
       '256-bit gateway secret with inline Telegram approvals',
     ],
-    code: `# Inspect providers and switch models\nm31a models providers\nm31a models list --all\n\n# Pair and connect Telegram Remote Assistant\nm31a remote setup\nm31a remote connect`,
+    code: `# Discover models across all configured providers\nm31a models list\nm31a models providers\n\n# Pair and connect Telegram Remote Assistant\nm31a remote setup\nm31a remote connect`,
   },
 ];
 
 const CLI_SUBCOMMANDS = [
+  { cmd: 'm31a space', desc: 'Discover, initialize, verify consistency & check stale workspace state' },
   { cmd: 'm31a mcp', desc: 'Add, remove, enable, disable, and list MCP servers' },
   { cmd: 'm31a skills', desc: 'List and manage reusable SKILL.md Agent Skills' },
   { cmd: 'm31a hooks', desc: 'Migrate and manage JSON lifecycle hooks' },
   { cmd: 'm31a extensions', desc: 'Install and manage bundled M31A extensions' },
-  { cmd: 'm31a models', desc: 'Inspect providers (NIM, Groq, OpenRouter, TokenRouter)' },
+  { cmd: 'm31a models', desc: 'List models across NIM, Groq, OpenRouter, TokenRouter, OrcaRouter & Cloudflare' },
   { cmd: 'm31a remote', desc: 'Guided Telegram setup, pairing, and gateway daemon' },
   { cmd: 'm31a hub', desc: 'Manage the local background hub daemon' },
   { cmd: 'm31a schedule', desc: 'Create, list, trigger, and delete scheduled runs' },
@@ -85,7 +86,7 @@ export default function IntegrationsSection() {
           index="08"
           label="extension points / interfaces"
           title="Extend the agent, not the loop"
-          description="Connect MCP servers, SKILL.md workflows, JSON hooks, multi-provider adapters, ACP editors, and Telegram remote steering through narrow interfaces."
+          description="Connect MCP servers, SKILL.md workflows, JSON hooks, 7 model providers, native LSP, ACP editors, and Telegram remote steering through narrow interfaces."
         />
 
         <Reveal className="mt-8 md:mt-10">
@@ -179,34 +180,36 @@ export default function IntegrationsSection() {
               </div>
             </div>
 
-            <div className="flex min-w-0 flex-col justify-center bg-[#141b1e] p-5 text-[#dadada] sm:p-7 lg:col-span-7 lg:p-8">
-              <div className="overflow-hidden rounded border border-[#37444a] bg-[#1b2326]">
-                <div className="flex items-center justify-between gap-2 border-b border-[#333e42] bg-[#232a2d] px-4 py-2.5 font-mono text-[10px] text-[#8b9799]">
+            <div className="flex min-w-0 flex-col justify-center bg-[#121719] p-5 text-[#e1e6e5] sm:p-7 lg:col-span-7 lg:p-8">
+              <div className="overflow-hidden rounded border border-[#2d383c] bg-[#181f22]">
+                <div className="flex items-center justify-between gap-2 border-b border-[#2d383c] bg-[#1b2225] px-4 py-2.5 font-mono text-[10px] text-[#7f8d90]">
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="terminal-dot" />
-                    <span className="terminal-dot" />
-                    <span className="terminal-dot" />
-                    <span className="ml-1 truncate text-[#b3b9b8]">example.sh</span>
+                    <span className="eb-tri" aria-hidden="true">
+                      <span className="eb-dot eb-dot--green" />
+                      <span className="eb-dot eb-dot--yellow" />
+                      <span className="eb-dot eb-dot--cyan" />
+                    </span>
+                    <span className="ml-1 truncate text-[#aeb8b7]">example.sh</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleCopy(activeTab.code)}
-                    className="inline-flex shrink-0 items-center gap-1.5 text-[#b3b9b8] transition-colors hover:text-[#dadada]"
+                    className="inline-flex shrink-0 items-center gap-1.5 text-[#aeb8b7] transition-colors hover:text-[#e1e6e5]"
                   >
                     {copied ? (
-                      <Check className="h-3.5 w-3.5 text-[#e57474]" strokeWidth={1.5} />
+                      <Check className="h-3.5 w-3.5 text-[#8ccf7e]" strokeWidth={1.5} />
                     ) : (
                       <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
                     )}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
-                <pre className="overflow-x-auto whitespace-pre p-4 font-mono text-[11px] leading-relaxed text-[#dadada] sm:p-5 sm:text-xs">
+                <pre className="overflow-x-auto whitespace-pre p-4 font-mono text-[11px] leading-relaxed text-[#e1e6e5] sm:p-5 sm:text-xs">
                   <code>{activeTab.code}</code>
                 </pre>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#333e42] px-4 py-2.5 font-mono text-[10px] text-[#8b9799]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2d383c] px-4 py-2.5 font-mono text-[10px] text-[#7f8d90]">
                   <span className="inline-flex items-center gap-2">
-                    <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#8ccf7e]" aria-hidden="true" />
                     {activeTab.package}
                   </span>
                   <span>narrow interface · local execution</span>
@@ -225,11 +228,11 @@ export default function IntegrationsSection() {
               {String(CLI_SUBCOMMANDS.length).padStart(2, '0')} commands
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2">
             {CLI_SUBCOMMANDS.map((item) => (
               <div
                 key={item.cmd}
-                className="group flex items-baseline gap-3 border-b border-border px-0 py-3 text-xs sm:[&:nth-child(odd)]:pr-6 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(even)]:pl-6 lg:[&:nth-child(even)]:border-l-0 lg:[&:nth-child(even)]:pl-0"
+                className="group flex items-baseline gap-3 border-b border-border px-0 py-3 text-xs sm:[&:nth-child(odd)]:pr-6 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(even)]:pl-6"
               >
                 <code className="w-32 shrink-0 font-mono font-medium text-accent transition-colors group-hover:text-accent-hover">
                   {item.cmd}

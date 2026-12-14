@@ -13,13 +13,14 @@ import { createPageMetadata } from '@/lib/seo';
 export function generateFeaturesStructuredData() {
   const features = [
     'M31A Impact static dependency analysis and LCOV execution coverage mapping',
-    'Multi-provider inference across NVIDIA NIM, Groq, OpenRouter, TokenRouter, and custom endpoints',
+    'Engineering Workspace (.m31a/.space/) for specs, ADRs, tasks, and validation fingerprints',
+    'Multi-provider inference across NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, and custom endpoints',
     'Telegram Remote Assistant (m31a remote) with inline approvals and local key isolation',
-    'Codebase exploration and patch-based editing with ripgrep and apply_patch',
-    'Branch-aware History V2 session history, checkpoints, /rewind, and context compression',
-    'Git worktrees, four approval modes, Seatbelt, and container sandboxing',
+    'Codebase exploration, native LSP, Chrome Browser Agent, and patch-based editing',
+    'Branch-aware History V2 session history, /rewind, OpenCode continuation (/opencode), and context compression',
+    'Git worktrees, four approval modes, Seatbelt, fail-closed Windows AppContainer, and container sandboxing',
     'Headless CI execution (text, JSON, stream-json), MCP servers, Skills, Hooks, and ACP',
-    'OS-native installers (.pkg, .dmg, .deb, .rpm, Arch, .exe) and npm distribution',
+    'OS-native installers (.msi, .exe, .pkg, .dmg, .deb, .rpm, Arch, Chocolatey) and npm distribution',
   ];
 
   return {
@@ -43,7 +44,7 @@ const featuresStructuredData = generateFeaturesStructuredData();
 export const metadata = createPageMetadata({
   title: 'Features & Capabilities',
   description:
-    'Technical catalog of M31A capabilities: M31A Impact static dependency analysis, multi-provider inference, Telegram Remote Assistant, History V2, sandboxing, headless CI, MCP, and OS-native installers.',
+    'Technical catalog of M31A capabilities: M31A Impact static dependency analysis, Engineering Workspace, 7 model providers, native LSP, History V2, OpenCode continuation, sandboxing, headless CI, MCP, and OS-native installers.',
   path: '/features',
 });
 
@@ -58,7 +59,7 @@ export default function FeaturesPage() {
         description="Every capability shares one TypeScript core runtime — available interactively in the Ink TUI, remotely over Telegram, headlessly in CI, or over ACP."
         badges={
           <>
-            <Badge variant="accent" size="sm">8 core subsystems</Badge>
+            <Badge variant="accent" size="sm">9 core subsystems</Badge>
             <Badge variant="default" size="sm">v{siteConfig.version}</Badge>
           </>
         }

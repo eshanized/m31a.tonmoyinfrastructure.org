@@ -18,6 +18,7 @@ function formatAssetSize(bytes) {
 function classifyAsset(name) {
   if (name.includes('darwin-arm64')) return 'macOS Apple Silicon';
   if (name.includes('darwin-x64')) return 'macOS Intel';
+  if (name.includes('win32') && name.endsWith('.msi')) return 'Windows x64 MSI Installer';
   if (name.includes('win32')) return 'Windows x64';
   if (name.includes('amd64.deb') || name.includes('x86_64.rpm') || name.includes('x86_64.pkg.tar.zst') || name.includes('linux-x64')) {
     return 'Linux x86_64';
@@ -60,8 +61,8 @@ export default function LatestUpdates() {
 
   const assets = Array.isArray(release.assets) ? release.assets : [];
   const featuredOrder = (name) => {
-    if (name.endsWith('darwin-arm64.dmg')) return 0;
-    if (name.endsWith('win32-x64.exe')) return 1;
+    if (name.endsWith('win32-x64.msi')) return 0;
+    if (name.endsWith('darwin-arm64.dmg')) return 1;
     if (name.endsWith('amd64.deb')) return 2;
     if (name.endsWith('x86_64.pkg.tar.zst')) return 3;
     if (name.endsWith('x86_64.rpm')) return 4;
@@ -84,7 +85,7 @@ export default function LatestUpdates() {
           index="10"
           label="releases / binaries"
           title="Native installers and releases"
-          description="Every tagged release publishes to npm and GitHub Releases with standalone OS-native installers for macOS, Linux, and Windows plus SHA-256 verification checksums."
+          description="Every tagged release publishes to npm, Chocolatey, and GitHub Releases with standalone OS-native installers (.msi, .exe, .dmg, .pkg, .deb, .rpm, Arch) plus SHA-256 checksums."
           action={
             <Link
               href="/changelog"

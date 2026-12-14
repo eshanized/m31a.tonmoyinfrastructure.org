@@ -15,21 +15,23 @@ const PROVIDER_TICKER = [
   'Groq',
   'OpenRouter',
   'TokenRouter',
-  'TypeScript',
-  'Ink TUI',
-  'SEA native',
-  'MCP servers',
-  'Telegram remote',
+  'OrcaRouter',
+  'Cloudflare Workers AI',
+  'M31A Impact',
+  'Engineering Workspace',
+  'Native LSP',
+  'OpenCode Resume',
+  'Telegram Remote',
   'Headless CI',
 ];
 
 const TICKER_DOTS = [
-  'bg-everblush-red',
-  'bg-everblush-yellow',
   'bg-everblush-green',
+  'bg-everblush-yellow',
+  'bg-everblush-cyan',
   'bg-everblush-blue',
   'bg-everblush-magenta',
-  'bg-everblush-cyan',
+  'bg-everblush-red',
 ];
 
 function ProviderTicker({ ariaHidden = false }) {
@@ -51,18 +53,18 @@ export default function HeroSection() {
 
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
-      <Starfield className="hero-starfield" density={1.15} />
+      <Starfield className="hero-starfield" density={1.05} />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-0 pt-14 sm:px-8 md:pt-16 lg:px-12">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-0 pt-10 sm:px-8 md:pt-14 lg:px-12">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/announcements"
-            className="group inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1.5 font-mono text-[11px] text-foreground-muted backdrop-blur-sm transition-colors hover:border-border-strong hover:text-foreground"
+            className="group inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1.5 font-mono text-[11px] text-foreground-muted backdrop-blur-sm transition-colors hover:border-border-strong hover:text-foreground"
           >
             <span className="status-dot" aria-hidden="true" />
             <span className="text-foreground">v{version}</span>
             <span className="text-foreground-subtle" aria-hidden="true">/</span>
-            <span className="truncate">TokenRouter · Impact · native binaries</span>
+            <span className="truncate">Engineering Workspace · 7 providers · MSI &amp; Choco</span>
             <ArrowRight
               className="h-3 w-3 shrink-0 text-accent transition-transform group-hover:translate-x-0.5"
               strokeWidth={1.5}
@@ -72,29 +74,28 @@ export default function HeroSection() {
 
           <span className="coordinate hidden items-center gap-2.5 md:inline-flex">
             <span aria-hidden="true" className="eb-tri">
-              <span className="eb-dot eb-dot--red" />
-              <span className="eb-dot eb-dot--yellow" />
               <span className="eb-dot eb-dot--green" />
+              <span className="eb-dot eb-dot--yellow" />
+              <span className="eb-dot eb-dot--cyan" />
             </span>
             mubasshira 31 autonomous · terminal ai coding agent
           </span>
         </div>
 
-        <h1 id="hero-title" className="hero-title mt-10 max-w-[1150px] text-balance md:mt-12">
+        <h1 id="hero-title" className="hero-title mt-8 max-w-[1160px] text-balance md:mt-10">
           Terminal AI coding agent
           <span className="block text-foreground-muted">
-            that sees the whole <span className="text-accent">blast radius.</span>
+            that maps the whole <span className="text-accent">blast radius.</span>
           </span>
         </h1>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 md:mt-12 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-8 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-12 lg:gap-10">
           <div className="flex min-w-0 flex-col justify-center lg:col-span-5">
-            <p className="max-w-[34rem] text-pretty text-[15px] leading-relaxed text-foreground-muted sm:text-base">
-              M31A (Mubasshira 31 Autonomous) is an open-source terminal AI coding agent for
-              TypeScript repositories. It charts every caller, transitive dependency, and test
-              before it edits — then works inside reviewable guardrails in your terminal,
-              headless in CI, or from Telegram across NVIDIA NIM, Groq, OpenRouter, and
-              TokenRouter.
+            <p className="max-w-[34rem] text-pretty text-[14px] leading-relaxed text-foreground-muted sm:text-[15px]">
+              M31A (Mubasshira 31 Autonomous) explores repositories, traces static dependencies
+              with <span className="text-foreground">M31A Impact</span>, tracks specs and validation
+              in the <span className="text-foreground">Engineering Workspace</span>, and executes inside
+              approval modes and sandboxes across 7 model providers, CI, or Telegram.
             </p>
 
             <div className="mt-7">
@@ -102,7 +103,7 @@ export default function HeroSection() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-foreground-muted">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/70 px-3 py-1.5 tabular-nums">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/80 px-3 py-1.5 tabular-nums">
                 <Download className="h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
                 {downloadLabel}
               </span>
@@ -110,19 +111,19 @@ export default function HeroSection() {
                 href={siteConfig.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/70 px-3 py-1.5 tabular-nums transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/80 px-3 py-1.5 tabular-nums transition-colors hover:border-accent hover:text-accent"
               >
                 <GithubIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <Star className="h-3 w-3 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                <span>{repoMetrics?.stargazers_count?.toLocaleString() || '21'} stars</span>
+                <span>{repoMetrics?.stargazers_count?.toLocaleString() || '25'} stars</span>
               </a>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/70 px-3 py-1.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/80 px-3 py-1.5">
                 MIT · no telemetry
               </span>
             </div>
           </div>
 
-          <div className="relative min-w-0 lg:col-span-7 lg:-mr-6 xl:-mr-10">
+          <div className="relative min-w-0 lg:col-span-7 lg:-mr-4 xl:-mr-8">
             <HeroScene />
           </div>
         </div>

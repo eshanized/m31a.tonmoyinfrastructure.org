@@ -160,7 +160,7 @@ export default function AboutPage() {
               A current release, and a roadmap that stays a roadmap.
             </h2>
             <p className="text-sm md:text-base text-foreground-muted leading-relaxed max-w-3xl">
-              M31A v{siteConfig.version} adds TokenRouter, default thinking display, host login PATH discovery, reads outside the workspace, and 18 OS-native binaries alongside M31A Impact, History V2, and Telegram Remote Assistant.
+              M31A v{siteConfig.version} strengthens explicit clarification handoffs (NEEDS_CLARIFICATION), provider-aware model routing across 7 providers, AI-assisted /impact analysis, Engineering Workspace (.m31a/.space/), fail-closed Windows AppContainer isolation, and MSI/Chocolatey packaging alongside History V2 and Telegram Remote Assistant.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link href="/changelog" className="btn btn-accent btn-md">Read the changelog <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>

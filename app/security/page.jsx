@@ -36,7 +36,7 @@ const modes = [
 const controls = [
   ['Workspace trust', 'M31A asks whether a folder should be trusted before tools operate with workspace permissions. Use /permissions trust or --skip-trust for single sessions.'],
   ['Policy rules & hooks', 'TOML/JSON tool policies can allow, prompt for, or deny actions before execution. JSON lifecycle hooks run on agent and tool events.'],
-  ['Execution isolation', 'Supports macOS Seatbelt (sandbox-exec) profiles and container-based execution with Docker, Podman, or LXC (ghcr.io/eshanized/m31a-sandbox).'],
+  ['Execution isolation', 'Supports macOS Seatbelt (sandbox-exec), fail-closed Windows AppContainer with Firewall denial, and Docker, Podman, or LXC containers with persistent ~/.m31a/sandbox-runtime state.'],
   ['Web retrieval safeguards', 'Optional Lightpanda rendering for web_fetch invokes externally with --block-private-networks, --obey-robots, and telemetry disabled.'],
   ['Credential & remote isolation', 'Masks API key input in the TUI and uses OS keychain storage where available. With m31a remote, source code and LLM keys never leave your workstation.'],
 ];
@@ -115,8 +115,8 @@ export default function SecurityPage() {
                 <ShieldAlert className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 <span>private disclosure</span>
               </div>
-              <h2 className="text-xl md:text-2xl font-display font-medium text-[#dadada]">Report a vulnerability</h2>
-              <p className="text-sm text-[#b3b9b8] leading-relaxed">
+              <h2 className="text-xl md:text-2xl font-display font-medium text-[#e1e6e5]">Report a vulnerability</h2>
+              <p className="text-sm text-[#aeb8b7] leading-relaxed">
                 Do not publish exploitable vulnerability details in a public issue. Use GitHub Security Advisories to report a suspected security issue privately, and redact credentials from any diagnostic logs.
               </p>
             </div>

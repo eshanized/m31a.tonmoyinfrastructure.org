@@ -9,10 +9,10 @@ import {
   ArrowRight,
   Globe,
   History,
+  FolderKanban,
 } from 'lucide-react';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/fx/Reveal';
-import Tilt from '@/components/fx/Tilt';
 import { siteConfig } from '@/lib/site-config';
 
 const PROVIDERS = [
@@ -20,43 +20,59 @@ const PROVIDERS = [
     id: 'nim',
     name: 'NVIDIA NIM',
     role: 'Default provider',
-    env: 'export NVIDIA_API_KEY="nvapi-..."\nm31a -m nvidia/nemotron-3-ultra-550b-a55b',
+    env: 'export NVIDIA_API_KEY="nvapi-..."\nm31a --model nvidia/nemotron-3-ultra-550b-a55b',
     models: 'Nemotron 3 Ultra 550B, DeepSeek, Llama, Qwen',
-    note: 'OpenAI-compatible endpoint with configurable thinking effort and live model search via /model.',
+    note: 'Default OpenAI-compatible endpoint with configurable thinking effort, independent embedding support, and live model search via /model.',
   },
   {
     id: 'groq',
     name: 'Groq',
-    role: 'High-speed inference',
-    env: 'export GROQ_API_KEY="gsk_..."\nm31a models list --all',
+    role: 'Fast inference',
+    env: 'export GROQ_API_KEY="gsk_..."\nm31a --provider groq',
     models: 'Llama, Qwen & fast tool-calling endpoints',
-    note: 'Switch into Groq mid-session without restarting via /model or /auth.',
+    note: 'Provider-aware model resolution keeps Groq model identities clean without inheriting NIM parameters.',
   },
   {
     id: 'openrouter',
     name: 'OpenRouter',
-    role: 'Multi-model routing',
-    env: 'export OPENROUTER_API_KEY="sk-or-..."\nm31a models providers',
-    models: 'Unified catalog across frontier & open weights',
-    note: 'Browse favorites and provider-grouped models interactively inside the Ink TUI.',
+    role: 'Quota & routing',
+    env: 'export OPENROUTER_API_KEY="sk-or-..."\nm31a --provider openrouter',
+    models: 'Unified catalog with live daily quota & RPM telemetry',
+    note: 'Displays live OpenRouter daily free-model quota and observed RPM directly in the M31A sidebar.',
   },
   {
     id: 'tokenrouter',
     name: 'TokenRouter',
-    role: 'Built-in in v0.2.4',
+    role: 'Built-in router',
     env: 'export TOKENROUTER_API_KEY="tr-..."\nexport TOKENROUTER_MODEL="z-ai/glm-5.2"',
     models: 'z-ai/glm-5.2 and custom base URL routing',
-    note: 'Added in M31A v0.2.4 alongside default thinking display and host login PATH discovery.',
+    note: 'First-class built-in provider switchable mid-session via /model or /auth.',
+  },
+  {
+    id: 'orcarouter',
+    name: 'OrcaRouter',
+    role: 'Built-in router',
+    env: 'export ORCAROUTER_API_KEY="orca-..."\nm31a models list --all',
+    models: 'Unified multi-model gateway via OrcaRouter',
+    note: 'Integrated into M31A multi-provider discovery and ACP authentication.',
+  },
+  {
+    id: 'cloudflare',
+    name: 'Cloudflare AI',
+    role: 'Workers AI',
+    env: 'export CLOUDFLARE_API_TOKEN="cf-..."\nexport CLOUDFLARE_ACCOUNT_ID="..."\nm31a --provider cloudflare-workers-ai',
+    models: 'Cloudflare Workers AI models by account ID',
+    note: 'First-class provider using API token and Account ID, plus custom OpenAI-compatible M31A_PROVIDER_* endpoints.',
   },
 ];
 
 const CORE_SPECS = [
-  { icon: History, tag: 'History V2', title: 'Branch-aware SQLite sessions', desc: 'Browse via /resume, non-destructive conversation branching with /rewind, and SQLite FTS search.' },
-  { icon: Globe, tag: 'Exa + Lightpanda', title: 'Protected web search & JS fetch', desc: 'Source-backed search via EXA_API_KEY plus Lightpanda rendering with --block-private-networks and --obey-robots.' },
-  { icon: Layers, tag: 'MCP Servers', title: 'Model Context Protocol', desc: 'Expose external tools, resources, and prompts with server-prefixed origin labels.' },
-  { icon: FileCode2, tag: 'Skills & Hooks', title: 'SKILL.md & JSON lifecycle hooks', desc: 'Grouped skill activations in the UI and JSON-in/JSON-out lifecycle automation.' },
-  { icon: Send, tag: 'm31a remote', title: 'Telegram Remote Assistant', desc: 'Steer local runs from Telegram over tgcloud or self-hosted relay while keys stay local.' },
-  { icon: Package, tag: 'SEA Native', title: 'OS-native installers & ripgrep', desc: 'Standalone .pkg, .dmg, .deb, .rpm, Arch, and .exe packages requiring zero Node.js.' },
+  { icon: FolderKanban, tag: 'Workspace', title: 'Engineering Workspace (.m31a/.space/)', desc: 'Charters, specs, ADRs, tasks, validation fingerprints, and staleness detection tracked beside code.' },
+  { icon: History, tag: 'History V2', title: 'Branching sessions & OpenCode import', desc: 'Resume with /resume, rewind with /rewind, or continue OpenCode sessions cleanly via /opencode.' },
+  { icon: Globe, tag: 'LSP + Web', title: 'Native LSP, Browser Agent & Lightpanda', desc: 'Diagnostics, definitions, and call hierarchies via lsp; Chrome DevTools automation and Lightpanda web_fetch.' },
+  { icon: Layers, tag: 'MCP & Skills', title: 'MCP servers, SKILL.md & JSON hooks', desc: 'Connect MCP tools, grouped Agent Skills, lifecycle hooks, and specialist or worktree agent teams.' },
+  { icon: Send, tag: 'm31a remote', title: 'Telegram Remote, Hub & Scheduler', desc: 'Steer local runs from Telegram or schedule recurring background tasks with m31a hub & m31a schedule.' },
+  { icon: Package, tag: 'Distribution', title: 'MSI, Chocolatey, SEA & Cascadia Mono NF', desc: 'Standalone .msi, .exe, .dmg, .pkg, .deb, .rpm, Arch, and choco install m31a with bundled Cascadia Mono NF.' },
 ];
 
 export default function FeatureShowcase() {
@@ -69,7 +85,7 @@ export default function FeatureShowcase() {
           index="05"
           label="core engines / runtime"
           title="Built for real codebases"
-          description="Switch between four built-in inference providers mid-session via /model, load repository conventions from M31A.md, and checkpoint every turn in SQLite."
+          description="Switch across built-in inference providers and custom OpenAI-compatible endpoints mid-session via /model, configure independent embeddings, and track specs and checkpoints locally."
           action={
             <a
               href={`${siteConfig.links.docs}docs/getting-started/authentication`}
@@ -85,78 +101,76 @@ export default function FeatureShowcase() {
 
         <div className="mt-8 grid grid-cols-1 overflow-hidden rounded-large border border-border lg:mt-10 lg:grid-cols-12">
           <Reveal className="min-w-0 lg:col-span-6">
-            <Tilt max={1.4} scale={1.002} className="h-full">
-              <div className="flex h-full flex-col justify-between gap-7 bg-[#141b1e] p-5 text-[#dadada] sm:p-7 lg:border-r lg:border-[#333e42] lg:p-9">
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between gap-3 border-b border-[#333e42] pb-2.5 font-mono text-[10px] text-[#8b9799]">
-                    <span className="inline-flex items-center gap-2 text-[#b3b9b8]">
-                      <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
-                      provider uplink
-                    </span>
-                    <span className="tabular-nums">4 adapters · runtime switch</span>
-                  </div>
+            <div className="flex h-full flex-col justify-between gap-7 bg-[#121719] p-5 text-[#e1e6e5] sm:p-7 lg:border-r lg:border-[#2d383c] lg:p-9">
+              <div className="space-y-5">
+                <div className="flex items-center justify-between gap-3 border-b border-[#2d383c] pb-2.5 font-mono text-[10px] text-[#7f8d90]">
+                  <span className="inline-flex items-center gap-2 text-[#aeb8b7]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#8ccf7e]" aria-hidden="true" />
+                    provider uplink
+                  </span>
+                  <span className="tabular-nums">6 built-in + custom · runtime switch</span>
+                </div>
 
-                  <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#333e42] bg-[#333e42] sm:grid-cols-4">
-                    {PROVIDERS.map((p) => {
-                      const isSelected = activeProvider.id === p.id;
-                      return (
-                        <button
-                          key={p.id}
-                          type="button"
-                          onClick={() => setActiveProvider(p)}
-                          aria-pressed={isSelected}
-                          className={`group px-3 py-2.5 text-left transition-colors ${
-                            isSelected
-                              ? 'bg-[#2e2022] text-[#dadada]'
-                              : 'bg-[#232a2d] text-[#b3b9b8] hover:bg-[#323c40] hover:text-[#dadada]'
+                <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#2d383c] bg-[#2d383c] sm:grid-cols-3">
+                  {PROVIDERS.map((p) => {
+                    const isSelected = activeProvider.id === p.id;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setActiveProvider(p)}
+                        aria-pressed={isSelected}
+                        className={`group px-3 py-2.5 text-left transition-colors ${
+                          isSelected
+                            ? 'bg-[#1c2d21] text-[#e1e6e5]'
+                            : 'bg-[#1e2629] text-[#aeb8b7] hover:bg-[#263034] hover:text-[#e1e6e5]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-medium">{p.name}</span>
+                          <span
+                            aria-hidden="true"
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              isSelected ? 'bg-[#8ccf7e]' : 'bg-[#415056]'
+                            }`}
+                          />
+                        </div>
+                        <div
+                          className={`mt-0.5 truncate font-mono text-[10px] ${
+                            isSelected ? 'text-[#8ccf7e]' : 'text-[#7f8d90]'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-medium">{p.name}</span>
-                            <span
-                              aria-hidden="true"
-                              className={`h-1 w-1 rounded-full ${
-                                isSelected ? 'bg-[#e57474]' : 'bg-[#475458]'
-                              }`}
-                            />
-                          </div>
-                          <div
-                            className={`mt-0.5 truncate font-mono text-[10px] ${
-                              isSelected ? 'text-[#e57474]' : 'text-[#8b9799]'
-                            }`}
-                          >
-                            {p.role}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="space-y-2.5 rounded border border-[#333e42] bg-[#232a2d] p-4 font-mono text-[11px]">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[#8b9799]">
-                      <span className="truncate text-[#b3b9b8]">{activeProvider.models}</span>
-                      <span className="shrink-0 text-[#e57474]">m31a models providers</span>
-                    </div>
-                    <pre className="overflow-x-auto whitespace-pre border-t border-[#333e42] pt-2.5 text-[#dadada]">
-                      <code>{activeProvider.env}</code>
-                    </pre>
-                    <p className="border-t border-[#333e42] pt-2.5 font-sans text-xs leading-relaxed text-[#b3b9b8]">
-                      {activeProvider.note}
-                    </p>
-                  </div>
+                          {p.role}
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
 
-                <div className="space-y-2 rounded border border-[#333e42] bg-[#1b2326] p-4">
-                  <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-                    <span className="text-[#dadada]">M31A.md</span>
-                    <span className="text-[#e57474]">workspace instructions</span>
+                <div className="space-y-2.5 rounded border border-[#2d383c] bg-[#1e2629] p-4 font-mono text-[11px]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[#7f8d90]">
+                    <span className="truncate text-[#aeb8b7]">{activeProvider.models}</span>
+                    <span className="shrink-0 text-[#8ccf7e]">m31a models list</span>
                   </div>
-                  <pre className="overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-[#b3b9b8]">
-                    <code>{`# Project context\n- Use npm workspaces; keep dist/ untouched.\n- Run npm run preflight before completion.`}</code>
+                  <pre className="overflow-x-auto whitespace-pre border-t border-[#2d383c] pt-2.5 text-[#e1e6e5]">
+                    <code>{activeProvider.env}</code>
                   </pre>
+                  <p className="border-t border-[#2d383c] pt-2.5 font-sans text-xs leading-relaxed text-[#aeb8b7]">
+                    {activeProvider.note}
+                  </p>
                 </div>
               </div>
-            </Tilt>
+
+              <div className="space-y-2 rounded border border-[#2d383c] bg-[#181f22] p-4">
+                <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                  <span className="text-[#e1e6e5]">M31A.md &amp; .m31a/.space/</span>
+                  <span className="text-[#8ccf7e]">workspace instructions</span>
+                </div>
+                <pre className="overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-[#aeb8b7]">
+                  <code>{`# Project context\n- Use npm workspaces; keep dist/ untouched.\n- Run npm run preflight before completion.`}</code>
+                </pre>
+              </div>
+            </div>
           </Reveal>
 
           <Reveal delay={80} className="min-w-0 lg:col-span-6">
@@ -191,7 +205,7 @@ export default function FeatureShowcase() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-background-soft px-5 py-4 sm:px-7 md:px-9">
                 <span className="font-mono text-[10px] text-foreground-subtle">
-                  4 built-in inference providers + Exa + Lightpanda
+                  6 built-in providers + custom OpenAI endpoints + independent embeddings
                 </span>
                 <a
                   href={`${siteConfig.links.docs}docs/getting-started/authentication`}

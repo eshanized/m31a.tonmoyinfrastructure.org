@@ -24,7 +24,7 @@ const USE_CASES = [
     summary: 'Trace callers, transitive dependents, risk score, and LCOV coverage before editing.',
     workflow: [
       'Indexes TypeScript AST, JSON manifests, and Python modules into a checksum-verified local graph',
-      'Traces direct callers and transitive depth across workspace packages',
+      'Runs deterministic analysis first, then AI-assisted interpretation with full session follow-ups',
       'Maps coverage/lcov.info line hits onto affected files and symbols',
       'Keeps unmeasured targets distinct from 0% coverage during planning',
     ],
@@ -44,15 +44,15 @@ const USE_CASES = [
   },
   {
     id: 'debugging',
-    title: 'Root-Cause Debugging',
+    title: 'Root-Cause Debugging & /space',
     icon: Bug,
     command: 'm31a "Diagnose the failing integration test and fix it"',
-    summary: 'Reproduce, inspect, patch, and verify a failure with the agent driving your own tooling.',
+    summary: 'Reproduce, inspect with native LSP, patch, and record validation in Engineering Workspace.',
     workflow: [
-      'Reproduces the failure with run_shell_command',
+      'Reproduces the failure with run_shell_command and native LSP diagnostics',
       'Searches code with ripgrep and reads targeted line ranges',
-      'Applies a minimal fix with visible diffs for confirmation',
-      'Re-runs the failing test and saves a History V2 checkpoint',
+      'Applies a minimal fix with visible diffs and NEEDS_CLARIFICATION handoff if blocked',
+      'Updates .m31a/.space/ validation fingerprints and saves a History V2 checkpoint',
     ],
   },
   {
@@ -76,22 +76,22 @@ const USE_CASES = [
     summary: 'Keep experimental changes away from your active branch inside a git worktree and sandbox.',
     workflow: [
       'Creates an isolated git worktree for the session',
-      'Confines tool calls inside Seatbelt, Docker, or Podman',
-      'Runs tests inside the containment boundary',
+      'Confines tool calls inside AppContainer, Seatbelt, Docker, or Podman',
+      'Persists sandbox runtime state safely under ~/.m31a/sandbox-runtime',
       'Presents a reviewable diff before you merge anything',
     ],
   },
   {
     id: 'sessions',
-    title: 'Branching History V2 Recovery',
+    title: 'History V2 & OpenCode Continuation',
     icon: RefreshCw,
     command: 'm31a --resume latest',
-    summary: 'Resume, branch, rewind, and search earlier sessions with SQLite full-text search.',
+    summary: 'Resume, branch, rewind, search SQLite sessions, or import supported OpenCode sessions.',
     workflow: [
-      'Opens the History V2 session browser via /resume',
+      'Opens the History V2 session browser via /resume or imports OpenCode via /opencode',
       'Branches conversations cleanly with /rewind when direction changes',
-      'Compresses older turns while preserving goals and edited files',
-      'Searches prior sessions locally under your config directory',
+      'Preserves <clarification_state> across automatic context compression',
+      'Searches prior sessions locally with SQLite full-text search',
     ],
   },
 ];
@@ -106,7 +106,7 @@ export default function UseCases() {
           index="07"
           label="field notes / workflows"
           title="Real engineering workflows"
-          description="From dependency impact tracing and remote Telegram steering to isolated worktree refactors and headless CI reviews."
+          description="From dependency impact tracing and Engineering Workspace specs to Telegram remote steering, OpenCode continuation, and isolated worktree refactors."
         />
 
         <Reveal className="mt-8 md:mt-10">
@@ -167,44 +167,44 @@ export default function UseCases() {
               })}
             </div>
 
-            <div className="flex min-w-0 flex-col justify-between gap-6 border-t border-border bg-[#141b1e] p-6 text-[#dadada] sm:p-8 lg:col-span-7 lg:border-t-0">
+            <div className="flex min-w-0 flex-col justify-between gap-6 border-t border-border bg-[#121719] p-6 text-[#e1e6e5] sm:p-8 lg:col-span-7 lg:border-t-0">
               <div className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#333e42] pb-3">
-                  <span className="inline-flex items-center gap-2 font-mono text-[10px] text-[#8b9799]">
-                    <Terminal className="h-3 w-3 text-[#e57474]" strokeWidth={1.5} aria-hidden="true" />
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2d383c] pb-3">
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] text-[#7f8d90]">
+                    <Terminal className="h-3 w-3 text-[#8ccf7e]" strokeWidth={1.5} aria-hidden="true" />
                     workflow specification
                   </span>
-                  <span className="font-mono text-[10px] text-[#e57474]">read-only preview</span>
+                  <span className="font-mono text-[10px] text-[#8ccf7e]">read-only preview</span>
                 </div>
 
                 <div>
-                  <h3 className="font-display text-xl font-medium tracking-[-0.02em] text-[#dadada] sm:text-2xl">
+                  <h3 className="font-display text-xl font-medium tracking-[-0.02em] text-[#e1e6e5] sm:text-2xl">
                     {selectedCase.title}
                   </h3>
-                  <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-[#b3b9b8]">
+                  <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-[#aeb8b7]">
                     {selectedCase.summary}
                   </p>
                 </div>
 
-                <div className="rounded border border-[#37444a] bg-[#232a2d] p-3.5 font-mono text-[11px]">
-                  <div className="mb-2 flex items-center justify-between gap-2 text-[10px] text-[#8b9799]">
+                <div className="rounded border border-[#2d383c] bg-[#1e2629] p-3.5 font-mono text-[11px]">
+                  <div className="mb-2 flex items-center justify-between gap-2 text-[10px] text-[#7f8d90]">
                     <span>command</span>
                     <span>{selectedCase.id}</span>
                   </div>
-                  <div className="break-all text-[12px] leading-relaxed text-[#e57474] sm:text-[13px]">
-                    <span className="mr-1.5 text-[#8b9799]">$</span>
+                  <div className="break-all text-[12px] leading-relaxed text-[#8ccf7e] sm:text-[13px]">
+                    <span className="mr-1.5 text-[#7f8d90]">$</span>
                     {selectedCase.command}
                   </div>
                 </div>
 
                 <div className="space-y-2.5">
-                  <span className="block font-mono text-[10px] text-[#8b9799]">
+                  <span className="block font-mono text-[10px] text-[#7f8d90]">
                     execution steps
                   </span>
                   <ol className="space-y-2.5">
                     {selectedCase.workflow.map((step, idx) => (
-                      <li key={idx} className="flex items-start gap-3 text-[13px] text-[#b3b9b8]">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#475458] font-mono text-[10px] tabular-nums text-[#e57474]">
+                      <li key={idx} className="flex items-start gap-3 text-[13px] text-[#aeb8b7]">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#415056] font-mono text-[10px] tabular-nums text-[#8ccf7e]">
                           {idx + 1}
                         </span>
                         <span className="leading-relaxed">{step}</span>
@@ -214,17 +214,17 @@ export default function UseCases() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#333e42] pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2d383c] pt-4">
                 <a
                   href={`${siteConfig.links.docs}docs/getting-started/quickstart`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#e57474] transition-colors hover:text-[#f49a9a]"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#8ccf7e] transition-colors hover:text-[#a4dd97]"
                 >
                   Try this workflow in Quickstart
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                 </a>
-                <span className="font-mono text-[10px] text-[#8b9799]">
+                <span className="font-mono text-[10px] text-[#7f8d90]">
                   0{USE_CASES.findIndex((c) => c.id === selectedCase.id) + 1} / 06
                 </span>
               </div>
