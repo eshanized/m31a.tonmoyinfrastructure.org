@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { fetchLiveContributors } from '@/lib/github';
 
 const CONTRIBUTORS_GRAPH_URL = 'https://github.com/eshanized/M31A/graphs/contributors';
@@ -31,7 +32,7 @@ function ContributorCard({ contributor }) {
             aria-hidden="true"
             className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border border-border bg-surface text-foreground-subtle"
           >
-            <Github className="h-5 w-5" strokeWidth={1.5} />
+            <GithubIcon className="h-5 w-5" strokeWidth={1.5} />
           </div>
         )}
 
