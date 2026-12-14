@@ -1,13 +1,19 @@
 import Container from '@/components/ui/Container';
 import BlogIndex from '@/components/blog/BlogIndex';
+import JsonLd from '@/components/seo/JsonLd';
 import { getPosts } from '@/lib/blog';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
   title: 'M31A Engineering Journal',
-  description: 'Engineering notes, release deep-dives, technical investigations, and field reports from the people building M31A.',
+  description: 'Engineering notes, release deep-dives, technical investigations, and field reports from building M31A in the open.',
   path: '/blog',
 });
+
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'Engineering Journal', href: '/blog' },
+]);
 
 function formatDate(value) {
   if (!value) return 'No publications yet';
@@ -24,6 +30,7 @@ export default function BlogPage() {
 
   return (
     <div className="w-full bg-background">
+      <JsonLd data={breadcrumbData} />
       <header className="blog-journal-hero">
         <div className="blog-journal-hero-inner">
           <div className="blog-journal-intro">

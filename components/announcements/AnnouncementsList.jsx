@@ -71,9 +71,10 @@ export default function AnnouncementsList({ announcements = [] }) {
                   <Image
                     src={avatarError ? '/brand/m31a-logo.svg' : (featured.author.avatar || '/brand/m31a-logo.svg')}
                     alt={featured.author.name}
-                    fill
+                    width={36}
+                    height={36}
                     unoptimized
-                    className="object-cover"
+                    className="h-full w-full object-cover"
                     onError={() => setAvatarError(true)}
                   />
                 </div>

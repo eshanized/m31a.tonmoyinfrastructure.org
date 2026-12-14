@@ -1,6 +1,6 @@
 import { getChangelog } from '@/lib/github';
 import { getNpmLatestVersion } from '@/lib/npm';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 import ChangelogContent from '@/components/changelog/ChangelogContent';
 import JsonLd from '@/components/seo/JsonLd';
 
@@ -28,10 +28,15 @@ export function generateChangelogStructuredData(releases) {
 
 export const metadata = createPageMetadata({
   title: 'Changelog & Release History',
-  description: 'Version history and release notes for M31A, an open-source terminal AI coding agent. Review published changes and follow the release history.',
+  description: 'Version history and release notes for M31A, the open-source MIT terminal AI coding agent.',
   path: '/changelog',
   keywords: ['M31A releases', 'M31A changelog', 'AI coding agent updates'],
 });
+
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'Changelog', href: '/changelog' },
+]);
 
 export default async function ChangelogPage() {
   const [releases, npmVersion] = await Promise.all([
@@ -44,6 +49,7 @@ export default async function ChangelogPage() {
   return (
     <>
       <JsonLd data={structuredData} />
+      <JsonLd data={breadcrumbData} />
       <ChangelogContent initialReleases={releases} initialNpmVersion={npmVersion} />
     </>
   );

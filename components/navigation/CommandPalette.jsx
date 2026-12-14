@@ -24,6 +24,7 @@ const COMMAND_ITEMS = [
   { id: 'route-integrations', group: 'Navigate', label: 'Providers & Integrations', hint: '/integrations', type: 'route', href: '/integrations' },
   { id: 'route-extensions', group: 'Navigate', label: 'Extensions Catalogue', hint: '/extensions', type: 'route', href: '/extensions' },
   { id: 'route-use-cases', group: 'Navigate', label: 'Developer Workflows', hint: '/use-cases', type: 'route', href: '/use-cases' },
+  { id: 'route-help', group: 'Navigate', label: 'Help & Adoption Guides', hint: '/help', type: 'route', href: '/help' },
   { id: 'route-telegram', group: 'Navigate', label: 'Telegram Remote Tutorial', hint: '/tutorials/telegram-remote-assistant', type: 'route', href: '/tutorials/telegram-remote-assistant' },
   { id: 'route-blog', group: 'Navigate', label: 'Engineering Journal', hint: '/blog', type: 'route', href: '/blog' },
   { id: 'route-changelog', group: 'Navigate', label: 'Changelog & Releases', hint: '/changelog', type: 'route', href: '/changelog' },

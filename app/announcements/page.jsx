@@ -2,19 +2,26 @@ import Container from '@/components/ui/Container';
 import Badge from '@/components/ui/Badge';
 import PageHeader from '@/components/ui/PageHeader';
 import AnnouncementsList from '@/components/announcements/AnnouncementsList';
+import JsonLd from '@/components/seo/JsonLd';
 import announcementsData from '@/announcements.json';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
   title: 'Announcements & Dispatches',
   description:
-    'Official news, release milestones, security guidance, and ecosystem updates for M31A.',
+    'Official M31A release announcements, Engineering Workspace updates, packaging news, and security dispatches.',
   path: '/announcements',
 });
+
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'Announcements', href: '/announcements' },
+]);
 
 export default function AnnouncementsPage() {
   return (
     <div className="w-full bg-background">
+      <JsonLd data={breadcrumbData} />
       <PageHeader
         eyebrow="Official Dispatches"
         title="Announcements & dispatches"

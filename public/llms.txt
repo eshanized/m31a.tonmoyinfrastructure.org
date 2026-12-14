@@ -1,0 +1,36 @@
+# M31A
+
+> We distribute M31A (Mubasshira 31 Autonomous), an open-source, MIT-licensed terminal AI coding agent built by Eshan Roy. It runs locally via npm and native OS installers (.msi, .exe, .dmg, .pkg, .deb, .rpm, Arch, Chocolatey) with M31A Impact dependency analysis, Engineering Workspace (.m31a/.space/), 7 model providers, sandboxing, MCP, and Telegram remote control.
+
+## Key Pages
+- [Overview](https://m31a.tonmoyinfrastructure.org/): Product overview, interactive Ink TUI workbench, and OS-native installer dock.
+- [Features](https://m31a.tonmoyinfrastructure.org/features): Technical breakdown of M31A Impact, Engineering Workspace, providers, History V2, LSP, and sandboxing.
+- [Getting Started](https://m31a.tonmoyinfrastructure.org/getting-started): Installation steps for npx, npm, Chocolatey, MSI, DMG, DEB, RPM, Arch, and provider setup.
+- [Developer Workflows](https://m31a.tonmoyinfrastructure.org/use-cases): Practical workflows for Impact tracing, Telegram control, debugging, worktrees, and CI.
+- [Security & Execution Controls](https://m31a.tonmoyinfrastructure.org/security): Workspace trust, four approval modes, AppContainer, Seatbelt, and container isolation.
+- [Providers & Integrations](https://m31a.tonmoyinfrastructure.org/integrations): NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, MCP, ACP, and Lightpanda.
+- [Architecture](https://m31a.tonmoyinfrastructure.org/architecture): TypeScript npm-workspaces monorepo topology and public engineering roadmap.
+- [Extensions Catalogue](https://m31a.tonmoyinfrastructure.org/extensions): Browse and install community extensions bundling MCP servers, skills, hooks, and policies.
+- [Telegram Remote Guide](https://m31a.tonmoyinfrastructure.org/tutorials/telegram-remote-assistant): Step-by-step setup for pairing Telegram with the local M31A gateway.
+- [Announcements](https://m31a.tonmoyinfrastructure.org/announcements): Official release dispatches, distribution updates, and security notes.
+- [Changelog](https://m31a.tonmoyinfrastructure.org/changelog): Release history and downloadable assets synced from GitHub Releases.
+- [Engineering Journal](https://m31a.tonmoyinfrastructure.org/blog): Technical engineering notes and release deep-dives.
+- [About M31A](https://m31a.tonmoyinfrastructure.org/about): Project origin story, architecture overview, and MIT licensing.
+- [Community](https://m31a.tonmoyinfrastructure.org/community): GitHub repository, issue tracker, discussions, and contributing guidelines.
+
+## Help & Buying Guides
+- [Help Index](https://m31a.tonmoyinfrastructure.org/help): Plain-English answers on pricing ($0 MIT), installers, setup, included tools, and comparisons.
+- [What does M31A cost, and which model pricing applies?](https://m31a.tonmoyinfrastructure.org/help/what-does-m31a-cost): M31A is distributed free under the MIT License ($0). Learn what is free, what requires a model provider API key, and how quotas work.
+- [How do you choose the right M31A installation method?](https://m31a.tonmoyinfrastructure.org/help/how-to-choose-installation-method): Compare npx m31a, npm global install, Windows MSI/Chocolatey, macOS DMG/PKG, Linux DEB/RPM/Arch, and source builds to pick the right setup.
+- [How long does it take to install and run M31A?](https://m31a.tonmoyinfrastructure.org/help/how-long-does-m31a-setup-take): See what steps happen from downloading M31A and exporting an API key to running workspace trust and /impact analysis in your repository.
+- [What is included when we distribute M31A?](https://m31a.tonmoyinfrastructure.org/help/what-is-included-in-m31a): Review every component shipped in M31A: Ink TUI, M31A Impact, Engineering Workspace, 7 model providers, native LSP, History V2, and sandboxes.
+- [Which operating systems, providers, and languages does M31A support?](https://m31a.tonmoyinfrastructure.org/help/which-platforms-and-languages-does-m31a-support): Check supported platforms (Windows x64, macOS, Linux x86_64/ARM64), 7 model providers, and TypeScript, JavaScript, JSON, Python, and LSP coverage.
+- [How does M31A compare to cloud IDEs and other terminal coding agents?](https://m31a.tonmoyinfrastructure.org/help/how-does-m31a-compare-to-other-coding-agents): Understand how M31A differs from hosted cloud coding IDEs: local execution, deterministic /impact graphs, Engineering Workspace, and fail-closed sandboxes.
+
+## Recent Engineering Articles
+- [M31A v2.5.1: Better Agent Handoffs, Provider-Neutral Models, and Safer Execution](https://m31a.tonmoyinfrastructure.org/blog/2026-12-14-m31a-v2-5-1-release): M31A v2.5.1 strengthens clarification handling, provider-aware model routing, Impact analysis, OpenCode imports, sandbox persistence, Windows isolation, and cross-platform distribution.
+- [M31A v0.2.5: Building a More Verifiable Engineering Workflow](https://m31a.tonmoyinfrastructure.org/blog/2026-12-11-m31a-v025-release): M31A v0.2.5 introduces a project-scoped Engineering Workspace, OpenCode session continuation, Cloudflare Workers AI and OrcaRouter providers, and major correctness and reliability improvements.
+- [Continue OpenCode Sessions in M31A: A Cross-Agent Coding Handoff](https://m31a.tonmoyinfrastructure.org/blog/2026-12-09-m31a-opencode-session-continuation): Learn how M31A plans to import OpenCode session history, verify project state, preserve tool activity, and continue unfinished coding work with another model.
+- [M31A v0.2.4: Making the Coding Agent Easier to Install, Reach, and Understand](https://m31a.tonmoyinfrastructure.org/blog/2026-12-08-m31a-v024-release): A developer's account of M31A v0.2.4: native installers, Telegram Remote Assistant, TokenRouter, visible model thinking, better shell discovery, scoped external reads, and a redesigned engineering activity heatmap.
+- [M31A Remote Assistant: Controlling Your Local Coding Agent from Telegram](https://m31a.tonmoyinfrastructure.org/blog/2026-12-07-m31a-telegram-remote-assistant): How M31A pairs a loopback gateway, the Agent Client Protocol (ACP), and user-owned Telegram clouds so you can start, approve, inspect, and cancel real coding tasks from your phone without moving execution off your workstation.
+- [M31A Shell Upgrade: PATH Discovery, Secure Credentials & External CLIs](https://m31a.tonmoyinfrastructure.org/blog/2026-12-06-m31a-shell-environment-external-cli): How M31A discovers login-shell PATH, resolves tools consistently, and gates Git and SSH credentials while supporting popular external coding CLIs.

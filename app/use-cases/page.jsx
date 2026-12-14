@@ -5,12 +5,12 @@ import Badge from '@/components/ui/Badge';
 import PageHeader from '@/components/ui/PageHeader';
 import UseCases from '@/components/sections/UseCases';
 import JsonLd from '@/components/seo/JsonLd';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
-  title: 'M31A Developer Workflows and Use Cases',
-  description: 'Explore practical M31A workflows for codebase analysis, safer implementation, isolated changes, Telegram remote steering, headless automation, and extending the coding agent with MCP.',
+  title: 'M31A Developer Workflows',
+  description: 'Practical M31A workflows: Impact dependency tracing, Telegram remote control, root-cause debugging, isolated worktrees, and CI reviews.',
   path: '/use-cases',
   keywords: ['AI coding agent workflows', 'terminal coding agent use cases', 'M31A Impact', 'headless coding agent'],
 });
@@ -36,10 +36,16 @@ const SLASH_COMMANDS = [
   { cmd: '/resume & /opencode', desc: 'Browse History V2 sessions with SQLite FTS, rewind branches, or continue OpenCode sessions' },
 ];
 
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'Developer Workflows', href: '/use-cases' },
+]);
+
 export default function UseCasesPage() {
   return (
     <div className="w-full bg-background">
       <JsonLd data={structuredData} />
+      <JsonLd data={breadcrumbData} />
 
       <PageHeader
         eyebrow="Developer Workflows"

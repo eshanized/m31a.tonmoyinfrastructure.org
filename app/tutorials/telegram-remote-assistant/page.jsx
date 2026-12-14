@@ -15,13 +15,13 @@ import PageHeader from '@/components/ui/PageHeader';
 import RemoteTrackSwitcher from '@/components/pages/RemoteTrackSwitcher';
 import Reveal from '@/components/fx/Reveal';
 import JsonLd from '@/components/seo/JsonLd';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
-  title: 'Tutorial: M31A Remote Assistant with Telegram',
+  title: 'M31A Remote Assistant Guide',
   description:
-    'Complete step-by-step tutorial for controlling your local M31A coding agent from Telegram using m31a remote setup, Telegram Serverless (tgcloud), or the self-hosted WebSocket relay.',
+    'Step-by-step tutorial to pair Telegram with your local M31A gateway for remote task execution and inline tool approvals.',
   path: '/tutorials/telegram-remote-assistant',
   keywords: [
     'M31A Remote Assistant tutorial',
@@ -125,10 +125,16 @@ const HTTP_ENDPOINTS = [
   { method: 'POST', path: '/v1/approvals/:id', auth: 'Bearer + Request Owner', purpose: 'Resolve pending ACP permission prompt with allow_once or reject (enforces chat match, expiry, and idempotency).' },
 ];
 
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'Telegram Remote Guide', href: '/tutorials/telegram-remote-assistant' },
+]);
+
 export default function TelegramRemoteAssistantTutorialPage() {
   return (
     <div className="w-full bg-background">
       <JsonLd data={structuredData} />
+      <JsonLd data={breadcrumbData} />
 
       <PageHeader
         eyebrow="Tutorial · m31a remote"

@@ -7,7 +7,7 @@ import Reveal from '@/components/fx/Reveal';
 import JsonLd from '@/components/seo/JsonLd';
 import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/lib/site-config';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 
 /** Page-specific structured data describing the product's published capabilities. */
 export function generateFeaturesStructuredData() {
@@ -40,11 +40,15 @@ export function generateFeaturesStructuredData() {
 }
 
 const featuresStructuredData = generateFeaturesStructuredData();
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'Features', href: '/features' },
+]);
 
 export const metadata = createPageMetadata({
-  title: 'Features & Capabilities',
+  title: 'Features & M31A Impact Engine',
   description:
-    'Technical catalog of M31A capabilities: M31A Impact static dependency analysis, Engineering Workspace, 7 model providers, native LSP, History V2, OpenCode continuation, sandboxing, headless CI, MCP, and OS-native installers.',
+    'Explore M31A Impact dependency analysis, Engineering Workspace, 7 model providers, History V2, native LSP, sandboxing, MCP, and headless CI.',
   path: '/features',
 });
 
@@ -52,6 +56,7 @@ export default function FeaturesPage() {
   return (
     <div className="w-full bg-background">
       <JsonLd data={featuresStructuredData} />
+      <JsonLd data={breadcrumbData} />
 
       <PageHeader
         eyebrow="Capabilities · @m31a/core & @m31a/cli"

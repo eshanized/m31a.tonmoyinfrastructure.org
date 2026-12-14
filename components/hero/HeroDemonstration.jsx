@@ -365,12 +365,12 @@ export default function HeroDemonstration() {
                 </div>
                 <div className="relative rounded-[8px] overflow-hidden border border-[#2d383c] bg-[#161c1f]">
                   <Image
-                    src="/images/m31a-tui-preview.png"
+                    src="/images/m31a-tui-preview.webp"
                     alt="M31A Ink terminal UI preview"
                     width={1874}
                     height={1006}
+                    loading="lazy"
                     className="w-full h-auto object-cover"
-                    priority
                   />
                 </div>
               </div>
@@ -387,7 +387,7 @@ export default function HeroDemonstration() {
                     controls
                     playsInline
                     preload="metadata"
-                    poster="/images/m31a-tui-preview.png"
+                    poster="/images/m31a-tui-preview.webp"
                     className="w-full h-full object-cover"
                     aria-label="M31A product walkthrough video"
                   >

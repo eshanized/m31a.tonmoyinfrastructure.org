@@ -12,7 +12,7 @@ tags:
   - Security
   - WebSocket Relay
   - Developer Tooling
-cover: "/blog/m31a-telegram-remote-assistant-illustration.jpg"
+cover: "/blog/m31a-telegram-remote-assistant-illustration.webp"
 coverAlt: "Minimalist isometric dark-mode illustration showing a mobile messaging client bridged across an encrypted lock tunnel to a local developer terminal workstation with an approval gate badge."
 featured: false
 draft: false
@@ -27,7 +27,7 @@ The obvious shortcut is to move the coding agent into a hosted cloud sandbox. Th
 
 If you want to go straight to step-by-step commands, read the [complete M31A Remote Assistant tutorial](/tutorials/telegram-remote-assistant). This article explains how the pieces fit together and the engineering invariants behind every boundary.
 
-![Minimalist isometric dark-mode illustration showing a mobile messaging client bridged across an encrypted lock tunnel to a local developer terminal workstation with an approval gate badge.](/blog/m31a-telegram-remote-assistant-illustration.jpg "M31A Remote Assistant architecture and encrypted tunnel illustration")
+![Minimalist isometric dark-mode illustration showing a mobile messaging client bridged across an encrypted lock tunnel to a local developer terminal workstation with an approval gate badge.](/blog/m31a-telegram-remote-assistant-illustration.webp "M31A Remote Assistant architecture and encrypted tunnel illustration")
 
 ## One agent runtime, not two engines
 

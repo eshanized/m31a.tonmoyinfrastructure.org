@@ -6,12 +6,12 @@ import CodeBlock from '@/components/ui/CodeBlock';
 import PageHeader from '@/components/ui/PageHeader';
 import IntegrationsSection from '@/components/sections/IntegrationsSection';
 import JsonLd from '@/components/seo/JsonLd';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
   title: 'M31A Providers and Integrations',
-  description: 'Explore M31A model providers (NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI), independent embeddings, MCP servers, Agent Skills, hooks, Engineering Workspace, Lightpanda WebFetch, and Agent Client Protocol.',
+  description: 'Connect M31A across NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, MCP, ACP, native LSP, and Telegram.',
   path: '/integrations',
   keywords: ['M31A integrations', 'MCP coding agent', 'AI model providers', 'Agent Client Protocol', 'TokenRouter', 'OrcaRouter', 'Cloudflare Workers AI'],
 });
@@ -109,10 +109,16 @@ const integrations = [
   },
 ];
 
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'Providers & Integrations', href: '/integrations' },
+]);
+
 export default function IntegrationsPage() {
   return (
     <div className="w-full bg-background">
       <JsonLd data={structuredData} />
+      <JsonLd data={breadcrumbData} />
 
       <PageHeader
         eyebrow="Extensible Runtime · Protocols & Providers"

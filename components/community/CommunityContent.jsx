@@ -149,9 +149,11 @@ export default function CommunityContent({ initialMetrics }) {
                   <Image
                     src={siteConfig.author.avatar}
                     alt={siteConfig.author.name}
-                    fill
+                    width={48}
+                    height={48}
+                    loading="lazy"
                     unoptimized
-                    className="object-cover"
+                    className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="space-y-1.5">

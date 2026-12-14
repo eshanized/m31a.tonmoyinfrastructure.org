@@ -1,15 +1,26 @@
 import { getRepoMetrics } from '@/lib/github';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 import CommunityContent from '@/components/community/CommunityContent';
+import JsonLd from '@/components/seo/JsonLd';
 
 export const metadata = createPageMetadata({
-  title: 'Community & Ecosystem',
+  title: 'Community & Open Source',
   description:
-    'Join the M31A open-source community: contributing guides, security disclosures, issue tracking, and ecosystem repositories.',
+    'Join the M31A open-source community: GitHub repository, contributing guides, discussions, and security advisories.',
   path: '/community',
 });
 
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'Community', href: '/community' },
+]);
+
 export default async function CommunityPage() {
   const metrics = await getRepoMetrics();
-  return <CommunityContent initialMetrics={metrics} />;
+  return (
+    <>
+      <JsonLd data={breadcrumbData} />
+      <CommunityContent initialMetrics={metrics} />
+    </>
+  );
 }

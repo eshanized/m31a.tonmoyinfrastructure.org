@@ -5,12 +5,12 @@ import Badge from '@/components/ui/Badge';
 import PageHeader from '@/components/ui/PageHeader';
 import SecurityArchitecture from '@/components/demonstrations/SecurityArchitecture';
 import JsonLd from '@/components/seo/JsonLd';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
-  title: 'Security and Execution Controls',
-  description: 'Understand M31A workspace trust, approval modes, policy rules, sandbox options, remote key isolation, and responsible security reporting before running an AI coding agent.',
+  title: 'Security & Execution Controls',
+  description: 'Review M31A workspace trust, four approval modes, policy rules, Windows AppContainer, macOS Seatbelt, and container sandboxing.',
   path: '/security',
   keywords: ['M31A security', 'AI coding agent permissions', 'coding agent sandbox', 'M31A approval modes'],
 });
@@ -41,10 +41,16 @@ const controls = [
   ['Credential & remote isolation', 'Masks API key input in the TUI and uses OS keychain storage where available. With m31a remote, source code and LLM keys never leave your workstation.'],
 ];
 
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'Security', href: '/security' },
+]);
+
 export default function SecurityPage() {
   return (
     <div className="w-full bg-background">
       <JsonLd data={structuredData} />
+      <JsonLd data={breadcrumbData} />
 
       <PageHeader
         eyebrow="Security & Trust"

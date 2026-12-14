@@ -29,6 +29,7 @@ export default function Footer() {
     {
       title: 'Documentation',
       links: [
+        { label: 'Help & Guides', href: '/help' },
         { label: 'Official Docs', href: siteConfig.links.docs, external: true },
         { label: 'Installation Guide', href: siteConfig.links.installationGuide, external: true },
         { label: 'Quickstart Guide', href: `${siteConfig.links.docs}docs/getting-started/quickstart`, external: true },
@@ -185,9 +186,11 @@ export default function Footer() {
                 <Image
                   src={siteConfig.author.avatar}
                   alt={siteConfig.author.name}
-                  fill
+                  width={20}
+                  height={20}
+                  loading="lazy"
                   unoptimized
-                  className="object-cover"
+                  className="h-full w-full object-cover"
                 />
               </span>
               <span>Eshan Roy</span>

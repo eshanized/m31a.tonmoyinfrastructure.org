@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/seo/JsonLd';
 import ExtensionDetailView from '@/components/extensions/ExtensionDetailView';
 import { getExtensionBySlug, getExtensions } from '@/lib/extensions';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const dynamicParams = false;
@@ -25,9 +25,14 @@ export async function generateMetadata({ params }) {
   const extension = getExtensionBySlug(slug);
   if (!extension) return {};
 
+  const shortTitle = `${extension.extensionName} Extension`;
+  const title = shortTitle.length <= 53 ? shortTitle : extension.extensionName.slice(0, 53);
+  const rawDesc = extension.extensionDescription || `${extension.extensionName} extension for M31A.`;
+  const description = rawDesc.length <= 155 ? rawDesc : `${rawDesc.slice(0, 152)}...`;
+
   return createPageMetadata({
-    title: `${extension.extensionName} — M31A Extension`,
-    description: extension.extensionDescription,
+    title,
+    description,
     path: `/extensions/${extension.slug}`,
     keywords: [
       extension.extensionName,
@@ -68,9 +73,16 @@ export default async function ExtensionDetailPage({ params }) {
       : {}),
   };
 
+  const breadcrumbData = getBreadcrumbStructuredData([
+    { name: 'Home', href: '/' },
+    { name: 'Extensions', href: '/extensions' },
+    { name: extension.extensionName, href: `/extensions/${extension.slug}` },
+  ]);
+
   return (
     <>
       <JsonLd data={structuredData} />
+      <JsonLd data={breadcrumbData} />
       <ExtensionDetailView extension={extension} />
     </>
   );

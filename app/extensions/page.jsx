@@ -1,13 +1,13 @@
 import JsonLd from '@/components/seo/JsonLd';
 import ExtensionsCatalogue from '@/components/extensions/ExtensionsCatalogue';
 import { getExtensions, REGISTRY_PUBLIC_URL } from '@/lib/extensions';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
   title: 'Extensions Catalogue',
   description:
-    'Discover, inspect, and install M31A extensions bundling MCP servers, Agent Skills, agents, lifecycle hooks, custom commands, context files, policies, and themes.',
+    'Discover and install M31A extensions bundling MCP servers, Agent Skills, lifecycle hooks, custom commands, policies, and themes.',
   path: '/extensions',
   keywords: [
     'M31A extensions',
@@ -51,9 +51,15 @@ export default function ExtensionsPage() {
     },
   };
 
+  const breadcrumbData = getBreadcrumbStructuredData([
+    { name: 'Home', href: '/' },
+    { name: 'Extensions', href: '/extensions' },
+  ]);
+
   return (
     <>
       <JsonLd data={structuredData} />
+      <JsonLd data={breadcrumbData} />
       <ExtensionsCatalogue extensions={extensions} />
     </>
   );

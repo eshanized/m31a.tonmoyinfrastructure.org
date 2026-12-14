@@ -99,7 +99,7 @@ export default function BlogArticle({ post, html, headings }) {
                 <span className="blog-article-avatar">
                   <Image
                     src={siteConfig.author.avatar}
-                    alt=""
+                    alt={`${post.author} avatar`}
                     width={42}
                     height={42}
                     unoptimized
@@ -168,7 +168,7 @@ export default function BlogArticle({ post, html, headings }) {
                 <span className="blog-article-avatar blog-article-avatar-large">
                   <Image
                     src={siteConfig.author.avatar}
-                    alt=""
+                    alt={`${post.author} avatar`}
                     width={52}
                     height={52}
                     unoptimized

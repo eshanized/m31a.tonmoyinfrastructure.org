@@ -5,13 +5,13 @@ import QuickInstallPill from '@/components/hero/QuickInstallPill';
 import GettingStartedClient from '@/components/pages/GettingStartedClient';
 import Reveal from '@/components/fx/Reveal';
 import JsonLd from '@/components/seo/JsonLd';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
-  title: 'Getting Started with M31A',
+  title: 'Getting Started & Installers',
   description:
-    'Install M31A via OS-native binaries (.msi, .exe, .dmg, .pkg, .deb, .rpm, Arch), Chocolatey, or npm, configure NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, or Cloudflare Workers AI, and start your first terminal coding-agent session.',
+    'Install M31A via npx, Chocolatey, MSI, DMG, DEB, RPM, or Arch, configure NVIDIA NIM or 6 other providers, and run your first session.',
   path: '/getting-started',
   keywords: ['install M31A', 'M31A quickstart', 'M31A binaries', 'TokenRouter', 'OrcaRouter', 'Cloudflare Workers AI', 'terminal AI coding agent'],
 });
@@ -27,10 +27,16 @@ const structuredData = {
   publisher: { '@type': 'Organization', name: siteConfig.author.organization, url: 'https://tonmoyinfrastructure.org' },
 };
 
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'Getting Started', href: '/getting-started' },
+]);
+
 export default function GettingStartedPage() {
   return (
     <div className="w-full bg-background">
       <JsonLd data={structuredData} />
+      <JsonLd data={breadcrumbData} />
 
       <PageHeader
         eyebrow={`Quickstart · v${siteConfig.version}`}

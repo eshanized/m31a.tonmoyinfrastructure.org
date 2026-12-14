@@ -26,22 +26,26 @@ const faqStructuredData = JSON.stringify({
 }).replace(/</g, '\\u003c');
 
 export const metadata = {
-  title: 'M31A — Terminal AI Coding Agent',
+  title: { absolute: 'M31A — Terminal AI Coding Agent' },
   description:
-    'M31A (Mubasshira 31 Autonomous) is an open-source terminal AI coding agent with M31A Impact static dependency analysis, multi-provider inference, History V2 checkpoints, sandboxing, and Telegram remote control. Run it with npx m31a.',
+    'We distribute M31A, an open-source terminal AI coding agent with Impact dependency analysis, 7 model providers, sandboxing, and Telegram control.',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'M31A — Terminal AI Coding Agent',
-    description: siteConfig.description,
+    description:
+      'We distribute M31A, an open-source terminal AI coding agent with Impact dependency analysis, 7 model providers, sandboxing, and Telegram control.',
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: 'en_US',
     type: 'website',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'M31A — Terminal AI Coding Agent' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'M31A — Terminal AI Coding Agent',
-    description: siteConfig.description,
+    description:
+      'We distribute M31A, an open-source terminal AI coding agent with Impact dependency analysis, 7 model providers, sandboxing, and Telegram control.',
+    images: ['/twitter-image'],
   },
 };
 

@@ -38,7 +38,7 @@ export default function Introduction() {
                   controls
                   playsInline
                   preload="metadata"
-                  poster="/images/m31a-tui-preview.png"
+                  poster="/images/m31a-tui-preview.webp"
                   className="h-full w-full object-cover"
                   aria-label="M31A product walkthrough video"
                 >

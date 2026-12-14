@@ -11,6 +11,8 @@ const ROUTES = [
   { path: '/tutorials/telegram-remote-assistant', titleExpected: /M31A Remote Assistant/i },
   { path: '/architecture', titleExpected: /Architecture/i },
   { path: '/about', titleExpected: /About M31A/i },
+  { path: '/help', titleExpected: /M31A Help & Buying Guides/i },
+  { path: '/help/what-does-m31a-cost', titleExpected: /What Does M31A Cost/i },
   { path: '/blog', titleExpected: /Engineering Journal/i },
   { path: '/blog/2026-12-07-m31a-telegram-remote-assistant', titleExpected: /Controlling Your Local Coding Agent from Telegram/i },
   { path: '/blog/2026-12-05-m31a-v023', titleExpected: /Making Agent Work Easier/i },
@@ -46,5 +48,29 @@ test.describe('Complete Route Coverage & 200 Status Verification', () => {
     const response = await page.request.get('/docs', { maxRedirects: 0 });
     expect([307, 308, 301, 302]).toContain(response.status());
     expect(response.headers()['location']).toBe('https://eshanized.is-a.dev/M31A/');
+  });
+
+  test('serves robots.txt, sitemap.xml, llms.txt, and IndexNow key', async ({ page }) => {
+    const robotsRes = await page.request.get('/robots.txt');
+    expect(robotsRes.status()).toBe(200);
+    const robotsTxt = await robotsRes.text();
+    expect(robotsTxt).toContain('Disallow: /admin');
+    expect(robotsTxt).toContain('Sitemap: https://m31a.tonmoyinfrastructure.org/sitemap.xml');
+
+    const sitemapRes = await page.request.get('/sitemap.xml');
+    expect(sitemapRes.status()).toBe(200);
+    const sitemapXml = await sitemapRes.text();
+    expect(sitemapXml).toContain('<lastmod>');
+    expect(sitemapXml).toContain('https://m31a.tonmoyinfrastructure.org/help/what-does-m31a-cost');
+
+    const llmsRes = await page.request.get('/llms.txt');
+    expect(llmsRes.status()).toBe(200);
+    const llmsTxt = await llmsRes.text();
+    expect(llmsTxt).toContain('# M31A');
+    expect(llmsTxt.split('\n').length).toBeLessThan(150);
+
+    const keyRes = await page.request.get('/1605c101582a3fb73c0f4827ea72808d.txt');
+    expect(keyRes.status()).toBe(200);
+    expect((await keyRes.text()).trim()).toBe('1605c101582a3fb73c0f4827ea72808d');
   });
 });

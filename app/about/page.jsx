@@ -3,14 +3,20 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, Code2, GitBranch, ShieldCheck, 
 import Container from '@/components/ui/Container';
 import Badge from '@/components/ui/Badge';
 import PageHeader from '@/components/ui/PageHeader';
+import JsonLd from '@/components/seo/JsonLd';
 import { siteConfig } from '@/lib/site-config';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
-  title: 'About M31A and the Story Behind Its Name',
-  description: 'About M31A, an open-source terminal coding agent, including its architecture, current capabilities, and the personal story behind the M31A name.',
+  title: 'About M31A & Origin Story',
+  description: 'Learn about M31A (Mubasshira 31 Autonomous), its open-source architecture, MIT license, and the personal story behind its name.',
   path: '/about',
 });
+
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'About M31A', href: '/about' },
+]);
 
 const capabilities = [
   {
@@ -38,6 +44,7 @@ const capabilities = [
 export default function AboutPage() {
   return (
     <div className="w-full bg-background">
+      <JsonLd data={breadcrumbData} />
       <PageHeader
         eyebrow="About the project"
         title="An engineering agent that works where developers already work."

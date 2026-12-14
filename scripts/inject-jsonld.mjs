@@ -42,6 +42,11 @@ function main() {
   }
 
   copyIfMissing(path.join(__dirname, '..', 'public', 'indexnow.txt'), path.join(OUT_DIR, 'indexnow.txt'));
+  copyIfMissing(
+    path.join(__dirname, '..', 'public', '1605c101582a3fb73c0f4827ea72808d.txt'),
+    path.join(OUT_DIR, '1605c101582a3fb73c0f4827ea72808d.txt'),
+  );
+  copyIfMissing(path.join(__dirname, '..', 'public', 'llms.txt'), path.join(OUT_DIR, 'llms.txt'));
   copyIfMissing(path.join(__dirname, '..', 'app', 'theme-script.js'), path.join(OUT_DIR, 'theme-script.js'));
   cleanupEmptyExtensionSentinel();
   console.log('Static-export post-processing complete.');

@@ -110,7 +110,7 @@ describe('Markdown blog content', () => {
 
   it('loads the telegram remote assistant article cover URL, alt text, and tutorial link', () => {
     const post = getPostBySlug('2026-12-07-m31a-telegram-remote-assistant');
-    expect(post?.cover).toBe('/blog/m31a-telegram-remote-assistant-illustration.jpg');
+    expect(post?.cover).toBe('/blog/m31a-telegram-remote-assistant-illustration.webp');
     expect(post?.coverAlt).toContain('encrypted lock tunnel');
     const rendered = renderMarkdown(post?.content || '');
     expect(rendered.html).toContain('href="/tutorials/telegram-remote-assistant"');

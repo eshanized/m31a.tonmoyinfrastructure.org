@@ -7,7 +7,7 @@ import PageHeader from '@/components/ui/PageHeader';
 import JsonLd from '@/components/seo/JsonLd';
 import AgentWorkflow from '@/components/demonstrations/AgentWorkflow';
 import { siteConfig } from '@/lib/site-config';
-import { createPageMetadata } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 import LiveVersionText from '@/components/ui/LiveVersionText';
 import Reveal from '@/components/fx/Reveal';
 
@@ -138,10 +138,14 @@ const ROADMAP_MILESTONES = [
 ];
 
 const structuredData = generateArchitectureStructuredData();
+const breadcrumbData = getBreadcrumbStructuredData([
+  { name: 'Home', href: '/' },
+  { name: 'Architecture', href: '/architecture' },
+]);
 const metadata = createPageMetadata({
   title: 'Architecture & Monorepo',
   description:
-    'How M31A is built: an npm-workspaces TypeScript monorepo with @m31a/cli, @m31a/core, M31A Impact, History V2, multi-provider inference, Telegram remote integrations, and SEA native installers.',
+    'Inspect the M31A TypeScript monorepo (@m31a/cli, @m31a/core, @m31a/genai, @m31a/devtools), runtime layers, and public roadmap.',
   path: '/architecture',
 });
 
@@ -151,6 +155,7 @@ export default function ArchitecturePage() {
   return (
     <div className="w-full bg-background">
       <JsonLd data={structuredData} />
+      <JsonLd data={breadcrumbData} />
 
       <PageHeader
         eyebrow="System Topology · npm workspaces"

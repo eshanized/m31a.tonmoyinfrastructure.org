@@ -6,9 +6,10 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/validate-extensions.mjs",
+    "prebuild": "node scripts/validate-extensions.mjs && node scripts/generate-llms-txt.mjs",
     "build": "next build",
     "postbuild": "node scripts/inject-jsonld.mjs",
+    "indexnow:submit": "node scripts/submit-indexnow.mjs",
     "start": "next start",
     "lint": "eslint .",
     "validate:extensions": "node scripts/validate-extensions.mjs",
