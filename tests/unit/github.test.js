@@ -11,6 +11,8 @@ import {
   FALLBACK_RELEASE,
   FALLBACK_REPO_DATA,
   FALLBACK_CHANGELOG,
+  normalizeContributors,
+  fetchLiveContributors,
 } from '@/lib/github';
 
 describe('GitHub Integration Module', () => {
@@ -119,6 +121,89 @@ describe('GitHub Integration Module', () => {
         process.env.GITHUB_TOKEN = prevToken;
       }
     }
+  });
+
+  it('normalizes named contributors and excludes bot accounts', () => {
+    const contributors = normalizeContributors(
+      [
+        { login: 'alice', type: 'User', avatar_url: 'https://avatars.githubusercontent.com/u/1', contributions: 8 },
+        { login: 'deploy-service', type: 'Bot', contributions: 100 },
+        { login: 'github-actions[bot]', type: 'User', contributions: 20 },
+        { login: 'profile-bot', type: 'User', contributions: 4 },
+        { login: 'bob', type: 'User', contributions: 3 },
+      ],
+      {
+        alice: { type: 'User', name: 'Alice Example', bio: 'Builds reliable software.' },
+        'profile-bot': { type: 'Bot', name: 'Automation' },
+        bob: { type: 'User', name: '' },
+      },
+    );
+
+    expect(contributors.map((contributor) => contributor.login)).toEqual(['alice', 'bob']);
+    expect(contributors[0]).toMatchObject({
+      name: 'Alice Example',
+      bio: 'Builds reliable software.',
+      contributions: 8,
+      profile_url: 'https://github.com/alice',
+    });
+    expect(contributors[1].name).toBe('bob');
+  });
+
+  it('fetches the repository contributor list, enriches profiles, and caches the result', async () => {
+    localStorage.removeItem('m31a:github:contributors:v1');
+
+    globalThis.fetch = vi.fn(async (url) => {
+      const requestUrl = String(url);
+      if (requestUrl.includes('/contributors?')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [
+            {
+              login: 'ada',
+              type: 'User',
+              avatar_url: 'https://avatars.githubusercontent.com/u/2',
+              contributions: 7,
+            },
+            {
+              login: 'github-actions[bot]',
+              type: 'Bot',
+              contributions: 99,
+            },
+          ],
+        };
+      }
+
+      if (requestUrl.endsWith('/users/ada')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            login: 'ada',
+            type: 'User',
+            name: 'Ada Lovelace',
+            bio: 'Computing pioneer.',
+            avatar_url: 'https://avatars.githubusercontent.com/u/2',
+          }),
+        };
+      }
+
+      return { ok: false, status: 404, json: async () => ({}) };
+    });
+
+    const contributors = await fetchLiveContributors();
+    expect(contributors).toHaveLength(1);
+    expect(contributors[0]).toMatchObject({
+      login: 'ada',
+      name: 'Ada Lovelace',
+      bio: 'Computing pioneer.',
+      contributions: 7,
+    });
+    expect(globalThis.fetch).toHaveBeenCalledTimes(2);
+
+    const cached = await fetchLiveContributors();
+    expect(cached).toEqual(contributors);
+    expect(globalThis.fetch).toHaveBeenCalledTimes(2);
   });
 
   it('returns null from live fetchers when rate-limited so build-time data is preserved', async () => {
