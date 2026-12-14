@@ -57,52 +57,80 @@ jobs:
       - name: Extract URLs from sitemap
         id: sitemap
         run: |
-          # Parse sitemap.xml for URLs
-          urls=$(grep -oP '<loc>\K[^<]+' out/sitemap.xml | tr '\n' ',' | sed 's/,$//')
-          echo "urls=$urls" >> $GITHUB_OUTPUT
-          echo "Found URLs: $urls"
+          # Parse sitemap.xml for URLs.
+          urls=$(grep -oP '<loc>\\K[^<]+' out/sitemap.xml | paste -sd, -)
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
+          echo "Found sitemap URLs."
 
-      - name: Submit to IndexNow (Bing)
+      - name: Submit sitemap to IndexNow providers
         if: github.event_name != 'pull_request' && steps.sitemap.outputs.urls != ''
+        env:
+          INDEXNOW_URLS: ${{ steps.sitemap.outputs.urls }}
         run: |
+          set -euo pipefail
+
           KEY="1605c101582a3fb73c0f4827ea72808d"
           HOST="m31a.tonmoyinfrastructure.org"
-          URLS="${{ steps.sitemap.outputs.urls }}"
+          KEY_LOCATION="https://$HOST/indexnow.txt"
 
-          # Submit each URL individually (IndexNow accepts batch but individual is safer)
-          IFS=',' read -ra URL_ARRAY <<< "$URLS"
-          for url in "${URL_ARRAY[@]}"; do
-            echo "Submitting: $url"
-            response=$(curl -s -w "\n%{http_code}" -X POST "https://www.bing.com/indexnow" \
-              -H "Content-Type: application/json" \
-              -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/indexnow.txt\",\"urlList\":[\"$url\"]}")
-            http_code=$(echo "$response" | tail -n1)
-            body=$(echo "$response" | head -n-1)
-            echo "Response: $body (HTTP $http_code)"
-            if [ "$http_code" != "200" ]; then
-              echo "Warning: Failed to submit $url"
+          # Submit the sitemap as a batch instead of sending one request per URL.
+          URL_LIST_JSON=$(jq -cn --arg urls "$INDEXNOW_URLS" '$urls | split(",")')
+          PAYLOAD=$(jq -cn \
+            --arg host "$HOST" \
+            --arg key "$KEY" \
+            --arg keyLocation "$KEY_LOCATION" \
+            --argjson urlList "$URL_LIST_JSON" \
+            '{host: $host, key: $key, keyLocation: $keyLocation, urlList: $urlList}')
+
+          submit_to_indexnow() {
+            local provider="$1"
+            local endpoint="$2"
+            local response_file
+            local http_code
+            local curl_status
+
+            response_file=$(mktemp)
+
+            # Indexing is best-effort. Retry transient network/HTTP2 failures,
+            # but do not fail site CI when an external indexing provider is down.
+            if http_code=$(curl \
+              --http1.1 \
+              --silent \
+              --show-error \
+              --connect-timeout 10 \
+              --max-time 30 \
+              --retry 3 \
+              --retry-all-errors \
+              --retry-delay 2 \
+              --retry-max-time 90 \
+              --output "$response_file" \
+              --write-out '%{http_code}' \
+              --request POST "$endpoint" \
+              --header 'Content-Type: application/json' \
+              --data-binary "$PAYLOAD"); then
+              case "$http_code" in
+                200|202)
+                  echo "::notice::$provider accepted the sitemap URL batch (HTTP $http_code)."
+                  ;;
+                *)
+                  echo "::warning::$provider returned HTTP $http_code; indexing submission was not confirmed."
+                  if [[ -s "$response_file" ]]; then
+                    head -c 1000 "$response_file"
+                    echo
+                  fi
+                  ;;
+              esac
+            else
+              curl_status=$?
+              echo "::warning::$provider submission failed after retries (curl exit $curl_status)."
+              if [[ -s "$response_file" ]]; then
+                head -c 1000 "$response_file"
+                echo
+              fi
             fi
-            sleep 0.1  # Rate limiting courtesy
-          done
 
-      - name: Submit to IndexNow (Yandex)
-        if: github.event_name != 'pull_request' && steps.sitemap.outputs.urls != ''
-        run: |
-          KEY="1605c101582a3fb73c0f4827ea72808d"
-          HOST="m31a.tonmoyinfrastructure.org"
-          URLS="${{ steps.sitemap.outputs.urls }}"
+            rm -f "$response_file"
+          }
 
-          IFS=',' read -ra URL_ARRAY <<< "$URLS"
-          for url in "${URL_ARRAY[@]}"; do
-            echo "Submitting to Yandex: $url"
-            response=$(curl -s -w "\n%{http_code}" -X POST "https://yandex.com/indexnow" \
-              -H "Content-Type: application/json" \
-              -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/indexnow.txt\",\"urlList\":[\"$url\"]}")
-            http_code=$(echo "$response" | tail -n1)
-            body=$(echo "$response" | head -n-1)
-            echo "Response: $body (HTTP $http_code)"
-            if [ "$http_code" != "200" ]; then
-              echo "Warning: Failed to submit $url to Yandex"
-            fi
-            sleep 0.1
-          done
+          submit_to_indexnow "Bing" "https://www.bing.com/indexnow"
+          submit_to_indexnow "Yandex" "https://yandex.com/indexnow"
