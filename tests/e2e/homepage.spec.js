@@ -15,6 +15,10 @@ test.describe('M31A Homepage & Interactive Elements', () => {
 
     const introVideo = page.locator('video[aria-label="M31A product walkthrough video"]').first();
     await expect(introVideo).toBeVisible();
+
+    const hallOfFame = page.locator('#hall-of-fame');
+    await expect(hallOfFame).toBeVisible();
+    await expect(hallOfFame.getByRole('heading', { name: 'Hall of Fame' })).toBeVisible();
   });
 
   test('switches OS download targets in hero binary dock', async ({ page }) => {
