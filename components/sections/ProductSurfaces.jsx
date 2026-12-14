@@ -132,8 +132,8 @@ function ImpactMap() {
 
   return (
     <div className="relative min-w-0">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#1b3454] pb-2 font-mono text-[10px] text-[#7d94b3]">
-        <span className="truncate text-[#9fb3cc]">/impact explain packages/cli/src/commands/about.ts</span>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#333e42] pb-2 font-mono text-[10px] text-[#8b9799]">
+        <span className="truncate text-[#b3b9b8]">/impact explain packages/cli/src/commands/about.ts</span>
         <span className="tabular-nums text-[#eeb862]">{active.riskLabel}</span>
       </div>
 
@@ -188,29 +188,29 @@ function ImpactMap() {
           );
         })}
 
-        <span className="coordinate absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-8 translate-y-[3.25rem] text-[#3d6596]">
+        <span className="coordinate absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-8 translate-y-[3.25rem] text-[#5c6e73]">
           search radius · 28 files
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-px overflow-hidden border border-[#1b3454] bg-[#1b3454] sm:grid-cols-3">
-        <div className="bg-[#081627] p-3">
-          <div className="font-mono text-[9px] text-[#7d94b3]">affected files</div>
-          <div className="mt-1 font-display text-2xl text-[#e8f0ff] tabular-nums"><Counter value={28} /></div>
+      <div className="grid grid-cols-1 gap-px overflow-hidden border border-[#333e42] bg-[#333e42] sm:grid-cols-3">
+        <div className="bg-[#1b2326] p-3">
+          <div className="font-mono text-[9px] text-[#8b9799]">affected files</div>
+          <div className="mt-1 font-display text-2xl text-[#dadada] tabular-nums"><Counter value={28} /></div>
         </div>
-        <div className="bg-[#081627] p-3">
-          <div className="font-mono text-[9px] text-[#7d94b3]">lcov measured</div>
+        <div className="bg-[#1b2326] p-3">
+          <div className="font-mono text-[9px] text-[#8b9799]">lcov measured</div>
           <div className="mt-1 font-display text-2xl text-[#e57474] tabular-nums"><Counter value={42.85} decimals={2} suffix="%" /></div>
         </div>
-        <div className="bg-[#081627] p-3">
-          <div className="font-mono text-[9px] text-[#7d94b3]">{active.depth} · risk</div>
-          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#1b3454]">
+        <div className="bg-[#1b2326] p-3">
+          <div className="font-mono text-[9px] text-[#8b9799]">{active.depth} · risk</div>
+          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#333e42]">
             <div
               className="h-full rounded-full bg-[#e57474] transition-[width] duration-500"
               style={{ width: `${Math.max(4, active.risk)}%` }}
             />
           </div>
-          <div className="mt-1.5 font-mono text-[10px] text-[#9fb3cc]">{active.note}</div>
+          <div className="mt-1.5 font-mono text-[10px] text-[#b3b9b8]">{active.note}</div>
         </div>
       </div>
     </div>
@@ -240,57 +240,57 @@ export default function ProductSurfaces() {
         />
 
         <Reveal className="mt-8">
-          <div className="ticked grid grid-cols-1 overflow-hidden rounded-large border border-[#1d3a5c] bg-[#061120] text-[#e8f0ff] lg:grid-cols-12">
-            <div className="flex min-w-0 flex-col justify-between gap-6 border-b border-[#1b3454] p-5 sm:p-7 lg:col-span-6 lg:border-b-0 lg:border-r lg:p-9">
+          <div className="ticked grid grid-cols-1 overflow-hidden rounded-large border border-[#37444a] bg-[#141b1e] text-[#dadada] lg:grid-cols-12">
+            <div className="flex min-w-0 flex-col justify-between gap-6 border-b border-[#333e42] p-5 sm:p-7 lg:col-span-6 lg:border-b-0 lg:border-r lg:p-9">
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="terminal" size="sm" icon={Network}>
                     @m31a/core · impact
                   </Badge>
-                  <span className="font-mono text-[10px] text-[#7d94b3]">static code intelligence</span>
+                  <span className="font-mono text-[10px] text-[#8b9799]">static code intelligence</span>
                 </div>
 
-                <h3 className="max-w-sm font-display text-2xl leading-[1.05] tracking-[-0.03em] text-[#e8f0ff] sm:text-3xl">
+                <h3 className="max-w-sm font-display text-2xl leading-[1.05] tracking-[-0.03em] text-[#dadada] sm:text-3xl">
                   M31A Impact Engine
                 </h3>
 
-                <p className="max-w-md text-[13px] leading-relaxed text-[#9fb3cc]">
-                  A checksum-verified <span className="font-mono text-[#e8f0ff]">SemanticDependencyGraph</span>{' '}
+                <p className="max-w-md text-[13px] leading-relaxed text-[#b3b9b8]">
+                  A checksum-verified <span className="font-mono text-[#dadada]">SemanticDependencyGraph</span>{' '}
                   indexes TypeScript ASTs, JSON manifests, and Python modules, then maps
                   coverage directly onto callers.
                 </p>
 
-                <ul className="space-y-2.5 border-t border-[#1b3454] pt-4">
+                <ul className="space-y-2.5 border-t border-[#333e42] pt-4">
                   {[
                     '/impact status, index, file, symbol, diff, and explain',
                     'impact_analysis available even in read-only plan mode',
                     'Bidirectional conflict checks before parallel agent_team runs',
                   ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-[12px] leading-relaxed text-[#9fb3cc]">
+                    <li key={item} className="flex items-start gap-2.5 text-[12px] leading-relaxed text-[#b3b9b8]">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#e57474]" strokeWidth={1.5} aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#1b3454] bg-[#1b3454] sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#333e42] bg-[#333e42] sm:grid-cols-4">
                   {[
                     ['affected', '28 files'],
                     ['max depth', '6'],
                     ['lcov', '42.85%'],
                     ['index', '38ms'],
                   ].map(([label, value]) => (
-                    <div key={label} className="bg-[#081627] px-3 py-2.5">
-                      <div className="font-mono text-[9px] text-[#7d94b3]">{label}</div>
-                      <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#e8f0ff]">
+                    <div key={label} className="bg-[#1b2326] px-3 py-2.5">
+                      <div className="font-mono text-[9px] text-[#8b9799]">{label}</div>
+                      <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#dadada]">
                         {value}
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="space-y-2 rounded border border-[#1b3454] bg-[#081627] p-3.5 font-mono text-[10px]">
-                  <div className="flex items-center justify-between gap-2 text-[#7d94b3]">
+                <div className="space-y-2 rounded border border-[#333e42] bg-[#1b2326] p-3.5 font-mono text-[10px]">
+                  <div className="flex items-center justify-between gap-2 text-[#8b9799]">
                     <span>traversal · about.ts</span>
                     <span className="text-[#e57474]">depth-bounded</span>
                   </div>
@@ -301,20 +301,20 @@ export default function ProductSurfaces() {
                     ['depth 6', 'm31a.tsx', 'entrypoint'],
                   ].map(([depth, file, meta]) => (
                     <div key={depth} className="flex items-baseline justify-between gap-2">
-                      <span className="w-14 shrink-0 text-[#7d94b3]">{depth}</span>
-                      <span className="min-w-0 flex-1 truncate text-[#e8f0ff]">{file}</span>
-                      <span className="shrink-0 text-[#7d94b3]">{meta}</span>
+                      <span className="w-14 shrink-0 text-[#8b9799]">{depth}</span>
+                      <span className="min-w-0 flex-1 truncate text-[#dadada]">{file}</span>
+                      <span className="shrink-0 text-[#8b9799]">{meta}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-[#1b3454] pt-4">
+              <div className="flex items-center justify-between gap-3 border-t border-[#333e42] pt-4">
                 <span className="inline-flex items-center gap-2 font-mono text-[10px] text-[#e57474]">
                   <span className="status-dot" aria-hidden="true" />
                   graph indexed · 38ms
                 </span>
-                <span className="font-mono text-[10px] text-[#7d94b3]">read-only</span>
+                <span className="font-mono text-[10px] text-[#8b9799]">read-only</span>
               </div>
             </div>
 
@@ -359,7 +359,7 @@ export default function ProductSurfaces() {
                     </div>
 
                     <div className="space-y-3">
-                      <pre className="overflow-x-auto whitespace-pre rounded border border-[#1d3a5c] bg-[#061120] p-3 font-mono text-[10px] leading-relaxed text-[#9fb3cc]">
+                      <pre className="overflow-x-auto whitespace-pre rounded border border-[#37444a] bg-[#141b1e] p-3 font-mono text-[10px] leading-relaxed text-[#b3b9b8]">
                         <code>{surface.snippet}</code>
                       </pre>
 

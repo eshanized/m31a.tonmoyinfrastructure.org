@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="relative w-full overflow-hidden bg-[#061120] text-[#e8f0ff]">
+    <div className="relative w-full overflow-hidden bg-[#141b1e] text-[#dadada]">
       <Starfield className="absolute inset-0 h-full w-full opacity-70" density={0.9} theme="dark" />
       <div
         aria-hidden="true"
@@ -19,7 +19,7 @@ export default function NotFound() {
       />
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 text-[#2b4d78] opacity-60"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 text-[#475458] opacity-60"
         viewBox="0 0 600 600"
         fill="none"
       >
@@ -45,7 +45,7 @@ export default function NotFound() {
           404
         </h1>
 
-        <p className="mt-6 max-w-md text-pretty text-[15px] leading-relaxed text-[#9fb3cc]">
+        <p className="mt-6 max-w-md text-pretty text-[15px] leading-relaxed text-[#b3b9b8]">
           This coordinate doesn&apos;t resolve to a page on this site. Recalibrate to the
           homepage, or jump straight into the terminal.
         </p>
@@ -53,14 +53,14 @@ export default function NotFound() {
         <div className="mt-8 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
           <a
             href="/"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#e57474] px-5 text-sm font-medium text-[#061120] transition-colors hover:bg-[#f49a9a]"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#e57474] px-5 text-sm font-medium text-[#141b1e] transition-colors hover:bg-[#f49a9a]"
           >
             Return home
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           </a>
           <a
             href="/features"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[#2b4d78] bg-[#0a1a30] px-5 text-sm font-medium text-[#e8f0ff] transition-colors hover:border-[#e57474]"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[#475458] bg-[#232a2d] px-5 text-sm font-medium text-[#dadada] transition-colors hover:border-[#e57474]"
           >
             Explore features
           </a>
@@ -70,7 +70,7 @@ export default function NotFound() {
           <QuickInstallPill command={siteConfig.installCommand} tone="night" />
         </div>
 
-        <p className="mt-14 font-mono text-[10px] text-[#7d94b3]">
+        <p className="mt-14 font-mono text-[10px] text-[#8b9799]">
           dwg m31a-404 · sheet not found · check the drawing index
         </p>
       </div>

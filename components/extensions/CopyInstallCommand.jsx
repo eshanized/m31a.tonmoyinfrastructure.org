@@ -20,11 +20,11 @@ export default function CopyInstallCommand({
 
   return (
     <div
-      className={`flex items-center justify-between gap-2 rounded-[8px] bg-[#071426] border border-[#1e3a5f] px-3 py-2 text-xs font-mono text-[#e8f0ff] min-w-0 ${className}`}
+      className={`flex items-center justify-between gap-2 rounded-[8px] bg-[#171f23] border border-[#3a474d] px-3 py-2 text-xs font-mono text-[#dadada] min-w-0 ${className}`}
     >
       <div className="flex items-center gap-2 min-w-0 overflow-x-auto">
         <Terminal className="w-3.5 h-3.5 text-[#e57474] shrink-0" strokeWidth={1.5} aria-hidden="true" />
-        <code className="whitespace-nowrap select-all text-[#e8f0ff]">{command}</code>
+        <code className="whitespace-nowrap select-all text-[#dadada]">{command}</code>
       </div>
       <button
         type="button"
@@ -34,7 +34,7 @@ export default function CopyInstallCommand({
             ? `Copy install command for ${extensionName}`
             : 'Copy install command'
         }
-        className="inline-flex items-center gap-1.5 px-2 py-1 rounded-[5px] bg-[#0d2038] border border-[#1e3a5f] text-[#9fb3cc] hover:text-[#e8f0ff] hover:border-[#2b4d78] transition-colors shrink-0"
+        className="inline-flex items-center gap-1.5 px-2 py-1 rounded-[5px] bg-[#2a3336] border border-[#3a474d] text-[#b3b9b8] hover:text-[#dadada] hover:border-[#475458] transition-colors shrink-0"
       >
         {copied ? (
           <>

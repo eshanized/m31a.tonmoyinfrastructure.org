@@ -16,7 +16,7 @@ function ContributorCard({ contributor }) {
       href={contributor.profile_url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex min-w-0 items-start gap-4 border-b border-border py-4 transition-colors hover:bg-surface/60"
+      className="group flex min-w-0 items-start gap-4 rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-border-strong hover:bg-surface-muted/50"
       aria-label={`${contributor.name} (@${contributor.login}) on GitHub`}
     >
       {contributor.avatar_url ? (
@@ -153,7 +153,7 @@ export default function HallOfFame() {
           ) : null}
 
           {status === 'ready' ? (
-            <div className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {contributors.map((contributor) => (
                 <ContributorCard key={contributor.login} contributor={contributor} />
               ))}

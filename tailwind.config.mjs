@@ -68,6 +68,14 @@ export default {
           subtle: withOpacity('--redline-subtle'),
           foreground: withOpacity('--redline-foreground'),
         },
+        everblush: {
+          red: withOpacity('--eb-red'),
+          green: withOpacity('--eb-green'),
+          yellow: withOpacity('--eb-yellow'),
+          blue: withOpacity('--eb-blue'),
+          magenta: withOpacity('--eb-magenta'),
+          cyan: withOpacity('--eb-cyan'),
+        },
       },
       borderRadius: {
         small: '6px',

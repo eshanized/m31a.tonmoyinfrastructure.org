@@ -13,7 +13,7 @@ export default function FinalCTA() {
   return (
     <section
       id="cta"
-      className="relative w-full overflow-hidden border-t border-[#1b3454] bg-[#061120] text-[#e8f0ff]"
+      className="relative w-full overflow-hidden border-t border-[#333e42] bg-[#141b1e] text-[#dadada]"
     >
       <Starfield className="absolute inset-0 h-full w-full opacity-80" warp density={1.05} theme="dark" />
 
@@ -32,11 +32,11 @@ export default function FinalCTA() {
           sheet m31a-cta · open source · mit
         </p>
 
-        <h2 className="mt-6 max-w-3xl font-display text-4xl font-medium leading-[1.02] tracking-[-0.035em] text-[#e8f0ff] text-balance sm:text-5xl md:text-[4rem]">
+        <h2 className="mt-6 max-w-3xl font-display text-4xl font-medium leading-[1.02] tracking-[-0.035em] text-[#dadada] text-balance sm:text-5xl md:text-[4rem]">
           Start an engineering session in seconds
         </h2>
 
-        <p className="mt-5 max-w-xl text-pretty text-[15px] leading-relaxed text-[#9fb3cc] sm:text-base">
+        <p className="mt-5 max-w-xl text-pretty text-[15px] leading-relaxed text-[#b3b9b8] sm:text-base">
           Run immediately with npx, install an OS-native package, or build from source — with static
           impact tracing and guardrails on every edit.
         </p>
@@ -44,7 +44,7 @@ export default function FinalCTA() {
         <div className="mt-8 flex w-full flex-col items-center justify-center gap-2.5 sm:w-auto sm:flex-row">
           <a
             href="/getting-started"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#e57474] px-5 text-sm font-medium text-[#061120] transition-colors hover:bg-[#f49a9a] sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#e57474] px-5 text-sm font-medium text-[#141b1e] transition-colors hover:bg-[#f49a9a] sm:w-auto"
           >
             Get started
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -54,11 +54,11 @@ export default function FinalCTA() {
             href={siteConfig.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border border-[#2b4d78] bg-[#0a1a30] px-5 text-sm font-medium text-[#e8f0ff] transition-colors hover:border-[#3d6596] sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border border-[#475458] bg-[#232a2d] px-5 text-sm font-medium text-[#dadada] transition-colors hover:border-[#5c6e73] sm:w-auto"
           >
             <GithubIcon className="h-4 w-4" aria-hidden="true" />
             <span>GitHub</span>
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums text-[#9fb3cc]">
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums text-[#b3b9b8]">
               <Star className="h-3.5 w-3.5 text-[#e57474]" strokeWidth={1.5} aria-hidden="true" />
               {metrics.stargazers_count}
             </span>
@@ -69,12 +69,12 @@ export default function FinalCTA() {
           <QuickInstallPill command={siteConfig.installCommand} tone="night" />
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[10px] text-[#7d94b3]">
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[10px] text-[#8b9799]">
           <span>dwg m31a-001 · scale 1:1</span>
-          <span aria-hidden="true" className="text-[#2b4d78]">/</span>
+          <span aria-hidden="true" className="text-[#475458]">/</span>
           <span>drawn to scale</span>
-          <span aria-hidden="true" className="text-[#2b4d78]">/</span>
-          <span className="text-[#9fb3cc]">no telemetry</span>
+          <span aria-hidden="true" className="text-[#475458]">/</span>
+          <span className="text-[#b3b9b8]">no telemetry</span>
         </div>
       </div>
 

@@ -3,35 +3,35 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   M31A — Drafting Lab
-   A blueprint sheet brought to life: cyanotype ink navy at night, vellum paper
-   by day, signal red #e57474 as the primary ink and a deepened redline
-   derivative reserved for annotations that demand a second look (risk,
-   checkpoints, corrections).
-   Dark is the primary state; light is the same sheet under daylight, not an
-   inversion of a template. Graph ruling, registration ticks, dimension lines
-   and title blocks are the signature system — drawn once, everywhere.
+   M31A — Everblush
+   Built on the Everblush palette (github.com/everblush): soft charcoal-teal
+   surfaces #141b1e / #232a2d, paper white #dadada, and the signature accents
+   red #e57474, green #8ccf7e, yellow #e5c76b, blue #67b0e8, magenta #c47fd5,
+   cyan #6cbfbf. Red is the primary ink; the other accents appear only where
+   colour carries meaning (dependency graph depths, syntax moments, markers).
+   Dark is the native Everblush state; light is a daylight adaptation of the
+   same hues on warm paper, with deepened derivatives for text contrast.
    ───────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Light — vellum drafting paper */
-  --background: 242 238 228;        /* #f2eee4 */
-  --background-soft: 234 228 213;   /* #eae4d5 */
-  --foreground: 16 24 38;           /* #101826 */
-  --foreground-muted: 62 74 92;     /* #3e4a5c */
-  --foreground-subtle: 104 118 138; /* #68768a */
-  --foreground-inverse: 242 238 228;
+  /* Light — Everblush daylight on warm paper */
+  --background: 242 239 233;        /* #f2efe9 */
+  --background-soft: 233 228 216;   /* #e9e4d8 */
+  --foreground: 35 42 45;           /* #232a2d */
+  --foreground-muted: 76 90 94;     /* #4c5a5e */
+  --foreground-subtle: 88 102 101;  /* #586665 */
+  --foreground-inverse: 242 239 233;
 
-  --surface: 250 248 241;           /* #faf8f1 */
-  --surface-muted: 236 231 217;     /* #ece7d9 */
+  --surface: 250 248 243;           /* #faf8f3 */
+  --surface-muted: 236 231 218;     /* #ece7da */
   --surface-subtle: 222 215 196;    /* #ded7c4 */
-  --surface-card: 250 248 241;
-  --surface-dark: 10 26 48;
+  --surface-card: 250 248 243;
+  --surface-dark: 20 27 30;
 
-  --border: 203 200 185;            /* #cbc8b9 */
-  --border-strong: 168 165 146;     /* #a8a592 */
-  --border-subtle: 224 220 205;     /* #e0dccd */
-  --border-dark: 29 58 92;
+  --border: 216 211 196;            /* #d8d3c4 */
+  --border-strong: 184 178 158;     /* #b8b29e */
+  --border-subtle: 230 224 208;     /* #e6e0d0 */
+  --border-dark: 51 62 66;
 
   /* Signal red #e57474 for filled primary surfaces (dark text on red = 6.4:1) */
   --primary: 229 116 116;           /* #e57474 */
@@ -54,10 +54,18 @@
   --warning: 150 84 14;             /* #96540e */
   --warning-subtle: 247 236 210;    /* #f7ecd2 */
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  /* Everblush syntax accents (graph depths, markers, syntax moments) */
+  --eb-red: 229 116 116;            /* #e57474 */
+  --eb-green: 140 207 126;          /* #8ccf7e */
+  --eb-yellow: 229 199 107;         /* #e5c76b */
+  --eb-blue: 103 176 232;           /* #67b0e8 */
+  --eb-magenta: 196 127 213;        /* #c47fd5 */
+  --eb-cyan: 108 191 191;           /* #6cbfbf */
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
 
   --container-width: 1440px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -89,46 +97,46 @@
 
 html.dark {
   color-scheme: dark;
-  /* Dark — cyanotype blueprint */
-  --background: 6 17 32;            /* #061120 */
-  --background-soft: 9 24 42;       /* #09182a */
-  --foreground: 232 240 255;        /* #e8f0ff */
-  --foreground-muted: 159 179 204;  /* #9fb3cc */
-  --foreground-subtle: 125 148 179; /* #7d94b3 — 5.6:1 on blueprint */
-  --foreground-inverse: 6 17 32;
+  /* Dark — Everblush native */
+  --background: 20 27 30;           /* #141b1e */
+  --background-soft: 27 35 38;      /* #1b2326 */
+  --foreground: 218 218 218;        /* #dadada */
+  --foreground-muted: 179 185 184;  /* #b3b9b8 */
+  --foreground-subtle: 139 151 153; /* #8b9799 */
+  --foreground-inverse: 20 27 30;
 
-  --surface: 10 26 48;              /* #0a1a30 */
-  --surface-muted: 15 36 62;        /* #0f243e */
-  --surface-subtle: 22 48 78;       /* #16304e */
-  --surface-card: 10 26 48;
-  --surface-dark: 4 12 24;
+  --surface: 35 42 45;              /* #232a2d */
+  --surface-muted: 42 51 54;        /* #2a3336 */
+  --surface-subtle: 50 60 64;       /* #323c40 */
+  --surface-card: 35 42 45;
+  --surface-dark: 16 22 24;
 
-  --border: 27 52 84;               /* #1b3454 */
-  --border-strong: 52 84 122;       /* #34547a */
-  --border-subtle: 20 40 66;        /* #142842 */
-  --border-dark: 52 84 122;
+  --border: 51 62 66;               /* #333e42 */
+  --border-strong: 71 84 88;        /* #475458 */
+  --border-subtle: 38 47 50;        /* #262f32 */
+  --border-dark: 71 84 88;
 
   --primary: 229 116 116;           /* #e57474 — signal red, dark text 6.4:1 */
   --primary-hover: 244 154 154;     /* #f49a9a */
   --primary-foreground: 28 13 14;
 
-  --accent: 229 116 116;            /* #e57474 — 6.4:1 on blueprint */
+  --accent: 229 116 116;            /* #e57474 — 6.4:1 on Everblush */
   --accent-hover: 244 154 154;      /* #f49a9a */
-  --accent-subtle: 43 21 24;        /* #2b1518 */
+  --accent-subtle: 46 32 34;        /* #2e2022 */
   --accent-foreground: 28 13 14;
 
-  --redline: 255 107 97;            /* #ff6b61 — 6.8:1 on blueprint */
+  --redline: 255 107 97;            /* #ff6b61 — annotation coral */
   --redline-hover: 255 138 128;     /* #ff8a80 */
   --redline-subtle: 54 26 26;       /* #361a1a */
-  --redline-foreground: 6 17 32;
+  --redline-foreground: 28 13 14;
 
-  --success: 110 200 130;           /* #6ec882 */
-  --success-subtle: 18 42 30;       /* #122a1e */
-  --warning: 238 184 98;            /* #eeb862 */
-  --warning-subtle: 43 32 15;
+  --success: 140 207 126;           /* #8ccf7e — Everblush green */
+  --success-subtle: 34 48 31;       /* #22301f */
+  --warning: 229 199 107;           /* #e5c76b — Everblush yellow */
+  --warning-subtle: 51 46 28;
 
-  --panel-shadow: 0 40px 90px -56px rgb(0 0 0 / 0.9);
-  --panel-highlight: inset 0 1px 0 rgb(232 240 255 / 0.06);
+  --panel-shadow: 0 32px 72px -48px rgb(0 0 0 / 0.75);
+  --panel-highlight: inset 0 1px 0 rgb(218 218 218 / 0.05);
 }
 
 @layer base {
@@ -322,9 +330,9 @@ html.dark {
   }
 
   .panel-night {
-    border-color: #1d3a5c;
-    background-color: #061120;
-    color: #e8f0ff;
+    border-color: #37444a;
+    background-color: #141b1e;
+    color: #dadada;
   }
 
   .card {
@@ -499,8 +507,8 @@ html.dark {
   /* ── Terminal surfaces ─────────────────────────────────────────────────── */
   .terminal-window {
     border-radius: var(--radius-lg);
-    background-color: #061120;
-    border: 1px solid #1d3a5c;
+    background-color: #141b1e;
+    border: 1px solid #37444a;
     box-shadow:
       inset 0 1px 0 rgb(245 238 238 / 0.06),
       0 30px 70px -40px rgb(0 0 0 / 0.9);
@@ -508,7 +516,7 @@ html.dark {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     line-height: 1.55;
-    color: #e8f0ff;
+    color: #dadada;
   }
 
   .terminal-titlebar {
@@ -517,8 +525,8 @@ html.dark {
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.6875rem 1rem;
-    background-color: #0a1a30;
-    border-bottom: 1px solid #1b3454;
+    background-color: #232a2d;
+    border-bottom: 1px solid #333e42;
   }
 
   .terminal-dots { display: flex; gap: 0.375rem; }
@@ -526,12 +534,12 @@ html.dark {
     width: 0.4375rem;
     height: 0.4375rem;
     border-radius: 50%;
-    background-color: #2b4d78;
+    background-color: #475458;
   }
 
-  .terminal-content { padding: 1rem; color: #e8f0ff; }
+  .terminal-content { padding: 1rem; color: #dadada; }
   .terminal-prompt { color: #e57474; font-weight: 500; }
-  .terminal-output { color: #9fb3cc; margin-top: 0.5rem; }
+  .terminal-output { color: #b3b9b8; margin-top: 0.5rem; }
 
   .keycap {
     display: inline-flex;
@@ -1051,13 +1059,13 @@ html.dark {
 
 /* Night band (always dark, for the impact terminal and closing scene) */
 .night {
-  background: #061120;
-  color: #e8f0ff;
-  border-color: #1b3454;
+  background: #141b1e;
+  color: #dadada;
+  border-color: #333e42;
 }
 
 .night .coordinate,
-.night .mono-label { color: #7d94b3; }
+.night .mono-label { color: #8b9799; }
 .night .eyebrow { color: #e57474; }
 
 /* Footer wordmark */
@@ -1447,16 +1455,16 @@ html.dark {
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #1e3a5f;
+  border: 1px solid #3a474d;
   border-radius: var(--radius-md);
-  background: #071426;
+  background: #171f23;
 }
 
 .blog-code-language {
   display: block;
-  border-bottom: 1px solid #1e3a5f;
+  border-bottom: 1px solid #3a474d;
   padding: 0.5rem 1rem;
-  color: #9fb3cc;
+  color: #b3b9b8;
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }
@@ -1466,7 +1474,7 @@ html.dark {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding: 1rem;
-  color: #e8f0ff;
+  color: #dadada;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.65;
@@ -3794,4 +3802,86 @@ html.dark .card:hover { box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.8); }
   .blog-toc-chevron,
   .blog-prose-editorial h2::after,
   .blog-prose-editorial h3::after { transition: none; }
+}
+
+/* ─── Everblush layout system ────────────────────────────────────────────────
+   Soft dots instead of graph ruling, pill controls, floating nav shell, and
+   the Everblush tri-dot signature. Overrides the drafting-lab layer above. */
+
+.btn { border-radius: 999px; }
+
+.nav-link { border-radius: 999px; }
+
+.site-header[data-scrolled='true'] {
+  background-color: transparent;
+  border-bottom-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-image: none;
+}
+
+.nav-shell {
+  box-shadow: 0 16px 44px -28px rgb(0 0 0 / 0.5);
+  transition: box-shadow 300ms var(--ease), background-color 300ms var(--ease);
+}
+
+.site-header[data-scrolled='true'] .nav-shell {
+  box-shadow: 0 22px 54px -28px rgb(0 0 0 / 0.65);
+}
+
+.drafting-backdrop {
+  background-image: radial-gradient(rgb(var(--foreground) / 0.08) 1px, transparent 1.5px);
+  background-size: 26px 26px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 25%, transparent 80%);
+  opacity: 0.6;
+}
+
+html.dark .drafting-backdrop { opacity: 0.75; }
+
+.sheet-frame,
+.hero-ruler { display: none; }
+
+.hero {
+  background-image:
+    radial-gradient(55% 55% at 82% 0%, rgb(var(--eb-red) / 0.09), transparent 62%),
+    radial-gradient(45% 45% at 8% 100%, rgb(var(--eb-green) / 0.07), transparent 60%);
+}
+
+.page-header-glow {
+  background-image:
+    radial-gradient(38% 90% at 88% 0%, rgb(var(--eb-red) / 0.10), transparent 62%),
+    radial-gradient(34% 80% at 62% 110%, rgb(var(--eb-blue) / 0.08), transparent 62%),
+    radial-gradient(30% 70% at 4% 20%, rgb(var(--eb-green) / 0.07), transparent 60%);
+}
+
+.hero-terminal-stack {
+  transform:
+    rotateX(calc(2deg + (var(--py, 0) * -2deg)))
+    rotateY(calc(-5deg + (var(--px, 0) * 3deg)))
+    translateY(calc(var(--py, 0) * -4px));
+}
+
+/* Everblush tri-dot signature */
+.eb-tri { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+.eb-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.eb-dot--red { background: rgb(var(--eb-red)); }
+.eb-dot--yellow { background: rgb(var(--eb-yellow)); }
+.eb-dot--green { background: rgb(var(--eb-green)); }
+.eb-dot--blue { background: rgb(var(--eb-blue)); }
+.eb-dot--magenta { background: rgb(var(--eb-magenta)); }
+.eb-dot--cyan { background: rgb(var(--eb-cyan)); }
+
+/* FAQ accordion */
+.faq-item { border: 1px solid rgb(var(--border)); border-radius: 16px; background: rgb(var(--surface)); transition: border-color 200ms var(--ease), background-color 200ms var(--ease); }
+.faq-item:hover { border-color: rgb(var(--border-strong)); }
+.faq-item[open] { border-color: rgb(var(--accent) / 0.45); background: rgb(var(--surface-muted) / 0.55); }
+.faq-summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.125rem 1.25rem; cursor: pointer; list-style: none; }
+.faq-summary::-webkit-details-marker { display: none; }
+.faq-icon { flex: none; transition: transform 250ms var(--ease); color: rgb(var(--accent)); }
+.faq-item[open] .faq-icon { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-icon { transition: none; }
 }

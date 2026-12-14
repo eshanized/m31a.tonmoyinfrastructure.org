@@ -112,7 +112,7 @@ export default function AgentWorkflow() {
             transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         />
-        <div className="grid grid-cols-2 divide-x divide-y divide-border border-b border-border bg-background sm:grid-cols-4 lg:grid-cols-8 lg:divide-y-0">
+        <div className="flex snap-x gap-2 overflow-x-auto border-b border-border bg-background p-3 scrollbar-none">
           {WORKFLOW_STEPS.map((step) => {
             const Icon = step.icon;
             const isSelected = selectedStep.id === step.id;
@@ -123,10 +123,10 @@ export default function AgentWorkflow() {
                 onClick={() => setSelectedStep(step)}
                 aria-label={`${step.number} ${step.label}`}
                 aria-pressed={isSelected}
-                className={`group relative flex flex-col items-start gap-2 p-3.5 text-left transition-colors ${
+                className={`group relative flex min-w-[136px] flex-1 snap-start flex-col items-start gap-2 rounded-2xl border p-3.5 text-left transition-colors ${
                   isSelected
-                    ? 'bg-surface-muted/70 text-foreground'
-                    : 'text-foreground-muted hover:bg-surface-muted/40 hover:text-foreground'
+                    ? 'border-accent/50 bg-surface-muted/70 text-foreground'
+                    : 'border-border text-foreground-muted hover:bg-surface-muted/40 hover:text-foreground'
                 }`}
               >
                 <div className="flex w-full items-center justify-between">

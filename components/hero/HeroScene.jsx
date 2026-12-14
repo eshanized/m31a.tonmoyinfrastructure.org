@@ -11,24 +11,15 @@ const NODES = [
   { depth: 'depth 6', file: 'm31a.tsx', meta: 'entrypoint', accent: false },
 ];
 
-function Reticle() {
-  return (
-    <svg className="hero-reticle" viewBox="0 0 640 640" fill="none" aria-hidden="true">
-      <circle cx="320" cy="320" r="212" stroke="currentColor" strokeWidth="1" />
-      <circle cx="320" cy="320" r="284" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />
-      <circle cx="320" cy="320" r="318" stroke="currentColor" strokeWidth="1" />
-      <line x1="0" y1="320" x2="640" y2="320" stroke="currentColor" strokeWidth="1" />
-      <line x1="320" y1="0" x2="320" y2="640" stroke="currentColor" strokeWidth="1" />
-      <line x1="120" y1="120" x2="160" y2="160" stroke="currentColor" strokeWidth="1" />
-      <line x1="520" y1="520" x2="480" y2="480" stroke="currentColor" strokeWidth="1" />
-      <circle cx="320" cy="320" r="3" fill="currentColor" className="reticle-strong" />
-      <circle cx="108" cy="320" r="2" fill="currentColor" />
-      <circle cx="532" cy="320" r="2" fill="currentColor" />
-      <circle cx="320" cy="38" r="2" fill="currentColor" />
-      <circle cx="320" cy="602" r="2" fill="currentColor" />
-    </svg>
-  );
-}
+// Everblush accents by graph depth: colour carries meaning, nothing decorative.
+const GRAPH_COLORS = [
+  'rgb(var(--eb-yellow))',
+  'rgb(var(--eb-blue))',
+  'rgb(var(--eb-cyan))',
+  'rgb(var(--eb-magenta))',
+  'rgb(var(--eb-green))',
+  'rgb(var(--eb-red))',
+];
 
 const GRAPH_PATHS = [
   'M64 190 C140 190 170 70 250 70',
@@ -42,18 +33,18 @@ const GRAPH_PATHS = [
 ];
 
 const GRAPH_NODES = [
-  { x: 250, y: 70, label: 'depth 1' },
-  { x: 250, y: 310, label: 'depth 3' },
-  { x: 430, y: 62, label: 'depth 2' },
-  { x: 430, y: 190, label: '27 callers' },
-  { x: 560, y: 130, label: 'entrypoint' },
-  { x: 560, y: 262, label: 'tests linked' },
+  { x: 250, y: 70, label: 'depth 1', color: 0 },
+  { x: 250, y: 310, label: 'depth 3', color: 2 },
+  { x: 430, y: 62, label: 'depth 2', color: 1 },
+  { x: 430, y: 190, label: '27 callers', color: 3 },
+  { x: 560, y: 130, label: 'entrypoint', color: 4 },
+  { x: 560, y: 262, label: 'tests linked', color: 4 },
 ];
 
 function DependencyGraph() {
   return (
     <svg
-      className="pointer-events-none absolute inset-0 h-full w-full text-accent"
+      className="pointer-events-none absolute inset-0 h-full w-full"
       viewBox="0 0 640 380"
       preserveAspectRatio="xMidYMid meet"
       fill="none"
@@ -64,18 +55,18 @@ function DependencyGraph() {
           key={d}
           d={d}
           pathLength={100}
-          stroke="currentColor"
+          stroke={GRAPH_COLORS[i % GRAPH_COLORS.length]}
           strokeWidth="1"
-          opacity="0.45"
+          opacity="0.4"
           className="draw-line"
           style={{ '--draw-delay': `${i * 180}ms` }}
         />
       ))}
-      {GRAPH_PATHS.map((d) => (
-        <path key={`flow-${d}`} d={d} stroke="currentColor" strokeWidth="1.4" opacity="0.55" className="flow-line" />
+      {GRAPH_PATHS.map((d, i) => (
+        <path key={`flow-${d}`} d={d} stroke={GRAPH_COLORS[i % GRAPH_COLORS.length]} strokeWidth="1.4" opacity="0.5" className="flow-line" />
       ))}
       {GRAPH_NODES.map((node) => (
-        <g key={`${node.x}-${node.y}`}>
+        <g key={`${node.x}-${node.y}`} stroke={GRAPH_COLORS[node.color % GRAPH_COLORS.length]}>
           <circle cx={node.x} cy={node.y} r="4" fill="rgb(var(--surface))" stroke="currentColor" strokeWidth="1.2" />
           <circle cx={node.x} cy={node.y} r="1.6" fill="currentColor" className="node-pulse" />
           <text
@@ -174,26 +165,11 @@ export default function HeroScene() {
 
   return (
     <div className="hero-scene" ref={sceneRef}>
-      <Reticle />
-
       <div className="hero-scene-stage">
         <DependencyGraph />
-        <div className="hero-orbit" style={{ '--orbit-size': '94%', '--orbit-speed': '72s' }}>
-          <div className="hero-orbit-runner hero-orbit-runner--reverse">
-            <span className="hero-orbit-dot" />
-          </div>
-        </div>
-        <div
-          className="hero-orbit hero-orbit--dashed"
-          style={{ '--orbit-size': '77%', '--orbit-speed': '48s' }}
-        >
-          <div className="hero-orbit-runner">
-            <span className="hero-orbit-dot" style={{ background: 'rgb(var(--foreground) / 0.55)' }} />
-          </div>
-        </div>
 
         <div className="flex w-full max-w-[570px] flex-col gap-3">
-          <div className="dimension">semantic dependency graph · elevation a–a</div>
+          <div className="dimension">dependency graph · live trace</div>
           <div className="hero-terminal-stack">
           <div className="hero-terminal-back" aria-hidden="true" />
 
@@ -203,7 +179,7 @@ export default function HeroScene() {
                 <span className="terminal-dot" />
                 <span className="terminal-dot" />
                 <span className="terminal-dot" />
-                <span className="ml-2 truncate font-mono text-[11px] text-[#7d94b3]">
+                <span className="ml-2 truncate font-mono text-[11px] text-[#8b9799]">
                   m31a · impact
                 </span>
               </div>
@@ -216,7 +192,7 @@ export default function HeroScene() {
             <div className="terminal-content relative space-y-3">
               <div className="flex items-start gap-2 font-mono text-[11px] sm:text-[12px]">
                 <span className="terminal-prompt shrink-0">$</span>
-                <span className="min-w-0 break-all text-[#e8f0ff]">
+                <span className="min-w-0 break-all text-[#dadada]">
                   {typed}
                   <span
                     aria-hidden="true"
@@ -234,39 +210,39 @@ export default function HeroScene() {
                 <div className="flex items-center gap-2 text-[#e57474]">
                   <span aria-hidden="true">◇</span>
                   <span>SemanticDependencyGraph</span>
-                  <span className="text-[#7d94b3]">· 2,418 files · 38ms</span>
+                  <span className="text-[#8b9799]">· 2,418 files · 38ms</span>
                 </div>
 
-                <div className="border-t border-[#1b3454] pt-2.5">
+                <div className="border-t border-[#333e42] pt-2.5">
                   {NODES.map((node) => (
                     <div
                       key={node.depth}
                       className="flex items-baseline justify-between gap-2 py-1"
                     >
-                      <span className="w-14 shrink-0 text-[#7d94b3] sm:w-[4.5rem]">{node.depth}</span>
+                      <span className="w-14 shrink-0 text-[#8b9799] sm:w-[4.5rem]">{node.depth}</span>
                       <span
-                        className={`min-w-0 flex-1 truncate ${node.accent ? 'text-[#e57474]' : 'text-[#e8f0ff]'}`}
+                        className={`min-w-0 flex-1 truncate ${node.accent ? 'text-[#e57474]' : 'text-[#dadada]'}`}
                       >
                         {node.file}
                       </span>
-                      <span className="shrink-0 text-[#7d94b3]">{node.meta}</span>
+                      <span className="shrink-0 text-[#8b9799]">{node.meta}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1b3454] pt-2.5 text-[#7d94b3]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#333e42] pt-2.5 text-[#8b9799]">
                   <span>
-                    lcov <span className="text-[#e8f0ff]">68.4%</span> measured
+                    lcov <span className="text-[#dadada]">68.4%</span> measured
                   </span>
                   <span className="text-[#e57474]">checkpoint #14 saved</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-2 border-t border-[#1b3454] bg-[#0a1a30] px-4 py-2 font-mono text-[10px] text-[#7d94b3]">
+            <div className="flex items-center justify-between gap-2 border-t border-[#333e42] bg-[#232a2d] px-4 py-2 font-mono text-[10px] text-[#8b9799]">
               <span>plan · no writes</span>
               <span className="hidden sm:inline">
-                <span className="keycap border-[#2b4d78] bg-[#112a47] text-[#9fb3cc]">⇧ tab</span>{' '}
+                <span className="keycap border-[#475458] bg-[#323c40] text-[#b3b9b8]">⇧ tab</span>{' '}
                 approve
               </span>
             </div>

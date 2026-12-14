@@ -38,11 +38,11 @@ Typography is a single family by design:
 
 The semantic Tailwind families (`font-display`, `font-sans`, and `font-mono`) all resolve to JetBrains Mono, so components keep their roles without selecting font families ad hoc.
 
-The visual design is a **drafting lab / blueprint sheet** system: the site reads as a numbered engineering drawing that reacts to the reader.
+The visual design is built on the **Everblush** palette ([github.com/everblush](https://github.com/everblush)): soft charcoal-teal surfaces with vivid syntax accents used sparingly, where colour carries meaning.
 
-- Cyanotype blueprint navy is the dark theme; warm vellum paper is the light theme. Signal red `#e57474` is the primary ink (with a deepened derivative for small text on paper), and the redline derivative is reserved for annotations that demand a second look (risk scores, checkpoints); the M31A mark is set in the same red family
-- Graph ruling behind the hero and page headers, a fixed sheet frame with registration corners, dimension lines, ruler ticks, and drawing title blocks (`DWG NO.`, `SCALE 1:1`, `REV`) as the signature detail on every route
-- A cursor-following sheet light, a dependency graph that draws itself around the live terminal demo in the hero (paths draw in, then ink flows along them), floating callout chips, animated counters, scroll-progress ruling, and blueprint-styled buttons/cards with corner-draw hover states
+- Dark theme is native Everblush (`#141b1e` background, `#232a2d` lighter surface, `#dadada` foreground); light is a daylight adaptation on warm paper with deepened derivatives for text contrast. Signal red `#e57474` is the primary ink; green `#8ccf7e`, yellow `#e5c76b`, blue `#67b0e8`, magenta `#c47fd5`, and cyan `#6cbfbf` appear in the dependency graph, markers, and highlights; the M31A mark is set in the same red family
+- Signature details: the Everblush tri-dot motif, a floating pill navigation bar, pill buttons, soft dot-grid ambience, and stacked section headers with numbered index pills
+- A cursor-following sheet light, a dependency graph that draws itself around the live terminal demo in the hero (paths draw in with Everblush depth colours, then ink flows along them), floating callout chips, animated counters, a provider marquee, and the red scroll-progress line
 - Custom HTML5 Canvas particle-field animation that adapts to dark and light themes
 - Interactive terminal demonstrations showing real M31A CLI workflows: interactive sessions, headless JSON, and worktree/sandbox isolation
 - A captured screenshot of the real Ink terminal UI (`public/images/m31a-tui-preview.png`)

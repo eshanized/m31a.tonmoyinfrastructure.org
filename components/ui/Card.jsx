@@ -14,7 +14,7 @@ export default function Card({
     soft: 'bg-surface-muted border border-border',
     flat: 'bg-surface-muted border border-border',
     dark: 'bg-surface-card border border-border text-foreground',
-    terminal: 'bg-[#061120] border border-[#1d3a5c] text-[#e8f0ff]',
+    terminal: 'bg-[#141b1e] border border-[#37444a] text-[#dadada]',
   };
 
   const hoverClasses = hover ? 'hover:border-border-strong' : '';

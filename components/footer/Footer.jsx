@@ -69,9 +69,9 @@ export default function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-3 font-mono text-[10px] text-foreground-subtle">
           <span className="inline-flex items-center gap-2">
             <span className="status-dot" aria-hidden="true" />
-            m31a / drafting lab
+            m31a — mubasshira 31 autonomous
           </span>
-          <span className="hidden sm:inline">dwg m31a-001 · scale 1:1 · rev c</span>
+          <span className="hidden sm:inline">terminal ai coding agent · mit licensed</span>
         </div>
 
         <div className="grid grid-cols-2 gap-8 py-12 md:grid-cols-7 md:py-16 lg:gap-10">

@@ -65,19 +65,19 @@ export default function UseCasesPage() {
             </h2>
           </div>
 
-          <div className="ticked overflow-hidden rounded-large border border-[#1d3a5c] bg-[#061120]">
-            <div className="flex items-center justify-between gap-2 border-b border-[#1b3454] px-4 py-2.5 font-mono text-[10px] text-[#7d94b3] sm:px-6">
-              <span className="inline-flex items-center gap-2 text-[#9fb3cc]">
+          <div className="ticked overflow-hidden rounded-large border border-[#37444a] bg-[#141b1e]">
+            <div className="flex items-center justify-between gap-2 border-b border-[#333e42] px-4 py-2.5 font-mono text-[10px] text-[#8b9799] sm:px-6">
+              <span className="inline-flex items-center gap-2 text-[#b3b9b8]">
                 <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
                 in-session control surface
               </span>
               <span>type / to open</span>
             </div>
-            <div className="divide-y divide-[#1b3454]">
+            <div className="divide-y divide-[#333e42]">
               {SLASH_COMMANDS.map((item) => (
-                <div key={item.cmd} className="group p-4 md:px-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6 transition-colors hover:bg-[#0d2038]">
+                <div key={item.cmd} className="group p-4 md:px-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6 transition-colors hover:bg-[#2a3336]">
                   <code className="text-sm font-mono font-medium text-[#e57474] sm:w-44 shrink-0">{item.cmd}</code>
-                  <p className="text-sm text-[#9fb3cc] flex-1">{item.desc}</p>
+                  <p className="text-sm text-[#b3b9b8] flex-1">{item.desc}</p>
                 </div>
               ))}
             </div>

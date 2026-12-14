@@ -7,34 +7,29 @@ export default function SectionHeading({
   description,
   action = null,
   className = '',
-  titleClassName = '',
-  align = 'split',
 }) {
   return (
-    <Reveal
-      className={`flex flex-col gap-6 border-b border-border pb-7 md:pb-8 ${
-        align === 'split' ? 'md:flex-row md:items-end md:justify-between' : ''
-      } ${className}`}
-    >
-      <div className="min-w-0 max-w-3xl">
-        <p className="section-index">
-          <b>{index}</b>
-          <span aria-hidden="true" className="text-border-strong">/</span>
-          <span>{label}</span>
-        </p>
-        <h2 className={`mt-5 text-balance ${titleClassName}`}>{title}</h2>
+    <Reveal className={`border-b border-border pb-8 md:pb-10 ${className}`}>
+      <div className="flex items-center gap-3">
+        <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent-subtle/60 px-2.5 py-1 font-mono text-[11px] tabular-nums text-accent">
+          {index}
+        </span>
+        <span className="font-mono text-[11px] tracking-[0.08em] text-foreground-subtle">
+          {label}
+        </span>
+        <span aria-hidden="true" className="eb-tri ml-auto">
+          <span className="eb-dot eb-dot--red" />
+          <span className="eb-dot eb-dot--yellow" />
+          <span className="eb-dot eb-dot--green" />
+        </span>
       </div>
-
-      {(description || action) && (
-        <div className={`flex flex-col gap-4 ${align === 'split' ? 'md:max-w-md md:items-end md:text-right' : 'max-w-2xl'}`}>
-          {description && (
-            <p className="text-pretty text-sm leading-relaxed text-foreground-muted sm:text-[15px]">
-              {description}
-            </p>
-          )}
-          {action}
-        </div>
+      <h2 className="mt-6 max-w-3xl text-balance">{title}</h2>
+      {description && (
+        <p className="mt-4 max-w-2xl text-pretty text-sm leading-relaxed text-foreground-muted sm:text-[15px]">
+          {description}
+        </p>
       )}
+      {action && <div className="mt-5">{action}</div>}
     </Reveal>
   );
 }

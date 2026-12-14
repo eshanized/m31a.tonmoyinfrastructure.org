@@ -168,40 +168,40 @@ export default function ArchitecturePage() {
         <Container size="default">
           <Reveal>
           <div className="panel-night ticked mb-10 overflow-hidden rounded-large border p-5 sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1b3454] pb-3 mb-4">
-              <h2 className="text-lg font-display font-medium text-[#e8f0ff] flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#333e42] pb-3 mb-4">
+              <h2 className="text-lg font-display font-medium text-[#dadada] flex items-center gap-2">
                 <Workflow className="w-4 h-4 text-[#e57474]" strokeWidth={1.5} />
                 Runtime flow
               </h2>
-              <span className="font-mono text-[10px] text-[#7d94b3]">signal path · interface → core → boundaries</span>
+              <span className="font-mono text-[10px] text-[#8b9799]">signal path · interface → core → boundaries</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
-              <div className="p-4 rounded-large bg-[#0d2038] border border-[#1e3a5f] space-y-1.5">
-                <span className="font-medium text-[#e8f0ff] block text-xs">
+              <div className="p-4 rounded-large bg-[#2a3336] border border-[#3a474d] space-y-1.5">
+                <span className="font-medium text-[#dadada] block text-xs">
                   Interaction
                 </span>
-                <p className="text-[#9fb3cc]">m31a CLI (Ink TUI)</p>
-                <p className="text-[#9fb3cc]">Headless text / JSON / stream-json</p>
-                <p className="text-[#9fb3cc]">Telegram Remote · ACP</p>
+                <p className="text-[#b3b9b8]">m31a CLI (Ink TUI)</p>
+                <p className="text-[#b3b9b8]">Headless text / JSON / stream-json</p>
+                <p className="text-[#b3b9b8]">Telegram Remote · ACP</p>
               </div>
 
-              <div className="p-4 rounded-large bg-[#33191d] border border-[#e57474]/50 space-y-1.5">
+              <div className="p-4 rounded-large bg-[#2e2022] border border-[#e57474]/50 space-y-1.5">
                 <span className="font-medium text-[#e57474] block text-xs">
                   Core runtime
                 </span>
-                <p className="text-[#e8f0ff]">@m31a/core agent loop</p>
-                <p className="text-[#e8f0ff]">M31A Impact dependency graph</p>
-                <p className="text-[#e8f0ff]">NIM · Groq · OpenRouter · TokenRouter</p>
+                <p className="text-[#dadada]">@m31a/core agent loop</p>
+                <p className="text-[#dadada]">M31A Impact dependency graph</p>
+                <p className="text-[#dadada]">NIM · Groq · OpenRouter · TokenRouter</p>
               </div>
 
-              <div className="p-4 rounded-large bg-[#0d2038] border border-[#1e3a5f] space-y-1.5">
-                <span className="font-medium text-[#e8f0ff] block text-xs">
+              <div className="p-4 rounded-large bg-[#2a3336] border border-[#3a474d] space-y-1.5">
+                <span className="font-medium text-[#dadada] block text-xs">
                   Boundaries &amp; state
                 </span>
-                <p className="text-[#9fb3cc]">Trust · approval modes · sandbox</p>
-                <p className="text-[#9fb3cc]">SQLite History V2 &amp; checkpoints</p>
-                <p className="text-[#9fb3cc]">MCP · skills · hooks · hub</p>
+                <p className="text-[#b3b9b8]">Trust · approval modes · sandbox</p>
+                <p className="text-[#b3b9b8]">SQLite History V2 &amp; checkpoints</p>
+                <p className="text-[#b3b9b8]">MCP · skills · hooks · hub</p>
               </div>
             </div>
           </div>

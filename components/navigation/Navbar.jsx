@@ -33,10 +33,10 @@ export default function Navbar() {
 
   return (
     <header
-      className="site-header sticky top-0 z-40 w-full border-b border-transparent"
+      className="site-header sticky top-0 z-40 w-full px-3 pt-3 sm:px-5"
       data-scrolled={scrolled}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-12">
+      <div className="nav-shell mx-auto flex h-14 w-full max-w-[1240px] items-center justify-between gap-3 rounded-full border border-border bg-surface/85 px-4 backdrop-blur-xl sm:px-5">
         <Link
           href="/"
           className="group flex shrink-0 items-center gap-2.5 focus-visible:outline-none"

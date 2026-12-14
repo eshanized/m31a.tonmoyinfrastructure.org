@@ -15,7 +15,7 @@ export default function Badge({
     outline: 'border-border text-foreground',
     dark: 'border-border-strong text-foreground',
     soft: 'bg-surface-muted text-foreground-muted',
-    terminal: 'border-[#1d3a5c] bg-[#061120] text-[#9fb3cc]',
+    terminal: 'border-[#37444a] bg-[#141b1e] text-[#b3b9b8]',
     redline: 'badge-redline',
   };
 

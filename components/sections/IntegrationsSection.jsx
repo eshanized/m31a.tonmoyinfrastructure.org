@@ -179,19 +179,19 @@ export default function IntegrationsSection() {
               </div>
             </div>
 
-            <div className="flex min-w-0 flex-col justify-center bg-[#061120] p-5 text-[#e8f0ff] sm:p-7 lg:col-span-7 lg:p-8">
-              <div className="overflow-hidden rounded border border-[#1d3a5c] bg-[#081627]">
-                <div className="flex items-center justify-between gap-2 border-b border-[#1b3454] bg-[#0a1a30] px-4 py-2.5 font-mono text-[10px] text-[#7d94b3]">
+            <div className="flex min-w-0 flex-col justify-center bg-[#141b1e] p-5 text-[#dadada] sm:p-7 lg:col-span-7 lg:p-8">
+              <div className="overflow-hidden rounded border border-[#37444a] bg-[#1b2326]">
+                <div className="flex items-center justify-between gap-2 border-b border-[#333e42] bg-[#232a2d] px-4 py-2.5 font-mono text-[10px] text-[#8b9799]">
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="terminal-dot" />
                     <span className="terminal-dot" />
                     <span className="terminal-dot" />
-                    <span className="ml-1 truncate text-[#9fb3cc]">example.sh</span>
+                    <span className="ml-1 truncate text-[#b3b9b8]">example.sh</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleCopy(activeTab.code)}
-                    className="inline-flex shrink-0 items-center gap-1.5 text-[#9fb3cc] transition-colors hover:text-[#e8f0ff]"
+                    className="inline-flex shrink-0 items-center gap-1.5 text-[#b3b9b8] transition-colors hover:text-[#dadada]"
                   >
                     {copied ? (
                       <Check className="h-3.5 w-3.5 text-[#e57474]" strokeWidth={1.5} />
@@ -201,10 +201,10 @@ export default function IntegrationsSection() {
                     <span>{copied ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
-                <pre className="overflow-x-auto whitespace-pre p-4 font-mono text-[11px] leading-relaxed text-[#e8f0ff] sm:p-5 sm:text-xs">
+                <pre className="overflow-x-auto whitespace-pre p-4 font-mono text-[11px] leading-relaxed text-[#dadada] sm:p-5 sm:text-xs">
                   <code>{activeTab.code}</code>
                 </pre>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1b3454] px-4 py-2.5 font-mono text-[10px] text-[#7d94b3]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#333e42] px-4 py-2.5 font-mono text-[10px] text-[#8b9799]">
                   <span className="inline-flex items-center gap-2">
                     <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
                     {activeTab.package}

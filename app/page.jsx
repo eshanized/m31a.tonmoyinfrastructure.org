@@ -10,13 +10,25 @@ import IntegrationsSection from '@/components/sections/IntegrationsSection';
 import ArchitectureSection from '@/components/sections/ArchitectureSection';
 import LatestUpdates from '@/components/sections/LatestUpdates';
 import CommunitySection from '@/components/sections/CommunitySection';
+import FaqSection from '@/components/sections/FaqSection';
 import FinalCTA from '@/components/sections/FinalCTA';
 import { siteConfig } from '@/lib/site-config';
+import { faqs } from '@/lib/faq';
+
+const faqStructuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+}).replace(/</g, '\\u003c');
 
 export const metadata = {
   title: 'M31A — Terminal AI Coding Agent',
   description:
-    'M31A is an open-source terminal AI coding agent with M31A Impact static dependency analysis, multi-provider inference, History V2 checkpoints, sandboxing, and Telegram remote control.',
+    'M31A (Mubasshira 31 Autonomous) is an open-source terminal AI coding agent with M31A Impact static dependency analysis, multi-provider inference, History V2 checkpoints, sandboxing, and Telegram remote control. Run it with npx m31a.',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'M31A — Terminal AI Coding Agent',
@@ -72,8 +84,12 @@ export default function HomePage() {
       {/* 12. Open Source Community */}
       <CommunitySection />
 
-      {/* 13. Final Call-to-Action */}
+      {/* 13. Frequently Asked Questions */}
+      <FaqSection />
+
+      {/* 14. Final Call-to-Action */}
       <FinalCTA />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqStructuredData }} />
     </div>
   );
 }

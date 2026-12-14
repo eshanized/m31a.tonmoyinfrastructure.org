@@ -24,16 +24,16 @@ export default function Introduction() {
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal className="min-w-0 lg:col-span-8">
-            <div className="ticked overflow-hidden rounded-large border border-[#1d3a5c] bg-[#061120]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1b3454] px-4 py-2.5 font-mono text-[10px] text-[#7d94b3]">
-                <span className="inline-flex items-center gap-2 text-[#e8f0ff]">
+            <div className="ticked overflow-hidden rounded-large border border-[#37444a] bg-[#141b1e]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#333e42] px-4 py-2.5 font-mono text-[10px] text-[#8b9799]">
+                <span className="inline-flex items-center gap-2 text-[#dadada]">
                   <Play className="h-3 w-3 text-[#e57474]" strokeWidth={1.5} aria-hidden="true" />
                   m31a product walkthrough
                 </span>
                 <span className="tabular-nums">01:30 · 1920 × 1080</span>
               </div>
 
-              <div className="relative aspect-video w-full bg-[#061120]">
+              <div className="relative aspect-video w-full bg-[#141b1e]">
                 <video
                   controls
                   playsInline
@@ -47,7 +47,7 @@ export default function Introduction() {
                 </video>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1b3454] px-4 py-2.5 font-mono text-[10px] text-[#7d94b3]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#333e42] px-4 py-2.5 font-mono text-[10px] text-[#8b9799]">
                 <span className="inline-flex items-center gap-2">
                   <span className="status-dot" aria-hidden="true" />
                   captured from the Ink terminal UI
@@ -64,9 +64,10 @@ export default function Introduction() {
                 <span className="coordinate">transmission log</span>
               </div>
 
-              <ol className="divide-y divide-border">
+              <ol className="relative ml-2 divide-y divide-border border-l border-border pl-6">
                 {VIDEO_CHAPTERS.map((ch) => (
-                  <li key={ch.num} className="group flex items-start justify-between gap-4 py-3">
+                  <li key={ch.num} className="group relative flex items-start justify-between gap-4 py-3">
+                    <span aria-hidden="true" className="absolute -left-[29px] top-4 h-2 w-2 rounded-full bg-everblush-green ring-4 ring-everblush-green/15" />
                     <div className="flex min-w-0 items-start gap-3">
                       <span className="shrink-0 pt-0.5 font-mono text-[10px] tabular-nums text-accent">
                         {ch.num}

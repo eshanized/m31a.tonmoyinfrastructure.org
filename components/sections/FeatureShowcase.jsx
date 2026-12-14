@@ -86,17 +86,17 @@ export default function FeatureShowcase() {
         <div className="mt-8 grid grid-cols-1 overflow-hidden rounded-large border border-border lg:mt-10 lg:grid-cols-12">
           <Reveal className="min-w-0 lg:col-span-6">
             <Tilt max={1.4} scale={1.002} className="h-full">
-              <div className="flex h-full flex-col justify-between gap-7 bg-[#061120] p-5 text-[#e8f0ff] sm:p-7 lg:border-r lg:border-[#1b3454] lg:p-9">
+              <div className="flex h-full flex-col justify-between gap-7 bg-[#141b1e] p-5 text-[#dadada] sm:p-7 lg:border-r lg:border-[#333e42] lg:p-9">
                 <div className="space-y-5">
-                  <div className="flex items-center justify-between gap-3 border-b border-[#1b3454] pb-2.5 font-mono text-[10px] text-[#7d94b3]">
-                    <span className="inline-flex items-center gap-2 text-[#9fb3cc]">
+                  <div className="flex items-center justify-between gap-3 border-b border-[#333e42] pb-2.5 font-mono text-[10px] text-[#8b9799]">
+                    <span className="inline-flex items-center gap-2 text-[#b3b9b8]">
                       <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
                       provider uplink
                     </span>
                     <span className="tabular-nums">4 adapters · runtime switch</span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#1b3454] bg-[#1b3454] sm:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#333e42] bg-[#333e42] sm:grid-cols-4">
                     {PROVIDERS.map((p) => {
                       const isSelected = activeProvider.id === p.id;
                       return (
@@ -107,8 +107,8 @@ export default function FeatureShowcase() {
                           aria-pressed={isSelected}
                           className={`group px-3 py-2.5 text-left transition-colors ${
                             isSelected
-                              ? 'bg-[#33191d] text-[#e8f0ff]'
-                              : 'bg-[#0a1a30] text-[#9fb3cc] hover:bg-[#112a47] hover:text-[#e8f0ff]'
+                              ? 'bg-[#2e2022] text-[#dadada]'
+                              : 'bg-[#232a2d] text-[#b3b9b8] hover:bg-[#323c40] hover:text-[#dadada]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -116,13 +116,13 @@ export default function FeatureShowcase() {
                             <span
                               aria-hidden="true"
                               className={`h-1 w-1 rounded-full ${
-                                isSelected ? 'bg-[#e57474]' : 'bg-[#2b4d78]'
+                                isSelected ? 'bg-[#e57474]' : 'bg-[#475458]'
                               }`}
                             />
                           </div>
                           <div
                             className={`mt-0.5 truncate font-mono text-[10px] ${
-                              isSelected ? 'text-[#e57474]' : 'text-[#7d94b3]'
+                              isSelected ? 'text-[#e57474]' : 'text-[#8b9799]'
                             }`}
                           >
                             {p.role}
@@ -132,26 +132,26 @@ export default function FeatureShowcase() {
                     })}
                   </div>
 
-                  <div className="space-y-2.5 rounded border border-[#1b3454] bg-[#0a1a30] p-4 font-mono text-[11px]">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[#7d94b3]">
-                      <span className="truncate text-[#9fb3cc]">{activeProvider.models}</span>
+                  <div className="space-y-2.5 rounded border border-[#333e42] bg-[#232a2d] p-4 font-mono text-[11px]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[#8b9799]">
+                      <span className="truncate text-[#b3b9b8]">{activeProvider.models}</span>
                       <span className="shrink-0 text-[#e57474]">m31a models providers</span>
                     </div>
-                    <pre className="overflow-x-auto whitespace-pre border-t border-[#1b3454] pt-2.5 text-[#e8f0ff]">
+                    <pre className="overflow-x-auto whitespace-pre border-t border-[#333e42] pt-2.5 text-[#dadada]">
                       <code>{activeProvider.env}</code>
                     </pre>
-                    <p className="border-t border-[#1b3454] pt-2.5 font-sans text-xs leading-relaxed text-[#9fb3cc]">
+                    <p className="border-t border-[#333e42] pt-2.5 font-sans text-xs leading-relaxed text-[#b3b9b8]">
                       {activeProvider.note}
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-2 rounded border border-[#1b3454] bg-[#081627] p-4">
+                <div className="space-y-2 rounded border border-[#333e42] bg-[#1b2326] p-4">
                   <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-                    <span className="text-[#e8f0ff]">M31A.md</span>
+                    <span className="text-[#dadada]">M31A.md</span>
                     <span className="text-[#e57474]">workspace instructions</span>
                   </div>
-                  <pre className="overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-[#9fb3cc]">
+                  <pre className="overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-[#b3b9b8]">
                     <code>{`# Project context\n- Use npm workspaces; keep dist/ untouched.\n- Run npm run preflight before completion.`}</code>
                   </pre>
                 </div>
