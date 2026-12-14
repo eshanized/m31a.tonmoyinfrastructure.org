@@ -18,7 +18,7 @@ export default function AnnouncementsPage() {
       <PageHeader
         eyebrow="Official Dispatches"
         title="Announcements & dispatches"
-        description="Release milestones, M31A Impact and History V2 updates, multi-provider support, and security guidance."
+        description="Release milestones, Engineering Workspace and M31A Impact updates, multi-provider routing, packaging, and security guidance."
         badges={
           <Badge variant="accent" size="sm" className="tabular-nums">
             {announcementsData.length} dispatches

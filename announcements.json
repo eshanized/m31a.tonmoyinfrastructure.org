@@ -1,17 +1,133 @@
 [
   {
-    "id": "ann-2026-12-07-v0.2.4",
-    "title": "M31A v0.2.4: TokenRouter Provider, Thinking Output & 18 Release Binaries",
-    "date": "2026-12-07",
+    "id": "ann-2026-12-14-v2.5.1",
+    "title": "M31A v2.5.1: Clarification Handoffs, Provider-Neutral Routing & AI Impact",
+    "date": "2026-12-14",
     "category": "Release",
     "featured": true,
-    "summary": "M31A v0.2.4 adds TokenRouter as a built-in provider, shows available thinking content by default, discovers host login PATH for external CLIs, enables workspace-outside reads, redesigns the usage heatmap, and ships 18 native installers and binaries.",
+    "summary": "M31A v2.5.1 introduces explicit NEEDS_CLARIFICATION subagent states, provider-aware model and embedding resolution, AI-assisted /impact investigation, OpenRouter quota tracking, and 19 release assets.",
     "author": {
       "name": "Eshan Roy",
       "role": "Maintainer",
       "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
     },
     "badge": "Latest Release",
+    "content": [
+      "Delegated subagents waiting on a material decision now terminate as NEEDS_CLARIFICATION via ClarificationHandoffRegistry and survive context compression in <clarification_state>.",
+      "One shared model resolver preserves { providerId, modelId } identity across NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, and custom endpoints, with independent embedding configuration.",
+      "/impact now pairs deterministic dependency analysis with natural-language AI investigation, while the OpenRouter sidebar tracks daily free-model quota and observed RPM."
+    ],
+    "tags": ["v2.5.1", "Clarifications", "Multi-Provider", "Impact"],
+    "action": {
+      "label": "Read Release Post",
+      "href": "/blog/2026-12-14-m31a-v2-5-1-release"
+    }
+  },
+  {
+    "id": "ann-2026-12-14-windows-msi-choco",
+    "title": "Windows MSI Installer, Chocolatey Package & Bundled Cascadia Mono NF",
+    "date": "2026-12-14",
+    "category": "Ecosystem",
+    "featured": false,
+    "summary": "Install M31A on Windows via choco install m31a or the restored per-machine .msi installer, alongside bundled Cascadia Mono NF terminal font support across platforms.",
+    "author": {
+      "name": "Eshan Roy",
+      "role": "Maintainer",
+      "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
+    },
+    "badge": "Distribution",
+    "content": [
+      "The WiX-built .msi installer registers M31A on the system PATH and Add/Remove Programs, supporting in-place upgrades via MajorUpgrade.",
+      "Chocolatey packaging verifies the Windows ZIP SHA-256 checksum and shims m31a.exe onto PATH; Cascadia Mono NF ships across npm, SEA binaries, and Linux packages."
+    ],
+    "tags": ["Windows", "MSI", "Chocolatey", "Cascadia Mono NF"],
+    "action": {
+      "label": "Download Installers",
+      "href": "/getting-started"
+    }
+  },
+  {
+    "id": "ann-2026-12-14-appcontainer-sandbox",
+    "title": "Fail-Closed Windows AppContainer Isolation & Persistent Sandbox Runtime",
+    "date": "2026-12-14",
+    "category": "Security",
+    "featured": false,
+    "summary": "Windows network-off sandboxes now enforce capability-less AppContainer boundaries with Firewall denial, while Docker and Podman containers preserve session state in ~/.m31a/sandbox-runtime.",
+    "author": {
+      "name": "M31A Security",
+      "role": "Security Documentation",
+      "avatar": "/brand/m31a-logo.svg"
+    },
+    "badge": "Security",
+    "content": [
+      "Under networkAccess: false on Windows, external commands run in a capability-less AppContainer with Firewall rules blocking inbound, outbound, and loopback traffic — aborting launch if enforcement fails.",
+      "Container sandboxes separate sanitized configuration from ~/.m31a/sandbox-runtime (M31A_RUNTIME_DIR) so transcripts, checkpoints, and --resume latest survive container exit."
+    ],
+    "tags": ["Security", "AppContainer", "Docker", "Sandboxing"],
+    "action": {
+      "label": "Explore Security Model",
+      "href": "/security"
+    }
+  },
+  {
+    "id": "ann-2026-12-11-v0.2.5",
+    "title": "M31A v0.2.5: Engineering Workspace, OrcaRouter & Cloudflare Workers AI",
+    "date": "2026-12-11",
+    "category": "Release",
+    "featured": false,
+    "summary": "M31A v0.2.5 introduces the repository-scoped Engineering Workspace (.m31a/.space/ & /space), adds OrcaRouter and Cloudflare Workers AI, and ships browser and voice workflows.",
+    "author": {
+      "name": "Eshan Roy",
+      "role": "Maintainer",
+      "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
+    },
+    "badge": "Release",
+    "content": [
+      "Initialize and track charters, specs, ADRs, milestones, tasks, and validation fingerprints with m31a space init, status, consistency, and stale.",
+      "Adds built-in OrcaRouter and Cloudflare Workers AI providers, experimental Chrome Browser Agent support, and optional local whisper.cpp voice dictation."
+    ],
+    "tags": ["v0.2.5", "Engineering Workspace", "OrcaRouter", "Cloudflare AI"],
+    "action": {
+      "label": "Read v0.2.5 Notes",
+      "href": "/blog/2026-12-11-m31a-v025-release"
+    }
+  },
+  {
+    "id": "ann-2026-12-09-opencode-continuation",
+    "title": "OpenCode Session Continuation & Cross-Agent Handoff",
+    "date": "2026-12-09",
+    "category": "Developer Tools",
+    "featured": false,
+    "summary": "Discover supported OpenCode sessions in M31A and continue work with secret redaction, read-only external tool history, and atomic import locking.",
+    "author": {
+      "name": "Eshan Roy",
+      "role": "Maintainer",
+      "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
+    },
+    "badge": "Workflow",
+    "content": [
+      "Browse and import supported OpenCode sessions via /resume or /opencode while keeping external tool actions read-only and preserving incomplete-turn context.",
+      "Import registries serialize mutations safely across concurrent processes and surface explicit truncation or partial-discovery warnings."
+    ],
+    "tags": ["OpenCode", "Sessions", "History V2", "/opencode"],
+    "action": {
+      "label": "Read Engineering Note",
+      "href": "/blog/2026-12-09-m31a-opencode-session-continuation"
+    }
+  },
+  {
+    "id": "ann-2026-12-07-v0.2.4",
+    "title": "M31A v0.2.4: TokenRouter Provider, Thinking Output & 18 Release Binaries",
+    "date": "2026-12-07",
+    "category": "Release",
+    "featured": false,
+    "summary": "M31A v0.2.4 adds TokenRouter as a built-in provider, shows available thinking content by default, discovers host login PATH for external CLIs, enables workspace-outside reads, redesigns the usage heatmap, and ships 18 native installers and binaries.",
+    "author": {
+      "name": "Eshan Roy",
+      "role": "Maintainer",
+      "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
+    },
+    "badge": "Release",
     "content": [
       "TokenRouter joins NVIDIA NIM, Groq, and OpenRouter as a built-in provider (TOKENROUTER_API_KEY, TOKENROUTER_MODEL), alongside default display of available thinking output.",
       "Host login PATH discovery fixes external CLI execution from the shell tool, and the agent can now inspect files outside the workspace when needed.",
@@ -52,7 +168,7 @@
     "date": "2026-12-03",
     "category": "Ecosystem",
     "featured": false,
-    "summary": "M31A supports NVIDIA NIM, Groq, OpenRouter, TokenRouter, and custom OpenAI-compatible endpoints alongside m31a remote for Telegram session control.",
+    "summary": "M31A supports NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, and custom OpenAI-compatible endpoints alongside m31a remote for Telegram session control.",
     "author": {
       "name": "Eshan Roy",
       "role": "Maintainer",
@@ -75,7 +191,7 @@
     "date": "2026-11-14",
     "category": "Security",
     "featured": false,
-    "summary": "Defense-in-depth controls combine workspace trust, four approval modes, Seatbelt/container sandboxes, and private-network-blocked Lightpanda rendering.",
+    "summary": "Defense-in-depth controls combine workspace trust, four approval modes, Seatbelt/AppContainer/container sandboxes, and private-network-blocked Lightpanda rendering.",
     "author": {
       "name": "M31A Security",
       "role": "Security Documentation",
