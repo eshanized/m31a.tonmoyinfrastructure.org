@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Calendar, Tag, ArrowRight, ExternalLink, Shield, Cpu, Code2 } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
+import Reveal from '@/components/fx/Reveal';
 
 const CATEGORY_ICONS = {
   Release: Tag,
@@ -30,7 +31,8 @@ export default function AnnouncementsList({ announcements = [] }) {
   return (
     <div className="space-y-10">
       {featured && selectedCategory === 'All' && (
-        <div className="border border-border rounded-[10px] overflow-hidden bg-surface grid grid-cols-1 lg:grid-cols-12">
+        <Reveal>
+        <div className="ticked border border-border rounded-large overflow-hidden bg-surface grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-8 p-6 sm:p-8 space-y-5">
             <div className="flex flex-wrap items-center gap-2.5">
               <Badge variant="default" size="sm">Featured</Badge>
@@ -96,6 +98,7 @@ export default function AnnouncementsList({ announcements = [] }) {
             )}
           </div>
         </div>
+        </Reveal>
       )}
 
       {/* Category Filter */}
@@ -127,7 +130,7 @@ export default function AnnouncementsList({ announcements = [] }) {
       </div>
 
       {/* Exposed 2-Column Dispatch Ledger */}
-      <div className="border border-border rounded-[10px] overflow-hidden grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border bg-surface">
+      <div className="ticked border border-border rounded-large overflow-hidden grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border bg-surface">
         {filtered.map((item, idx) => {
           const Icon = CATEGORY_ICONS[item.category] || Tag;
           return (

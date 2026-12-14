@@ -34,7 +34,8 @@ export default function ExtensionCard({ extension }) {
       as="article"
       variant="default"
       hover
-      className="p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0"
+      ticked
+      className="lift p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0"
     >
       <div className="space-y-3 min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-2">

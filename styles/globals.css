@@ -3,46 +3,48 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   M31A — Deep Field
-   A night-observatory interface: void, bone, phosphor sage. Hairlines, reticles,
-   orbital tracks and terminal light. Dark is the primary state; light is the
-   chart-paper state, not an inversion of a template.
+   M31A — Signal Ember
+   A night-range interface: warm void, bone paper, signal red #e57474. Hairlines,
+   reticles, orbital tracks and terminal light. Dark is the primary state; light
+   is the warmed chart-paper state, not an inversion of a template. The brand red
+   carries filled surfaces at full strength; small text on paper uses its deepened
+   derivative (#a93232) for WCAG-AA contrast.
    ───────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Light — chart paper */
-  --background: 241 239 230;        /* #f1efe6 */
-  --background-soft: 233 231 220;   /* #e9e7dc */
-  --foreground: 16 22 16;           /* #101610 */
-  --foreground-muted: 74 84 72;     /* #4a5448 */
-  --foreground-subtle: 111 118 105; /* #6f7669 */
-  --foreground-inverse: 241 239 230;
+  /* Light — warmed chart paper */
+  --background: 248 243 238;        /* #f8f3ee */
+  --background-soft: 241 233 226;   /* #f1e9e2 */
+  --foreground: 24 14 16;           /* #180e10 */
+  --foreground-muted: 84 66 66;     /* #544242 */
+  --foreground-subtle: 122 102 100; /* #7a6664 */
+  --foreground-inverse: 248 243 238;
 
-  --surface: 250 248 241;           /* #faf8f1 */
-  --surface-muted: 235 233 222;     /* #ebe9de */
-  --surface-subtle: 226 224 211;    /* #e2e0d3 */
-  --surface-card: 250 248 241;
-  --surface-dark: 9 13 10;
+  --surface: 255 250 247;           /* #fffaf7 */
+  --surface-muted: 243 234 228;     /* #f3eae4 */
+  --surface-subtle: 234 221 212;    /* #eadbd4 */
+  --surface-card: 255 250 247;
+  --surface-dark: 18 12 14;
 
-  --border: 211 209 195;            /* #d3d1c3 */
-  --border-strong: 180 179 162;     /* #b4b3a2 */
-  --border-subtle: 224 222 209;     /* #e0ded1 */
-  --border-dark: 30 41 34;
+  --border: 226 210 202;            /* #e2d2ca */
+  --border-strong: 196 174 164;     /* #c4aea4 */
+  --border-subtle: 238 226 219;     /* #eee2db */
+  --border-dark: 44 32 36;
 
-  /* Deep sage for filled primary surfaces and text on light paper */
-  --primary: 47 106 36;             /* #2f6a24 */
-  --primary-hover: 38 89 28;        /* #26591c */
-  --primary-foreground: 245 244 236;
+  /* Signal red #e57474 for filled primary surfaces (dark text on red = 6.4:1) */
+  --primary: 229 116 116;           /* #e57474 */
+  --primary-hover: 214 96 96;       /* #d66060 */
+  --primary-foreground: 28 13 14;
 
-  --accent: 47 106 36;              /* #2f6a24 — 6.3:1 on paper */
-  --accent-hover: 38 89 28;
-  --accent-subtle: 230 240 221;     /* #e6f0dd */
-  --accent-foreground: 245 244 236;
+  --accent: 169 50 50;              /* #a93232 — deepened derivative, 5.9:1 on paper */
+  --accent-hover: 156 43 43;        /* #9c2b2b */
+  --accent-subtle: 250 230 228;     /* #fae6e4 */
+  --accent-foreground: 255 250 247;
 
-  --success: 47 106 36;
-  --success-subtle: 230 240 221;
-  --warning: 145 82 12;
-  --warning-subtle: 246 235 208;
+  --success: 74 122 62;             /* #4a7a3e */
+  --success-subtle: 233 242 226;    /* #e9f2e2 */
+  --warning: 150 84 14;             /* #96540e */
+  --warning-subtle: 247 236 210;    /* #f7ecd2 */
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -79,41 +81,41 @@
 
 html.dark {
   color-scheme: dark;
-  /* Dark — deep field */
-  --background: 7 11 9;             /* #070b09 */
-  --background-soft: 10 15 12;      /* #0a0f0c */
-  --foreground: 237 240 229;        /* #edf0e5 */
-  --foreground-muted: 168 177 160;  /* #a8b1a0 */
-  --foreground-subtle: 119 129 114; /* #778172 */
-  --foreground-inverse: 7 11 9;
+  /* Dark — ember void */
+  --background: 11 9 10;            /* #0b090a */
+  --background-soft: 15 12 13;      /* #0f0c0d */
+  --foreground: 245 238 238;        /* #f5eeee */
+  --foreground-muted: 179 163 163;  /* #b3a3a3 */
+  --foreground-subtle: 141 123 123; /* #8d7b7b */
+  --foreground-inverse: 11 9 10;
 
-  --surface: 12 18 14;              /* #0c120e */
-  --surface-muted: 17 25 20;        /* #111914 */
-  --surface-subtle: 24 34 27;       /* #18221b */
-  --surface-card: 12 18 14;
-  --surface-dark: 5 8 6;
+  --surface: 18 14 16;              /* #120e10 */
+  --surface-muted: 26 20 22;        /* #1a1416 */
+  --surface-subtle: 36 29 32;       /* #241d20 */
+  --surface-card: 18 14 16;
+  --surface-dark: 8 6 7;
 
-  --border: 29 40 33;               /* #1d2821 */
-  --border-strong: 48 62 51;        /* #303e33 */
-  --border-subtle: 21 30 25;        /* #151e19 */
-  --border-dark: 48 62 51;
+  --border: 42 32 36;               /* #2a2024 */
+  --border-strong: 74 53 61;        /* #4a353d */
+  --border-subtle: 29 23 26;        /* #1d171a */
+  --border-dark: 74 53 61;
 
-  --primary: 158 224 138;           /* #9ee08a — phosphor sage */
-  --primary-hover: 181 238 163;     /* #b5eea3 */
-  --primary-foreground: 7 16 8;
+  --primary: 229 116 116;           /* #e57474 — signal red */
+  --primary-hover: 244 154 154;     /* #f49a9a */
+  --primary-foreground: 28 13 14;
 
-  --accent: 158 224 138;
-  --accent-hover: 181 238 163;
-  --accent-subtle: 20 38 24;        /* #142618 */
-  --accent-foreground: 7 16 8;
+  --accent: 229 116 116;           /* #e57474 — 6.7:1 on void */
+  --accent-hover: 244 154 154;     /* #f49a9a */
+  --accent-subtle: 43 21 24;        /* #2b1518 */
+  --accent-foreground: 28 13 14;
 
-  --success: 158 224 138;
-  --success-subtle: 18 37 23;
+  --success: 158 214 142;           /* #9ed68e */
+  --success-subtle: 24 38 20;       /* #182614 */
   --warning: 238 184 98;            /* #eeb862 */
   --warning-subtle: 43 32 15;
 
   --panel-shadow: 0 40px 90px -56px rgb(0 0 0 / 0.9);
-  --panel-highlight: inset 0 1px 0 rgb(237 240 229 / 0.05);
+  --panel-highlight: inset 0 1px 0 rgb(245 238 238 / 0.05);
 }
 
 @layer base {
@@ -307,9 +309,9 @@ html.dark {
   }
 
   .panel-night {
-    border-color: #202b23;
-    background-color: #060a07;
-    color: #edf0e5;
+    border-color: #38262c;
+    background-color: #0a0708;
+    color: #f5eeee;
   }
 
   .card {
@@ -484,16 +486,16 @@ html.dark {
   /* ── Terminal surfaces ─────────────────────────────────────────────────── */
   .terminal-window {
     border-radius: var(--radius-lg);
-    background-color: #050806;
-    border: 1px solid #233029;
+    background-color: #0a0708;
+    border: 1px solid #38262c;
     box-shadow:
-      inset 0 1px 0 rgb(237 240 229 / 0.06),
+      inset 0 1px 0 rgb(245 238 238 / 0.06),
       0 30px 70px -40px rgb(0 0 0 / 0.9);
     overflow: hidden;
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     line-height: 1.55;
-    color: #edf0e5;
+    color: #f5eeee;
   }
 
   .terminal-titlebar {
@@ -502,8 +504,8 @@ html.dark {
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.6875rem 1rem;
-    background-color: #0a100c;
-    border-bottom: 1px solid #1d2821;
+    background-color: #120d0f;
+    border-bottom: 1px solid #2a2024;
   }
 
   .terminal-dots { display: flex; gap: 0.375rem; }
@@ -511,12 +513,12 @@ html.dark {
     width: 0.4375rem;
     height: 0.4375rem;
     border-radius: 50%;
-    background-color: #303e33;
+    background-color: #4a353d;
   }
 
-  .terminal-content { padding: 1rem; color: #edf0e5; }
-  .terminal-prompt { color: #9ee08a; font-weight: 500; }
-  .terminal-output { color: #a8b1a0; margin-top: 0.5rem; }
+  .terminal-content { padding: 1rem; color: #f5eeee; }
+  .terminal-prompt { color: #e57474; font-weight: 500; }
+  .terminal-output { color: #b3a3a3; margin-top: 0.5rem; }
 
   .keycap {
     display: inline-flex;
@@ -841,7 +843,7 @@ html.dark {
   position: relative;
   transform: translateZ(20px);
   box-shadow:
-    0 1px 0 rgb(237 240 229 / 0.06) inset,
+    0 1px 0 rgb(245 238 238 / 0.06) inset,
     0 50px 100px -42px rgb(0 0 0 / 0.85),
     0 18px 40px -32px rgb(0 0 0 / 0.7);
 }
@@ -1036,14 +1038,14 @@ html.dark {
 
 /* Night band (always dark, for the impact terminal and closing scene) */
 .night {
-  background: #050806;
-  color: #edf0e5;
-  border-color: #1d2821;
+  background: #0a0708;
+  color: #f5eeee;
+  border-color: #2a2024;
 }
 
 .night .coordinate,
-.night .mono-label { color: #778172; }
-.night .eyebrow { color: #9ee08a; }
+.night .mono-label { color: #8d7b7b; }
+.night .eyebrow { color: #e57474; }
 
 /* Footer wordmark */
 .footer-mark {
@@ -1432,16 +1434,16 @@ html.dark {
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #1e2938;
+  border: 1px solid #2e2327;
   border-radius: var(--radius-md);
-  background: #06090e;
+  background: #0b090a;
 }
 
 .blog-code-language {
   display: block;
-  border-bottom: 1px solid #1e2938;
+  border-bottom: 1px solid #2e2327;
   padding: 0.5rem 1rem;
-  color: #99a9bd;
+  color: #b3a3a3;
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }
@@ -1451,7 +1453,7 @@ html.dark {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding: 1rem;
-  color: #edf3f8;
+  color: #f5eeee;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.65;
@@ -1645,7 +1647,7 @@ html.dark {
 }
 
 .blog-journal-title span:last-child {
-  color: rgb(var(--foreground-muted));
+  color: rgb(var(--accent));
 }
 
 .blog-journal-description {

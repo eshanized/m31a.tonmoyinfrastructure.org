@@ -109,11 +109,12 @@ export default function GettingStartedClient() {
   return (
     <div className="space-y-10">
       {/* Exposed 12-Col Setup Wizard */}
-      <div className="border border-border rounded-[10px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div className="ticked border border-border rounded-large overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left: Interactive Controls */}
         <div className="lg:col-span-5 lg:border-r lg:border-border divide-y divide-border bg-background">
           {/* Step 01 Selector */}
-          <div className="p-6 space-y-4">
+          <div className="relative overflow-hidden p-6 space-y-4">
+            <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-5 select-none font-display text-[6rem] leading-none tracking-[-0.06em] text-foreground/[0.04]">01</span>
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-accent">Step 01 · Choose install</span>
               <span className="text-xs font-mono text-foreground-subtle">{platform.runtime}</span>
@@ -143,7 +144,8 @@ export default function GettingStartedClient() {
           </div>
 
           {/* Step 02 Selector */}
-          <div className="p-6 space-y-4">
+          <div className="relative overflow-hidden p-6 space-y-4">
+            <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-5 select-none font-display text-[6rem] leading-none tracking-[-0.06em] text-foreground/[0.04]">02</span>
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-accent">Step 02 · Authenticate</span>
               <KeyRound className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
@@ -181,13 +183,20 @@ export default function GettingStartedClient() {
         </div>
 
         {/* Right: Full-Height Dark Setup Console */}
-        <div className="lg:col-span-7 bg-[#06090e] text-[#edf3f8] p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-[#1e2938]">
+        <div className="lg:col-span-7 bg-[#0b090a] text-[#f5eeee] p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-[#2e2327]">
           <div className="space-y-2">
-            <div className="text-xs font-mono text-[#8ccf7e]">01 · {platform.label} setup</div>
+            <div className="flex items-center justify-between gap-3 border-b border-[#2a2024] pb-2.5 font-mono text-[10px] text-[#8d7b7b]">
+              <span className="inline-flex items-center gap-2 text-[#b3a3a3]">
+                <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
+                setup console
+              </span>
+              <span>{platform.runtime}</span>
+            </div>
+            <div className="text-xs font-mono text-[#e57474]">01 · {platform.label} setup</div>
             <CodeBlock code={platform.code} language="bash" filename={platform.filename} />
             {platform.downloads.length > 0 && (
               <div className="pt-2 space-y-2">
-                <div className="text-xs font-mono text-[#99a9bd]">Direct v0.2.4 release binaries</div>
+                <div className="text-xs font-mono text-[#b3a3a3]">Direct v0.2.4 release binaries</div>
                 <div className="flex flex-wrap gap-2">
                   {platform.downloads.map((dl) => (
                     <a
@@ -195,9 +204,9 @@ export default function GettingStartedClient() {
                       href={dl.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#0d131d] border border-[#1e2938] hover:border-[#8ccf7e] text-xs font-mono text-[#edf3f8] hover:text-[#8ccf7e] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#141013] border border-[#2e2327] hover:border-[#e57474] text-xs font-mono text-[#f5eeee] hover:text-[#e57474] transition-colors"
                     >
-                      <Download className="w-3.5 h-3.5 text-[#8ccf7e]" strokeWidth={1.5} aria-hidden="true" />
+                      <Download className="w-3.5 h-3.5 text-[#e57474]" strokeWidth={1.5} aria-hidden="true" />
                       <span>{dl.label}</span>
                     </a>
                   ))}
@@ -206,16 +215,17 @@ export default function GettingStartedClient() {
             )}
           </div>
 
-          <div className="pt-4 border-t border-[#1e2938] space-y-2">
-            <div className="text-xs font-mono text-[#8ccf7e]">02 · {provider.name} credentials</div>
+          <div className="pt-4 border-t border-[#2e2327] space-y-2">
+            <div className="text-xs font-mono text-[#e57474]">02 · {provider.name} credentials</div>
             <CodeBlock code={provider.env} language="bash" filename={`${provider.id}.env`} />
           </div>
         </div>
       </div>
 
       {/* Step 03 & Step 04 Exposed Split */}
-      <div className="border border-border rounded-[10px] overflow-hidden grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border">
-        <div className="p-6 md:p-8 space-y-4 bg-background">
+      <div className="ticked border border-border rounded-large overflow-hidden grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-border">
+        <div className="relative overflow-hidden p-6 md:p-8 space-y-4 bg-background">
+          <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-5 select-none font-display text-[6rem] leading-none tracking-[-0.06em] text-foreground/[0.04]">03</span>
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
             <span className="text-xs font-mono text-accent tabular-nums">Step 03 · M31A.md</span>
             <Terminal className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
@@ -231,7 +241,8 @@ export default function GettingStartedClient() {
           />
         </div>
 
-        <div className="p-6 md:p-8 space-y-4 bg-background">
+        <div className="relative overflow-hidden p-6 md:p-8 space-y-4 bg-background">
+          <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-5 select-none font-display text-[6rem] leading-none tracking-[-0.06em] text-foreground/[0.04]">04</span>
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
             <span className="text-xs font-mono text-accent tabular-nums">Step 04 · Web Retrieval</span>
             <Globe className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />

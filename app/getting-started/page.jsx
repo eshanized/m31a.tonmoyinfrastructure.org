@@ -3,6 +3,7 @@ import Badge from '@/components/ui/Badge';
 import PageHeader from '@/components/ui/PageHeader';
 import QuickInstallPill from '@/components/hero/QuickInstallPill';
 import GettingStartedClient from '@/components/pages/GettingStartedClient';
+import Reveal from '@/components/fx/Reveal';
 import JsonLd from '@/components/seo/JsonLd';
 import { createPageMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
@@ -46,7 +47,9 @@ export default function GettingStartedPage() {
 
       <div className="py-12 md:py-16">
         <Container size="default">
-          <GettingStartedClient />
+          <Reveal>
+            <GettingStartedClient />
+          </Reveal>
         </Container>
       </div>
     </div>

@@ -179,34 +179,34 @@ export default function IntegrationsSection() {
               </div>
             </div>
 
-            <div className="flex min-w-0 flex-col justify-center bg-[#050806] p-5 text-[#edf0e5] sm:p-7 lg:col-span-7 lg:p-8">
-              <div className="overflow-hidden rounded border border-[#233029] bg-[#070b09]">
-                <div className="flex items-center justify-between gap-2 border-b border-[#1d2821] bg-[#0a100c] px-4 py-2.5 font-mono text-[10px] text-[#778172]">
+            <div className="flex min-w-0 flex-col justify-center bg-[#0a0708] p-5 text-[#f5eeee] sm:p-7 lg:col-span-7 lg:p-8">
+              <div className="overflow-hidden rounded border border-[#38262c] bg-[#0e0a0b]">
+                <div className="flex items-center justify-between gap-2 border-b border-[#2a2024] bg-[#120d0f] px-4 py-2.5 font-mono text-[10px] text-[#8d7b7b]">
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="terminal-dot" />
                     <span className="terminal-dot" />
                     <span className="terminal-dot" />
-                    <span className="ml-1 truncate text-[#a8b1a0]">example.sh</span>
+                    <span className="ml-1 truncate text-[#b3a3a3]">example.sh</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleCopy(activeTab.code)}
-                    className="inline-flex shrink-0 items-center gap-1.5 text-[#a8b1a0] transition-colors hover:text-[#edf0e5]"
+                    className="inline-flex shrink-0 items-center gap-1.5 text-[#b3a3a3] transition-colors hover:text-[#f5eeee]"
                   >
                     {copied ? (
-                      <Check className="h-3.5 w-3.5 text-[#9ee08a]" strokeWidth={1.5} />
+                      <Check className="h-3.5 w-3.5 text-[#e57474]" strokeWidth={1.5} />
                     ) : (
                       <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
                     )}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
-                <pre className="overflow-x-auto whitespace-pre p-4 font-mono text-[11px] leading-relaxed text-[#edf0e5] sm:p-5 sm:text-xs">
+                <pre className="overflow-x-auto whitespace-pre p-4 font-mono text-[11px] leading-relaxed text-[#f5eeee] sm:p-5 sm:text-xs">
                   <code>{activeTab.code}</code>
                 </pre>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1d2821] px-4 py-2.5 font-mono text-[10px] text-[#778172]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2a2024] px-4 py-2.5 font-mono text-[10px] text-[#8d7b7b]">
                   <span className="inline-flex items-center gap-2">
-                    <span className="h-1 w-1 rounded-full bg-[#9ee08a]" aria-hidden="true" />
+                    <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
                     {activeTab.package}
                   </span>
                   <span>narrow interface · local execution</span>

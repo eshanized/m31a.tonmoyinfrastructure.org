@@ -158,13 +158,16 @@ export default function FeaturesExplorer() {
   const visible = group === 'all' ? FEATURES : FEATURES.filter((f) => f.group === group);
 
   return (
-    <div className="border border-border rounded-[10px] overflow-hidden bg-background">
+    <div className="panel ticked overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Sticky Left Rail: Filter & Subsystem Index */}
-        <aside className="lg:col-span-3 lg:border-r lg:border-border bg-background-soft p-5 sm:p-6 space-y-6">
+        {/* Sticky Left Rail: night signal console with filter & subsystem index */}
+        <aside className="lg:col-span-3 lg:border-r lg:border-[#2a2024] bg-[#0a0708] p-5 text-[#f5eeee] sm:p-6 space-y-6">
           <div className="lg:sticky lg:top-20 space-y-6">
             <div>
-              <p className="text-xs font-mono text-accent mb-3">Filter by domain</p>
+              <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] text-[#e57474]">
+                <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
+                filter by domain
+              </p>
               <div className="flex flex-wrap lg:flex-col gap-1.5" role="group" aria-label="Filter capabilities">
                 {GROUPS.map((g) => {
                   const active = g.id === group;
@@ -174,10 +177,10 @@ export default function FeaturesExplorer() {
                       type="button"
                       onClick={() => setGroup(g.id)}
                       aria-pressed={active}
-                      className={`px-3 py-2 rounded-[6px] text-xs font-medium text-left transition-colors border ${
+                      className={`px-3 py-2 rounded text-xs font-medium text-left transition-colors border ${
                         active
-                          ? 'bg-primary text-primary-foreground border-primary'
-                          : 'bg-surface border-border text-foreground-muted hover:text-foreground hover:border-border-strong'
+                          ? 'bg-[#e57474] text-[#1c0d0e] border-[#e57474]'
+                          : 'bg-[#141013] border-[#2e2327] text-[#b3a3a3] hover:text-[#f5eeee] hover:border-[#4a353d]'
                       }`}
                     >
                       {g.label}
@@ -187,16 +190,16 @@ export default function FeaturesExplorer() {
               </div>
             </div>
 
-            <div className="hidden lg:block pt-4 border-t border-border space-y-2">
-              <p className="text-xs font-mono text-foreground-subtle mb-2">Index ({visible.length})</p>
+            <div className="hidden lg:block pt-4 border-t border-[#2a2024] space-y-2">
+              <p className="text-xs font-mono text-[#8d7b7b] mb-2">Index ({visible.length})</p>
               <nav className="space-y-1" aria-label="Subsystem index">
                 {visible.map((f, i) => (
                   <a
                     key={f.id}
                     href={`#${f.id}`}
-                    className="flex items-center gap-2 text-xs text-foreground-muted hover:text-accent py-1 transition-colors"
+                    className="flex items-center gap-2 text-xs text-[#b3a3a3] hover:text-[#e57474] py-1 transition-colors"
                   >
-                    <span className="font-mono text-foreground-subtle tabular-nums">0{i + 1}</span>
+                    <span className="font-mono text-[#8d7b7b] tabular-nums">0{i + 1}</span>
                     <span className="truncate">{f.tag}</span>
                   </a>
                 ))}
@@ -213,8 +216,14 @@ export default function FeaturesExplorer() {
               <article
                 key={feat.id}
                 id={feat.id}
-                className="p-6 sm:p-8 lg:p-10 space-y-5 scroll-mt-20"
+                className="relative overflow-hidden p-6 sm:p-8 lg:p-10 space-y-5 scroll-mt-24"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-2 -top-6 select-none font-display text-[8rem] leading-none tracking-[-0.06em] text-foreground/[0.04]"
+                >
+                  0{idx + 1}
+                </span>
                 <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <span className="text-xs font-mono text-accent tabular-nums">0{idx + 1}</span>
@@ -223,7 +232,7 @@ export default function FeaturesExplorer() {
                     <span className="text-xs font-mono text-foreground-subtle">{feat.module}</span>
                   </div>
 
-                  <div className="rounded-[6px] bg-[#06090e] border border-[#1e2938] px-3 py-1.5 font-mono text-xs text-[#8ccf7e] max-w-full overflow-x-auto self-start xl:self-auto">
+                  <div className="rounded-[6px] bg-[#0b090a] border border-[#2e2327] px-3 py-1.5 font-mono text-xs text-[#e57474] max-w-full overflow-x-auto self-start xl:self-auto">
                     <span className="whitespace-nowrap">$ {feat.command}</span>
                   </div>
                 </div>
@@ -241,7 +250,7 @@ export default function FeaturesExplorer() {
                   {feat.capabilities.map((cap, i) => (
                     <div
                       key={i}
-                      className="flex items-start gap-2.5 text-sm text-foreground bg-surface p-3 rounded-[8px] border border-border"
+                      className="lift flex items-start gap-2.5 text-sm text-foreground bg-surface p-3 rounded-large border border-border"
                     >
                       <Check className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
                       <span>{cap}</span>

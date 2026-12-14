@@ -3,6 +3,7 @@ import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import PageHeader from '@/components/ui/PageHeader';
 import FeaturesExplorer from '@/components/pages/FeaturesExplorer';
+import Reveal from '@/components/fx/Reveal';
 import JsonLd from '@/components/seo/JsonLd';
 import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/lib/site-config';
@@ -81,7 +82,9 @@ export default function FeaturesPage() {
 
       <div className="py-12 md:py-16">
         <Container size="default">
-          <FeaturesExplorer />
+          <Reveal>
+            <FeaturesExplorer />
+          </Reveal>
         </Container>
       </div>
     </div>

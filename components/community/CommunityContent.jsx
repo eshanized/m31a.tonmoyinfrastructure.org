@@ -86,16 +86,21 @@ export default function CommunityContent({ initialMetrics }) {
       <div className="py-12 md:py-16">
         <Container size="default">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {resources.map((res) => {
+            {resources.map((res, idx) => {
               const Icon = res.icon;
               return (
                 <Card
                   key={res.title}
                   variant="default"
-                  className="p-6 bg-surface border border-border flex flex-col justify-between"
+                  hover
+                  className="lift relative overflow-hidden p-6 bg-surface border border-border flex flex-col justify-between"
                 >
-                  <div>
-                    <Icon className="w-4 h-4 text-accent mb-3" strokeWidth={1.5} aria-hidden="true" />
+                  <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-5 select-none font-display text-[5rem] leading-none tracking-[-0.06em] text-foreground/[0.04]">{String(idx + 1).padStart(2, '0')}</span>
+                  <div className="relative">
+                    <div className="mb-3 flex items-center justify-between">
+                      <Icon className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                      <span className="font-mono text-[10px] tabular-nums text-foreground-subtle">{String(idx + 1).padStart(2, '0')} / 06</span>
+                    </div>
                     <h2 className="text-base font-medium text-foreground mb-2">
                       {res.title}
                     </h2>
@@ -138,7 +143,7 @@ export default function CommunityContent({ initialMetrics }) {
               />
             </Card>
 
-            <Card variant="default" className="lg:col-span-5 p-6 flex flex-col justify-between gap-5">
+            <Card variant="terminal" ticked className="lg:col-span-5 p-6 flex flex-col justify-between gap-5">
               <div className="flex items-start gap-4">
                 <div className="relative w-12 h-12 rounded-full overflow-hidden border border-border bg-surface shrink-0">
                   <Image
@@ -150,17 +155,17 @@ export default function CommunityContent({ initialMetrics }) {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <span className="text-xs font-mono text-accent">Maintainer</span>
-                  <h3 className="text-base font-medium text-foreground">
+                  <span className="font-mono text-[10px] text-[#e57474]">maintainer</span>
+                  <h3 className="text-base font-medium text-[#f5eeee]">
                     {siteConfig.author.name}
                   </h3>
-                  <p className="text-xs text-foreground-muted leading-relaxed">
+                  <p className="text-xs text-[#b3a3a3] leading-relaxed">
                     {siteConfig.author.organization}. Released under the MIT license with transparent public roadmap and security advisories.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-border flex flex-wrap gap-3">
+              <div className="pt-4 border-t border-[#2a2024] flex flex-wrap gap-3">
                 <Button
                   href={siteConfig.links.github}
                   variant="accent"
@@ -171,15 +176,14 @@ export default function CommunityContent({ initialMetrics }) {
                 >
                   Contribute on GitHub
                 </Button>
-                <Button
+                <a
                   href={siteConfig.links.discussions}
-                  variant="outline"
-                  size="md"
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-md border border-[#4a353d] px-4 text-sm font-medium text-[#f5eeee] transition-colors hover:border-[#e57474]"
                 >
                   Discussions
-                </Button>
+                </a>
               </div>
             </Card>
           </div>

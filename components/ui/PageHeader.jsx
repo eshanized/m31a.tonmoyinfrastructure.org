@@ -1,3 +1,5 @@
+import Starfield from '@/components/fx/Starfield';
+
 export default function PageHeader({
   eyebrow,
   title,
@@ -9,10 +11,14 @@ export default function PageHeader({
 }) {
   return (
     <header className="relative w-full overflow-hidden border-b border-border bg-background-soft">
-      {/* Instrument backdrop: orbital rings, chart grid and registration ticks */}
+      {/* Signal backdrop: starfield, orbital reticle and chart grid */}
+      <Starfield
+        className="absolute inset-0 h-full w-full opacity-70 [mask-image:radial-gradient(90%_120%_at_82%_20%,#000_25%,transparent_72%)]"
+        density={0.55}
+      />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.55] grid-paper [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]"
+        className="pointer-events-none absolute inset-0 opacity-[0.5] grid-paper [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]"
       />
       <svg
         aria-hidden="true"
@@ -27,15 +33,20 @@ export default function PageHeader({
         <line x1="300" y1="0" x2="300" y2="600" stroke="currentColor" strokeWidth="1" />
         <circle cx="300" cy="300" r="3" className="fill-accent" />
         <circle cx="150" cy="300" r="2" className="fill-accent" />
+        <circle cx="450" cy="300" r="2" className="fill-accent" />
       </svg>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-accent via-accent/35 to-transparent"
+      />
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-12 pt-10 sm:px-8 md:pb-16 md:pt-14 lg:px-12">
         <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
           <span className="coordinate inline-flex items-center gap-2">
-            <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
-            m31a / dossier
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            m31a / signal dossier
           </span>
-          <span className="coordinate hidden sm:inline">open source · mit · no telemetry</span>
+          <span className="coordinate hidden sm:inline">ra 00h 42m · dec +41° · mit</span>
         </div>
 
         <div className="mt-8 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
@@ -44,7 +55,7 @@ export default function PageHeader({
 
             {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
 
-            <h1 className="text-balance font-display font-medium text-foreground">
+            <h1 className="text-balance font-display text-[clamp(2.35rem,4.6vw,4rem)] font-medium leading-[0.98] tracking-[-0.04em] text-foreground">
               {title}
             </h1>
 

@@ -140,10 +140,14 @@ export default function IntegrationsPage() {
           </div>
 
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {integrations.map((integration) => (
-              <article key={integration.title} className="rounded-[14px] border border-border bg-surface p-6 flex flex-col justify-between gap-4">
-                <div>
-                  <Badge variant="accent" size="sm" className="mb-3">{integration.tag}</Badge>
+            {integrations.map((integration, idx) => (
+              <article key={integration.title} className="ticked lift relative overflow-hidden rounded-large border border-border bg-surface p-6 flex flex-col justify-between gap-4">
+                <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-5 select-none font-display text-[5.5rem] leading-none tracking-[-0.06em] text-foreground/[0.04]">{String(idx + 1).padStart(2, '0')}</span>
+                <div className="relative">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <Badge variant="accent" size="sm">{integration.tag}</Badge>
+                    <span className="font-mono text-[10px] tabular-nums text-foreground-subtle">{String(idx + 1).padStart(2, '0')} / 06</span>
+                  </div>
                   <h3 className="text-xl font-display font-medium text-foreground">{integration.title}</h3>
                   <p className="mt-2 text-sm text-foreground-muted leading-relaxed">{integration.description}</p>
                   <ul className="mt-4 space-y-2 text-xs sm:text-sm text-foreground-muted">

@@ -9,6 +9,7 @@ import AgentWorkflow from '@/components/demonstrations/AgentWorkflow';
 import { siteConfig } from '@/lib/site-config';
 import { createPageMetadata } from '@/lib/seo';
 import LiveVersionText from '@/components/ui/LiveVersionText';
+import Reveal from '@/components/fx/Reveal';
 
 /** Page-specific structured data: TechArticle for architecture documentation */
 export function generateArchitectureStructuredData() {
@@ -165,41 +166,46 @@ export default function ArchitecturePage() {
 
       <div className="py-12 md:py-16">
         <Container size="default">
-          <div className="mb-10 p-5 sm:p-7 rounded-[14px] bg-surface border border-border">
-            <h2 className="text-lg font-medium text-foreground mb-4 flex items-center gap-2">
-              <Workflow className="w-4 h-4 text-accent" strokeWidth={1.5} />
-              Runtime flow
-            </h2>
+          <Reveal>
+          <div className="panel-night ticked mb-10 overflow-hidden rounded-large border p-5 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2a2024] pb-3 mb-4">
+              <h2 className="text-lg font-display font-medium text-[#f5eeee] flex items-center gap-2">
+                <Workflow className="w-4 h-4 text-[#e57474]" strokeWidth={1.5} />
+                Runtime flow
+              </h2>
+              <span className="font-mono text-[10px] text-[#8d7b7b]">signal path · interface → core → boundaries</span>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
-              <div className="p-4 rounded-[10px] bg-surface-muted border border-border space-y-1.5">
-                <span className="font-medium text-foreground block text-xs">
+              <div className="p-4 rounded-large bg-[#141013] border border-[#2e2327] space-y-1.5">
+                <span className="font-medium text-[#f5eeee] block text-xs">
                   Interaction
                 </span>
-                <p className="text-foreground-muted">m31a CLI (Ink TUI)</p>
-                <p className="text-foreground-muted">Headless text / JSON / stream-json</p>
-                <p className="text-foreground-muted">Telegram Remote · ACP</p>
+                <p className="text-[#b3a3a3]">m31a CLI (Ink TUI)</p>
+                <p className="text-[#b3a3a3]">Headless text / JSON / stream-json</p>
+                <p className="text-[#b3a3a3]">Telegram Remote · ACP</p>
               </div>
 
-              <div className="p-4 rounded-[10px] bg-accent-subtle border border-accent/30 space-y-1.5">
-                <span className="font-medium text-accent block text-xs">
+              <div className="p-4 rounded-large bg-[#2b1518] border border-[#e57474]/50 space-y-1.5">
+                <span className="font-medium text-[#e57474] block text-xs">
                   Core runtime
                 </span>
-                <p className="text-foreground">@m31a/core agent loop</p>
-                <p className="text-foreground">M31A Impact dependency graph</p>
-                <p className="text-foreground">NIM · Groq · OpenRouter · TokenRouter</p>
+                <p className="text-[#f5eeee]">@m31a/core agent loop</p>
+                <p className="text-[#f5eeee]">M31A Impact dependency graph</p>
+                <p className="text-[#f5eeee]">NIM · Groq · OpenRouter · TokenRouter</p>
               </div>
 
-              <div className="p-4 rounded-[10px] bg-surface-muted border border-border space-y-1.5">
-                <span className="font-medium text-foreground block text-xs">
+              <div className="p-4 rounded-large bg-[#141013] border border-[#2e2327] space-y-1.5">
+                <span className="font-medium text-[#f5eeee] block text-xs">
                   Boundaries &amp; state
                 </span>
-                <p className="text-foreground-muted">Trust · approval modes · sandbox</p>
-                <p className="text-foreground-muted">SQLite History V2 &amp; checkpoints</p>
-                <p className="text-foreground-muted">MCP · skills · hooks · hub</p>
+                <p className="text-[#b3a3a3]">Trust · approval modes · sandbox</p>
+                <p className="text-[#b3a3a3]">SQLite History V2 &amp; checkpoints</p>
+                <p className="text-[#b3a3a3]">MCP · skills · hooks · hub</p>
               </div>
             </div>
           </div>
+          </Reveal>
 
           <div className="mb-12">
             <AgentWorkflow />
@@ -215,7 +221,7 @@ export default function ArchitecturePage() {
                   {layer.items.map((item) => (
                     <div
                       key={item.name}
-                      className="p-4 rounded-[10px] bg-surface border border-border flex flex-col justify-between"
+                      className="lift p-4 rounded-large bg-surface border border-border flex flex-col justify-between"
                     >
                       <div>
                         <span className="text-xs font-mono font-medium text-accent block mb-1.5">
@@ -233,7 +239,7 @@ export default function ArchitecturePage() {
           </div>
 
           {/* 7-Milestone Public Roadmap from README.md */}
-          <Card variant="default" className="mt-12 overflow-hidden">
+          <Card variant="default" ticked className="mt-12 overflow-hidden">
             <div className="px-5 py-4 border-b border-border bg-surface-muted/60 flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm font-medium text-foreground">
                 Public engineering roadmap (Phases 0–6)

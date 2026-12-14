@@ -86,17 +86,17 @@ export default function FeatureShowcase() {
         <div className="mt-8 grid grid-cols-1 overflow-hidden rounded-large border border-border lg:mt-10 lg:grid-cols-12">
           <Reveal className="min-w-0 lg:col-span-6">
             <Tilt max={1.4} scale={1.002} className="h-full">
-              <div className="flex h-full flex-col justify-between gap-7 bg-[#050806] p-5 text-[#edf0e5] sm:p-7 lg:border-r lg:border-[#1d2821] lg:p-9">
+              <div className="flex h-full flex-col justify-between gap-7 bg-[#0a0708] p-5 text-[#f5eeee] sm:p-7 lg:border-r lg:border-[#2a2024] lg:p-9">
                 <div className="space-y-5">
-                  <div className="flex items-center justify-between gap-3 border-b border-[#1d2821] pb-2.5 font-mono text-[10px] text-[#778172]">
-                    <span className="inline-flex items-center gap-2 text-[#a8b1a0]">
-                      <span className="h-1 w-1 rounded-full bg-[#9ee08a]" aria-hidden="true" />
+                  <div className="flex items-center justify-between gap-3 border-b border-[#2a2024] pb-2.5 font-mono text-[10px] text-[#8d7b7b]">
+                    <span className="inline-flex items-center gap-2 text-[#b3a3a3]">
+                      <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
                       provider uplink
                     </span>
                     <span className="tabular-nums">4 adapters · runtime switch</span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#1d2821] bg-[#1d2821] sm:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#2a2024] bg-[#2a2024] sm:grid-cols-4">
                     {PROVIDERS.map((p) => {
                       const isSelected = activeProvider.id === p.id;
                       return (
@@ -107,8 +107,8 @@ export default function FeatureShowcase() {
                           aria-pressed={isSelected}
                           className={`group px-3 py-2.5 text-left transition-colors ${
                             isSelected
-                              ? 'bg-[#142618] text-[#edf0e5]'
-                              : 'bg-[#0a100c] text-[#a8b1a0] hover:bg-[#111914] hover:text-[#edf0e5]'
+                              ? 'bg-[#2b1518] text-[#f5eeee]'
+                              : 'bg-[#120d0f] text-[#b3a3a3] hover:bg-[#171114] hover:text-[#f5eeee]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -116,13 +116,13 @@ export default function FeatureShowcase() {
                             <span
                               aria-hidden="true"
                               className={`h-1 w-1 rounded-full ${
-                                isSelected ? 'bg-[#9ee08a]' : 'bg-[#303e33]'
+                                isSelected ? 'bg-[#e57474]' : 'bg-[#4a353d]'
                               }`}
                             />
                           </div>
                           <div
                             className={`mt-0.5 truncate font-mono text-[10px] ${
-                              isSelected ? 'text-[#9ee08a]' : 'text-[#778172]'
+                              isSelected ? 'text-[#e57474]' : 'text-[#8d7b7b]'
                             }`}
                           >
                             {p.role}
@@ -132,26 +132,26 @@ export default function FeatureShowcase() {
                     })}
                   </div>
 
-                  <div className="space-y-2.5 rounded border border-[#1d2821] bg-[#0a100c] p-4 font-mono text-[11px]">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[#778172]">
-                      <span className="truncate text-[#a8b1a0]">{activeProvider.models}</span>
-                      <span className="shrink-0 text-[#9ee08a]">m31a models providers</span>
+                  <div className="space-y-2.5 rounded border border-[#2a2024] bg-[#120d0f] p-4 font-mono text-[11px]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[#8d7b7b]">
+                      <span className="truncate text-[#b3a3a3]">{activeProvider.models}</span>
+                      <span className="shrink-0 text-[#e57474]">m31a models providers</span>
                     </div>
-                    <pre className="overflow-x-auto whitespace-pre border-t border-[#1d2821] pt-2.5 text-[#edf0e5]">
+                    <pre className="overflow-x-auto whitespace-pre border-t border-[#2a2024] pt-2.5 text-[#f5eeee]">
                       <code>{activeProvider.env}</code>
                     </pre>
-                    <p className="border-t border-[#1d2821] pt-2.5 font-sans text-xs leading-relaxed text-[#a8b1a0]">
+                    <p className="border-t border-[#2a2024] pt-2.5 font-sans text-xs leading-relaxed text-[#b3a3a3]">
                       {activeProvider.note}
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-2 rounded border border-[#1d2821] bg-[#070b09] p-4">
+                <div className="space-y-2 rounded border border-[#2a2024] bg-[#0e0a0b] p-4">
                   <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-                    <span className="text-[#edf0e5]">M31A.md</span>
-                    <span className="text-[#9ee08a]">workspace instructions</span>
+                    <span className="text-[#f5eeee]">M31A.md</span>
+                    <span className="text-[#e57474]">workspace instructions</span>
                   </div>
-                  <pre className="overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-[#a8b1a0]">
+                  <pre className="overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-[#b3a3a3]">
                     <code>{`# Project context\n- Use npm workspaces; keep dist/ untouched.\n- Run npm run preflight before completion.`}</code>
                   </pre>
                 </div>

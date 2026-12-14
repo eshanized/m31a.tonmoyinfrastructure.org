@@ -126,11 +126,11 @@ export default function HeroScene() {
                 <span className="terminal-dot" />
                 <span className="terminal-dot" />
                 <span className="terminal-dot" />
-                <span className="ml-2 truncate font-mono text-[11px] text-[#778172]">
+                <span className="ml-2 truncate font-mono text-[11px] text-[#8d7b7b]">
                   m31a · impact
                 </span>
               </div>
-              <span className="hidden shrink-0 items-center gap-1.5 font-mono text-[10px] text-[#9ee08a] sm:flex">
+              <span className="hidden shrink-0 items-center gap-1.5 font-mono text-[10px] text-[#e57474] sm:flex">
                 <span className="status-dot" />
                 read-only
               </span>
@@ -139,11 +139,11 @@ export default function HeroScene() {
             <div className="terminal-content relative space-y-3">
               <div className="flex items-start gap-2 font-mono text-[11px] sm:text-[12px]">
                 <span className="terminal-prompt shrink-0">$</span>
-                <span className="min-w-0 break-all text-[#edf0e5]">
+                <span className="min-w-0 break-all text-[#f5eeee]">
                   {typed}
                   <span
                     aria-hidden="true"
-                    className="ml-0.5 inline-block h-[0.95em] w-[0.45em] translate-y-[0.13em] bg-[#9ee08a]"
+                    className="ml-0.5 inline-block h-[0.95em] w-[0.45em] translate-y-[0.13em] bg-[#e57474]"
                     style={{ animation: 'caret-blink 1.1s steps(1, end) infinite' }}
                   />
                 </span>
@@ -154,42 +154,42 @@ export default function HeroScene() {
                 className="space-y-2.5 font-mono text-[10px] transition-opacity duration-500 sm:text-[11px]"
                 style={{ opacity: showOutput ? 1 : 0 }}
               >
-                <div className="flex items-center gap-2 text-[#9ee08a]">
+                <div className="flex items-center gap-2 text-[#e57474]">
                   <span aria-hidden="true">◇</span>
                   <span>SemanticDependencyGraph</span>
-                  <span className="text-[#778172]">· 2,418 files · 38ms</span>
+                  <span className="text-[#8d7b7b]">· 2,418 files · 38ms</span>
                 </div>
 
-                <div className="border-t border-[#1d2821] pt-2.5">
+                <div className="border-t border-[#2a2024] pt-2.5">
                   {NODES.map((node) => (
                     <div
                       key={node.depth}
                       className="flex items-baseline justify-between gap-2 py-1"
                     >
-                      <span className="w-14 shrink-0 text-[#778172] sm:w-[4.5rem]">{node.depth}</span>
+                      <span className="w-14 shrink-0 text-[#8d7b7b] sm:w-[4.5rem]">{node.depth}</span>
                       <span
-                        className={`min-w-0 flex-1 truncate ${node.accent ? 'text-[#9ee08a]' : 'text-[#edf0e5]'}`}
+                        className={`min-w-0 flex-1 truncate ${node.accent ? 'text-[#e57474]' : 'text-[#f5eeee]'}`}
                       >
                         {node.file}
                       </span>
-                      <span className="shrink-0 text-[#778172]">{node.meta}</span>
+                      <span className="shrink-0 text-[#8d7b7b]">{node.meta}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1d2821] pt-2.5 text-[#778172]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2a2024] pt-2.5 text-[#8d7b7b]">
                   <span>
-                    lcov <span className="text-[#edf0e5]">68.4%</span> measured
+                    lcov <span className="text-[#f5eeee]">68.4%</span> measured
                   </span>
-                  <span className="text-[#9ee08a]">checkpoint #14 saved</span>
+                  <span className="text-[#e57474]">checkpoint #14 saved</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-2 border-t border-[#1d2821] bg-[#0a100c] px-4 py-2 font-mono text-[10px] text-[#778172]">
+            <div className="flex items-center justify-between gap-2 border-t border-[#2a2024] bg-[#120d0f] px-4 py-2 font-mono text-[10px] text-[#8d7b7b]">
               <span>plan · no writes</span>
               <span className="hidden sm:inline">
-                <span className="keycap border-[#303e33] bg-[#111914] text-[#a8b1a0]">⇧ tab</span>{' '}
+                <span className="keycap border-[#4a353d] bg-[#171114] text-[#b3a3a3]">⇧ tab</span>{' '}
                 approve
               </span>
             </div>
@@ -205,7 +205,7 @@ export default function HeroScene() {
           </div>
           <div className="hero-chip hero-chip--c">
             <span>risk</span>
-            <strong className="text-[#9ee08a]">12 / 100 · low</strong>
+            <strong className="text-[#e57474]">12 / 100 · low</strong>
           </div>
         </div>
       </div>

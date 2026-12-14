@@ -40,7 +40,7 @@ export default function RemoteTrackSwitcher() {
   const [track, setTrack] = useState(TRACKS[0]);
 
   return (
-    <Card variant="default" className="p-5 md:p-6 bg-surface border border-border space-y-5">
+    <Card variant="default" ticked className="p-5 md:p-6 bg-surface border border-border space-y-5">
       <div className="flex flex-wrap gap-2 p-1 rounded-[8px] bg-surface-muted border border-border">
         {TRACKS.map((t) => {
           const isSelected = t.id === track.id;

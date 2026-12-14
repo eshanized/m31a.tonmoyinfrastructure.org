@@ -13,21 +13,21 @@ export default function CodeBlock({ code, language = 'bash', filename }) {
   };
 
   return (
-    <div className="relative my-4 overflow-hidden rounded-large border border-[#233029] bg-[#050806] text-[#edf0e5]">
+    <div className="relative my-4 overflow-hidden rounded-large border border-[#38262c] bg-[#0a0708] text-[#f5eeee]">
       {(filename || language) && (
-        <div className="flex items-center justify-between border-b border-[#1d2821] bg-[#0a100c] px-4 py-2 font-mono text-[11px] text-[#778172]">
+        <div className="flex items-center justify-between border-b border-[#2a2024] bg-[#120d0f] px-4 py-2 font-mono text-[11px] text-[#8d7b7b]">
           <span className="lowercase tracking-[0.04em]">{filename || language}</span>
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-2 p-1 text-[#778172] transition-colors hover:text-[#edf0e5]"
+            className="flex items-center gap-2 p-1 text-[#8d7b7b] transition-colors hover:text-[#f5eeee]"
             title="Copy code"
             aria-label="Copy code"
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#9ee08a]" strokeWidth={1.5} />
-                <span className="text-[11px] text-[#9ee08a]">Copied</span>
+                <Check className="w-3.5 h-3.5 text-[#e57474]" strokeWidth={1.5} />
+                <span className="text-[11px] text-[#e57474]">Copied</span>
               </>
             ) : (
               <>
@@ -38,7 +38,7 @@ export default function CodeBlock({ code, language = 'bash', filename }) {
           </button>
         </div>
       )}
-      <pre className="overflow-x-auto whitespace-pre p-4 font-mono text-[13px] leading-relaxed text-[#edf0e5]">
+      <pre className="overflow-x-auto whitespace-pre p-4 font-mono text-[13px] leading-relaxed text-[#f5eeee]">
         <code>{code}</code>
       </pre>
     </div>

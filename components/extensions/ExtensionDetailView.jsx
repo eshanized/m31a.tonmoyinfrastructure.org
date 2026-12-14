@@ -47,8 +47,17 @@ export default function ExtensionDetailView({ extension }) {
   return (
     <div className="w-full bg-background">
       {/* Header Band */}
-      <header className="w-full bg-background-soft border-b border-border py-10 md:py-14">
-        <Container size="default">
+      <header className="relative w-full overflow-hidden bg-background-soft border-b border-border py-10 md:py-14">
+        <svg aria-hidden="true" className="pointer-events-none absolute -right-20 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 text-foreground/10" viewBox="0 0 600 600" fill="none">
+          <circle cx="300" cy="300" r="150" stroke="currentColor" strokeWidth="1" />
+          <circle cx="300" cy="300" r="230" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />
+          <circle cx="300" cy="300" r="288" stroke="currentColor" strokeWidth="1" />
+          <line x1="0" y1="300" x2="600" y2="300" stroke="currentColor" strokeWidth="1" />
+          <line x1="300" y1="0" x2="300" y2="600" stroke="currentColor" strokeWidth="1" />
+          <circle cx="300" cy="300" r="3" className="fill-accent" />
+        </svg>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-accent via-accent/35 to-transparent" />
+        <Container size="default" className="relative">
           <div className="max-w-4xl mx-auto space-y-5">
             <Link
               href="/extensions"
@@ -144,7 +153,7 @@ export default function ExtensionDetailView({ extension }) {
             </Card>
 
             {/* Install & Update */}
-            <section aria-labelledby="install-heading" className="space-y-3">
+            <section aria-labelledby="install-heading" className="ticked space-y-3 rounded-large border border-border bg-surface p-5 sm:p-6">
               <h2 id="install-heading" className="text-xl font-display font-medium text-foreground">
                 Install with M31A
               </h2>

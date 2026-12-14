@@ -101,10 +101,11 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 border border-border rounded-[8px] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-border">
-              {capabilities.map(({ icon: Icon, title, description }) => (
-                <div key={title} className="p-5 bg-surface space-y-2.5">
-                  <Icon className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
+            <div className="ticked grid grid-cols-1 md:grid-cols-2 border border-border rounded-large overflow-hidden divide-y md:divide-y-0 md:divide-x divide-border">
+              {capabilities.map(({ icon: Icon, title, description }, idx) => (
+                <div key={title} className="lift relative overflow-hidden p-5 bg-surface space-y-2.5">
+                  <span aria-hidden="true" className="pointer-events-none absolute -right-1.5 -top-4 select-none font-display text-[4.5rem] leading-none tracking-[-0.06em] text-foreground/[0.04]">{String(idx + 1).padStart(2, '0')}</span>
+                  <Icon className="relative w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
                   <h3 className="text-base font-medium text-foreground">{title}</h3>
                   <p className="text-sm text-foreground-muted leading-relaxed">{description}</p>
                 </div>
@@ -136,7 +137,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="border border-border rounded-[8px] divide-y divide-border bg-surface">
+            <div className="ticked border border-border rounded-large divide-y divide-border bg-surface overflow-hidden">
               {[
                 'Known dependency: report the relationship found in the indexed graph.',
                 'Unknown reference: keep it unresolved instead of inventing an edge.',

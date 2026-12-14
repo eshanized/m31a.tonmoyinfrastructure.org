@@ -75,10 +75,11 @@ export default function SecurityPage() {
         <Container size="default">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <section className="lg:col-span-6">
+              <p className="section-index mb-3"><b>01</b><span aria-hidden="true" className="text-border-strong">/</span><span>approval modes</span></p>
               <h2 className="text-2xl font-display font-medium text-foreground mb-5">Approval modes</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 {modes.map(([flag, name, description]) => (
-                  <article key={name} className="rounded-[14px] border border-border bg-surface p-5">
+                  <article key={name} className="ticked lift rounded-large border border-border bg-surface p-5">
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <h3 className="text-base font-medium text-foreground">{name}</h3>
                       <code className="text-xs font-mono text-accent bg-accent-subtle px-2 py-0.5 rounded-[4px] border border-accent/20">
@@ -92,8 +93,9 @@ export default function SecurityPage() {
             </section>
 
             <section className="lg:col-span-6">
+              <p className="section-index mb-3"><b>02</b><span aria-hidden="true" className="text-border-strong">/</span><span>controls &amp; limits</span></p>
               <h2 className="text-2xl font-display font-medium text-foreground mb-5">Controls &amp; limits</h2>
-              <div className="rounded-[14px] border border-border bg-surface divide-y divide-border">
+              <div className="ticked rounded-large border border-border bg-surface divide-y divide-border overflow-hidden">
                 {controls.map(([name, description]) => (
                   <article key={name} className="p-4 md:p-5 flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-1" strokeWidth={1.5} aria-hidden="true" />
@@ -107,14 +109,14 @@ export default function SecurityPage() {
             </section>
           </div>
 
-          <section className="mt-12 rounded-[14px] border border-border bg-surface p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <section className="panel-night ticked mt-12 rounded-large border p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-accent">
+              <div className="inline-flex items-center gap-2 font-mono text-[10px] text-[#e57474]">
                 <ShieldAlert className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                <span>Private disclosure</span>
+                <span>private disclosure</span>
               </div>
-              <h2 className="text-xl md:text-2xl font-display font-medium text-foreground">Report a vulnerability</h2>
-              <p className="text-sm text-foreground-muted leading-relaxed">
+              <h2 className="text-xl md:text-2xl font-display font-medium text-[#f5eeee]">Report a vulnerability</h2>
+              <p className="text-sm text-[#b3a3a3] leading-relaxed">
                 Do not publish exploitable vulnerability details in a public issue. Use GitHub Security Advisories to report a suspected security issue privately, and redact credentials from any diagnostic logs.
               </p>
             </div>

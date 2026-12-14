@@ -96,14 +96,14 @@ function VaultReticle() {
       aria-hidden="true"
       viewBox="0 0 480 480"
       fill="none"
-      className="pointer-events-none absolute -right-16 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 text-[#303e33] opacity-50"
+      className="pointer-events-none absolute -right-16 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 text-[#4a353d] opacity-50"
     >
       <circle cx="240" cy="240" r="96" stroke="currentColor" strokeWidth="1" />
       <circle cx="240" cy="240" r="150" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />
       <circle cx="240" cy="240" r="206" stroke="currentColor" strokeWidth="1" />
       <line x1="0" y1="240" x2="480" y2="240" stroke="currentColor" strokeWidth="1" />
       <line x1="240" y1="0" x2="240" y2="480" stroke="currentColor" strokeWidth="1" />
-      <circle cx="240" cy="240" r="3" fill="#9ee08a" />
+      <circle cx="240" cy="240" r="3" fill="#e57474" />
       <circle cx="240" cy="34" r="2" fill="currentColor" />
       <circle cx="240" cy="446" r="2" fill="currentColor" />
     </svg>
@@ -176,40 +176,40 @@ export default function SecurityArchitecture() {
           })}
         </div>
 
-        <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-[#050806] p-6 text-[#edf0e5] md:p-8 lg:col-span-7">
+        <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-[#0a0708] p-6 text-[#f5eeee] md:p-8 lg:col-span-7">
           <VaultReticle />
 
           <div className="relative space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1d2821] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2a2024] pb-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="badge badge-accent badge-sm">Active gate</span>
-                  <h4 className="text-lg font-display font-medium text-[#edf0e5]">
+                  <h4 className="text-lg font-display font-medium text-[#f5eeee]">
                     {activeLayer.name}
                   </h4>
                 </div>
-                <p className="mt-1 font-mono text-[10px] text-[#778172]">
+                <p className="mt-1 font-mono text-[10px] text-[#8d7b7b]">
                   source · {activeLayer.tag}
                 </p>
               </div>
-              <span className="rounded border border-[#303e33] px-2 py-1 font-mono text-[10px] text-[#9ee08a]">
+              <span className="rounded border border-[#4a353d] px-2 py-1 font-mono text-[10px] text-[#e57474]">
                 {activeLayer.status}
               </span>
             </div>
 
-            <p className="max-w-xl text-sm leading-relaxed text-[#edf0e5]">
+            <p className="max-w-xl text-sm leading-relaxed text-[#f5eeee]">
               {activeLayer.description}
             </p>
 
             <div className="space-y-2.5 pt-1">
-              <span className="block font-mono text-[10px] text-[#778172]">
+              <span className="block font-mono text-[10px] text-[#8d7b7b]">
                 enforcement mechanisms
               </span>
               <ul className="space-y-2">
                 {activeLayer.mechanisms.map((mech, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-[13px] text-[#a8b1a0]">
+                  <li key={i} className="flex items-start gap-2.5 text-[13px] text-[#b3a3a3]">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#9ee08a]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#e57474]"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
@@ -220,19 +220,19 @@ export default function SecurityArchitecture() {
             </div>
           </div>
 
-          <div className="relative flex items-start gap-3 border-t border-[#1d2821] pt-4 text-xs text-[#a8b1a0]">
+          <div className="relative flex items-start gap-3 border-t border-[#2a2024] pt-4 text-xs text-[#b3a3a3]">
             <AlertTriangle
               className="mt-0.5 h-4 w-4 shrink-0 text-[#eeb862]"
               strokeWidth={1.5}
               aria-hidden="true"
             />
             <p className="leading-relaxed">
-              <strong className="font-medium text-[#edf0e5]">
+              <strong className="font-medium text-[#f5eeee]">
                 Platform &amp; remote key isolation:
               </strong>{' '}
               macOS uses Seatbelt sandbox-exec profiles; Docker, Podman, and LXC container
               sandboxes run on macOS and Linux. With{' '}
-              <code className="font-mono text-[11px] text-[#edf0e5]">m31a remote</code>, source
+              <code className="font-mono text-[11px] text-[#f5eeee]">m31a remote</code>, source
               code and API keys stay strictly on your workstation.
             </p>
           </div>

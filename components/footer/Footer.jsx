@@ -69,7 +69,7 @@ export default function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-3 font-mono text-[10px] text-foreground-subtle">
           <span className="inline-flex items-center gap-2">
             <span className="status-dot" aria-hidden="true" />
-            m31a / deep field
+            m31a / signal ember
           </span>
           <span className="hidden sm:inline">ra 00h 42m · dec +41° · open source</span>
         </div>

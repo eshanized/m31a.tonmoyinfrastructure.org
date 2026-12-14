@@ -13,6 +13,7 @@ import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import PageHeader from '@/components/ui/PageHeader';
 import RemoteTrackSwitcher from '@/components/pages/RemoteTrackSwitcher';
+import Reveal from '@/components/fx/Reveal';
 import JsonLd from '@/components/seo/JsonLd';
 import { createPageMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
@@ -163,9 +164,12 @@ export default function TelegramRemoteAssistantTutorialPage() {
 
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-b border-border">
         {/* Sticky Left Tutorial Index */}
-        <aside className="lg:col-span-3 lg:border-r lg:border-border bg-background-soft p-6 sm:p-8">
+        <aside className="lg:col-span-3 lg:border-r lg:border-[#2a2024] bg-[#0a0708] p-6 text-[#f5eeee] sm:p-8">
           <nav className="lg:sticky lg:top-20 space-y-2" aria-label="Tutorial sections">
-            <p className="text-xs font-mono text-accent mb-3">Guide sections</p>
+            <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] text-[#e57474]">
+              <span className="h-1 w-1 rounded-full bg-[#e57474]" aria-hidden="true" />
+              guide sections
+            </p>
             {[
               { href: '#architecture-heading', num: '01', label: 'Architecture & Cloud' },
               { href: '#prereq-heading', num: '02', label: 'Credentials & Prereqs' },
@@ -180,16 +184,16 @@ export default function TelegramRemoteAssistantTutorialPage() {
               <a
                 key={item.href}
                 href={item.href}
-                className="flex items-center gap-2.5 py-1.5 text-xs text-foreground-muted hover:text-accent transition-colors"
+                className="flex items-center gap-2.5 py-1.5 text-xs text-[#b3a3a3] hover:text-[#e57474] transition-colors"
               >
-                <span className="font-mono text-foreground-subtle tabular-nums">{item.num}</span>
+                <span className="font-mono text-[#8d7b7b] tabular-nums">{item.num}</span>
                 <span>{item.label}</span>
               </a>
             ))}
           </nav>
         </aside>
 
-        <div className="lg:col-span-9 min-w-0 p-6 sm:p-10 lg:p-12 border-t lg:border-t-0 border-border [&_code]:break-words">
+        <Reveal className="lg:col-span-9 min-w-0 p-6 sm:p-10 lg:p-12 border-t lg:border-t-0 border-border [&_code]:break-words">
 
         {/* Architecture & Ownership */}
         <section className="max-w-5xl mb-14" aria-labelledby="architecture-heading">
@@ -203,8 +207,8 @@ export default function TelegramRemoteAssistantTutorialPage() {
           <div className="mb-6">
             <RemoteTrackSwitcher />
           </div>
-          <Card variant="terminal" className="p-5 overflow-x-auto">
-            <pre className="text-xs md:text-sm font-mono leading-relaxed text-[#edf3f8]">{`Telegram App (Private Direct Chat)
+          <Card variant="terminal" ticked className="p-5 overflow-x-auto">
+            <pre className="text-xs md:text-sm font-mono leading-relaxed text-[#f5eeee]">{`Telegram App (Private Direct Chat)
         |
         v
 Your Telegram Bot (@YourM31ABot)
@@ -269,8 +273,8 @@ Managed M31A ACP Subprocess (m31a --acp) --> M31A Core Tools, Sandbox, Policies 
           <p className="text-sm md:text-base text-foreground-muted leading-relaxed mb-4">
             Run the guided wizard inside the repository you want to control remotely. It checks/generates your 256-bit gateway secret, authorizes the workspace, configures your chosen cloud backend, and prints exact commands plus a single-use pairing code:
           </p>
-          <Card variant="terminal" className="p-5 overflow-x-auto mb-4">
-            <pre className="text-xs md:text-sm font-mono leading-relaxed text-[#edf3f8]">{`cd /path/to/your/project
+          <Card variant="terminal" ticked className="p-5 overflow-x-auto mb-4">
+            <pre className="text-xs md:text-sm font-mono leading-relaxed text-[#f5eeee]">{`cd /path/to/your/project
 m31a remote setup
 
 # Non-interactive serverless setup example (auto-writes tgcloud/lib/config.js):
@@ -307,7 +311,7 @@ m31a remote setup \\
             <Card className="p-6">
               <p className="text-xs font-mono text-accent mb-1">Step 02 · Local gateway &amp; HTTPS tunnel</p>
               <h3 className="text-lg font-medium text-foreground">Initialize M31A Remote Gateway &amp; expose <code>127.0.0.1:38470</code></h3>
-              <pre className="mt-3 overflow-x-auto rounded-[8px] border border-[#1e2938] bg-[#06090e] text-[#edf3f8] p-4 text-xs md:text-sm font-mono">{`# Store Bot API token in OS keychain (for progress & approval button updates)
+              <pre className="mt-3 overflow-x-auto rounded-[8px] border border-[#2e2327] bg-[#0b090a] text-[#f5eeee] p-4 text-xs md:text-sm font-mono">{`# Store Bot API token in OS keychain (for progress & approval button updates)
 m31a remote config set-bot-token
 
 # Generate gateway bearer secret & register an authorized workspace
@@ -331,7 +335,7 @@ cloudflared tunnel --url http://127.0.0.1:38470`}</pre>
             <Card className="p-6">
               <p className="text-xs font-mono text-accent mb-1">Step 03 · Deploy Telegram Serverless handlers</p>
               <h3 className="text-lg font-medium text-foreground">Push code and apply SQLite migrations</h3>
-              <pre className="mt-3 overflow-x-auto rounded-[8px] border border-[#1e2938] bg-[#06090e] text-[#edf3f8] p-4 text-xs md:text-sm font-mono">{`cd integrations/telegram-serverless
+              <pre className="mt-3 overflow-x-auto rounded-[8px] border border-[#2e2327] bg-[#0b090a] text-[#f5eeee] p-4 text-xs md:text-sm font-mono">{`cd integrations/telegram-serverless
 cp tgcloud/lib/config.example.js tgcloud/lib/config.js
 
 # Print your local bearer secret so you can paste it into config.js:
@@ -368,7 +372,7 @@ npx tgcloud migrate`}</pre>
             If your workstation sits behind strict corporate NAT where running <code>cloudflared</code> is inconvenient, deploy <code>integrations/remote-cloud</code> once on a small VPS or container host you control:
           </p>
           <Card className="p-6 mb-4">
-            <pre className="overflow-x-auto rounded-[8px] border border-[#1e2938] bg-[#06090e] text-[#edf3f8] p-4 text-xs md:text-sm font-mono">{`# On your server / VPS / Docker host:
+            <pre className="overflow-x-auto rounded-[8px] border border-[#2e2327] bg-[#0b090a] text-[#f5eeee] p-4 text-xs md:text-sm font-mono">{`# On your server / VPS / Docker host:
 cd integrations/remote-cloud
 docker build -t m31a-remote-cloud .
 docker run -d --name m31a-cloud \\
@@ -383,7 +387,7 @@ docker run -d --name m31a-cloud \\
             <p className="mt-3 text-sm text-foreground-muted leading-relaxed">
               Then, on any development workstation (zero <code>@BotFather</code> token required on the laptop):
             </p>
-            <pre className="mt-3 overflow-x-auto rounded-[8px] border border-[#1e2938] bg-[#06090e] text-[#edf3f8] p-4 text-xs md:text-sm font-mono">{`cd /path/to/your/project
+            <pre className="mt-3 overflow-x-auto rounded-[8px] border border-[#2e2327] bg-[#0b090a] text-[#f5eeee] p-4 text-xs md:text-sm font-mono">{`cd /path/to/your/project
 m31a remote connect --cloud-url https://relay.yourdomain.com`}</pre>
             <p className="mt-3 text-xs text-foreground-muted leading-relaxed">
               <code>m31a remote connect</code> opens a persistent WebSocket to <code>wss://relay.yourdomain.com/ws/tunnel</code> using a TOFU SHA-256-registered <code>gatewayId</code> + <code>tunnelSecret</code>, forwards requests into local <code>127.0.0.1</code>, routes notifications back through the relay strictly scoped to your paired <code>chat_id</code>, and prints a one-click <code>https://t.me/&lt;Bot&gt;?start=pair_...</code> deep link.
@@ -397,7 +401,7 @@ m31a remote connect --cloud-url https://relay.yourdomain.com`}</pre>
             6. Pairing & Daily Telegram Workflow
           </h2>
           <Card className="p-6 mb-6">
-            <pre className="overflow-x-auto rounded-[8px] border border-[#1e2938] bg-[#06090e] text-[#edf3f8] p-4 text-xs md:text-sm font-mono">{`# 1. Generate a single-use pairing code on your workstation (or use the link from connect/setup):
+            <pre className="overflow-x-auto rounded-[8px] border border-[#2e2327] bg-[#0b090a] text-[#f5eeee] p-4 text-xs md:text-sm font-mono">{`# 1. Generate a single-use pairing code on your workstation (or use the link from connect/setup):
 m31a remote pair
 
 # 2. In a private Telegram chat with your bot:
@@ -417,7 +421,7 @@ m31a remote pair
               <tbody className="divide-y divide-border">
                 {TELEGRAM_COMMANDS.map((item) => (
                   <tr key={item.cmd}>
-                    <td className="p-3.5 font-mono text-xs text-foreground whitespace-nowrap">{item.cmd}</td>
+                    <td className="p-3.5 font-mono text-xs font-medium text-accent whitespace-nowrap">{item.cmd}</td>
                     <td className="p-3.5 text-foreground-muted">{item.desc}</td>
                   </tr>
                 ))}
@@ -451,7 +455,7 @@ m31a remote pair
               <tbody className="divide-y divide-border">
                 {CLI_SUBCOMMANDS.map((row) => (
                   <tr key={row.sub}>
-                    <td className="p-3.5 font-mono text-xs text-foreground whitespace-nowrap">{row.sub}</td>
+                    <td className="p-3.5 font-mono text-xs font-medium text-accent whitespace-nowrap">{row.sub}</td>
                     <td className="p-3.5 font-mono text-xs text-foreground-muted">{row.flags}</td>
                     <td className="p-3.5 text-foreground-muted">{row.desc}</td>
                   </tr>
@@ -481,7 +485,7 @@ m31a remote pair
               <tbody className="divide-y divide-border">
                 {HTTP_ENDPOINTS.map((ep) => (
                   <tr key={`${ep.method}-${ep.path}`}>
-                    <td className="p-3.5 font-mono text-xs text-foreground whitespace-nowrap">
+                    <td className="p-3.5 font-mono text-xs font-medium text-accent whitespace-nowrap">
                       {ep.method} {ep.path}
                     </td>
                     <td className="p-3.5 text-xs text-foreground-muted whitespace-nowrap">{ep.auth}</td>
@@ -541,7 +545,7 @@ m31a remote pair
             M31A GitHub Repository
           </a>
         </nav>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

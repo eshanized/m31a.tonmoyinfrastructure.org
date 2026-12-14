@@ -72,6 +72,7 @@ export default function ChangelogContent({ initialReleases, initialNpmVersion })
 
                   <Card
                     variant="default"
+                    ticked={index === 0}
                     className="p-5 sm:p-7 bg-surface border border-border"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border">
@@ -146,7 +147,7 @@ export default function ChangelogContent({ initialReleases, initialNpmVersion })
                                 href={asset.browser_download_url || rel.html_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-2.5 rounded-[8px] bg-surface-muted border border-border hover:border-border-strong flex items-center justify-between gap-2 min-w-0 transition-colors"
+                                className="p-2.5 rounded-large bg-surface-muted border border-border hover:border-accent/50 flex items-center justify-between gap-2 min-w-0 transition-colors"
                               >
                                 <span className="truncate text-foreground min-w-0">{asset.name}</span>
                                 <span className="inline-flex items-center gap-1.5 text-foreground-subtle shrink-0 tabular-nums">
