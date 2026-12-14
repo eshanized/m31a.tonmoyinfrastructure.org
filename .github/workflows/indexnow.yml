@@ -58,7 +58,7 @@ jobs:
         id: sitemap
         run: |
           # Parse sitemap.xml for URLs.
-          urls=$(grep -oP '<loc>\\K[^<]+' out/sitemap.xml | tr '\\n' ',' | sed 's/,$//')
+          urls=$(grep -oP '<loc>\\K[^<]+' out/sitemap.xml | paste -sd, -)
           echo "urls=$urls" >> "$GITHUB_OUTPUT"
           echo "Found sitemap URLs."
 
@@ -73,15 +73,8 @@ jobs:
           HOST="m31a.tonmoyinfrastructure.org"
           KEY_LOCATION="https://$HOST/indexnow.txt"
 
-          # IndexNow supports submitting a URL list in one request. This avoids
-          # dozens of sequential requests and reduces provider-side throttling.
-          mapfile -t URL_ARRAY < <(printf '%s' "$INDEXNOW_URLS" | tr ',' '\\n')
-          if [[ ${#URL_ARRAY[@]} -eq 0 ]]; then
-            echo "No sitemap URLs to submit."
-            exit 0
-          fi
-
-          URL_LIST_JSON=$(printf '%s\\n' "${URL_ARRAY[@]}" | jq -R . | jq -s .)
+          # Submit the sitemap as a batch instead of sending one request per URL.
+          URL_LIST_JSON=$(jq -cn --arg urls "$INDEXNOW_URLS" '$urls | split(",")')
           PAYLOAD=$(jq -cn \
             --arg host "$HOST" \
             --arg key "$KEY" \
@@ -98,9 +91,8 @@ jobs:
 
             response_file=$(mktemp)
 
-            # Indexing is best-effort: transient provider/network failures must
-            # not turn a successful static-site build or deployment into a
-            # failed release check. Retry transient curl failures, then warn.
+            # Indexing is best-effort. Retry transient network/HTTP2 failures,
+            # but do not fail site CI when an external indexing provider is down.
             if http_code=$(curl \
               --http1.1 \
               --silent \
