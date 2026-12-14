@@ -10,7 +10,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: website-validation
+  # Keep independent PR and master validations from cancelling one another.
+  # New commits only supersede earlier runs for the same PR or ref.
+  group: website-validation-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
