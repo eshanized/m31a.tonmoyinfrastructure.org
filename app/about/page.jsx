@@ -72,7 +72,7 @@ export default function AboutPage() {
                 There is a story behind M31A.
               </h2>
               <p className="text-sm text-foreground-muted leading-relaxed">
-                For me, the name has a personal origin: the M comes from Mubasshira&apos;s first name, and 31 points to December 31—her birthday. It is a small part of the project&apos;s history, but an important one to me.
+                For me, the name has a personal origin: the M comes from Mubasshira&apos;s first name, 31 points to December 31—her birthday, and the A stands for Autonomous. Expanded in full: Mubasshira 31 Autonomous. It is a small part of the project&apos;s history, but an important one to me.
               </p>
               <Link href="/blog/story-behind-m31a" className="blog-read-link pt-1">
                 Read the story behind M31A <ArrowRight aria-hidden="true" />
@@ -81,6 +81,7 @@ export default function AboutPage() {
 
             <div className="pt-6 border-t border-border space-y-2 text-xs font-mono text-foreground-subtle">
               <div className="text-foreground font-medium">Project metadata</div>
+              <div>Full name: M31A — {siteConfig.fullName}</div>
               <div>License: MIT</div>
               <div>Maintainer: Eshan Roy</div>
               <div>Organization: Tonmoy Infrastructure &amp; Vision</div>

@@ -1,13 +1,13 @@
 {
-  "task": "Site-wide redesign of m31a.tonmoyinfrastructure.org around primary color #e57474: new warm signal identity applied to every route (home, features, getting-started, architecture, security, integrations, use-cases, about, announcements, changelog, community, extensions, blog, tutorial, 404), with the existing Deep Field depth/motion language carried through",
+  "task": "Complete site-wide redesign of m31a.tonmoyinfrastructure.org in a blueprint / drafting-lab identity: cyanotype ink-navy dark theme with vellum light theme, signal red #e57474 as the primary ink (logo recoloured to the same red family), redline derivative reserved for risk/annotation moments, graph ruling, registration ticks, dimension lines and title blocks as the signature system, with immersive but purposeful motion (cursor sheet light, drawn dependency-graph lines in the hero, scroll reveals, animated counters) applied to every route via shared tokens and components",
   "acceptance_criteria": [
-    "Primary color #e57474 is the site-wide accent (tokens, buttons, links, terminals, charts); no legacy sage/slate hexes remain in app/components/styles except semantic warning/success tokens",
-    "Every route (all app/**/page.jsx plus blog article, extension detail, tutorials, 404) uses the new identity: restyled mastheads/headers, panels, and controls — not homepage-only",
-    "Homepage 3D hero scene, impact constellation, and FinalCTA warp restyled in the new palette with reduced-motion support intact",
+    "Blueprint palette is the site-wide system (tokens in styles/globals.css, Tailwind redline/blueprint colors, terminals, charts); no legacy warm-ember hexes (#e57474, #0a0708 family) remain in app/components/styles except the redline annotation derivative",
+    "Every route (all app/**/page.jsx plus blog article, extension detail, tutorials, 404) uses the new identity through shared PageHeader, Section, Card, Button, Navbar and Footer components — not homepage-only",
+    "Homepage hero shows the drawn dependency graph around the live terminal demo, impact visualisation and FinalCTA restyled in the blueprint palette, with prefers-reduced-motion support intact",
     "Product content, section order on the homepage, and interactive behaviors preserved (download dock OS switching, workflow phases, security gates, video, theme toggle, mobile menu)",
     "E2E selectors preserved, including page h1 texts relied on by navigation/routes specs",
-    "No horizontal overflow at 320, 390, 768, 1280 and 1440 widths on any route; light and dark themes render cleanly on every route",
-    "pnpm lint, pnpm test, pnpm build, and full Playwright e2e pass"
+    "No horizontal overflow at 320, 390, 768, 1280 and 1440 widths on any route; light and dark themes render cleanly on every route; interactive color pairs meet WCAG AA",
+    "pnpm lint, pnpm test, and pnpm build pass; Playwright e2e run where browsers are available"
   ],
   "allowed_write_scope": [
     "app/**",
@@ -18,7 +18,8 @@
     "tailwind.config.mjs",
     "next.config.mjs",
     "contract.json",
-    "tests/**"
+    "tests/**",
+    "README.md"
   ],
   "verification_commands": [
     "pnpm lint",

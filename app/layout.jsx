@@ -1,33 +1,22 @@
 import '@/styles/globals.css';
-import { Bricolage_Grotesque, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
+import { JetBrains_Mono } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
 import { getStructuredData } from '@/lib/seo';
 import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
 import { getNpmDownloads, getNpmLatestVersion } from '@/lib/npm';
 import { LiveMetricsProvider } from '@/components/providers/LiveMetricsProvider';
 import ScrollProgress from '@/components/fx/ScrollProgress';
+import DraftingBackdrop from '@/components/fx/DraftingBackdrop';
+import CursorGlow from '@/components/fx/CursorGlow';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
 
-const bricolageGrotesque = Bricolage_Grotesque({
+// JetBrains Mono is the single typeface for the whole site: display headings,
+// interface text, and code all set in the same drawn mono family.
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-bricolage-grotesque',
+  variable: '--font-jetbrains-mono',
   weight: 'variable',
-  axes: ['opsz', 'wdth'],
-  display: 'swap',
-});
-
-const instrumentSans = Instrument_Sans({
-  subsets: ['latin'],
-  variable: '--font-instrument-sans',
-  weight: 'variable',
-  display: 'swap',
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  variable: '--font-ibm-plex-mono',
-  weight: ['400', '500'],
   display: 'swap',
 });
 
@@ -113,8 +102,8 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f8f3ee' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b090a' },
+    { media: '(prefers-color-scheme: light)', color: '#f2eee4' },
+    { media: '(prefers-color-scheme: dark)', color: '#061120' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -142,7 +131,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${bricolageGrotesque.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${jetbrainsMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -155,6 +144,8 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent-subtle selection:text-accent">
+        <DraftingBackdrop />
+        <CursorGlow />
         <LiveMetricsProvider initialData={initialData}>
           <ScrollProgress />
           <Navbar />

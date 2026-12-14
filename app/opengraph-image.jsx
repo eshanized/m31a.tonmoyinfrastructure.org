@@ -19,8 +19,8 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#0b090a',
-          color: '#f5eeee',
+          backgroundColor: '#071426',
+          color: '#e8f0ff',
           padding: '72px',
           fontFamily: 'sans-serif',
         }}
@@ -38,14 +38,14 @@ export default async function Image() {
           <div style={{ fontSize: '30px', fontWeight: 500, letterSpacing: '-0.02em' }}>
             {siteConfig.name}
           </div>
-          <div style={{ fontSize: '22px', color: '#8d7b7b' }}>{`v${version}`}</div>
+          <div style={{ fontSize: '22px', color: '#7d94b3' }}>{`v${version}`}</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div style={{ fontSize: '74px', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.05 }}>
             Terminal AI coding agent.
           </div>
-          <div style={{ fontSize: '28px', color: '#b3a3a3', lineHeight: 1.35 }}>
+          <div style={{ fontSize: '28px', color: '#9fb3cc', lineHeight: 1.35 }}>
             Static dependency impact, multi-provider models, sandboxed execution, and Telegram remote control.
           </div>
         </div>
@@ -55,10 +55,10 @@ export default async function Image() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
-            borderTop: '1px solid #2e2327',
+            borderTop: '1px solid #1e3a5f',
             paddingTop: '28px',
             fontSize: '22px',
-            color: '#8d7b7b',
+            color: '#7d94b3',
           }}
         >
           <div>m31a.tonmoyinfrastructure.org</div>

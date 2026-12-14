@@ -8,6 +8,7 @@ import {
   Clock3,
 } from 'lucide-react';
 import Container from '@/components/ui/Container';
+import ArticleToc from '@/components/blog/ArticleToc';
 import { siteConfig } from '@/lib/site-config';
 
 function formatDate(value) {
@@ -52,25 +53,11 @@ function ArticleCover({ post }) {
   );
 }
 
-function ArticleTableOfContents({ headings }) {
+function ArticleSidebar({ headings }) {
   return (
     <aside className="blog-reading-sidebar" aria-label="Article navigation">
       <div className="blog-reading-sidebar-inner">
-        {headings.length > 0 && (
-          <nav className="blog-toc blog-toc-editorial" aria-label="On this page">
-            <p className="blog-reading-sidebar-label">In this article</p>
-            <ol>
-              {headings.map((heading, index) => (
-                <li key={heading.id}>
-                  <a href={'#' + heading.id} className={heading.level === 3 ? 'is-nested' : ''}>
-                    <span className="blog-toc-index">{String(index + 1).padStart(2, '0')}</span>
-                    <span>{heading.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
+        <ArticleToc headings={headings} />
 
         <div className="blog-reading-note">
           <BookOpen aria-hidden="true" />
@@ -158,7 +145,7 @@ export default function BlogArticle({ post, html, headings }) {
         <Container size="default">
           <div className={tableOfContents.length ? 'blog-reading-layout' : 'blog-reading-layout no-toc'}>
             {tableOfContents.length > 0 && (
-              <ArticleTableOfContents headings={tableOfContents} />
+              <ArticleSidebar headings={tableOfContents} />
             )}
 
             <div className="blog-reading-main">

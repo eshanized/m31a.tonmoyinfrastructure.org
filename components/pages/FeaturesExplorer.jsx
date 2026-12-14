@@ -161,7 +161,7 @@ export default function FeaturesExplorer() {
     <div className="panel ticked overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Sticky Left Rail: night signal console with filter & subsystem index */}
-        <aside className="lg:col-span-3 lg:border-r lg:border-[#2a2024] bg-[#0a0708] p-5 text-[#f5eeee] sm:p-6 space-y-6">
+        <aside className="lg:col-span-3 lg:border-r lg:border-[#1b3454] bg-[#061120] p-5 text-[#e8f0ff] sm:p-6 space-y-6">
           <div className="lg:sticky lg:top-20 space-y-6">
             <div>
               <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] text-[#e57474]">
@@ -179,8 +179,8 @@ export default function FeaturesExplorer() {
                       aria-pressed={active}
                       className={`px-3 py-2 rounded text-xs font-medium text-left transition-colors border ${
                         active
-                          ? 'bg-[#e57474] text-[#1c0d0e] border-[#e57474]'
-                          : 'bg-[#141013] border-[#2e2327] text-[#b3a3a3] hover:text-[#f5eeee] hover:border-[#4a353d]'
+                          ? 'bg-[#e57474] text-[#061120] border-[#e57474]'
+                          : 'bg-[#0d2038] border-[#1e3a5f] text-[#9fb3cc] hover:text-[#e8f0ff] hover:border-[#2b4d78]'
                       }`}
                     >
                       {g.label}
@@ -190,16 +190,16 @@ export default function FeaturesExplorer() {
               </div>
             </div>
 
-            <div className="hidden lg:block pt-4 border-t border-[#2a2024] space-y-2">
-              <p className="text-xs font-mono text-[#8d7b7b] mb-2">Index ({visible.length})</p>
+            <div className="hidden lg:block pt-4 border-t border-[#1b3454] space-y-2">
+              <p className="text-xs font-mono text-[#7d94b3] mb-2">Index ({visible.length})</p>
               <nav className="space-y-1" aria-label="Subsystem index">
                 {visible.map((f, i) => (
                   <a
                     key={f.id}
                     href={`#${f.id}`}
-                    className="flex items-center gap-2 text-xs text-[#b3a3a3] hover:text-[#e57474] py-1 transition-colors"
+                    className="flex items-center gap-2 text-xs text-[#9fb3cc] hover:text-[#e57474] py-1 transition-colors"
                   >
-                    <span className="font-mono text-[#8d7b7b] tabular-nums">0{i + 1}</span>
+                    <span className="font-mono text-[#7d94b3] tabular-nums">0{i + 1}</span>
                     <span className="truncate">{f.tag}</span>
                   </a>
                 ))}
@@ -232,7 +232,7 @@ export default function FeaturesExplorer() {
                     <span className="text-xs font-mono text-foreground-subtle">{feat.module}</span>
                   </div>
 
-                  <div className="rounded-[6px] bg-[#0b090a] border border-[#2e2327] px-3 py-1.5 font-mono text-xs text-[#e57474] max-w-full overflow-x-auto self-start xl:self-auto">
+                  <div className="rounded-[6px] bg-[#071426] border border-[#1e3a5f] px-3 py-1.5 font-mono text-xs text-[#e57474] max-w-full overflow-x-auto self-start xl:self-auto">
                     <span className="whitespace-nowrap">$ {feat.command}</span>
                   </div>
                 </div>

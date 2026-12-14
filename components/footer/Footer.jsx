@@ -69,9 +69,9 @@ export default function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-3 font-mono text-[10px] text-foreground-subtle">
           <span className="inline-flex items-center gap-2">
             <span className="status-dot" aria-hidden="true" />
-            m31a / signal ember
+            m31a / drafting lab
           </span>
-          <span className="hidden sm:inline">ra 00h 42m · dec +41° · open source</span>
+          <span className="hidden sm:inline">dwg m31a-001 · scale 1:1 · rev c</span>
         </div>
 
         <div className="grid grid-cols-2 gap-8 py-12 md:grid-cols-7 md:py-16 lg:gap-10">
@@ -92,6 +92,8 @@ export default function Footer() {
                 mit
               </span>
             </Link>
+
+            <p className="font-mono text-[11px] tracking-[0.04em] text-accent">{siteConfig.fullName}</p>
 
             <p className="max-w-xs text-sm leading-relaxed text-foreground-muted">
               Open-source terminal AI coding agent with static dependency impact analysis,
@@ -154,6 +156,12 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+        </div>
+
+        <div className="overflow-hidden" aria-hidden="true">
+          <div className="outline-word translate-y-[16%] text-center font-display text-[clamp(4rem,11vw,9rem)] font-medium leading-[0.8] tracking-[-0.05em]">
+            M31A
+          </div>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-3 border-t border-border py-5 text-[11px] text-foreground-subtle sm:flex-row">

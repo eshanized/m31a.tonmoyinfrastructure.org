@@ -156,16 +156,16 @@ export default function CommunityContent({ initialMetrics }) {
                 </div>
                 <div className="space-y-1.5">
                   <span className="font-mono text-[10px] text-[#e57474]">maintainer</span>
-                  <h3 className="text-base font-medium text-[#f5eeee]">
+                  <h3 className="text-base font-medium text-[#e8f0ff]">
                     {siteConfig.author.name}
                   </h3>
-                  <p className="text-xs text-[#b3a3a3] leading-relaxed">
+                  <p className="text-xs text-[#9fb3cc] leading-relaxed">
                     {siteConfig.author.organization}. Released under the MIT license with transparent public roadmap and security advisories.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#2a2024] flex flex-wrap gap-3">
+              <div className="pt-4 border-t border-[#1b3454] flex flex-wrap gap-3">
                 <Button
                   href={siteConfig.links.github}
                   variant="accent"
@@ -180,7 +180,7 @@ export default function CommunityContent({ initialMetrics }) {
                   href={siteConfig.links.discussions}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-md border border-[#4a353d] px-4 text-sm font-medium text-[#f5eeee] transition-colors hover:border-[#e57474]"
+                  className="inline-flex h-10 items-center gap-2 rounded-md border border-[#2b4d78] px-4 text-sm font-medium text-[#e8f0ff] transition-colors hover:border-[#e57474]"
                 >
                   Discussions
                 </a>

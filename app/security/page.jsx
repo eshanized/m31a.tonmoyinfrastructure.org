@@ -115,8 +115,8 @@ export default function SecurityPage() {
                 <ShieldAlert className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 <span>private disclosure</span>
               </div>
-              <h2 className="text-xl md:text-2xl font-display font-medium text-[#f5eeee]">Report a vulnerability</h2>
-              <p className="text-sm text-[#b3a3a3] leading-relaxed">
+              <h2 className="text-xl md:text-2xl font-display font-medium text-[#e8f0ff]">Report a vulnerability</h2>
+              <p className="text-sm text-[#9fb3cc] leading-relaxed">
                 Do not publish exploitable vulnerability details in a public issue. Use GitHub Security Advisories to report a suspected security issue privately, and redact credentials from any diagnostic logs.
               </p>
             </div>

@@ -30,6 +30,80 @@ function Reticle() {
   );
 }
 
+const GRAPH_PATHS = [
+  'M64 190 C140 190 170 70 250 70',
+  'M64 190 C140 190 170 310 250 310',
+  'M250 70 C330 70 360 62 430 62',
+  'M250 70 C340 110 360 190 430 190',
+  'M250 310 C340 310 360 198 430 198',
+  'M430 62 C500 70 520 110 560 130',
+  'M430 190 C500 190 520 190 560 190',
+  'M430 198 C500 210 525 250 560 262',
+];
+
+const GRAPH_NODES = [
+  { x: 250, y: 70, label: 'depth 1' },
+  { x: 250, y: 310, label: 'depth 3' },
+  { x: 430, y: 62, label: 'depth 2' },
+  { x: 430, y: 190, label: '27 callers' },
+  { x: 560, y: 130, label: 'entrypoint' },
+  { x: 560, y: 262, label: 'tests linked' },
+];
+
+function DependencyGraph() {
+  return (
+    <svg
+      className="pointer-events-none absolute inset-0 h-full w-full text-accent"
+      viewBox="0 0 640 380"
+      preserveAspectRatio="xMidYMid meet"
+      fill="none"
+      aria-hidden="true"
+    >
+      {GRAPH_PATHS.map((d, i) => (
+        <path
+          key={d}
+          d={d}
+          pathLength={100}
+          stroke="currentColor"
+          strokeWidth="1"
+          opacity="0.45"
+          className="draw-line"
+          style={{ '--draw-delay': `${i * 180}ms` }}
+        />
+      ))}
+      {GRAPH_PATHS.map((d) => (
+        <path key={`flow-${d}`} d={d} stroke="currentColor" strokeWidth="1.4" opacity="0.55" className="flow-line" />
+      ))}
+      {GRAPH_NODES.map((node) => (
+        <g key={`${node.x}-${node.y}`}>
+          <circle cx={node.x} cy={node.y} r="4" fill="rgb(var(--surface))" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx={node.x} cy={node.y} r="1.6" fill="currentColor" className="node-pulse" />
+          <text
+            x={node.x >= 430 ? node.x - 10 : node.x + 10}
+            y={node.y - 8}
+            textAnchor={node.x >= 430 ? 'end' : 'start'}
+            fontSize="10"
+            style={{ fill: 'rgb(var(--foreground-subtle))', fontFamily: 'var(--font-mono)' }}
+          >
+            {node.label}
+          </text>
+        </g>
+      ))}
+      <circle cx="64" cy="190" r="6" fill="none" stroke="rgb(255 107 97)" strokeWidth="1.4" />
+      <circle cx="64" cy="190" r="2.4" fill="rgb(255 107 97)" className="node-pulse" />
+      <text x="64" y="172" fontSize="10" textAnchor="middle" style={{ fill: 'rgb(var(--redline))', fontFamily: 'var(--font-mono)' }}>
+        target
+      </text>
+      <line x1="64" y1="352" x2="560" y2="352" stroke="rgb(var(--border-strong))" strokeWidth="1" />
+      <line x1="64" y1="346" x2="64" y2="358" stroke="rgb(var(--border-strong))" strokeWidth="1" />
+      <line x1="560" y1="346" x2="560" y2="358" stroke="rgb(var(--border-strong))" strokeWidth="1" />
+      <text x="312" y="344" fontSize="10" textAnchor="middle" style={{ fill: 'rgb(var(--foreground-subtle))', fontFamily: 'var(--font-mono)' }}>
+        28 files · depth 6
+      </text>
+    </svg>
+  );
+}
+
 export default function HeroScene() {
   const sceneRef = useRef(null);
   const [typed, setTyped] = useState('');
@@ -103,6 +177,7 @@ export default function HeroScene() {
       <Reticle />
 
       <div className="hero-scene-stage">
+        <DependencyGraph />
         <div className="hero-orbit" style={{ '--orbit-size': '94%', '--orbit-speed': '72s' }}>
           <div className="hero-orbit-runner hero-orbit-runner--reverse">
             <span className="hero-orbit-dot" />
@@ -117,7 +192,9 @@ export default function HeroScene() {
           </div>
         </div>
 
-        <div className="hero-terminal-stack">
+        <div className="flex w-full max-w-[570px] flex-col gap-3">
+          <div className="dimension">semantic dependency graph · elevation a–a</div>
+          <div className="hero-terminal-stack">
           <div className="hero-terminal-back" aria-hidden="true" />
 
           <div className="terminal-window hero-terminal">
@@ -126,7 +203,7 @@ export default function HeroScene() {
                 <span className="terminal-dot" />
                 <span className="terminal-dot" />
                 <span className="terminal-dot" />
-                <span className="ml-2 truncate font-mono text-[11px] text-[#8d7b7b]">
+                <span className="ml-2 truncate font-mono text-[11px] text-[#7d94b3]">
                   m31a · impact
                 </span>
               </div>
@@ -139,7 +216,7 @@ export default function HeroScene() {
             <div className="terminal-content relative space-y-3">
               <div className="flex items-start gap-2 font-mono text-[11px] sm:text-[12px]">
                 <span className="terminal-prompt shrink-0">$</span>
-                <span className="min-w-0 break-all text-[#f5eeee]">
+                <span className="min-w-0 break-all text-[#e8f0ff]">
                   {typed}
                   <span
                     aria-hidden="true"
@@ -157,39 +234,39 @@ export default function HeroScene() {
                 <div className="flex items-center gap-2 text-[#e57474]">
                   <span aria-hidden="true">◇</span>
                   <span>SemanticDependencyGraph</span>
-                  <span className="text-[#8d7b7b]">· 2,418 files · 38ms</span>
+                  <span className="text-[#7d94b3]">· 2,418 files · 38ms</span>
                 </div>
 
-                <div className="border-t border-[#2a2024] pt-2.5">
+                <div className="border-t border-[#1b3454] pt-2.5">
                   {NODES.map((node) => (
                     <div
                       key={node.depth}
                       className="flex items-baseline justify-between gap-2 py-1"
                     >
-                      <span className="w-14 shrink-0 text-[#8d7b7b] sm:w-[4.5rem]">{node.depth}</span>
+                      <span className="w-14 shrink-0 text-[#7d94b3] sm:w-[4.5rem]">{node.depth}</span>
                       <span
-                        className={`min-w-0 flex-1 truncate ${node.accent ? 'text-[#e57474]' : 'text-[#f5eeee]'}`}
+                        className={`min-w-0 flex-1 truncate ${node.accent ? 'text-[#e57474]' : 'text-[#e8f0ff]'}`}
                       >
                         {node.file}
                       </span>
-                      <span className="shrink-0 text-[#8d7b7b]">{node.meta}</span>
+                      <span className="shrink-0 text-[#7d94b3]">{node.meta}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2a2024] pt-2.5 text-[#8d7b7b]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1b3454] pt-2.5 text-[#7d94b3]">
                   <span>
-                    lcov <span className="text-[#f5eeee]">68.4%</span> measured
+                    lcov <span className="text-[#e8f0ff]">68.4%</span> measured
                   </span>
                   <span className="text-[#e57474]">checkpoint #14 saved</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-2 border-t border-[#2a2024] bg-[#120d0f] px-4 py-2 font-mono text-[10px] text-[#8d7b7b]">
+            <div className="flex items-center justify-between gap-2 border-t border-[#1b3454] bg-[#0a1a30] px-4 py-2 font-mono text-[10px] text-[#7d94b3]">
               <span>plan · no writes</span>
               <span className="hidden sm:inline">
-                <span className="keycap border-[#4a353d] bg-[#171114] text-[#b3a3a3]">⇧ tab</span>{' '}
+                <span className="keycap border-[#2b4d78] bg-[#112a47] text-[#9fb3cc]">⇧ tab</span>{' '}
                 approve
               </span>
             </div>
@@ -205,7 +282,8 @@ export default function HeroScene() {
           </div>
           <div className="hero-chip hero-chip--c">
             <span>risk</span>
-            <strong className="text-[#e57474]">12 / 100 · low</strong>
+            <strong className="text-redline">12 / 100 · low</strong>
+          </div>
           </div>
         </div>
       </div>

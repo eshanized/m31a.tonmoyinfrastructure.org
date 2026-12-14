@@ -188,6 +188,23 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
   test('article table of contents navigates to the selected section', async ({ page }) => {
     await page.goto('/blog/2026-12-07-m31a-telegram-remote-assistant');
 
+    // On small screens the TOC sheet starts collapsed behind its summary bar;
+    // open it (polling covers the brief pre-hydration window).
+    const viewportWidth = await page.evaluate(() => window.innerWidth);
+    if (viewportWidth <= 900) {
+      const sheet = page.locator('.blog-toc-sheet');
+      await expect
+        .poll(
+          async () => {
+            const isOpen = await sheet.evaluate((el) => el.open);
+            if (!isOpen) await page.locator('.blog-toc-summary').click();
+            return sheet.evaluate((el) => el.open);
+          },
+          { timeout: 10000 },
+        )
+        .toBe(true);
+    }
+
     const firstTocLink = page.locator('.blog-toc-editorial a').first();
     await expect(firstTocLink).toBeVisible();
     const targetId = await firstTocLink.getAttribute('href');
@@ -197,8 +214,27 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
     await expect(page.locator(targetId)).toBeVisible();
   });
 
+  test('table of contents highlights the section being read', async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 1440) <= 900, 'scrollspy sheet is a desktop pattern');
+    await page.goto('/blog/2026-12-07-m31a-telegram-remote-assistant');
 
-  test('applies the M31A signature fonts to their intended roles', async ({ page }) => {
+    const target = await page.evaluate(() => {
+      const tocLinks = [...document.querySelectorAll('.blog-toc-editorial a')];
+      const heading = tocLinks[2]
+        ? document.getElementById(tocLinks[2].getAttribute('href').slice(1))
+        : null;
+      if (!heading) return null;
+      window.scrollTo(0, heading.getBoundingClientRect().top + window.scrollY - 100);
+      return '#' + heading.id;
+    });
+    expect(target).toBeTruthy();
+
+    await expect(page.locator('.blog-toc-editorial a.is-active')).toHaveAttribute('href', target);
+    await expect(page.locator('.blog-toc-editorial a.is-active')).toHaveCount(1);
+  });
+
+
+  test('applies JetBrains Mono to every font role', async ({ page }) => {
     await page.goto('/');
 
     const roles = await page.evaluate(() => {
@@ -208,21 +244,23 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
       const technicalLabel = document.querySelector('.font-mono');
 
       return {
-        displayToken: clean(root.getPropertyValue('--font-bricolage-grotesque')),
-        sansToken: clean(root.getPropertyValue('--font-instrument-sans')),
-        monoToken: clean(root.getPropertyValue('--font-ibm-plex-mono')),
+        jetbrainsToken: clean(root.getPropertyValue('--font-jetbrains-mono')),
+        displayToken: clean(root.getPropertyValue('--font-display')),
+        sansToken: clean(root.getPropertyValue('--font-sans')),
+        monoToken: clean(root.getPropertyValue('--font-mono')),
         bodyFamily: clean(window.getComputedStyle(document.body).fontFamily),
         headingFamily: heading ? clean(window.getComputedStyle(heading).fontFamily) : '',
         technicalFamily: technicalLabel ? clean(window.getComputedStyle(technicalLabel).fontFamily) : '',
       };
     });
 
-    expect(roles.displayToken).toBeTruthy();
-    expect(roles.sansToken).toBeTruthy();
-    expect(roles.monoToken).toBeTruthy();
-    expect(roles.bodyFamily).toContain(roles.sansToken);
-    expect(roles.headingFamily).toContain(roles.displayToken);
-    expect(roles.technicalFamily).toContain(roles.monoToken);
+    expect(roles.jetbrainsToken).toBeTruthy();
+    expect(roles.displayToken).toContain(roles.jetbrainsToken);
+    expect(roles.sansToken).toContain(roles.jetbrainsToken);
+    expect(roles.monoToken).toContain(roles.jetbrainsToken);
+    expect(roles.bodyFamily).toContain(roles.jetbrainsToken);
+    expect(roles.headingFamily).toContain(roles.jetbrainsToken);
+    expect(roles.technicalFamily).toContain(roles.jetbrainsToken);
   });
 
 });

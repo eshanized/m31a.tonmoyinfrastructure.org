@@ -11,6 +11,7 @@ describe('Theme Toggle & Site Configuration', () => {
 
   it('validates siteConfig metadata and external links', () => {
     expect(siteConfig.name).toBe('M31A');
+    expect(siteConfig.fullName).toBe('Mubasshira 31 Autonomous');
     expect(siteConfig.version).toBe('0.2.4');
     expect(siteConfig.links.github).toBe('https://github.com/eshanized/M31A');
     expect(siteConfig.links.docs).toBe('https://eshanized.is-a.dev/M31A/');

@@ -62,6 +62,12 @@ export default {
           DEFAULT: withOpacity('--warning'),
           subtle: withOpacity('--warning-subtle'),
         },
+        redline: {
+          DEFAULT: withOpacity('--redline'),
+          hover: withOpacity('--redline-hover'),
+          subtle: withOpacity('--redline-subtle'),
+          foreground: withOpacity('--redline-foreground'),
+        },
       },
       borderRadius: {
         small: '6px',
@@ -69,9 +75,9 @@ export default {
         large: '12px',
       },
       fontFamily: {
-        sans: ['var(--font-instrument-sans)', 'Instrument Sans', 'system-ui', 'sans-serif'],
-        display: ['var(--font-bricolage-grotesque)', 'Bricolage Grotesque', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-ibm-plex-mono)', 'IBM Plex Mono', 'monospace'],
+        sans: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
+        display: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
+        mono: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
       },
       maxWidth: {
         container: '1440px',

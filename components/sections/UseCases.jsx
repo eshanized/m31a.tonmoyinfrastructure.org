@@ -167,10 +167,10 @@ export default function UseCases() {
               })}
             </div>
 
-            <div className="flex min-w-0 flex-col justify-between gap-6 border-t border-border bg-[#0a0708] p-6 text-[#f5eeee] sm:p-8 lg:col-span-7 lg:border-t-0">
+            <div className="flex min-w-0 flex-col justify-between gap-6 border-t border-border bg-[#061120] p-6 text-[#e8f0ff] sm:p-8 lg:col-span-7 lg:border-t-0">
               <div className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2a2024] pb-3">
-                  <span className="inline-flex items-center gap-2 font-mono text-[10px] text-[#8d7b7b]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1b3454] pb-3">
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] text-[#7d94b3]">
                     <Terminal className="h-3 w-3 text-[#e57474]" strokeWidth={1.5} aria-hidden="true" />
                     workflow specification
                   </span>
@@ -178,33 +178,33 @@ export default function UseCases() {
                 </div>
 
                 <div>
-                  <h3 className="font-display text-xl font-medium tracking-[-0.02em] text-[#f5eeee] sm:text-2xl">
+                  <h3 className="font-display text-xl font-medium tracking-[-0.02em] text-[#e8f0ff] sm:text-2xl">
                     {selectedCase.title}
                   </h3>
-                  <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-[#b3a3a3]">
+                  <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-[#9fb3cc]">
                     {selectedCase.summary}
                   </p>
                 </div>
 
-                <div className="rounded border border-[#38262c] bg-[#120d0f] p-3.5 font-mono text-[11px]">
-                  <div className="mb-2 flex items-center justify-between gap-2 text-[10px] text-[#8d7b7b]">
+                <div className="rounded border border-[#1d3a5c] bg-[#0a1a30] p-3.5 font-mono text-[11px]">
+                  <div className="mb-2 flex items-center justify-between gap-2 text-[10px] text-[#7d94b3]">
                     <span>command</span>
                     <span>{selectedCase.id}</span>
                   </div>
                   <div className="break-all text-[12px] leading-relaxed text-[#e57474] sm:text-[13px]">
-                    <span className="mr-1.5 text-[#8d7b7b]">$</span>
+                    <span className="mr-1.5 text-[#7d94b3]">$</span>
                     {selectedCase.command}
                   </div>
                 </div>
 
                 <div className="space-y-2.5">
-                  <span className="block font-mono text-[10px] text-[#8d7b7b]">
+                  <span className="block font-mono text-[10px] text-[#7d94b3]">
                     execution steps
                   </span>
                   <ol className="space-y-2.5">
                     {selectedCase.workflow.map((step, idx) => (
-                      <li key={idx} className="flex items-start gap-3 text-[13px] text-[#b3a3a3]">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#4a353d] font-mono text-[10px] tabular-nums text-[#e57474]">
+                      <li key={idx} className="flex items-start gap-3 text-[13px] text-[#9fb3cc]">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#2b4d78] font-mono text-[10px] tabular-nums text-[#e57474]">
                           {idx + 1}
                         </span>
                         <span className="leading-relaxed">{step}</span>
@@ -214,7 +214,7 @@ export default function UseCases() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2a2024] pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1b3454] pt-4">
                 <a
                   href={`${siteConfig.links.docs}docs/getting-started/quickstart`}
                   target="_blank"
@@ -224,7 +224,7 @@ export default function UseCases() {
                   Try this workflow in Quickstart
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
                 </a>
-                <span className="font-mono text-[10px] text-[#8d7b7b]">
+                <span className="font-mono text-[10px] text-[#7d94b3]">
                   0{USE_CASES.findIndex((c) => c.id === selectedCase.id) + 1} / 06
                 </span>
               </div>

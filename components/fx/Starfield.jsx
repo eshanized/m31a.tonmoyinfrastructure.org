@@ -44,7 +44,7 @@ export default function Starfield({ className = '', density = 1, warp = false, t
           depth,
           r: bright ? 1.15 + Math.random() * 0.65 : 0.35 + Math.random() * 0.75,
           bright,
-          sage: Math.random() > 0.8,
+          accentStar: Math.random() > 0.8,
           phase: Math.random() * Math.PI * 2,
           twinkle: 0.4 + Math.random() * 0.9,
           speed: warp ? 0.12 + Math.random() * 0.5 : 0,
@@ -70,7 +70,7 @@ export default function Starfield({ className = '', density = 1, warp = false, t
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const base = isDark ? [245, 238, 238] : [16, 22, 16];
+      const base = isDark ? [232, 240, 255] : [16, 24, 38];
       const accent = isDark ? [229, 116, 116] : [169, 50, 50];
 
       // Ease pointer offset for a calm parallax
@@ -100,7 +100,7 @@ export default function Starfield({ className = '', density = 1, warp = false, t
           ? 1
           : 0.66 + Math.sin(t * 0.00042 * star.twinkle + star.phase) * 0.34;
         const alpha = (0.1 + depth * 0.52) * twinkle * (star.bright ? 1.4 : 1);
-        const rgb = star.sage ? accent : base;
+        const rgb = star.accentStar ? accent : base;
 
         if (star.bright) {
           ctx.fillStyle = `rgba(${rgb.join(',')}, ${Math.min(alpha, 0.9)})`;

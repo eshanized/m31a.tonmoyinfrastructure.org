@@ -42,7 +42,7 @@ export default function HeroSection() {
 
           <span className="coordinate hidden items-center gap-2 md:inline-flex">
             <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
-            m31 / andromeda · ra 00h 42m · dec +41°
+            mubasshira 31 autonomous · dwg m31a-001
           </span>
         </div>
 

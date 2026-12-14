@@ -24,16 +24,16 @@ export default function Introduction() {
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal className="min-w-0 lg:col-span-8">
-            <div className="ticked overflow-hidden rounded-large border border-[#38262c] bg-[#0a0708]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2a2024] px-4 py-2.5 font-mono text-[10px] text-[#8d7b7b]">
-                <span className="inline-flex items-center gap-2 text-[#f5eeee]">
+            <div className="ticked overflow-hidden rounded-large border border-[#1d3a5c] bg-[#061120]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1b3454] px-4 py-2.5 font-mono text-[10px] text-[#7d94b3]">
+                <span className="inline-flex items-center gap-2 text-[#e8f0ff]">
                   <Play className="h-3 w-3 text-[#e57474]" strokeWidth={1.5} aria-hidden="true" />
                   m31a product walkthrough
                 </span>
                 <span className="tabular-nums">01:30 · 1920 × 1080</span>
               </div>
 
-              <div className="relative aspect-video w-full bg-[#0a0708]">
+              <div className="relative aspect-video w-full bg-[#061120]">
                 <video
                   controls
                   playsInline
@@ -47,7 +47,7 @@ export default function Introduction() {
                 </video>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2a2024] px-4 py-2.5 font-mono text-[10px] text-[#8d7b7b]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1b3454] px-4 py-2.5 font-mono text-[10px] text-[#7d94b3]">
                 <span className="inline-flex items-center gap-2">
                   <span className="status-dot" aria-hidden="true" />
                   captured from the Ink terminal UI

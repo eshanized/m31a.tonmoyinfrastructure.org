@@ -41,12 +41,21 @@ export default function PageHeader({
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-12 pt-10 sm:px-8 md:pb-16 md:pt-14 lg:px-12">
+        <div className="ruler-x mb-3" aria-hidden="true" />
         <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
           <span className="coordinate inline-flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            m31a / signal dossier
+            m31a / drawing sheet
           </span>
-          <span className="coordinate hidden sm:inline">ra 00h 42m · dec +41° · mit</span>
+          <span className="coordinate hidden sm:inline">dwg m31a · scale 1:1 · mit</span>
+        </div>
+
+        <div className="title-block mt-5 w-fit max-w-full" aria-hidden="true">
+          <span>dwg no. <b>m31a-000</b></span>
+          <span>sheet <b>01</b></span>
+          <span>scale <b>1:1</b></span>
+          <span>rev <b>c</b></span>
+          <span className="hidden md:inline-flex">drawn by <b>eshan roy</b></span>
         </div>
 
         <div className="mt-8 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">

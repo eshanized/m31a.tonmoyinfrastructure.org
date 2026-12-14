@@ -1,6 +1,6 @@
 # M31A Official Website
 
-Official website and product showcase for **M31A** (`https://m31a.tonmoyinfrastructure.org`), the open-source agentic coding terminal built by Eshan Roy and powered by NVIDIA NIM. The site presents the current upstream product: a TypeScript CLI (`m31a`) with an Ink terminal UI, headless JSON output, workspace trust, approval modes, sandboxing, MCP, skills, hooks, extensions, ACP, and a local background hub.
+Official website and product showcase for **M31A** (**Mubasshira 31 Autonomous**, `https://m31a.tonmoyinfrastructure.org`), the open-source agentic coding terminal built by Eshan Roy and powered by NVIDIA NIM. The site presents the current upstream product: a TypeScript CLI (`m31a`) with an Ink terminal UI, headless JSON output, workspace trust, approval modes, sandboxing, MCP, skills, hooks, extensions, ACP, and a local background hub.
 
 Content is aligned to the authoritative upstream sources:
 
@@ -15,13 +15,13 @@ Content is aligned to the authoritative upstream sources:
 
 - **Framework**: Next.js 16 (App Router)
 - **Library**: React 19
-- **Typography**: Bricolage Grotesque for brand/display headings, Instrument Sans for interface and reading text, and IBM Plex Mono for code and technical details; loaded through `next/font` and self-hosted at build time
+- **Typography**: JetBrains Mono is the single typeface for the whole site — display headings, interface text, and code all set in the same mono family; loaded through `next/font` and self-hosted at build time
 - **Language**: **Pure JavaScript (ESM)** — *no TypeScript in the website repository*
 - **Product Alignment**: M31A v0.2.3 (npm package `m31a`, Node.js >= 20, npm workspaces)
 - **Directory Structure**: Root-level App Router (`app/`, `components/`, `lib/`, `styles/`, `tests/`) — *no `src/` directory*
 - **Theme**: Dark and light modes with anti-FOUC script, system preference sync, and localStorage persistence
 - **Styling**: Tailwind CSS 3.4 with custom design tokens
-- **Motion & Graphics**: Browser-native Canvas particle field with reduced-motion support
+- **Motion & Graphics**: Browser-native Canvas particle field, drawn dependency-graph hero, cursor sheet light, and scroll reveals — all with reduced-motion support
 - **SEO**: Per-route canonical URLs, Open Graph/Twitter metadata, generated OG/Twitter images, JSON-LD structured data, sitemap and robots rules
 - **Download count**: Hero fetches last-month npm downloads live; shows an honest "stats pending" state until npm reports data for the newly published package
 - **Documentation**: `/docs` redirects to the official VitePress documentation site
@@ -32,21 +32,21 @@ Content is aligned to the authoritative upstream sources:
 
 ## Design System
 
-The signature typography system has three deliberate roles:
+Typography is a single family by design:
 
-- **Bricolage Grotesque** — M31A wordmark, page and section headings, and editorial article titles.
-- **Instrument Sans** — navigation, buttons, interface labels, descriptions, and long-form reading.
-- **IBM Plex Mono** — commands, code, version identifiers, technical labels, and metadata.
+- **JetBrains Mono** — wordmark, headings, navigation, buttons, reading text, commands, and code. One drawn mono voice across the whole sheet.
 
-Use the semantic Tailwind families (`font-display`, `font-sans`, and `font-mono`) rather than selecting font families ad hoc.
+The semantic Tailwind families (`font-display`, `font-sans`, and `font-mono`) all resolve to JetBrains Mono, so components keep their roles without selecting font families ad hoc.
 
-The visual design uses a restrained industrial palette with a deep, high-contrast dark theme:
+The visual design is a **drafting lab / blueprint sheet** system: the site reads as a numbered engineering drawing that reacts to the reader.
 
+- Cyanotype blueprint navy is the dark theme; warm vellum paper is the light theme. Signal red `#e57474` is the primary ink (with a deepened derivative for small text on paper), and the redline derivative is reserved for annotations that demand a second look (risk scores, checkpoints); the M31A mark is set in the same red family
+- Graph ruling behind the hero and page headers, a fixed sheet frame with registration corners, dimension lines, ruler ticks, and drawing title blocks (`DWG NO.`, `SCALE 1:1`, `REV`) as the signature detail on every route
+- A cursor-following sheet light, a dependency graph that draws itself around the live terminal demo in the hero (paths draw in, then ink flows along them), floating callout chips, animated counters, scroll-progress ruling, and blueprint-styled buttons/cards with corner-draw hover states
 - Custom HTML5 Canvas particle-field animation that adapts to dark and light themes
-- Pill-shaped action controls and rounded cards
 - Interactive terminal demonstrations showing real M31A CLI workflows: interactive sessions, headless JSON, and worktree/sandbox isolation
 - A captured screenshot of the real Ink terminal UI (`public/images/m31a-tui-preview.png`)
-- Theme toggle supporting instant light/dark switching and system preference synchronization
+- Theme toggle supporting instant light/dark switching and system preference synchronization; every animation is disabled under `prefers-reduced-motion`
 
 ---
 
