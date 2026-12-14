@@ -843,18 +843,18 @@ html.dark {
 
 .hero-terminal-stack {
   position: relative;
-  width: min(100%, 570px);
+  width: 100%;
   transform-style: preserve-3d;
   transform:
-    rotateX(calc(4deg + (var(--py, 0) * -3deg)))
-    rotateY(calc(-12deg + (var(--px, 0) * 4deg)))
-    translateY(calc(var(--py, 0) * -6px));
+    rotateX(calc(1.5deg + (var(--py, 0) * -1.8deg)))
+    rotateY(calc(-3.5deg + (var(--px, 0) * 2.5deg)))
+    translateY(calc(var(--py, 0) * -3px));
   transition: transform 450ms var(--ease-out);
 }
 
 .hero-terminal-back {
   position: absolute;
-  inset: 18px -14px -18px 22px;
+  inset: 14px -10px -14px 16px;
   border-radius: var(--radius-lg);
   border: 1px solid rgb(var(--foreground) / 0.1);
   background: rgb(var(--surface-muted));
@@ -914,6 +914,7 @@ html.dark {
 @media (max-width: 639px) {
   .hero-scene { min-height: 260px; }
   .hero-terminal-stack { transform: none; width: 100%; }
+  .hero-terminal { transform: none; }
   .hero-terminal-back { display: none; }
   .hero-chip { display: none; }
   .hero-reticle { width: 92%; }
@@ -3860,13 +3861,6 @@ html.dark .drafting-backdrop { opacity: 0.72; }
     linear-gradient(to bottom, rgb(var(--border) / 0.22) 1px, transparent 1px);
   background-size: 28px 28px;
   background-position: -1px -1px;
-}
-
-.hero-terminal-stack {
-  transform:
-    rotateX(calc(1.5deg + (var(--py, 0) * -1.8deg)))
-    rotateY(calc(-3.5deg + (var(--px, 0) * 2.5deg)))
-    translateY(calc(var(--py, 0) * -3px));
 }
 
 /* Remove decorative bobbing/pulsing on static chips and nodes */

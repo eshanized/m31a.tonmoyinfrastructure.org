@@ -67,7 +67,7 @@ const GRAPH_NODES = [
 function DependencyGraph() {
   return (
     <svg
-      className="pointer-events-none absolute inset-0 h-full w-full"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-55 sm:opacity-90"
       viewBox="0 0 640 380"
       preserveAspectRatio="xMidYMid meet"
       fill="none"
@@ -80,7 +80,7 @@ function DependencyGraph() {
           pathLength={100}
           stroke={GRAPH_COLORS[i % GRAPH_COLORS.length]}
           strokeWidth="1"
-          opacity="0.38"
+          opacity="0.34"
           className="draw-line"
           style={{ '--draw-delay': `${i * 150}ms` }}
         />
@@ -91,7 +91,7 @@ function DependencyGraph() {
           d={d}
           stroke={GRAPH_COLORS[i % GRAPH_COLORS.length]}
           strokeWidth="1.35"
-          opacity="0.48"
+          opacity="0.45"
           className="flow-line"
         />
       ))}
@@ -99,28 +99,10 @@ function DependencyGraph() {
         <g key={`${node.x}-${node.y}`} stroke={GRAPH_COLORS[node.color % GRAPH_COLORS.length]}>
           <circle cx={node.x} cy={node.y} r="4" fill="rgb(var(--surface))" stroke="currentColor" strokeWidth="1.2" />
           <circle cx={node.x} cy={node.y} r="1.6" fill="currentColor" />
-          <text
-            x={node.x >= 430 ? node.x - 10 : node.x + 10}
-            y={node.y - 8}
-            textAnchor={node.x >= 430 ? 'end' : 'start'}
-            fontSize="10"
-            style={{ fill: 'rgb(var(--foreground-subtle))', fontFamily: 'var(--font-mono)' }}
-          >
-            {node.label}
-          </text>
         </g>
       ))}
-      <circle cx="64" cy="190" r="6" fill="none" stroke="rgb(var(--eb-red))" strokeWidth="1.4" />
-      <circle cx="64" cy="190" r="2.4" fill="rgb(var(--eb-red))" />
-      <text x="64" y="172" fontSize="10" textAnchor="middle" style={{ fill: 'rgb(var(--redline))', fontFamily: 'var(--font-mono)' }}>
-        target
-      </text>
-      <line x1="64" y1="352" x2="560" y2="352" stroke="rgb(var(--border-strong))" strokeWidth="1" />
-      <line x1="64" y1="346" x2="64" y2="358" stroke="rgb(var(--border-strong))" strokeWidth="1" />
-      <line x1="560" y1="346" x2="560" y2="358" stroke="rgb(var(--border-strong))" strokeWidth="1" />
-      <text x="312" y="344" fontSize="10" textAnchor="middle" style={{ fill: 'rgb(var(--foreground-subtle))', fontFamily: 'var(--font-mono)' }}>
-        28 files · depth 6
-      </text>
+      <circle cx="48" cy="190" r="6" fill="none" stroke="rgb(var(--eb-red))" strokeWidth="1.4" />
+      <circle cx="48" cy="190" r="2.4" fill="rgb(var(--eb-red))" />
     </svg>
   );
 }
@@ -209,15 +191,15 @@ export default function HeroScene() {
       <div className="hero-scene-stage">
         <DependencyGraph />
 
-        <div className="flex w-full max-w-[630px] flex-col gap-2.5">
+        <div className="relative z-10 mx-auto flex w-full max-w-[630px] flex-col gap-3">
           <div className="dimension">m31a ink tui · live workbench</div>
 
-          <div className="hero-terminal-stack w-full max-w-[630px]">
+          <div className="hero-terminal-stack w-full">
             <div className="hero-terminal-back" aria-hidden="true" />
 
             <div className="terminal-window hero-terminal">
               {/* Terminal titlebar with live view switcher */}
-              <div className="terminal-titlebar flex-wrap">
+              <div className="terminal-titlebar flex-wrap gap-2">
                 <div className="flex min-w-0 items-center gap-2">
                   <span className="eb-tri" aria-hidden="true">
                     <span className="eb-dot eb-dot--green" />
@@ -257,7 +239,7 @@ export default function HeroScene() {
 
               {/* Authentic M31A Ink TUI Split Body */}
               {view === 'start' && (
-                <div className="grid grid-cols-1 sm:grid-cols-12">
+                <div className="grid grid-cols-1 sm:min-h-[304px] sm:grid-cols-12">
                   {/* Left Main TUI Column */}
                   <div className="flex flex-col justify-between gap-4 p-4 sm:col-span-8 sm:border-r sm:border-[#2d383c]">
                     <div className="space-y-3">
@@ -314,8 +296,8 @@ export default function HeroScene() {
                               }`}
                             >
                               <span className="shrink-0 text-[#8ccf7e]">{item.key}</span>
-                              <span className="min-w-0 truncate text-[#e1e6e5]">{item.title}</span>
-                              <span className="hidden truncate text-[#7f8d90] md:inline">— {item.desc}</span>
+                              <span className="min-w-0 truncate text-[#e1e6e5] sm:shrink-0">{item.title}</span>
+                              <span className="hidden min-w-0 truncate text-[#7f8d90] md:inline">— {item.desc}</span>
                             </button>
                           );
                         })}
@@ -398,7 +380,7 @@ export default function HeroScene() {
               )}
 
               {view === 'impact' && (
-                <div className="terminal-content relative space-y-3">
+                <div className="terminal-content relative flex flex-col space-y-3 sm:min-h-[392px]">
                   <div className="flex items-start gap-2 font-mono text-[11px] sm:text-[12px]">
                     <span className="terminal-prompt shrink-0">$</span>
                     <span className="min-w-0 break-all text-[#e1e6e5]">
@@ -413,36 +395,38 @@ export default function HeroScene() {
 
                   <div
                     aria-hidden={!showOutput}
-                    className="space-y-2.5 font-mono text-[10px] transition-opacity duration-300 sm:text-[11px]"
+                    className="space-y-3 font-mono text-[10px] transition-opacity duration-300 sm:text-[11px]"
                     style={{ opacity: showOutput ? 1 : 0 }}
                   >
-                    <div className="flex items-center gap-2 text-[#8ccf7e]">
-                      <span aria-hidden="true">◇</span>
-                      <span>SemanticDependencyGraph</span>
-                      <span className="text-[#7f8d90]">· 2,418 files · 38ms</span>
-                    </div>
+                    <div className="space-y-2.5">
+                      <div className="flex items-center gap-2 text-[#8ccf7e]">
+                        <span aria-hidden="true">◇</span>
+                        <span>SemanticDependencyGraph</span>
+                        <span className="text-[#7f8d90]">· 2,418 files · 38ms</span>
+                      </div>
 
-                    <div className="border-t border-[#2d383c] pt-2.5">
-                      {IMPACT_NODES.map((node) => (
-                        <div
-                          key={node.depth}
-                          className="flex items-baseline justify-between gap-2 py-1"
-                        >
-                          <span className="w-14 shrink-0 text-[#7f8d90] sm:w-[4.5rem]">{node.depth}</span>
-                          <span
-                            className={`min-w-0 flex-1 truncate ${
-                              node.role === 'redline'
-                                ? 'text-[#e57474]'
-                                : node.role === 'sage'
-                                  ? 'text-[#8ccf7e]'
-                                  : 'text-[#e1e6e5]'
-                            }`}
+                      <div className="border-t border-[#2d383c] pt-2.5">
+                        {IMPACT_NODES.map((node) => (
+                          <div
+                            key={node.depth}
+                            className="flex items-baseline justify-between gap-2 py-1"
                           >
-                            {node.file}
-                          </span>
-                          <span className="shrink-0 text-[#7f8d90]">{node.meta}</span>
-                        </div>
-                      ))}
+                            <span className="w-14 shrink-0 text-[#7f8d90] sm:w-[4.5rem]">{node.depth}</span>
+                            <span
+                              className={`min-w-0 flex-1 truncate ${
+                                node.role === 'redline'
+                                  ? 'text-[#e57474]'
+                                  : node.role === 'sage'
+                                    ? 'text-[#8ccf7e]'
+                                    : 'text-[#e1e6e5]'
+                              }`}
+                            >
+                              {node.file}
+                            </span>
+                            <span className="shrink-0 text-[#7f8d90]">{node.meta}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2d383c] pt-2.5 text-[#7f8d90]">
@@ -456,35 +440,37 @@ export default function HeroScene() {
               )}
 
               {view === 'space' && (
-                <div className="terminal-content space-y-3 font-mono text-[11px]">
-                  <div className="flex items-center justify-between text-[#8ccf7e]">
-                    <span>◇ Engineering Workspace · .m31a/.space/</span>
-                    <span className="text-[#7f8d90]">m31a space status</span>
+                <div className="terminal-content flex flex-col space-y-3 font-mono text-[11px] sm:min-h-[392px]">
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[#8ccf7e]">
+                      <span>◇ Engineering Workspace · .m31a/.space/</span>
+                      <span className="text-[#7f8d90]">m31a space status</span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 border-t border-[#2d383c] pt-2.5 text-[10px]">
+                      <div className="rounded border border-[#2d383c] bg-[#181f22] p-2.5">
+                        <div className="text-[#7f8d90]">Specs &amp; ADRs</div>
+                        <div className="mt-0.5 text-[#e1e6e5]">4 charters · 12 ADRs</div>
+                      </div>
+                      <div className="rounded border border-[#2d383c] bg-[#181f22] p-2.5">
+                        <div className="text-[#7f8d90]">Validation state</div>
+                        <div className="mt-0.5 text-[#8ccf7e]">fingerprints fresh ✓</div>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 border-t border-[#2d383c] pt-2.5 text-[10px]">
-                    <div className="rounded border border-[#2d383c] bg-[#181f22] p-2.5">
-                      <div className="text-[#7f8d90]">Specs &amp; ADRs</div>
-                      <div className="mt-0.5 text-[#e1e6e5]">4 charters · 12 ADRs</div>
+                  <div className="space-y-2 border-t border-[#2d383c] pt-3 text-[10px]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="min-w-0 truncate text-[#8ccf7e]">WP-04 · ClarificationHandoffRegistry</span>
+                      <span className="shrink-0 text-[#8ccf7e]">verified</span>
                     </div>
-                    <div className="rounded border border-[#2d383c] bg-[#181f22] p-2.5">
-                      <div className="text-[#7f8d90]">Validation state</div>
-                      <div className="mt-0.5 text-[#8ccf7e]">fingerprints fresh ✓</div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="min-w-0 truncate text-[#e5c76b]">WP-05 · Provider-aware embedding routing</span>
+                      <span className="shrink-0 text-[#e5c76b]">NEEDS_CLARIFICATION</span>
                     </div>
-                  </div>
-
-                  <div className="space-y-1.5 border-t border-[#2d383c] pt-2.5 text-[10px]">
-                    <div className="flex justify-between">
-                      <span className="text-[#8ccf7e]">WP-04 · ClarificationHandoffRegistry</span>
-                      <span className="text-[#8ccf7e]">verified</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-[#e5c76b]">WP-05 · Provider-aware embedding routing</span>
-                      <span className="text-[#e5c76b]">NEEDS_CLARIFICATION</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-[#aeb8b7]">WP-06 · AppContainer fail-closed boundary</span>
-                      <span className="text-[#7f8d90]">queued</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="min-w-0 truncate text-[#aeb8b7]">WP-06 · AppContainer fail-closed boundary</span>
+                      <span className="shrink-0 text-[#7f8d90]">queued</span>
                     </div>
                   </div>
                 </div>
@@ -501,20 +487,20 @@ export default function HeroScene() {
                 </span>
               </div>
             </div>
+          </div>
 
-            <div className="mt-2.5 grid grid-cols-3 gap-2 font-mono text-[10px]">
-              <div className="rounded-md border border-border bg-surface/90 px-3 py-2 backdrop-blur-sm">
-                <div className="text-foreground-subtle">blast radius</div>
-                <div className="mt-0.5 font-medium text-foreground tabular-nums">28 files · depth 6</div>
-              </div>
-              <div className="rounded-md border border-border bg-surface/90 px-3 py-2 backdrop-blur-sm">
-                <div className="text-foreground-subtle">history v2</div>
-                <div className="mt-0.5 font-medium text-foreground tabular-nums">checkpoint #14</div>
-              </div>
-              <div className="rounded-md border border-border bg-surface/90 px-3 py-2 backdrop-blur-sm">
-                <div className="text-foreground-subtle">impact risk</div>
-                <div className="mt-0.5 font-medium text-redline tabular-nums">12 / 100 · low</div>
-              </div>
+          <div className="mt-2 grid grid-cols-3 gap-2 font-mono text-[10px] sm:mt-4">
+            <div className="rounded-md border border-border bg-surface/90 px-3 py-2 backdrop-blur-sm">
+              <div className="text-foreground-subtle">blast radius</div>
+              <div className="mt-0.5 font-medium text-foreground tabular-nums">28 files · depth 6</div>
+            </div>
+            <div className="rounded-md border border-border bg-surface/90 px-3 py-2 backdrop-blur-sm">
+              <div className="text-foreground-subtle">history v2</div>
+              <div className="mt-0.5 font-medium text-foreground tabular-nums">checkpoint #14</div>
+            </div>
+            <div className="rounded-md border border-border bg-surface/90 px-3 py-2 backdrop-blur-sm">
+              <div className="text-foreground-subtle">impact risk</div>
+              <div className="mt-0.5 font-medium text-redline tabular-nums">12 / 100 · low</div>
             </div>
           </div>
         </div>
