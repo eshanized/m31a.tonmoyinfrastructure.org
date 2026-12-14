@@ -1,4 +1,5 @@
 import HeroSection from '@/components/hero/HeroSection';
+import HallOfFame from '@/components/sections/HallOfFame';
 import Introduction from '@/components/sections/Introduction';
 import ProductSurfaces from '@/components/sections/ProductSurfaces';
 import ExecutionWorkflow from '@/components/sections/ExecutionWorkflow';
@@ -38,37 +39,40 @@ export default function HomePage() {
       {/* 1. Hero */}
       <HeroSection />
 
-      {/* 2. Product Walkthrough & Overview */}
+      {/* 2. Community contributors */}
+      <HallOfFame />
+
+      {/* 3. Product Walkthrough & Overview */}
       <Introduction />
 
-      {/* 3. Product Surfaces */}
+      {/* 4. Product Surfaces */}
       <ProductSurfaces />
 
-      {/* 4. Agent Loop */}
+      {/* 5. Agent Loop */}
       <ExecutionWorkflow />
 
-      {/* 5. Core Capabilities */}
+      {/* 6. Core Capabilities */}
       <FeatureShowcase />
 
-      {/* 6. Security Architecture */}
+      {/* 7. Security Architecture */}
       <SecuritySection />
 
-      {/* 7. Practical Developer Workflows */}
+      {/* 8. Practical Developer Workflows */}
       <UseCases />
 
-      {/* 8. Extension Points */}
+      {/* 9. Extension Points */}
       <IntegrationsSection />
 
-      {/* 9. Technology Foundation */}
+      {/* 10. Technology Foundation */}
       <ArchitectureSection />
 
-      {/* 10. Latest Releases & Updates */}
+      {/* 11. Latest Releases & Updates */}
       <LatestUpdates />
 
-      {/* 11. Open Source Community */}
+      {/* 12. Open Source Community */}
       <CommunitySection />
 
-      {/* 12. Final Call-to-Action */}
+      {/* 13. Final Call-to-Action */}
       <FinalCTA />
     </div>
   );
