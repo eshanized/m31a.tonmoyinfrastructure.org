@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Download, Terminal, Check, Copy, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Download, Check, Copy, ShieldCheck, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { siteConfig } from '@/lib/site-config';
 import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
@@ -56,7 +56,7 @@ export default function HeroDownloadDock() {
         id: 'windows',
         label: 'Windows',
         primaryLabel: 'Download for Windows',
-        primaryExt: '.exe (x64)',
+        primaryExt: '.exe · x64',
         primaryAsset: winExe,
         variants: [
           { label: 'Windows .exe (x64)', asset: winExe },
@@ -67,7 +67,7 @@ export default function HeroDownloadDock() {
         id: 'macos',
         label: 'macOS',
         primaryLabel: 'Download for macOS',
-        primaryExt: '.dmg (Apple Silicon)',
+        primaryExt: '.dmg · arm64',
         primaryAsset: macArmDmg,
         variants: [
           { label: 'Apple Silicon .dmg', asset: macArmDmg },
@@ -79,7 +79,7 @@ export default function HeroDownloadDock() {
         id: 'linux',
         label: 'Linux',
         primaryLabel: 'Download for Linux',
-        primaryExt: '.deb (x86_64)',
+        primaryExt: '.deb · x86_64',
         primaryAsset: linuxDeb,
         variants: [
           { label: 'Debian / Ubuntu .deb', asset: linuxDeb },
@@ -102,61 +102,56 @@ export default function HeroDownloadDock() {
   };
 
   return (
-    <div className="space-y-4">
-      {/* Primary CTA Row: Direct OS Binary Download + Get Started + Quick npx copy */}
-      <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+    <div className="w-full max-w-[34rem] space-y-2.5">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <a
           href={primaryHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn-accent btn-lg justify-between sm:justify-center whitespace-nowrap"
-        >
-          <span className="inline-flex items-center gap-2 whitespace-nowrap">
-            <Download className="w-4 h-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            <span>{active.primaryLabel}</span>
-          </span>
-          <span className="text-xs font-mono opacity-85 tabular-nums whitespace-nowrap">
-            {active.primaryExt}
-            {active.primaryAsset?.size && (
-              <span className="hidden sm:inline"> · {formatSize(active.primaryAsset.size)}</span>
-            )}
-          </span>
-        </a>
-
-        <Link
-          href="/features"
-          className="btn btn-outline btn-lg bg-surface/85 backdrop-blur-sm"
-        >
-          <span>Get started</span>
-          <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-        </Link>
-
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="h-11 px-4 rounded-lg inline-flex items-center justify-between sm:justify-center gap-2.5 text-xs font-mono bg-surface/85 backdrop-blur-sm hover:bg-surface-muted border border-border hover:border-border-strong text-foreground transition-colors cursor-pointer"
-          title="Click to copy install command"
-          aria-label="Click to copy install command"
+          className="btn btn-accent btn-lg justify-between gap-3 whitespace-nowrap"
         >
           <span className="inline-flex items-center gap-2">
-            <Terminal className="w-4 h-4 text-accent shrink-0" strokeWidth={1.5} aria-hidden="true" />
-            <span>{siteConfig.installCommand}</span>
+            <Download className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+            <span>{active.primaryLabel}</span>
           </span>
-          {copied ? (
-            <span className="inline-flex items-center gap-1 text-success">
-              <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
-              <span>Copied</span>
-            </span>
-          ) : (
-            <Copy className="w-3.5 h-3.5 text-foreground-subtle" strokeWidth={1.5} />
-          )}
-        </button>
+          <span className="hidden font-mono text-[11px] opacity-80 min-[400px]:inline">{active.primaryExt}</span>
+        </a>
+
+        <Link href="/features" className="btn btn-outline btn-lg whitespace-nowrap">
+          <span>Get started</span>
+          <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+        </Link>
       </div>
 
-      {/* Platform Switcher & Direct Binary Variants */}
-      <div className="p-3 sm:p-4 rounded-[10px] border border-border bg-surface/85 backdrop-blur-sm max-w-2xl space-y-3">
+      <button
+        type="button"
+        onClick={handleCopy}
+        className="flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-surface/55 px-3 font-mono text-[11px] text-foreground-muted transition-colors hover:border-border-strong hover:text-foreground"
+        title="Click to copy install command"
+        aria-label="Click to copy install command"
+      >
+        <span className="inline-flex min-w-0 items-center gap-2">
+          <span className="shrink-0 text-accent" aria-hidden="true">$</span>
+          <span className="truncate">{siteConfig.installCommand}</span>
+          <span className="hidden shrink-0 text-foreground-subtle sm:inline">· run without installing</span>
+        </span>
+        {copied ? (
+          <span className="inline-flex shrink-0 items-center gap-1 text-success">
+            <Check className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span className="font-sans text-[10px]">copied</span>
+          </span>
+        ) : (
+          <Copy className="h-3.5 w-3.5 shrink-0 text-foreground-subtle" strokeWidth={1.5} />
+        )}
+      </button>
+
+      <div className="ticked rounded-md border border-border bg-surface/55 p-3 backdrop-blur-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Select operating system binaries">
+          <div
+            className="flex items-center gap-0.5 rounded border border-border bg-background/60 p-0.5"
+            role="group"
+            aria-label="Select operating system binaries"
+          >
             {['windows', 'macos', 'linux'].map((osKey) => {
               const os = platforms[osKey];
               const isSelected = selectedOS === osKey;
@@ -166,10 +161,10 @@ export default function HeroDownloadDock() {
                   type="button"
                   onClick={() => setSelectedOS(osKey)}
                   aria-pressed={isSelected}
-                  className={`px-3 py-1.5 rounded-[6px] text-xs font-medium transition-colors border ${
+                  className={`rounded-[3px] px-2.5 py-1 text-[11px] font-medium transition-colors ${
                     isSelected
-                      ? 'bg-accent-subtle border-accent text-accent'
-                      : 'bg-background-soft border-border text-foreground-muted hover:text-foreground hover:border-border-strong'
+                      ? 'bg-accent text-[rgb(var(--primary-foreground))]'
+                      : 'text-foreground-muted hover:bg-surface-muted hover:text-foreground'
                   }`}
                 >
                   {os.label}
@@ -178,41 +173,43 @@ export default function HeroDownloadDock() {
             })}
           </div>
 
-          <span className="text-[11px] font-mono text-foreground-subtle tabular-nums">
-            SEA Native v{version} · No Node.js required
+          <span className="font-mono text-[10px] text-foreground-subtle">
+            sea native v{version} · no node.js
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border">
+        <div className="mt-2.5 grid grid-cols-1 gap-px overflow-hidden rounded border border-border bg-border sm:grid-cols-2">
           {active.variants.map((variant) => (
             <a
               key={variant.label}
               href={variant.asset.browser_download_url || releaseUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] bg-background border border-border hover:border-accent text-xs font-mono text-foreground hover:text-accent transition-colors"
+              className="group flex items-center justify-between gap-2 bg-surface px-2.5 py-2 font-mono text-[11px] text-foreground-muted transition-colors hover:bg-surface-muted hover:text-accent"
             >
-              <Download className="w-3.5 h-3.5 text-accent shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              <span>{variant.label}</span>
-              {variant.asset.size && (
-                <span className="text-foreground-subtle tabular-nums">
+              <span className="inline-flex min-w-0 items-center gap-1.5">
+                <Download className="h-3 w-3 shrink-0 text-foreground-subtle transition-colors group-hover:text-accent" strokeWidth={1.5} aria-hidden="true" />
+                <span className="truncate">{variant.label}</span>
+              </span>
+              {variant.asset.size ? (
+                <span className="shrink-0 text-foreground-subtle tabular-nums">
                   {formatSize(variant.asset.size)}
                 </span>
-              )}
+              ) : null}
             </a>
           ))}
 
-          {platforms.checksums && (
+          {platforms.checksums ? (
             <a
               href={platforms.checksums.browser_download_url || releaseUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] text-xs font-mono text-foreground-muted hover:text-foreground transition-colors ml-auto"
+              className="inline-flex items-center gap-1.5 bg-surface px-2.5 py-2 font-mono text-[11px] text-foreground-subtle transition-colors hover:text-foreground"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-success" strokeWidth={1.5} aria-hidden="true" />
+              <ShieldCheck className="h-3 w-3 text-success" strokeWidth={1.5} aria-hidden="true" />
               <span>SHA256SUMS</span>
             </a>
-          )}
+          ) : null}
         </div>
       </div>
     </div>

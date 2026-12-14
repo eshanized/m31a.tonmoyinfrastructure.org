@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
 import Container from '@/components/ui/Container';
@@ -64,57 +64,68 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-background-soft border-t border-border mt-auto">
-      <Container size="default" className="py-12 md:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-8 lg:gap-10">
-          <div className="col-span-2 flex flex-col gap-4 pr-0 lg:pr-6">
-            <Link href="/" className="flex items-center gap-2.5 w-fit">
+    <footer className="mt-auto w-full border-t border-border bg-background-soft">
+      <Container size="default">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-3 font-mono text-[10px] text-foreground-subtle">
+          <span className="inline-flex items-center gap-2">
+            <span className="status-dot" aria-hidden="true" />
+            m31a / deep field
+          </span>
+          <span className="hidden sm:inline">ra 00h 42m · dec +41° · open source</span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-8 py-12 md:grid-cols-7 md:py-16 lg:gap-10">
+          <div className="col-span-2 flex flex-col gap-5 pr-0 lg:pr-10">
+            <Link href="/" className="flex w-fit items-center gap-2.5">
               <Image
                 src="/brand/m31a-logo.svg"
-                alt="M31A Logo"
-                width={22}
-                height={22}
-                className="w-5.5 h-5.5 object-contain shrink-0"
+                alt="M31A logo"
+                width={24}
+                height={24}
+                className="h-[22px] w-[22px] shrink-0 object-contain"
               />
-              <span className="font-display font-medium text-base text-foreground tracking-tight">
+              <span className="font-display text-lg font-medium tracking-[-0.02em] text-foreground">
                 M31A
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-accent">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-accent">
                 <span className="status-dot" aria-hidden="true" />
-                MIT
+                mit
               </span>
             </Link>
 
-            <p className="text-sm text-foreground-muted leading-relaxed max-w-xs">
-              Open-source terminal AI coding agent with M31A Impact static dependency analysis, multi-provider inference, History V2, and Telegram remote control.
+            <p className="max-w-xs text-sm leading-relaxed text-foreground-muted">
+              Open-source terminal AI coding agent with static dependency impact analysis,
+              multi-provider inference, History V2 checkpoints, and Telegram remote control.
             </p>
 
-            <div className="pt-1">
+            <div>
               <QuickInstallPill command={siteConfig.installCommand} />
             </div>
 
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex items-center gap-2">
               <a
                 href={siteConfig.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub Repository"
-                className="w-9 h-9 rounded-lg bg-surface border border-border flex items-center justify-center text-foreground-muted hover:text-accent hover:border-border-strong transition-colors"
+                aria-label="GitHub repository"
+                className="flex h-8 w-8 items-center justify-center rounded border border-border text-foreground-muted transition-colors hover:border-border-strong hover:text-accent"
               >
-                <GithubIcon className="w-4 h-4" aria-hidden="true" />
+                <GithubIcon className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href="/feed.xml"
-                className="h-9 px-3 rounded-lg bg-surface border border-border inline-flex items-center text-xs font-mono text-foreground-muted hover:text-accent hover:border-border-strong transition-colors"
+                className="inline-flex h-8 items-center gap-1.5 rounded border border-border px-2.5 font-mono text-[10px] text-foreground-muted transition-colors hover:border-border-strong hover:text-accent"
               >
                 RSS feed
+                <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {footerGroups.map((group) => (
-            <div key={group.title} className="flex flex-col gap-3">
-              <h3 className="text-xs font-mono font-medium text-foreground">
+          {footerGroups.map((group, index) => (
+            <div key={group.title} className="flex min-w-0 flex-col gap-3">
+              <h3 className="flex items-baseline gap-2 font-mono text-[10px] font-normal tracking-[0.04em] text-foreground-subtle">
+                <span className="text-accent/70">{String(index + 1).padStart(2, '0')}</span>
                 {group.title}
               </h3>
               <ul className="space-y-2">
@@ -125,15 +136,15 @@ export default function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs text-foreground-muted hover:text-accent transition-colors"
+                        className="group inline-flex items-start gap-1 text-xs leading-relaxed text-foreground-muted transition-colors hover:text-accent"
                       >
                         <span>{link.label}</span>
-                        <ExternalLink className="w-3 h-3 text-foreground-subtle shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                        <ExternalLink className="mt-0.5 h-2.5 w-2.5 shrink-0 text-foreground-subtle" strokeWidth={1.5} aria-hidden="true" />
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-xs text-foreground-muted hover:text-accent transition-colors"
+                        className="text-xs leading-relaxed text-foreground-muted transition-colors hover:text-accent"
                       >
                         {link.label}
                       </Link>
@@ -145,11 +156,13 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-foreground-subtle">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-            <span>© {currentYear} Tonmoy Infrastructure &amp; Vision. MIT Licensed.</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono">Terminal AI Coding Agent</span>
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-border py-5 text-[11px] text-foreground-subtle sm:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <span>© {currentYear} Tonmoy Infrastructure &amp; Vision</span>
+            <span aria-hidden="true" className="text-border-strong">/</span>
+            <span className="font-mono">MIT</span>
+            <span aria-hidden="true" className="text-border-strong">/</span>
+            <span className="font-mono">terminal AI coding agent</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -158,9 +171,9 @@ export default function Footer() {
               href="https://github.com/eshanized"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground-muted hover:text-accent font-medium inline-flex items-center gap-2 transition-colors"
+              className="inline-flex items-center gap-2 font-medium text-foreground-muted transition-colors hover:text-accent"
             >
-              <span className="relative w-5 h-5 rounded-full overflow-hidden border border-border inline-block shrink-0">
+              <span className="relative inline-block h-5 w-5 shrink-0 overflow-hidden rounded-full border border-border">
                 <Image
                   src={siteConfig.author.avatar}
                   alt={siteConfig.author.name}

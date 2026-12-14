@@ -1,9 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRight, Check, Network, Send, Terminal, Cpu } from 'lucide-react';
 import Link from 'next/link';
+import { ArrowRight, Check, Network, Send, Terminal, Cpu } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
+import SectionHeading from '@/components/ui/SectionHeading';
+import Reveal from '@/components/fx/Reveal';
+import Tilt from '@/components/fx/Tilt';
 import { siteConfig } from '@/lib/site-config';
 
 const IMPACT_NODES = [
@@ -11,45 +14,57 @@ const IMPACT_NODES = [
     id: 'about',
     depth: 'target',
     file: 'packages/cli/src/commands/about.ts',
+    short: 'about.ts',
     callers: 'Root edited module',
-    risk: 34,
-    riskLabel: 'MEDIUM · 34/100',
+    risk: 12,
+    riskLabel: 'LOW · 12/100',
     lcov: 68.4,
     lcovLabel: '68.4%',
     note: 'Direct AST exports checked before applying edits.',
+    x: 50,
+    y: 50,
   },
   {
     id: 'handler',
     depth: 'depth 1',
     file: 'acpCommandHandler.ts',
+    short: 'acpCommandHandler.ts',
     callers: '1 direct caller',
     risk: 28,
     riskLabel: 'LOW · 28/100',
     lcov: 51.2,
     lcovLabel: '51.2%',
-    note: 'Command dispatcher invoking about handler directly.',
+    note: 'Command dispatcher invoking the about handler directly.',
+    x: 78,
+    y: 22,
   },
   {
     id: 'session',
     depth: 'depth 2',
     file: 'acpSession.ts',
+    short: 'acpSession.ts',
     callers: '27 transitive callers',
     risk: 46,
     riskLabel: 'MEDIUM · 46/100',
     lcov: 42.85,
     lcovLabel: '42.85%',
     note: 'Core ACP session bridge referenced by 27 callers across the CLI.',
+    x: 78,
+    y: 77,
   },
   {
     id: 'entrypoint',
     depth: 'depth 6',
     file: 'packages/cli/src/m31a.tsx',
+    short: 'm31a.tsx',
     callers: 'Entrypoint boundary',
     risk: 19,
     riskLabel: 'UNMEASURED',
     lcov: 0,
     lcovLabel: 'Unmeasured',
     note: 'Kept distinct from 0% coverage so unmeasured files are never misreported.',
+    x: 20,
+    y: 84,
   },
 ];
 
@@ -59,7 +74,7 @@ const SECONDARY_SURFACES = [
     num: '01',
     icon: Terminal,
     title: 'M31A CLI & Ink TUI',
-    badge: 'Terminal interface',
+    badge: 'terminal interface',
     description:
       'Interactive React/Ink terminal UI paired with a yargs CLI. Switch providers with /model, branch sessions via History V2, and ship via npx or native SEA packages.',
     highlights: [
@@ -81,12 +96,12 @@ const SECONDARY_SURFACES = [
     description:
       'Trigger tasks, inspect workspace status, and approve or deny tool calls from Telegram while source code, shell runs, and LLM keys stay local.',
     highlights: [
-      'Telegram Serverless (tgcloud) or Self-Hosted Cloud Relay (m31a remote connect)',
+      'Telegram Serverless (tgcloud) or Self-Hosted Cloud Relay',
       '256-bit gateway secret + explicit local workspace allowlist',
-      'Inline Approve / Deny buttons and /pair, /new, /status, /cancel, /model',
+      'Inline approve / deny and /pair, /new, /status, /cancel, /model',
     ],
     snippet: 'm31a remote setup\nm31a remote connect',
-    linkText: 'Read Telegram Remote guide',
+    linkText: 'Read remote guide',
     linkHref: siteConfig.links.telegramGuide,
     isExternal: true,
   },
@@ -95,7 +110,7 @@ const SECONDARY_SURFACES = [
     num: '03',
     icon: Cpu,
     title: 'Headless, CI & ACP',
-    badge: 'Automation · ACP',
+    badge: 'automation · acp',
     description:
       'Run the exact same core runtime non-interactively in CI pipelines, background schedules, or editor integrations over Agent Client Protocol stdio.',
     highlights: [
@@ -104,202 +119,275 @@ const SECONDARY_SURFACES = [
       'm31a hub & m31a schedule for recurring local automation',
     ],
     snippet: 'm31a -p "Review the diff" --output-format json\nm31a --acp',
-    linkText: 'Read headless CI tutorial',
+    linkText: 'Read headless tutorial',
     linkHref: `${siteConfig.links.docs}docs/tutorials/headless-ci`,
     isExternal: true,
   },
 ];
 
-export default function ProductSurfaces() {
-  const [activeNode, setActiveNode] = useState(IMPACT_NODES[2]);
+function ImpactMap() {
+  const [active, setActive] = useState(IMPACT_NODES[2]);
+  const center = IMPACT_NODES[0];
 
   return (
-    <section id="surfaces" className="w-full bg-background border-b border-border">
-      {/* Top Header Band */}
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-12 md:py-16 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <p className="text-xs font-mono text-accent mb-3">
-            02 · Interaction Surfaces
-          </p>
-          <h2 className="font-display font-medium text-foreground text-balance">
-            Multiple surfaces, one core runtime
-          </h2>
-        </div>
-        <p className="text-sm sm:text-base text-foreground-muted leading-relaxed text-pretty max-w-xl">
-          Static impact intelligence, the Ink terminal UI, Telegram remote control, headless CI, and ACP editor bridges all share the same typed <code className="text-xs font-mono text-foreground">@m31a/core</code> engine.
-        </p>
+    <div className="relative min-w-0">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#1d2821] pb-2 font-mono text-[10px] text-[#778172]">
+        <span className="truncate text-[#a8b1a0]">/impact explain packages/cli/src/commands/about.ts</span>
+        <span className="tabular-nums text-[#eeb862]">{active.riskLabel}</span>
       </div>
 
-      {/* Interactive Blast-Radius Blueprint (Full-Width Exposed Split) */}
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-b border-border">
-        <div className="lg:col-span-5 p-6 sm:p-10 lg:p-12 lg:border-r lg:border-border space-y-5 flex flex-col justify-between">
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="accent" size="sm" icon={Network}>
-                @m31a/core · impact
-              </Badge>
-              <span className="text-xs font-mono text-foreground-subtle">
-                Static code intelligence
-              </span>
-            </div>
+      <div className="impact-stage">
+        <div className="impact-ring" style={{ '--ring-size': '38%' }} />
+        <div className="impact-ring impact-ring--dashed" style={{ '--ring-size': '64%' }} />
+        <div className="impact-ring" style={{ '--ring-size': '88%' }} />
+        <div className="impact-sweep" aria-hidden="true" />
 
-            <h3 className="text-2xl sm:text-3xl font-display font-medium text-foreground tracking-tight">
-              M31A Impact Engine
-            </h3>
+        <svg
+          className="impact-crosshair absolute inset-0 h-full w-full"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <line x1="50" y1="0" x2="50" y2="100" stroke="currentColor" strokeWidth="0.15" />
+          <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" strokeWidth="0.15" />
+          {IMPACT_NODES.slice(1).map((node) => (
+            <line
+              key={node.id}
+              x1={center.x}
+              y1={center.y}
+              x2={node.x}
+              y2={node.y}
+              stroke={active.id === node.id ? 'rgba(158,224,138,0.75)' : 'rgba(168,177,160,0.2)'}
+              strokeWidth="0.4"
+              strokeDasharray={active.id === node.id ? '1.5 1.5' : undefined}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
 
-            <p className="text-sm text-foreground-muted leading-relaxed">
-              Before editing, M31A indexes TypeScript ASTs, JSON manifests, and Python modules into a checksum-verified <code className="text-xs font-mono text-foreground">SemanticDependencyGraph</code> — mapping LCOV coverage directly onto callers.
-            </p>
-
-            <ul className="space-y-2.5 pt-2">
-              {[
-                '/impact status, index, file, symbol, diff, and explain',
-                'impact_analysis available even in read-only plan mode',
-                'Bidirectional conflict checks before parallel agent_team runs',
-              ].map((item) => (
-                <li key={item} className="text-sm text-foreground flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-accent shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <a
-            href={siteConfig.links.impactGuide}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5 w-fit"
-          >
-            Read M31A Impact guide
-            <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-          </a>
-        </div>
-
-        {/* Interactive Dependency Graph Table & Proportional LCOV Meters */}
-        <div className="lg:col-span-7 bg-[#06090e] text-[#edf3f8] p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-[#1e2938]">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#1e2938] text-xs font-mono">
-            <span className="text-[#99a9bd]">/impact explain packages/cli/src/commands/about.ts</span>
-            <span className="text-[#eab308] tabular-nums">{activeNode.riskLabel}</span>
-          </div>
-
-          <div className="divide-y divide-[#1e2938] border border-[#1e2938] rounded-[8px] overflow-hidden bg-[#0a0f17]">
-            {IMPACT_NODES.map((node) => {
-              const isSelected = activeNode.id === node.id;
-              return (
-                <button
-                  key={node.id}
-                  type="button"
-                  onClick={() => setActiveNode(node)}
-                  aria-pressed={isSelected}
-                  className={`w-full text-left px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors font-mono text-xs ${
-                    isSelected ? 'bg-[#121c2a]' : 'hover:bg-[#0d131d]'
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className={`w-16 shrink-0 tabular-nums ${isSelected ? 'text-[#8ccf7e]' : 'text-[#6c7d94]'}`}>
-                      {node.depth}
-                    </span>
-                    <span className="text-[#edf3f8] truncate">{node.file}</span>
-                  </div>
-
-                  <div className="flex items-center gap-4 shrink-0">
-                    <span className="text-[#99a9bd] hidden sm:inline">{node.callers}</span>
-                    <div className="w-24 h-1.5 rounded-full bg-[#1e2938] overflow-hidden" aria-hidden="true">
-                      <div
-                        className="h-full bg-[#8ccf7e]"
-                        style={{ width: `${node.lcov}%` }}
-                      />
-                    </div>
-                    <span className={`w-20 text-right tabular-nums ${node.lcov === 0 ? 'text-[#6c7d94]' : 'text-[#4cc38a]'}`}>
-                      {node.lcovLabel}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 font-mono text-xs">
-            <div className="p-3.5 rounded-[8px] bg-[#0d131d] border border-[#1e2938]">
-              <div className="text-2xl font-medium text-[#edf3f8] tabular-nums">28</div>
-              <div className="text-[#99a9bd] mt-1">Affected files</div>
-            </div>
-            <div className="p-3.5 rounded-[8px] bg-[#0d131d] border border-[#1e2938]">
-              <div className="text-2xl font-medium text-[#8ccf7e] tabular-nums">42.85%</div>
-              <div className="text-[#99a9bd] mt-1">LCOV measured</div>
-            </div>
-            <div className="p-3.5 rounded-[8px] bg-[#0d131d] border border-[#1e2938] text-[#99a9bd] font-sans leading-relaxed">
-              {activeNode.note}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom 3-Column Exposed Architectural Grid (No card boxes) */}
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-border">
-        {SECONDARY_SURFACES.map((surface) => {
-          const Icon = surface.icon;
+        {IMPACT_NODES.map((node, index) => {
+          const isActive = active.id === node.id;
           return (
-            <div
-              key={surface.id}
-              className="p-6 sm:p-10 flex flex-col justify-between gap-6 bg-background"
+            <button
+              key={node.id}
+              type="button"
+              onClick={() => setActive(node)}
+              aria-pressed={isActive}
+              aria-label={`${node.depth}: ${node.file}, ${node.riskLabel}, ${node.lcovLabel} coverage`}
+              className="impact-node"
+              data-active={isActive}
+              style={{ left: `${node.x}%`, top: `${node.y}%` }}
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono text-accent tabular-nums">
-                    {surface.num} · {surface.badge}
-                  </span>
-                  <Icon className="w-4 h-4 text-accent shrink-0" strokeWidth={1.5} aria-hidden="true" />
+              <span className="impact-node-dot" aria-hidden="true" />
+              <span className="min-w-0 truncate">{index === 0 ? node.short : node.short}</span>
+              <span className="ml-1 hidden shrink-0 tabular-nums opacity-70 sm:inline">
+                {node.depth}
+              </span>
+            </button>
+          );
+        })}
+
+        <span className="coordinate absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-8 translate-y-[3.25rem] text-[#4f5a50]">
+          search radius · 28 files
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-px overflow-hidden border border-[#1d2821] bg-[#1d2821] sm:grid-cols-3">
+        <div className="bg-[#070b09] p-3">
+          <div className="font-mono text-[9px] text-[#778172]">affected files</div>
+          <div className="mt-1 font-display text-2xl text-[#edf0e5] tabular-nums">28</div>
+        </div>
+        <div className="bg-[#070b09] p-3">
+          <div className="font-mono text-[9px] text-[#778172]">lcov measured</div>
+          <div className="mt-1 font-display text-2xl text-[#9ee08a] tabular-nums">42.85%</div>
+        </div>
+        <div className="bg-[#070b09] p-3">
+          <div className="font-mono text-[9px] text-[#778172]">{active.depth} · risk</div>
+          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#1d2821]">
+            <div
+              className="h-full rounded-full bg-[#9ee08a] transition-[width] duration-500"
+              style={{ width: `${Math.max(4, active.risk)}%` }}
+            />
+          </div>
+          <div className="mt-1.5 font-mono text-[10px] text-[#a8b1a0]">{active.note}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function ProductSurfaces() {
+  return (
+    <section id="surfaces" className="w-full border-b border-border bg-background">
+      <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 md:py-20 lg:px-12">
+        <SectionHeading
+          index="03"
+          label="impact intelligence"
+          title="Every edit, mapped before it lands"
+          description="Before touching a file, M31A traces the static dependency blast radius — direct callers, transitive depth, risk, and LCOV coverage — so the agent plans against the whole system, not one file."
+          action={
+            <a
+              href={siteConfig.links.impactGuide}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] text-accent transition-colors hover:text-accent-hover"
+            >
+              read the impact guide
+              <ArrowRight className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
+            </a>
+          }
+        />
+
+        <Reveal className="mt-8">
+          <div className="ticked grid grid-cols-1 overflow-hidden rounded-large border border-[#233029] bg-[#050806] text-[#edf0e5] lg:grid-cols-12">
+            <div className="flex min-w-0 flex-col justify-between gap-6 border-b border-[#1d2821] p-5 sm:p-7 lg:col-span-6 lg:border-b-0 lg:border-r lg:p-9">
+              <div className="space-y-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="terminal" size="sm" icon={Network}>
+                    @m31a/core · impact
+                  </Badge>
+                  <span className="font-mono text-[10px] text-[#778172]">static code intelligence</span>
                 </div>
 
-                <div>
-                  <h3 className="text-xl font-display font-medium text-foreground mb-2">
-                    {surface.title}
-                  </h3>
-                  <p className="text-sm text-foreground-muted leading-relaxed">
-                    {surface.description}
-                  </p>
-                </div>
+                <h3 className="max-w-sm font-display text-2xl leading-[1.05] tracking-[-0.03em] text-[#edf0e5] sm:text-3xl">
+                  M31A Impact Engine
+                </h3>
 
-                <ul className="space-y-2 pt-1">
-                  {surface.highlights.map((highlight) => (
-                    <li key={highlight} className="text-xs text-foreground-muted flex items-start gap-2 leading-relaxed">
-                      <Check className="w-3.5 h-3.5 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-                      <span>{highlight}</span>
+                <p className="max-w-md text-[13px] leading-relaxed text-[#a8b1a0]">
+                  A checksum-verified <span className="font-mono text-[#edf0e5]">SemanticDependencyGraph</span>{' '}
+                  indexes TypeScript ASTs, JSON manifests, and Python modules, then maps
+                  coverage directly onto callers.
+                </p>
+
+                <ul className="space-y-2.5 border-t border-[#1d2821] pt-4">
+                  {[
+                    '/impact status, index, file, symbol, diff, and explain',
+                    'impact_analysis available even in read-only plan mode',
+                    'Bidirectional conflict checks before parallel agent_team runs',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-[12px] leading-relaxed text-[#a8b1a0]">
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9ee08a]" strokeWidth={1.5} aria-hidden="true" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
+
+                <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#1d2821] bg-[#1d2821] sm:grid-cols-4">
+                  {[
+                    ['affected', '28 files'],
+                    ['max depth', '6'],
+                    ['lcov', '42.85%'],
+                    ['index', '38ms'],
+                  ].map(([label, value]) => (
+                    <div key={label} className="bg-[#070b09] px-3 py-2.5">
+                      <div className="font-mono text-[9px] text-[#778172]">{label}</div>
+                      <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#edf0e5]">
+                        {value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="space-y-2 rounded border border-[#1d2821] bg-[#070b09] p-3.5 font-mono text-[10px]">
+                  <div className="flex items-center justify-between gap-2 text-[#778172]">
+                    <span>traversal · about.ts</span>
+                    <span className="text-[#9ee08a]">depth-bounded</span>
+                  </div>
+                  {[
+                    ['depth 0', 'about.ts', 'target'],
+                    ['depth 1', 'acpCommandHandler.ts', '1 caller'],
+                    ['depth 2', 'acpSession.ts', '27 callers'],
+                    ['depth 6', 'm31a.tsx', 'entrypoint'],
+                  ].map(([depth, file, meta]) => (
+                    <div key={depth} className="flex items-baseline justify-between gap-2">
+                      <span className="w-14 shrink-0 text-[#778172]">{depth}</span>
+                      <span className="min-w-0 flex-1 truncate text-[#edf0e5]">{file}</span>
+                      <span className="shrink-0 text-[#778172]">{meta}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div className="space-y-4">
-                <pre className="p-3.5 rounded-[8px] bg-[#06090e] border border-[#1e2938] text-[#edf3f8] font-mono text-xs leading-relaxed overflow-x-auto whitespace-pre">
-                  <code>{surface.snippet}</code>
-                </pre>
-
-                {surface.isExternal ? (
-                  <a
-                    href={surface.linkHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-                  >
-                    {surface.linkText}
-                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                  </a>
-                ) : (
-                  <Link
-                    href={surface.linkHref}
-                    className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-                  >
-                    {surface.linkText}
-                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                  </Link>
-                )}
+              <div className="flex items-center justify-between gap-3 border-t border-[#1d2821] pt-4">
+                <span className="inline-flex items-center gap-2 font-mono text-[10px] text-[#9ee08a]">
+                  <span className="status-dot" aria-hidden="true" />
+                  graph indexed · 38ms
+                </span>
+                <span className="font-mono text-[10px] text-[#778172]">read-only</span>
               </div>
             </div>
-          );
-        })}
+
+            <div className="min-w-0 p-4 sm:p-7 lg:col-span-6 lg:p-9">
+              <ImpactMap />
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-12 grid grid-cols-1 border-t border-border md:grid-cols-3">
+          {SECONDARY_SURFACES.map((surface, index) => {
+            const Icon = surface.icon;
+            return (
+              <Reveal key={surface.id} delay={index * 80} className="min-w-0">
+                <Tilt max={2.4} scale={1.004} className="h-full">
+                  <div className="flex h-full flex-col justify-between gap-7 border-b border-border px-0 py-8 md:border-b-0 md:px-7 md:py-9 md:[&:not(:first-child)]:border-l md:first:pl-0 md:last:pr-0">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[10px] text-foreground-subtle">
+                          <span className="text-accent">{surface.num}</span> / {surface.badge}
+                        </span>
+                        <span className="flex h-7 w-7 items-center justify-center rounded border border-border text-foreground-muted">
+                          <Icon className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        </span>
+                      </div>
+
+                      <h3 className="font-display text-lg leading-tight tracking-[-0.02em] text-foreground">
+                        {surface.title}
+                      </h3>
+                      <p className="text-[12px] leading-relaxed text-foreground-muted">
+                        {surface.description}
+                      </p>
+
+                      <ul className="space-y-2 border-t border-border pt-3.5">
+                        {surface.highlights.map((highlight) => (
+                          <li key={highlight} className="flex items-start gap-2 text-[11px] leading-relaxed text-foreground-muted">
+                            <Check className="mt-0.5 h-3 w-3 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="space-y-3">
+                      <pre className="overflow-x-auto whitespace-pre rounded border border-[#233029] bg-[#050806] p-3 font-mono text-[10px] leading-relaxed text-[#a8b1a0]">
+                        <code>{surface.snippet}</code>
+                      </pre>
+
+                      {surface.isExternal ? (
+                        <a
+                          href={surface.linkHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[12px] font-medium text-accent transition-colors hover:text-accent-hover"
+                        >
+                          {surface.linkText}
+                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={surface.linkHref}
+                          className="inline-flex items-center gap-1.5 text-[12px] font-medium text-accent transition-colors hover:text-accent-hover"
+                        >
+                          {surface.linkText}
+                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </Tilt>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

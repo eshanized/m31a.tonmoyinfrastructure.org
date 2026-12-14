@@ -90,6 +90,26 @@ const getSecurityLayers = (version) => [
   },
 ];
 
+function VaultReticle() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 480 480"
+      fill="none"
+      className="pointer-events-none absolute -right-16 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 text-[#303e33] opacity-50"
+    >
+      <circle cx="240" cy="240" r="96" stroke="currentColor" strokeWidth="1" />
+      <circle cx="240" cy="240" r="150" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />
+      <circle cx="240" cy="240" r="206" stroke="currentColor" strokeWidth="1" />
+      <line x1="0" y1="240" x2="480" y2="240" stroke="currentColor" strokeWidth="1" />
+      <line x1="240" y1="0" x2="240" y2="480" stroke="currentColor" strokeWidth="1" />
+      <circle cx="240" cy="240" r="3" fill="#9ee08a" />
+      <circle cx="240" cy="34" r="2" fill="currentColor" />
+      <circle cx="240" cy="446" r="2" fill="currentColor" />
+    </svg>
+  );
+}
+
 export default function SecurityArchitecture() {
   const { version } = useLiveMetrics();
   const securityLayers = getSecurityLayers(version);
@@ -97,10 +117,17 @@ export default function SecurityArchitecture() {
   const activeLayer = securityLayers.find((l) => l.id === activeId) || securityLayers[0];
 
   return (
-    <div className="border border-border rounded-[10px] overflow-hidden bg-surface">
+    <div className="ticked overflow-hidden rounded-large border border-border bg-surface">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-muted/60 px-4 py-2.5 font-mono text-[10px] text-foreground-subtle sm:px-5">
+        <span className="inline-flex items-center gap-2">
+          <span className="status-dot" aria-hidden="true" />
+          policy engine / every tool call
+        </span>
+        <span>allow · prompt · deny</span>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left: Vertical Gate Stack */}
-        <div className="lg:col-span-5 divide-y divide-border lg:border-r lg:border-border bg-background">
+        <div className="divide-y divide-border border-b border-border bg-background lg:col-span-5 lg:border-b-0 lg:border-r">
           {securityLayers.map((layer, index) => {
             const Icon = layer.icon;
             const isSelected = activeLayer.id === layer.id;
@@ -110,75 +137,103 @@ export default function SecurityArchitecture() {
                 type="button"
                 onClick={() => setActiveId(layer.id)}
                 aria-pressed={isSelected}
-                className={`w-full p-4 sm:px-5 text-left transition-colors flex items-center justify-between gap-4 border-l-2 ${
+                className={`group relative flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors sm:px-6 ${
                   isSelected
-                    ? 'bg-surface border-l-accent text-foreground'
-                    : 'border-l-transparent text-foreground-muted hover:text-foreground hover:bg-surface/60'
+                    ? 'bg-surface text-foreground'
+                    : 'text-foreground-muted hover:bg-surface/60 hover:text-foreground'
                 }`}
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className={`text-xs font-mono tabular-nums shrink-0 ${isSelected ? 'text-accent' : 'text-foreground-subtle'}`}>
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-y-0 left-0 w-px transition-colors ${
+                    isSelected ? 'bg-accent' : 'bg-transparent'
+                  }`}
+                />
+                <div className="flex min-w-0 items-center gap-3">
+                  <span
+                    className={`shrink-0 font-mono text-[10px] tabular-nums ${
+                      isSelected ? 'text-accent' : 'text-foreground-subtle'
+                    }`}
+                  >
                     0{index + 1}
                   </span>
                   <div className="min-w-0">
-                    <h4 className="text-sm font-medium text-foreground truncate">
-                      {layer.name}
-                    </h4>
-                    <span className="text-xs font-mono text-foreground-subtle block truncate mt-0.5">
+                    <h4 className="truncate text-sm font-medium text-foreground">{layer.name}</h4>
+                    <span className="mt-0.5 block truncate font-mono text-[10px] text-foreground-subtle">
                       {layer.status}
                     </span>
                   </div>
                 </div>
-                <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-accent' : 'text-foreground-subtle'}`} strokeWidth={1.5} aria-hidden="true" />
+                <Icon
+                  className={`h-4 w-4 shrink-0 transition-colors ${
+                    isSelected ? 'text-accent' : 'text-foreground-subtle'
+                  }`}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
               </button>
             );
           })}
         </div>
 
-        {/* Right: Active Gate Specification */}
-        <div className="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-border">
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border">
+        <div className="relative flex flex-col justify-between gap-6 overflow-hidden bg-[#050806] p-6 text-[#edf0e5] md:p-8 lg:col-span-7">
+          <VaultReticle />
+
+          <div className="relative space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1d2821] pb-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="badge badge-accent badge-sm">Active gate</span>
-                  <h4 className="text-lg font-display font-medium text-foreground">
+                  <h4 className="text-lg font-display font-medium text-[#edf0e5]">
                     {activeLayer.name}
                   </h4>
                 </div>
-                <p className="text-xs font-mono text-foreground-subtle mt-1">
-                  Source: {activeLayer.tag}
+                <p className="mt-1 font-mono text-[10px] text-[#778172]">
+                  source · {activeLayer.tag}
                 </p>
               </div>
-              <span className="badge badge-sm badge-default">{activeLayer.status}</span>
+              <span className="rounded border border-[#303e33] px-2 py-1 font-mono text-[10px] text-[#9ee08a]">
+                {activeLayer.status}
+              </span>
             </div>
 
-            <p className="text-sm text-foreground leading-relaxed">
+            <p className="max-w-xl text-sm leading-relaxed text-[#edf0e5]">
               {activeLayer.description}
             </p>
 
             <div className="space-y-2.5 pt-1">
-              <span className="text-xs font-mono text-foreground-subtle block">
-                Enforcement mechanisms
+              <span className="block font-mono text-[10px] text-[#778172]">
+                enforcement mechanisms
               </span>
               <ul className="space-y-2">
                 {activeLayer.mechanisms.map((mech, i) => (
-                  <li
-                    key={i}
-                    className="text-sm text-foreground-muted flex items-start gap-2.5"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-                    <span>{mech}</span>
+                  <li key={i} className="flex items-start gap-2.5 text-[13px] text-[#a8b1a0]">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#9ee08a]"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                    <span className="leading-relaxed">{mech}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
 
-          <div className="p-4 rounded-[8px] bg-background-soft border border-border flex items-start gap-3 text-xs sm:text-sm text-foreground-muted">
-            <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-            <p>
-              <strong className="text-foreground">Platform &amp; remote key isolation:</strong> macOS uses Seatbelt sandbox-exec profiles; Docker, Podman, and LXC container sandboxes run on macOS and Linux. With <code className="text-xs font-mono">m31a remote</code>, source code and API keys stay strictly on your workstation.
+          <div className="relative flex items-start gap-3 border-t border-[#1d2821] pt-4 text-xs text-[#a8b1a0]">
+            <AlertTriangle
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#eeb862]"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+            <p className="leading-relaxed">
+              <strong className="font-medium text-[#edf0e5]">
+                Platform &amp; remote key isolation:
+              </strong>{' '}
+              macOS uses Seatbelt sandbox-exec profiles; Docker, Podman, and LXC container
+              sandboxes run on macOS and Linux. With{' '}
+              <code className="font-mono text-[11px] text-[#edf0e5]">m31a remote</code>, source
+              code and API keys stay strictly on your workstation.
             </p>
           </div>
         </div>

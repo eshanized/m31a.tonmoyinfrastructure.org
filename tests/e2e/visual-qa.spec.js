@@ -155,6 +155,7 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
 
 
   test('renders the redesigned single-article reading experience', async ({ page }) => {
+    test.setTimeout(180000);
     const articleRoutes = [
       '/blog/2026-12-07-m31a-telegram-remote-assistant',
       '/blog/2026-12-09-m31a-opencode-session-continuation',

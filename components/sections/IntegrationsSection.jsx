@@ -7,6 +7,8 @@ import {
   Check,
   CheckCircle2,
 } from 'lucide-react';
+import SectionHeading from '@/components/ui/SectionHeading';
+import Reveal from '@/components/fx/Reveal';
 import { siteConfig } from '@/lib/site-config';
 
 const TABS = [
@@ -77,119 +79,168 @@ export default function IntegrationsSection() {
   };
 
   return (
-    <section id="extend" className="w-full bg-background-soft border-b border-border">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-12 md:py-16 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <p className="text-xs font-mono text-accent mb-3">
-            07 · Extension Points
-          </p>
-          <h2 className="font-display font-medium text-foreground text-balance">
-            Extend the agent, not the loop
-          </h2>
-        </div>
-        <p className="text-sm sm:text-base text-foreground-muted leading-relaxed text-pretty max-w-xl">
-          Connect MCP servers, SKILL.md workflows, JSON hooks, multi-provider adapters, ACP editors, and Telegram remote steering through narrow interfaces.
-        </p>
-      </div>
+    <section id="extend" className="w-full border-b border-border bg-background-soft">
+      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 md:py-20 lg:px-12">
+        <SectionHeading
+          index="08"
+          label="extension points / interfaces"
+          title="Extend the agent, not the loop"
+          description="Connect MCP servers, SKILL.md workflows, JSON hooks, multi-provider adapters, ACP editors, and Telegram remote steering through narrow interfaces."
+        />
 
-      {/* Exposed 12-Col Interactive Split */}
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-b border-border">
-        <div className="lg:col-span-5 lg:border-r lg:border-border bg-background p-6 sm:p-10 space-y-6">
-          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-1 p-1 bg-surface-muted rounded-[8px] border border-border">
-            {TABS.map((tab) => {
-              const isActive = activeTab.id === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab)}
-                  aria-pressed={isActive}
-                  className={`flex-1 py-2 px-3 text-xs font-medium rounded-[6px] transition-colors text-center ${
-                    isActive
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-foreground-muted hover:text-foreground'
-                  }`}
-                >
-                  {tab.name}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
-              <span className="text-xs font-mono font-medium text-accent">
-                {activeTab.package}
-              </span>
-              <button
-                type="button"
-                onClick={() => handleCopy(activeTab.install)}
-                className="text-xs text-foreground-subtle hover:text-foreground inline-flex items-center gap-1.5 font-mono"
-              >
-                {copied ? <Check className="w-4 h-4 text-success" strokeWidth={1.5} /> : <Copy className="w-4 h-4" strokeWidth={1.5} />}
-                <span>{activeTab.install}</span>
-              </button>
-            </div>
-
-            <ul className="space-y-2.5">
-              {activeTab.highlights.map((item, i) => (
-                <li
-                  key={i}
-                  className="text-sm text-foreground flex items-start gap-2.5"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-2">
-              <a
-                href={activeTab.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-              >
-                Read {activeTab.name} guide
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="lg:col-span-7 bg-[#06090e] p-6 sm:p-10 flex flex-col justify-center border-t lg:border-t-0 border-[#1e2938]">
-          <div className="terminal-window overflow-hidden">
-            <div className="terminal-titlebar">
-              <div className="flex items-center gap-2">
-                <span className="terminal-dot" />
-                <span className="terminal-dot" />
-                <span className="terminal-dot" />
-                <span className="text-xs text-[#6c7d94] ml-1">example.sh</span>
+        <Reveal className="mt-8 md:mt-10">
+          <div className="ticked grid grid-cols-1 overflow-hidden rounded-large border border-border bg-surface lg:grid-cols-12">
+            <div className="space-y-6 border-b border-border p-5 sm:p-7 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-8">
+              <div className="space-y-1.5">
+                {TABS.map((tab, index) => {
+                  const isActive = activeTab.id === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab)}
+                      aria-pressed={isActive}
+                      className={`group relative flex w-full items-center justify-between gap-3 rounded border px-3.5 py-3 text-left transition-colors ${
+                        isActive
+                          ? 'border-border-strong bg-surface-muted/70 text-foreground'
+                          : 'border-transparent text-foreground-muted hover:bg-surface-muted/40 hover:text-foreground'
+                      }`}
+                    >
+                      <span className="flex min-w-0 items-center gap-3">
+                        <span
+                          className={`font-mono text-[10px] tabular-nums ${
+                            isActive ? 'text-accent' : 'text-foreground-subtle'
+                          }`}
+                        >
+                          0{index + 1}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-[13px] font-medium">{tab.name}</span>
+                          <span className="mt-0.5 block truncate font-mono text-[10px] text-foreground-subtle">
+                            {tab.package}
+                          </span>
+                        </span>
+                      </span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className={`h-3.5 w-3.5 shrink-0 transition-all ${
+                          isActive
+                            ? 'translate-x-0 text-accent opacity-100'
+                            : '-translate-x-1 text-foreground-subtle opacity-0 group-hover:opacity-100'
+                        }`}
+                        strokeWidth={1.5}
+                      />
+                    </button>
+                  );
+                })}
               </div>
-              <button
-                type="button"
-                onClick={() => handleCopy(activeTab.code)}
-                className="text-[#99a9bd] hover:text-[#edf3f8] transition-colors inline-flex items-center gap-1.5 text-xs"
-              >
-                {copied ? <Check className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} /> : <Copy className="w-4 h-4" strokeWidth={1.5} />}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
-              </button>
-            </div>
-            <pre className="p-5 text-xs font-mono text-[#edf3f8] leading-relaxed overflow-x-auto whitespace-pre">
-              <code>{activeTab.code}</code>
-            </pre>
-          </div>
-        </div>
-      </div>
 
-      {/* Exposed 3-Column CLI Subcommands Ledger */}
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
-        {CLI_SUBCOMMANDS.map((item) => (
-          <div key={item.cmd} className="px-6 sm:px-8 py-4 flex items-baseline gap-3 border-b border-border last:border-b-0 text-xs">
-            <code className="font-mono text-accent font-medium shrink-0 w-32">{item.cmd}</code>
-            <span className="text-foreground-muted">{item.desc}</span>
+              <div className="space-y-4 border-t border-border pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] text-foreground-subtle">
+                    active interface
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(activeTab.install)}
+                    className="inline-flex items-center gap-1.5 font-mono text-[10px] text-foreground-muted transition-colors hover:text-accent"
+                  >
+                    {copied ? (
+                      <Check className="h-3.5 w-3.5 text-success" strokeWidth={1.5} />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    )}
+                    <span>{activeTab.install}</span>
+                  </button>
+                </div>
+
+                <ul className="space-y-2.5">
+                  {activeTab.highlights.map((item, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-[13px] text-foreground">
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-success"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                      <span className="leading-relaxed">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={activeTab.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 pt-1 text-[13px] font-medium text-accent transition-colors hover:text-accent-hover"
+                >
+                  Read {activeTab.name} guide
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="flex min-w-0 flex-col justify-center bg-[#050806] p-5 text-[#edf0e5] sm:p-7 lg:col-span-7 lg:p-8">
+              <div className="overflow-hidden rounded border border-[#233029] bg-[#070b09]">
+                <div className="flex items-center justify-between gap-2 border-b border-[#1d2821] bg-[#0a100c] px-4 py-2.5 font-mono text-[10px] text-[#778172]">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="terminal-dot" />
+                    <span className="terminal-dot" />
+                    <span className="terminal-dot" />
+                    <span className="ml-1 truncate text-[#a8b1a0]">example.sh</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(activeTab.code)}
+                    className="inline-flex shrink-0 items-center gap-1.5 text-[#a8b1a0] transition-colors hover:text-[#edf0e5]"
+                  >
+                    {copied ? (
+                      <Check className="h-3.5 w-3.5 text-[#9ee08a]" strokeWidth={1.5} />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    )}
+                    <span>{copied ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+                <pre className="overflow-x-auto whitespace-pre p-4 font-mono text-[11px] leading-relaxed text-[#edf0e5] sm:p-5 sm:text-xs">
+                  <code>{activeTab.code}</code>
+                </pre>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1d2821] px-4 py-2.5 font-mono text-[10px] text-[#778172]">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="h-1 w-1 rounded-full bg-[#9ee08a]" aria-hidden="true" />
+                    {activeTab.package}
+                  </span>
+                  <span>narrow interface · local execution</span>
+                </div>
+              </div>
+            </div>
           </div>
-        ))}
+        </Reveal>
+
+        <Reveal delay={80} className="mt-10">
+          <div className="flex items-baseline justify-between gap-3 border-b border-border pb-3">
+            <span className="font-mono text-[10px] text-foreground-subtle">
+              cli subcommands / surface area
+            </span>
+            <span className="font-mono text-[10px] tabular-nums text-foreground-subtle">
+              {String(CLI_SUBCOMMANDS.length).padStart(2, '0')} commands
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            {CLI_SUBCOMMANDS.map((item) => (
+              <div
+                key={item.cmd}
+                className="group flex items-baseline gap-3 border-b border-border px-0 py-3 text-xs sm:[&:nth-child(odd)]:pr-6 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(even)]:pl-6 lg:[&:nth-child(even)]:border-l-0 lg:[&:nth-child(even)]:pl-0"
+              >
+                <code className="w-32 shrink-0 font-mono font-medium text-accent transition-colors group-hover:text-accent-hover">
+                  {item.cmd}
+                </code>
+                <span className="min-w-0 text-[11px] leading-relaxed text-foreground-muted">
+                  {item.desc}
+                </span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

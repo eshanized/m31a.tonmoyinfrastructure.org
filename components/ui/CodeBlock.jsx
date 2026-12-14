@@ -13,32 +13,32 @@ export default function CodeBlock({ code, language = 'bash', filename }) {
   };
 
   return (
-    <div className="relative my-4 rounded-[14px] bg-[#06090e] border border-[#1e2938] overflow-hidden text-[#edf3f8]">
+    <div className="relative my-4 overflow-hidden rounded-large border border-[#233029] bg-[#050806] text-[#edf0e5]">
       {(filename || language) && (
-        <div className="flex items-center justify-between px-4 py-2 bg-[#0d131d] border-b border-[#1e2938] text-xs font-mono text-[#99a9bd]">
-          <span>{filename || language}</span>
+        <div className="flex items-center justify-between border-b border-[#1d2821] bg-[#0a100c] px-4 py-2 font-mono text-[11px] text-[#778172]">
+          <span className="lowercase tracking-[0.04em]">{filename || language}</span>
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-2 text-[#99a9bd] hover:text-[#edf3f8] transition-colors p-1"
+            className="flex items-center gap-2 p-1 text-[#778172] transition-colors hover:text-[#edf0e5]"
             title="Copy code"
             aria-label="Copy code"
           >
             {copied ? (
               <>
-                <Check className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} />
-                <span className="text-xs text-[#4cc38a]">Copied</span>
+                <Check className="w-3.5 h-3.5 text-[#9ee08a]" strokeWidth={1.5} />
+                <span className="text-[11px] text-[#9ee08a]">Copied</span>
               </>
             ) : (
               <>
-                <Copy className="w-4 h-4" strokeWidth={1.5} />
-                <span className="text-xs">Copy</span>
+                <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
+                <span className="text-[11px]">Copy</span>
               </>
             )}
           </button>
         </div>
       )}
-      <pre className="p-4 text-[13px] font-mono leading-relaxed overflow-x-auto whitespace-pre text-[#edf3f8]">
+      <pre className="overflow-x-auto whitespace-pre p-4 font-mono text-[13px] leading-relaxed text-[#edf0e5]">
         <code>{code}</code>
       </pre>
     </div>

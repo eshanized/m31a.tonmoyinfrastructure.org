@@ -7,6 +7,9 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
+import SectionHeading from '@/components/ui/SectionHeading';
+import Reveal from '@/components/fx/Reveal';
+import Tilt from '@/components/fx/Tilt';
 import { siteConfig } from '@/lib/site-config';
 import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 
@@ -49,54 +52,56 @@ export default function CommunitySection() {
   ];
 
   return (
-    <section id="community" className="w-full bg-background border-b border-border">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-12 md:py-16 border-b border-border flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <p className="text-xs font-mono text-accent mb-3">
-            10 · Open Source
-          </p>
-          <h2 className="font-display font-medium text-foreground text-balance">
-            Built in public
-          </h2>
+    <section id="community" className="w-full border-b border-border bg-background">
+      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 md:py-20 lg:px-12">
+        <SectionHeading
+          index="11"
+          label="open source / crew"
+          title="Built in public"
+          description="M31A is an MIT-licensed open-source project created by Eshan Roy under Tonmoy Infrastructure & Vision."
+        />
+
+        <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-large border border-border bg-border sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
+          {channels.map((chan, index) => {
+            const Icon = chan.icon;
+            return (
+              <Reveal key={chan.title} delay={index * 70} className="min-w-0 bg-background">
+                <Tilt max={2} scale={1.006} className="h-full">
+                  <div className="flex h-full flex-col justify-between gap-6 bg-surface p-5 transition-colors hover:bg-surface-muted/40 sm:p-6">
+                    <div>
+                      <div className="mb-5 flex items-center justify-between">
+                        <span className="font-mono text-[10px] tabular-nums text-foreground-subtle">
+                          {chan.num}
+                        </span>
+                        <span className="flex h-7 w-7 items-center justify-center rounded border border-border text-accent">
+                          <Icon className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        </span>
+                      </div>
+                      <h3 className="text-sm font-medium text-foreground">{chan.title}</h3>
+                      <p className="mt-2 text-[11px] leading-relaxed text-foreground-muted">
+                        {chan.description}
+                      </p>
+                    </div>
+
+                    <a
+                      href={chan.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 border-t border-border pt-3 text-[11px] font-medium text-accent transition-colors hover:text-accent-hover"
+                    >
+                      <span className="tabular-nums">{chan.action}</span>
+                      <ExternalLink
+                        className="h-3 w-3 shrink-0 text-foreground-subtle"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+                </Tilt>
+              </Reveal>
+            );
+          })}
         </div>
-        <p className="text-sm sm:text-base text-foreground-muted leading-relaxed max-w-xl">
-          M31A is an MIT-licensed open-source project created by Eshan Roy under Tonmoy Infrastructure &amp; Vision.
-        </p>
-      </div>
-
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
-        {channels.map((chan) => {
-          const Icon = chan.icon;
-          return (
-            <div
-              key={chan.title}
-              className="p-6 sm:p-8 flex flex-col justify-between gap-6"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-mono text-foreground-subtle tabular-nums">{chan.num}</span>
-                  <Icon className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                </div>
-                <h3 className="text-base font-medium text-foreground mb-2">
-                  {chan.title}
-                </h3>
-                <p className="text-sm text-foreground-muted leading-relaxed">
-                  {chan.description}
-                </p>
-              </div>
-
-              <a
-                href={chan.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-              >
-                <span className="tabular-nums">{chan.action}</span>
-                <ExternalLink className="w-4 h-4 text-foreground-subtle shrink-0" strokeWidth={1.5} aria-hidden="true" />
-              </a>
-            </div>
-          );
-        })}
       </div>
     </section>
   );

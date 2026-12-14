@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Play } from 'lucide-react';
+import SectionHeading from '@/components/ui/SectionHeading';
+import Reveal from '@/components/fx/Reveal';
 
 const VIDEO_CHAPTERS = [
   { num: '01', time: '00:00', title: 'System complexity', detail: 'Direct callers, transitive depth, and statically linked test suites' },
@@ -11,94 +13,97 @@ const VIDEO_CHAPTERS = [
 
 export default function Introduction() {
   return (
-    <section id="introduction" className="w-full border-b border-border bg-background-soft">
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-        {/* Left: Structural Chapter Index Rail */}
-        <div className="lg:col-span-5 lg:border-r lg:border-border p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
-          <div className="space-y-4">
-            <p className="text-xs font-mono text-accent">
-              01 · Product Walkthrough
-            </p>
-            <h2 className="font-display font-medium text-foreground text-balance">
-              See M31A in 90 seconds
-            </h2>
-            <p className="text-sm sm:text-base text-foreground-muted leading-relaxed text-pretty">
-              One TypeScript core runtime powers the interactive Ink TUI, static impact analysis, headless CI automation, and Telegram remote sessions.
-            </p>
-          </div>
+    <section id="introduction" className="w-full border-b border-border bg-background">
+      <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 md:py-20 lg:px-12">
+        <SectionHeading
+          index="02"
+          label="walkthrough / 01:30"
+          title="See M31A in 90 seconds"
+          description="One TypeScript core runtime powers the interactive Ink TUI, static impact analysis, headless CI automation, and Telegram remote sessions."
+        />
 
-          <ol className="divide-y divide-border border-y border-border">
-            {VIDEO_CHAPTERS.map((ch) => (
-              <li key={ch.num} className="py-3.5 flex items-start justify-between gap-4">
-                <div className="flex items-start gap-3.5 min-w-0">
-                  <span className="text-xs font-mono text-accent tabular-nums pt-0.5 shrink-0">
-                    {ch.num}
-                  </span>
-                  <div className="min-w-0">
-                    <div className="text-sm font-medium text-foreground">{ch.title}</div>
-                    <p className="text-xs text-foreground-muted mt-0.5 leading-relaxed">
-                      {ch.detail}
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs font-mono text-foreground-subtle tabular-nums shrink-0 pt-0.5">
-                  {ch.time}
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="min-w-0 lg:col-span-8">
+            <div className="ticked overflow-hidden rounded-large border border-[#233029] bg-[#050806]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1d2821] px-4 py-2.5 font-mono text-[10px] text-[#778172]">
+                <span className="inline-flex items-center gap-2 text-[#edf0e5]">
+                  <Play className="h-3 w-3 text-[#9ee08a]" strokeWidth={1.5} aria-hidden="true" />
+                  m31a product walkthrough
                 </span>
-              </li>
-            ))}
-          </ol>
+                <span className="tabular-nums">01:30 · 1920 × 1080</span>
+              </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Link
-              href="/architecture"
-              className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
-            >
-              Explore monorepo architecture
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
-            <Link
-              href="/getting-started"
-              className="text-xs font-mono text-foreground-muted hover:text-foreground transition-colors"
-            >
-              Quickstart →
-            </Link>
-          </div>
-        </div>
+              <div className="relative aspect-video w-full bg-[#050806]">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/images/m31a-tui-preview.png"
+                  className="h-full w-full object-cover"
+                  aria-label="M31A product walkthrough video"
+                >
+                  <source src="/videos/intro.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
 
-        {/* Right: Edge-to-Edge Dark Cinema Stage */}
-        <div className="lg:col-span-7 bg-[#06090e] text-[#edf3f8] p-6 sm:p-10 lg:p-12 flex flex-col justify-center gap-5 border-t lg:border-t-0 border-[#1e2938]">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#99a9bd]">
-            <span className="inline-flex items-center gap-2 text-[#edf3f8]">
-              <Play className="w-4 h-4 text-[#8ccf7e]" strokeWidth={1.5} aria-hidden="true" />
-              M31A Product Walkthrough
-            </span>
-            <span className="tabular-nums text-[#6c7d94]">01:30 · 1920 × 1080</span>
-          </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1d2821] px-4 py-2.5 font-mono text-[10px] text-[#778172]">
+                <span className="inline-flex items-center gap-2">
+                  <span className="status-dot" aria-hidden="true" />
+                  captured from the Ink terminal UI
+                </span>
+                <span className="hidden sm:inline">covers /impact · approvals · history v2 · remote</span>
+              </div>
+            </div>
+          </Reveal>
 
-          <div className="relative w-full rounded-[10px] overflow-hidden border border-[#1e2938] bg-[#06090e] aspect-video">
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              poster="/images/m31a-tui-preview.png"
-              className="w-full h-full object-cover"
-              aria-label="M31A product walkthrough video"
-            >
-              <source src="/videos/intro.mp4" type="video/mp4" />
-              Your browser does not support HTML5 video.
-            </video>
-          </div>
+          <Reveal delay={90} className="flex min-w-0 flex-col justify-between gap-6 lg:col-span-4">
+            <div>
+              <div className="flex items-center justify-between border-b border-border pb-2.5">
+                <span className="mono-label">chapters</span>
+                <span className="coordinate">transmission log</span>
+              </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#99a9bd]">
-            <span>Covers /impact explain, approval modes, History V2, and m31a remote</span>
-            <Link
-              href="/features"
-              className="text-[#8ccf7e] hover:underline inline-flex items-center gap-1.5"
-            >
-              Browse capabilities
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
-          </div>
+              <ol className="divide-y divide-border">
+                {VIDEO_CHAPTERS.map((ch) => (
+                  <li key={ch.num} className="group flex items-start justify-between gap-4 py-3">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span className="shrink-0 pt-0.5 font-mono text-[10px] tabular-nums text-accent">
+                        {ch.num}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-[13px] font-medium text-foreground transition-colors group-hover:text-accent">
+                          {ch.title}
+                        </div>
+                        <p className="mt-0.5 text-[11px] leading-relaxed text-foreground-muted">
+                          {ch.detail}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 pt-0.5 font-mono text-[10px] tabular-nums text-foreground-subtle">
+                      {ch.time}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+              <Link
+                href="/architecture"
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-accent transition-colors hover:text-accent-hover"
+              >
+                Explore architecture
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+              </Link>
+              <Link
+                href="/getting-started"
+                className="font-mono text-[10px] text-foreground-muted transition-colors hover:text-foreground"
+              >
+                quickstart →
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

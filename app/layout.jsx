@@ -5,6 +5,7 @@ import { getStructuredData } from '@/lib/seo';
 import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
 import { getNpmDownloads, getNpmLatestVersion } from '@/lib/npm';
 import { LiveMetricsProvider } from '@/components/providers/LiveMetricsProvider';
+import ScrollProgress from '@/components/fx/ScrollProgress';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
 
@@ -112,8 +113,8 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f6f8' },
-    { media: '(prefers-color-scheme: dark)', color: '#090d14' },
+    { media: '(prefers-color-scheme: light)', color: '#f1efe6' },
+    { media: '(prefers-color-scheme: dark)', color: '#070b09' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -155,6 +156,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent-subtle selection:text-accent">
         <LiveMetricsProvider initialData={initialData}>
+          <ScrollProgress />
           <Navbar />
           <main className="flex-1 w-full">{children}</main>
           <Footer />

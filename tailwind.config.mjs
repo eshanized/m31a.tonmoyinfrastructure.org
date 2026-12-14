@@ -22,7 +22,7 @@ export default {
         background: {
           DEFAULT: withOpacity('--background'),
           soft: withOpacity('--background-soft'),
-          dark: '#090d14',
+          dark: '#050806',
         },
         surface: {
           DEFAULT: withOpacity('--surface'),
@@ -66,7 +66,7 @@ export default {
       borderRadius: {
         small: '6px',
         medium: '8px',
-        large: '14px',
+        large: '12px',
       },
       fontFamily: {
         sans: ['var(--font-instrument-sans)', 'Instrument Sans', 'system-ui', 'sans-serif'],
@@ -74,15 +74,23 @@ export default {
         mono: ['var(--font-ibm-plex-mono)', 'IBM Plex Mono', 'monospace'],
       },
       maxWidth: {
-        container: '1240px',
+        container: '1440px',
+      },
+      transitionTimingFunction: {
+        field: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       animation: {
         'fade-in': 'fadeIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        marquee: 'marquee 48s linear infinite',
       },
       keyframes: {
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
+        },
+        marquee: {
+          '0%': { transform: 'translate3d(0, 0, 0)' },
+          '100%': { transform: 'translate3d(-50%, 0, 0)' },
         },
       },
     },

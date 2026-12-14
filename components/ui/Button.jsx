@@ -16,25 +16,18 @@ export default function Button({
   ariaLabel,
   ...props
 }) {
-  const baseClasses =
-    'inline-flex items-center justify-center font-sans font-medium select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-150 ease-out active:scale-[0.98] shrink-0';
-
-  const sizeClasses = {
-    sm: 'text-[13px] h-9 px-3 gap-2',
-    md: 'text-sm h-10 px-4 gap-2',
-    lg: 'text-[15px] h-11 px-5 gap-2',
-  };
+  const baseClasses = `btn ${size === 'sm' ? 'btn-sm' : size === 'lg' ? 'btn-lg' : 'btn-md'}`;
 
   const variantClasses = {
-    primary: 'bg-foreground text-background hover:opacity-90',
-    accent: 'bg-primary text-primary-foreground hover:bg-primary-hover',
-    secondary: 'bg-surface-muted text-foreground hover:border-border-strong border border-border',
-    outline: 'border border-border text-foreground hover:bg-surface-muted hover:border-border-strong',
-    ghost: 'text-foreground-muted hover:text-foreground hover:bg-surface-muted',
-    dark: 'bg-surface-card text-foreground border border-border hover:bg-surface-muted',
+    primary: 'btn-primary',
+    accent: 'btn-accent',
+    secondary: 'btn-secondary',
+    outline: 'btn-outline',
+    ghost: 'btn-ghost',
+    dark: 'btn-secondary',
   };
 
-  const combinedClasses = `${baseClasses} ${sizeClasses[size] || sizeClasses.md} ${variantClasses[variant] || variantClasses.primary} ${className}`;
+  const combinedClasses = `${baseClasses} ${variantClasses[variant] || variantClasses.primary} ${className}`;
 
   const content = (
     <>
@@ -50,11 +43,23 @@ export default function Button({
 
   if (href) {
     const isExternal = href.startsWith('http') || href.startsWith('//');
+    if (isExternal) {
+      return (
+        <a
+          href={href}
+          target={target || '_blank'}
+          rel={rel || 'noopener noreferrer'}
+          className={combinedClasses}
+          aria-label={ariaLabel}
+          {...props}
+        >
+          {content}
+        </a>
+      );
+    }
     return (
       <Link
         href={href}
-        target={target || (isExternal ? '_blank' : undefined)}
-        rel={rel || (isExternal ? 'noopener noreferrer' : undefined)}
         className={combinedClasses}
         aria-label={ariaLabel}
         {...props}

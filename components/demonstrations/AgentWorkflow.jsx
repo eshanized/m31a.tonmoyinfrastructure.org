@@ -89,77 +89,128 @@ const WORKFLOW_STEPS = [
 
 export default function AgentWorkflow() {
   const [selectedStep, setSelectedStep] = useState(WORKFLOW_STEPS[0]);
+  const activeIndex = WORKFLOW_STEPS.findIndex((step) => step.id === selectedStep.id);
 
   return (
-    <div className="border border-border rounded-[10px] overflow-hidden bg-surface">
-      {/* Top Metro Tab Strip with bottom indicator bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 divide-y sm:divide-y-0 sm:divide-x divide-border border-b border-border bg-background">
-        {WORKFLOW_STEPS.map((step) => {
-          const Icon = step.icon;
-          const isSelected = selectedStep.id === step.id;
-          return (
-            <button
-              key={step.id}
-              type="button"
-              onClick={() => setSelectedStep(step)}
-              aria-label={`${step.number} ${step.label}`}
-              aria-pressed={isSelected}
-              className={`flex flex-col items-start text-left p-3.5 transition-colors border-b-2 ${
-                isSelected
-                  ? 'bg-surface border-b-accent text-foreground'
-                  : 'border-b-transparent text-foreground-muted hover:text-foreground hover:bg-surface/60'
-              }`}
-            >
-              <div className="w-full flex items-center justify-between mb-2">
-                <span className={`text-xs font-mono tabular-nums ${isSelected ? 'text-accent' : 'text-foreground-subtle'}`}>
-                  {step.number}
-                </span>
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-accent' : ''}`} strokeWidth={1.5} aria-hidden="true" />
-              </div>
-              <span className="text-xs font-medium leading-tight">
-                {step.label}
-              </span>
-            </button>
-          );
-        })}
+    <div className="panel ticked overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-muted/60 px-4 py-2.5 font-mono text-[10px] text-foreground-subtle sm:px-5">
+        <span className="inline-flex items-center gap-2">
+          <span className="status-dot" aria-hidden="true" />
+          agent loop / deterministic
+        </span>
+        <span className="tabular-nums">
+          stage {selectedStep.number} / 08 · understand · plan · act · verify
+        </span>
       </div>
 
-      {/* Split Inspection Console */}
+      <div className="relative">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 z-10 h-px origin-left bg-accent transition-transform duration-500"
+          style={{
+            transform: `scaleX(${(activeIndex + 1) / WORKFLOW_STEPS.length})`,
+            transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
+        />
+        <div className="grid grid-cols-2 divide-x divide-y divide-border border-b border-border bg-background sm:grid-cols-4 lg:grid-cols-8 lg:divide-y-0">
+          {WORKFLOW_STEPS.map((step) => {
+            const Icon = step.icon;
+            const isSelected = selectedStep.id === step.id;
+            return (
+              <button
+                key={step.id}
+                type="button"
+                onClick={() => setSelectedStep(step)}
+                aria-label={`${step.number} ${step.label}`}
+                aria-pressed={isSelected}
+                className={`group relative flex flex-col items-start gap-2 p-3.5 text-left transition-colors ${
+                  isSelected
+                    ? 'bg-surface-muted/70 text-foreground'
+                    : 'text-foreground-muted hover:bg-surface-muted/40 hover:text-foreground'
+                }`}
+              >
+                <div className="flex w-full items-center justify-between">
+                  <span
+                    className={`font-mono text-[10px] tabular-nums ${
+                      isSelected ? 'text-accent' : 'text-foreground-subtle'
+                    }`}
+                  >
+                    {step.number}
+                  </span>
+                  <Icon
+                    className={`h-3.5 w-3.5 shrink-0 transition-colors ${
+                      isSelected ? 'text-accent' : 'text-foreground-subtle group-hover:text-foreground'
+                    }`}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </div>
+                <span className="text-[11px] font-medium leading-tight sm:text-xs">
+                  {step.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-8 p-6 md:p-8 space-y-3 lg:border-r lg:border-border">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="badge badge-accent badge-sm tabular-nums">
-              Phase {selectedStep.number}
-            </span>
-            <h3 className="text-lg font-display font-medium text-foreground">
-              {selectedStep.label}
-            </h3>
-            <span className="text-xs font-mono text-foreground-subtle">
-              Module: {selectedStep.module}
-            </span>
+        <div className="relative overflow-hidden p-6 md:p-8 lg:col-span-8 lg:border-r lg:border-border">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-4 -top-6 select-none font-display text-[7rem] leading-none tracking-[-0.06em] text-foreground/[0.05] sm:text-[9rem]"
+          >
+            {selectedStep.number}
+          </span>
+
+          <div className="relative space-y-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="badge badge-accent badge-sm tabular-nums">
+                Phase {selectedStep.number}
+              </span>
+              <h3 className="text-lg font-display font-medium text-foreground">
+                {selectedStep.label}
+              </h3>
+              <span className="font-mono text-[10px] text-foreground-subtle">
+                Module: {selectedStep.module}
+              </span>
+            </div>
+
+            <p className="max-w-2xl text-base font-medium leading-relaxed text-foreground">
+              {selectedStep.summary}
+            </p>
+
+            <p className="max-w-2xl text-sm leading-relaxed text-foreground-muted">
+              {selectedStep.detail}
+            </p>
           </div>
-
-          <p className="text-base font-medium text-foreground leading-relaxed">
-            {selectedStep.summary}
-          </p>
-
-          <p className="text-sm text-foreground-muted leading-relaxed">
-            {selectedStep.detail}
-          </p>
         </div>
 
-        <div className="lg:col-span-4 p-6 md:p-8 bg-background-soft flex flex-col justify-between gap-4 border-t lg:border-t-0 border-border">
-          <div className="space-y-1">
-            <span className="text-xs font-mono text-foreground-subtle block">
-              Execution invariant
-            </span>
-            <div className="text-sm font-medium text-foreground">
-              Understand · Plan · Act · Verify
+        <div className="flex flex-col justify-between gap-4 border-t border-border bg-background-soft p-6 md:p-8 lg:col-span-4 lg:border-t-0">
+          <div className="space-y-2">
+            <span className="mono-label block">execution invariant</span>
+            <div className="font-mono text-[13px] leading-relaxed text-foreground">
+              Understand
+              <span className="px-1.5 text-foreground-subtle" aria-hidden="true">/</span>
+              Plan
+              <span className="px-1.5 text-foreground-subtle" aria-hidden="true">/</span>
+              Act
+              <span className="px-1.5 text-foreground-subtle" aria-hidden="true">/</span>
+              Verify
             </div>
           </div>
-          <div className="flex items-center justify-between pt-3 border-t border-border">
-            <span className="text-xs font-mono text-foreground-subtle">Control gate</span>
-            <span className="badge badge-success badge-sm">Confirmed &amp; local</span>
+
+          <div className="space-y-3 border-t border-border pt-4">
+            <div className="flex items-center justify-between gap-3">
+              <span className="mono-label">control gate</span>
+              <span className="badge badge-success badge-sm">Confirmed &amp; local</span>
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <span className="mono-label">checkpoint</span>
+              <span className="font-mono text-[11px] tabular-nums text-foreground-muted">
+                history v2 · local
+              </span>
+            </div>
           </div>
         </div>
       </div>

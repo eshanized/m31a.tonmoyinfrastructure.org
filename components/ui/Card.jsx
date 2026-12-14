@@ -3,25 +3,25 @@ export default function Card({
   className = '',
   variant = 'default',
   hover = false,
+  ticked = false,
   as: Component = 'div',
   ...props
 }) {
-  const baseClasses =
-    'rounded-[14px] relative overflow-hidden transition-colors duration-150';
+  const baseClasses = 'relative overflow-hidden rounded-large transition-colors duration-200';
 
   const variantClasses = {
     default: 'bg-surface border border-border',
     soft: 'bg-surface-muted border border-border',
     flat: 'bg-surface-muted border border-border',
     dark: 'bg-surface-card border border-border text-foreground',
-    terminal: 'bg-[#06090e] border border-[#1e2938] text-[#edf3f8]',
+    terminal: 'bg-[#050806] border border-[#233029] text-[#edf0e5]',
   };
 
   const hoverClasses = hover ? 'hover:border-border-strong' : '';
 
   return (
     <Component
-      className={`${baseClasses} ${variantClasses[variant] || variantClasses.default} ${hoverClasses} ${className}`}
+      className={`${baseClasses} ${ticked ? 'ticked' : ''} ${variantClasses[variant] || variantClasses.default} ${hoverClasses} ${className}`}
       {...props}
     >
       {children}

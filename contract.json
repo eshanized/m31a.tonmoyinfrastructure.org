@@ -1,33 +1,29 @@
 {
-  "task": "Apply all SEO audit fixes to m31a.tonmoyinfrastructure.org",
+  "task": "Site-wide redesign of m31a.tonmoyinfrastructure.org around primary color #e57474: new warm signal identity applied to every route (home, features, getting-started, architecture, security, integrations, use-cases, about, announcements, changelog, community, extensions, blog, tutorial, 404), with the existing Deep Field depth/motion language carried through",
   "acceptance_criteria": [
-    "robots.txt includes AI bot policies (GPTBot, ClaudeBot, Google-Extended, PerplexityBot, AppleBot-Extended)",
-    "/docs redirect returns 301 (permanent: true)",
-    "IndexNow key generated and deployed to public/indexnow.txt",
-    "GitHub Action workflow created for IndexNow submission on deploy",
-    "CSP header configured via public/_headers (for Cloudflare/Netlify) and documented for Cloudflare Worker",
-    "HSTS documented for GitHub Pages custom domain settings",
-    "preconnect hints added for external domains (avatars.githubusercontent.com, img.shields.io, api.github.com)",
-    "Inline theme script extracted to external file to reduce CSP 'unsafe-inline'",
-    "Page-specific structured data added for /features (ItemList), /changelog (ReleaseNotes), /architecture (TechArticle)",
-    "Build passes without errors",
-    "All existing tests pass"
+    "Primary color #e57474 is the site-wide accent (tokens, buttons, links, terminals, charts); no legacy sage/slate hexes remain in app/components/styles except semantic warning/success tokens",
+    "Every route (all app/**/page.jsx plus blog article, extension detail, tutorials, 404) uses the new identity: restyled mastheads/headers, panels, and controls — not homepage-only",
+    "Homepage 3D hero scene, impact constellation, and FinalCTA warp restyled in the new palette with reduced-motion support intact",
+    "Product content, section order on the homepage, and interactive behaviors preserved (download dock OS switching, workflow phases, security gates, video, theme toggle, mobile menu)",
+    "E2E selectors preserved, including page h1 texts relied on by navigation/routes specs",
+    "No horizontal overflow at 320, 390, 768, 1280 and 1440 widths on any route; light and dark themes render cleanly on every route",
+    "pnpm lint, pnpm test, pnpm build, and full Playwright e2e pass"
   ],
   "allowed_write_scope": [
-    "app/robots.js",
+    "app/**",
+    "components/**",
+    "styles/**",
+    "lib/**",
+    "public/theme-script.js",
+    "tailwind.config.mjs",
     "next.config.mjs",
-    "public/indexnow.txt",
-    "public/_headers",
-    "app/layout.jsx",
-    "app/features/page.jsx",
-    "app/changelog/page.jsx",
-    "app/architecture/page.jsx",
-    "app/theme-script.js",
-    ".github/workflows/indexnow.yml"
+    "contract.json",
+    "tests/**"
   ],
   "verification_commands": [
-    "pnpm build",
+    "pnpm lint",
     "pnpm test",
-    "pnpm lint"
+    "pnpm build",
+    "pnpm test:e2e"
   ]
 }

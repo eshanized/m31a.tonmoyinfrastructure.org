@@ -29,7 +29,7 @@ test.describe('Navigation, Theme Toggle & Core Page Traversal', () => {
 
     await followPrimaryNavigation(page, 'Blog');
     await expect(page).toHaveURL(/\/blog$/);
-    await expect(page.locator('h1')).toContainText(/Notes from the workbench/i);
+    await expect(page.locator('h1')).toContainText(/Engineering,\s*in the open/i);
 
     await followPrimaryNavigation(page, 'Announcements');
     await expect(page).toHaveURL(/\/announcements$/);

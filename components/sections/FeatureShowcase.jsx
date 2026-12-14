@@ -10,6 +10,9 @@ import {
   Globe,
   History,
 } from 'lucide-react';
+import SectionHeading from '@/components/ui/SectionHeading';
+import Reveal from '@/components/fx/Reveal';
+import Tilt from '@/components/fx/Tilt';
 import { siteConfig } from '@/lib/site-config';
 
 const PROVIDERS = [
@@ -60,110 +63,148 @@ export default function FeatureShowcase() {
   const [activeProvider, setActiveProvider] = useState(PROVIDERS[0]);
 
   return (
-    <section id="features" className="w-full bg-background border-b border-border">
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-        {/* Left: Full-bleed Dark Interactive Provider & M31A.md Console */}
-        <div className="lg:col-span-6 bg-[#06090e] text-[#edf3f8] p-6 sm:p-10 lg:p-12 lg:border-r border-[#1e2938] flex flex-col justify-between gap-8">
-          <div className="space-y-5">
-            <div>
-              <p className="text-xs font-mono text-[#8ccf7e] mb-3">
-                04 · Core Engines
-              </p>
-              <h2 className="font-display font-medium text-[#edf3f8] text-balance mb-3">
-                Built for real codebases
-              </h2>
-              <p className="text-sm sm:text-base text-[#99a9bd] leading-relaxed">
-                Switch between four built-in inference providers mid-session via <code className="font-mono text-[#edf3f8]">/model</code>, load repository conventions from <code className="font-mono text-[#edf3f8]">M31A.md</code>, and checkpoint every turn in SQLite.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {PROVIDERS.map((p) => {
-                const isSelected = activeProvider.id === p.id;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => setActiveProvider(p)}
-                    aria-pressed={isSelected}
-                    className={`px-3 py-2.5 rounded-[6px] border text-left transition-colors ${
-                      isSelected
-                        ? 'bg-[#142616] border-[#8ccf7e] text-[#edf3f8]'
-                        : 'bg-[#0d131d] border-[#1e2938] hover:border-[#304056] text-[#99a9bd]'
-                    }`}
-                  >
-                    <div className="text-xs font-medium text-[#edf3f8]">{p.name}</div>
-                    <div className="text-[11px] font-mono text-[#8ccf7e] mt-0.5 truncate">
-                      {p.role}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="p-4 rounded-[8px] bg-[#0d131d] border border-[#1e2938] text-xs font-mono space-y-2.5">
-              <div className="flex items-center justify-between text-[#99a9bd]">
-                <span>{activeProvider.models}</span>
-                <span className="text-[#8ccf7e]">m31a models providers</span>
-              </div>
-              <pre className="text-[#edf3f8] overflow-x-auto whitespace-pre pt-2 border-t border-[#1e2938]">
-                <code>{activeProvider.env}</code>
-              </pre>
-              <p className="text-[#99a9bd] font-sans text-xs pt-2 border-t border-[#1e2938]">
-                {activeProvider.note}
-              </p>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-[8px] bg-[#0a0f17] border border-[#1e2938] space-y-2">
-            <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-[#edf3f8]">M31A.md</span>
-              <span className="text-[#8ccf7e]">Workspace instructions</span>
-            </div>
-            <pre className="text-xs font-mono text-[#99a9bd] leading-relaxed overflow-x-auto whitespace-pre">
-              <code>{`# Project context\n- Use npm workspaces; keep dist/ untouched.\n- Run npm run preflight before completion.`}</code>
-            </pre>
-          </div>
-        </div>
-
-        {/* Right: Exposed Hairline Specification Ledger */}
-        <div className="lg:col-span-6 bg-background flex flex-col justify-between">
-          <div className="divide-y divide-border">
-            {CORE_SPECS.map((spec) => {
-              const Icon = spec.icon;
-              return (
-                <div key={spec.tag} className="p-6 sm:px-10 flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-[6px] bg-accent-subtle border border-accent/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <Icon className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-base font-medium text-foreground">{spec.title}</h3>
-                      <span className="text-xs font-mono text-accent">{spec.tag}</span>
-                    </div>
-                    <p className="text-sm text-foreground-muted leading-relaxed mt-1">
-                      {spec.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="p-6 sm:px-10 border-t border-border bg-background-soft flex flex-wrap items-center justify-between gap-4">
-            <span className="text-xs font-mono text-foreground-subtle">
-              4 built-in inference providers + Exa + Lightpanda
-            </span>
+    <section id="features" className="w-full border-b border-border bg-background">
+      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 md:py-20 lg:px-12">
+        <SectionHeading
+          index="05"
+          label="core engines / runtime"
+          title="Built for real codebases"
+          description="Switch between four built-in inference providers mid-session via /model, load repository conventions from M31A.md, and checkpoint every turn in SQLite."
+          action={
             <a
               href={`${siteConfig.links.docs}docs/getting-started/authentication`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] text-accent transition-colors hover:text-accent-hover"
             >
-              Read provider &amp; auth guide
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+              read provider &amp; auth guide
+              <ArrowRight className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
             </a>
-          </div>
+          }
+        />
+
+        <div className="mt-8 grid grid-cols-1 overflow-hidden rounded-large border border-border lg:mt-10 lg:grid-cols-12">
+          <Reveal className="min-w-0 lg:col-span-6">
+            <Tilt max={1.4} scale={1.002} className="h-full">
+              <div className="flex h-full flex-col justify-between gap-7 bg-[#050806] p-5 text-[#edf0e5] sm:p-7 lg:border-r lg:border-[#1d2821] lg:p-9">
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between gap-3 border-b border-[#1d2821] pb-2.5 font-mono text-[10px] text-[#778172]">
+                    <span className="inline-flex items-center gap-2 text-[#a8b1a0]">
+                      <span className="h-1 w-1 rounded-full bg-[#9ee08a]" aria-hidden="true" />
+                      provider uplink
+                    </span>
+                    <span className="tabular-nums">4 adapters · runtime switch</span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#1d2821] bg-[#1d2821] sm:grid-cols-4">
+                    {PROVIDERS.map((p) => {
+                      const isSelected = activeProvider.id === p.id;
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => setActiveProvider(p)}
+                          aria-pressed={isSelected}
+                          className={`group px-3 py-2.5 text-left transition-colors ${
+                            isSelected
+                              ? 'bg-[#142618] text-[#edf0e5]'
+                              : 'bg-[#0a100c] text-[#a8b1a0] hover:bg-[#111914] hover:text-[#edf0e5]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-medium">{p.name}</span>
+                            <span
+                              aria-hidden="true"
+                              className={`h-1 w-1 rounded-full ${
+                                isSelected ? 'bg-[#9ee08a]' : 'bg-[#303e33]'
+                              }`}
+                            />
+                          </div>
+                          <div
+                            className={`mt-0.5 truncate font-mono text-[10px] ${
+                              isSelected ? 'text-[#9ee08a]' : 'text-[#778172]'
+                            }`}
+                          >
+                            {p.role}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="space-y-2.5 rounded border border-[#1d2821] bg-[#0a100c] p-4 font-mono text-[11px]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[#778172]">
+                      <span className="truncate text-[#a8b1a0]">{activeProvider.models}</span>
+                      <span className="shrink-0 text-[#9ee08a]">m31a models providers</span>
+                    </div>
+                    <pre className="overflow-x-auto whitespace-pre border-t border-[#1d2821] pt-2.5 text-[#edf0e5]">
+                      <code>{activeProvider.env}</code>
+                    </pre>
+                    <p className="border-t border-[#1d2821] pt-2.5 font-sans text-xs leading-relaxed text-[#a8b1a0]">
+                      {activeProvider.note}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-2 rounded border border-[#1d2821] bg-[#070b09] p-4">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                    <span className="text-[#edf0e5]">M31A.md</span>
+                    <span className="text-[#9ee08a]">workspace instructions</span>
+                  </div>
+                  <pre className="overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-[#a8b1a0]">
+                    <code>{`# Project context\n- Use npm workspaces; keep dist/ untouched.\n- Run npm run preflight before completion.`}</code>
+                  </pre>
+                </div>
+              </div>
+            </Tilt>
+          </Reveal>
+
+          <Reveal delay={80} className="min-w-0 lg:col-span-6">
+            <div className="flex h-full flex-col justify-between bg-surface">
+              <div className="divide-y divide-border">
+                {CORE_SPECS.map((spec, index) => {
+                  const Icon = spec.icon;
+                  return (
+                    <div
+                      key={spec.tag}
+                      className="group flex items-start gap-4 px-5 py-4 transition-colors hover:bg-surface-muted/50 sm:px-7 md:px-9"
+                    >
+                      <span className="mt-0.5 shrink-0 font-mono text-[10px] tabular-nums text-foreground-subtle">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded border border-border text-accent transition-colors group-hover:border-accent/40">
+                        <Icon className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="text-sm font-medium text-foreground">{spec.title}</h3>
+                          <span className="font-mono text-[10px] text-accent">{spec.tag}</span>
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-foreground-muted">
+                          {spec.desc}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-background-soft px-5 py-4 sm:px-7 md:px-9">
+                <span className="font-mono text-[10px] text-foreground-subtle">
+                  4 built-in inference providers + Exa + Lightpanda
+                </span>
+                <a
+                  href={`${siteConfig.links.docs}docs/getting-started/authentication`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-accent transition-colors hover:text-accent-hover"
+                >
+                  Read provider &amp; auth guide
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -6,6 +6,8 @@ import { Tag, Calendar, ExternalLink, ArrowRight, Download } from 'lucide-react'
 import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 import { siteConfig } from '@/lib/site-config';
 import Badge from '@/components/ui/Badge';
+import SectionHeading from '@/components/ui/SectionHeading';
+import Reveal from '@/components/fx/Reveal';
 
 function formatAssetSize(bytes) {
   if (!bytes || typeof bytes !== 'number') return '—';
@@ -76,118 +78,133 @@ export default function LatestUpdates() {
         : sortedAssets.filter((a) => getPlatformGroup(a.name) === platformFilter || a.name === 'SHA256SUMS.txt');
 
   return (
-    <section id="updates" className="w-full bg-background-soft border-b border-border">
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-        {/* Left: Release Dispatch Summary */}
-        <div className="lg:col-span-5 lg:border-r lg:border-border p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
-          <div className="space-y-4">
-            <p className="text-xs font-mono text-accent">
-              09 · Releases &amp; Binaries
-            </p>
-            <h2 className="font-display font-medium text-foreground text-balance">
-              Native installers and releases
-            </h2>
-            <p className="text-sm sm:text-base text-foreground-muted leading-relaxed">
-              Every tagged release publishes to npm and GitHub Releases with standalone OS-native installers for macOS, Linux, and Windows plus SHA-256 verification checksums.
-            </p>
-
-            <div className="pt-4 border-t border-border space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Badge variant="accent" size="sm" icon={Tag} className="tabular-nums">
-                    {release.tag_name}
-                  </Badge>
-                  <Badge variant="success" size="sm">Latest release</Badge>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-foreground-subtle tabular-nums">
-                  <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
-                  {releaseDate}
-                </span>
-              </div>
-
-              <div className="text-sm text-foreground-muted leading-relaxed whitespace-pre-line break-words">
-                {release.body || 'CLI improvements, workflow updates, and stability enhancements.'}
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-4">
+    <section id="updates" className="w-full border-b border-border bg-background-soft">
+      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 md:py-20 lg:px-12">
+        <SectionHeading
+          index="10"
+          label="releases / binaries"
+          title="Native installers and releases"
+          description="Every tagged release publishes to npm and GitHub Releases with standalone OS-native installers for macOS, Linux, and Windows plus SHA-256 verification checksums."
+          action={
             <Link
               href="/changelog"
-              className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] text-accent transition-colors hover:text-accent-hover"
             >
-              Browse full changelog
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+              browse full changelog
+              <ArrowRight className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
             </Link>
-            <a
-              href={release.html_url || siteConfig.links.releases}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-foreground-muted hover:text-foreground inline-flex items-center gap-1.5"
-            >
-              GitHub Releases
-              <ExternalLink className="w-4 h-4 text-foreground-subtle" strokeWidth={1.5} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
+          }
+        />
 
-        {/* Right: Platform-Filtered Native Binary Ledger */}
-        <div className="lg:col-span-7 bg-background border-t lg:border-t-0 border-border flex flex-col justify-between">
-          <div className="px-6 sm:px-10 py-4 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <span className="text-xs font-mono font-medium text-foreground tabular-nums">
-              Binaries &amp; installers ({assets.length})
-            </span>
+        <Reveal className="mt-8 md:mt-10">
+          <div className="grid grid-cols-1 overflow-hidden rounded-large border border-border lg:grid-cols-12">
+            <div className="flex flex-col justify-between gap-6 border-b border-border bg-surface p-5 sm:p-7 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-8">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="accent" size="sm" icon={Tag} className="tabular-nums">
+                      {release.tag_name}
+                    </Badge>
+                    <Badge variant="success" size="sm">Latest release</Badge>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-foreground-subtle">
+                    <Calendar className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
+                    {releaseDate}
+                  </span>
+                </div>
 
-            <div className="flex flex-wrap items-center gap-1">
-              {PLATFORM_FILTERS.map((filter) => {
-                const isActive = platformFilter === filter.id;
-                return (
-                  <button
-                    key={filter.id}
-                    type="button"
-                    onClick={() => setPlatformFilter(filter.id)}
-                    aria-pressed={isActive}
-                    className={`px-2.5 py-1 rounded-[4px] text-xs font-medium transition-colors ${
-                      isActive
-                        ? 'bg-primary text-primary-foreground'
-                        : 'text-foreground-muted hover:text-foreground hover:bg-surface'
-                    }`}
-                  >
-                    {filter.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="divide-y divide-border flex-1">
-            {visibleAssets.map((asset) => {
-              const href = asset.browser_download_url || release.html_url || siteConfig.links.releases;
-              return (
+                <div className="line-clamp-6 whitespace-pre-line break-words text-[13px] leading-relaxed text-foreground-muted">
+                  {release.body || 'CLI improvements, workflow updates, and stability enhancements.'}
+                </div>
                 <a
-                  key={asset.name}
-                  href={href}
+                  href={release.html_url || siteConfig.links.releases}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 sm:px-10 py-3.5 flex items-center justify-between gap-4 hover:bg-surface transition-colors group"
+                  className="inline-flex items-center gap-1 font-mono text-[10px] text-foreground-subtle transition-colors hover:text-accent"
                 >
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs font-mono text-foreground group-hover:text-accent transition-colors truncate">
-                      {asset.name}
-                    </div>
-                    <div className="text-xs text-foreground-subtle mt-0.5">
-                      {classifyAsset(asset.name)}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 shrink-0 text-xs font-mono text-foreground-subtle">
-                    <span className="tabular-nums">{formatAssetSize(asset.size)}</span>
-                    <Download className="w-3.5 h-3.5 group-hover:text-accent transition-colors" strokeWidth={1.5} aria-hidden="true" />
-                  </div>
+                  read full release notes
+                  <ExternalLink className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
                 </a>
-              );
-            })}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                <a
+                  href={release.html_url || siteConfig.links.releases}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-accent transition-colors hover:text-accent-hover"
+                >
+                  GitHub Releases
+                  <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                </a>
+                <span className="font-mono text-[10px] text-foreground-subtle">
+                  {String(assets.length).padStart(2, '0')} assets · sha-256
+                </span>
+              </div>
+            </div>
+
+            <div className="flex min-w-0 flex-col bg-background lg:col-span-7">
+              <div className="flex flex-col justify-between gap-3 border-b border-border px-5 py-3.5 sm:flex-row sm:items-center sm:px-6">
+                <span className="font-mono text-[10px] tabular-nums text-foreground">
+                  binaries &amp; installers ({assets.length})
+                </span>
+
+                <div className="scrollbar-none flex flex-wrap items-center gap-0.5 rounded border border-border bg-surface-muted/50 p-0.5">
+                  {PLATFORM_FILTERS.map((filter) => {
+                    const isActive = platformFilter === filter.id;
+                    return (
+                      <button
+                        key={filter.id}
+                        type="button"
+                        onClick={() => setPlatformFilter(filter.id)}
+                        aria-pressed={isActive}
+                        className={`rounded-[3px] px-2 py-1 font-mono text-[10px] transition-colors ${
+                          isActive
+                            ? 'bg-foreground text-background'
+                            : 'text-foreground-muted hover:bg-surface hover:text-foreground'
+                        }`}
+                      >
+                        {filter.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex-1 divide-y divide-border">
+                {visibleAssets.map((asset) => {
+                  const href = asset.browser_download_url || release.html_url || siteConfig.links.releases;
+                  return (
+                    <a
+                      key={asset.name}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 px-5 py-3 transition-colors hover:bg-surface sm:px-6"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate font-mono text-[11px] text-foreground transition-colors group-hover:text-accent">
+                          {asset.name}
+                        </div>
+                        <div className="mt-0.5 text-[10px] text-foreground-subtle">
+                          {classifyAsset(asset.name)}
+                        </div>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-3 font-mono text-[10px] text-foreground-subtle">
+                        <span className="tabular-nums">{formatAssetSize(asset.size)}</span>
+                        <Download
+                          className="h-3.5 w-3.5 transition-colors group-hover:text-accent"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
