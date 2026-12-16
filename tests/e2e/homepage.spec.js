@@ -7,7 +7,7 @@ test.describe('M31A Homepage & Interactive Elements', () => {
     await expect(page).toHaveTitle(/M31A — Terminal AI Coding Agent/i);
 
     const heading = page.locator('h1');
-    await expect(heading).toContainText(/One file\\.\\s*Many consequences\\./i/i);
+    await expect(heading).toContainText(/One file\.\s*Many consequences\./i);
 
     const getStartedBtn = page.getByRole('link', { name: /get started/i }).first();
     await expect(getStartedBtn).toBeVisible();
