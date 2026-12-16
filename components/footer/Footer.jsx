@@ -76,9 +76,9 @@ export default function Footer() {
         </div>
 
         <div className="footer-manifesto">
-          <span className="footer-manifesto__eyebrow">THE M31A APPROACH</span>
-          <p>Build with context.<br /><span>Ship with confidence.</span></p>
-          <span className="footer-manifesto__note">AUTONOMOUS ENGINEERING / OPEN SOURCE / MADE FOR REAL REPOSITORIES</span>
+          <span className="footer-manifesto__eyebrow">M31A / SYSTEM PRINCIPLE</span>
+          <p>Know the impact.<br /><span>Own the outcome.</span></p>
+          <span className="footer-manifesto__note">MAP THE REPOSITORY / CONTROL THE CHANGE / VERIFY THE RESULT</span>
         </div>
 
         <div className="grid grid-cols-2 gap-8 py-12 md:grid-cols-7 md:py-16 lg:gap-10">
