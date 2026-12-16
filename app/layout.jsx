@@ -6,7 +6,7 @@ import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
 import { getNpmDownloads, getNpmLatestVersion } from '@/lib/npm';
 import { LiveMetricsProvider } from '@/components/providers/LiveMetricsProvider';
 import ScrollProgress from '@/components/fx/ScrollProgress';
-import DraftingBackdrop from '@/components/fx/DraftingBackdrop';
+import AtmosphereBackdrop from '@/components/fx/AtmosphereBackdrop';
 import CursorGlow from '@/components/fx/CursorGlow';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
@@ -150,7 +150,7 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent-subtle selection:text-accent">
-        <DraftingBackdrop />
+        <AtmosphereBackdrop />
         <CursorGlow />
         <LiveMetricsProvider initialData={initialData}>
           <ScrollProgress />
