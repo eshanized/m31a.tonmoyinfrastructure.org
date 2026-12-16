@@ -21,6 +21,16 @@ test.describe('M31A Homepage & Interactive Elements', () => {
     await expect(hallOfFame.getByRole('heading', { name: 'Hall of Fame' })).toBeVisible();
   });
 
+  test('switches the impact atlas between dependency, coverage and execution views', async ({ page }) => {
+    await page.goto('/');
+
+    await page.getByRole('button', { name: /Test reach/i }).click();
+    await expect(page.getByRole('heading', { name: /See which checks cover the change/i })).toBeVisible();
+
+    await page.getByRole('button', { name: /Execution path/i }).click();
+    await expect(page.getByRole('heading', { name: /Keep the agent inside the guardrails/i })).toBeVisible();
+  });
+
   test('switches OS download targets in hero binary dock', async ({ page }) => {
     await page.goto('/');
 
