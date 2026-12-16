@@ -7,9 +7,9 @@ test.describe('M31A Homepage & Interactive Elements', () => {
     await expect(page).toHaveTitle(/M31A — Terminal AI Coding Agent/i);
 
     const heading = page.locator('h1');
-    await expect(heading).toContainText(/Ship the hard parts\.\s*Keep the whole system in view\./i);
+    await expect(heading).toContainText(/Move fast\\.\\s*Know what\\s*you'll break\\./i);
 
-    const getStartedBtn = page.getByRole('link', { name: /start building/i }).first();
+    const getStartedBtn = page.getByRole('link', { name: /enter the flight deck/i }).first();
     await expect(getStartedBtn).toBeVisible();
     await expect(getStartedBtn).toHaveAttribute('href', '/getting-started');
 
