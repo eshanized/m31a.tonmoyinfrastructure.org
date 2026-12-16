@@ -52,7 +52,7 @@ export default function HeroSection() {
   const downloadLabel = formatDownloadLabel(downloads);
 
   return (
-    <section id="hero" className="hero" aria-labelledby="hero-title">
+    <section id="hero" className="hero" data-visual="deep-field" aria-labelledby="hero-title">
       <Starfield className="hero-starfield" density={1.05} />
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-0 pt-10 sm:px-8 md:pt-14 lg:px-12">
@@ -92,10 +92,10 @@ export default function HeroSection() {
         <div className="mt-8 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-12 lg:gap-10">
           <div className="flex min-w-0 flex-col justify-center lg:col-span-5">
             <p className="max-w-[34rem] text-pretty text-[14px] leading-relaxed text-foreground-muted sm:text-[15px]">
-              M31A (Mubasshira 31 Autonomous) explores repositories, traces static dependencies
-              with <span className="text-foreground">M31A Impact</span>, tracks specs and validation
-              in the <span className="text-foreground">Engineering Workspace</span>, and executes inside
-              approval modes and sandboxes across 7 model providers, CI, or Telegram.
+              M31A (Mubasshira 31 Autonomous) explores your repository, maps static dependencies
+              with <span className="text-foreground">M31A Impact</span>, keeps specs and validation close
+              in the <span className="text-foreground">Engineering Workspace</span>, and works inside
+              explicit approval modes and sandboxes — across 7 model providers, CI, or Telegram.
             </p>
 
             <div className="mt-7">

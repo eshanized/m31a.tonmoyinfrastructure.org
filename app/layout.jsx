@@ -1,5 +1,5 @@
 import '@/styles/globals.css';
-import { JetBrains_Mono } from 'next/font/google';
+import { JetBrains_Mono, Manrope, Space_Grotesk } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
 import { getStructuredData } from '@/lib/seo';
 import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
@@ -11,11 +11,25 @@ import CursorGlow from '@/components/fx/CursorGlow';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
 
-// JetBrains Mono is the single typeface for the whole site: display headings,
-// interface text, and code all set in the same drawn mono family.
+// A calmer product interface pairs Manrope and Space Grotesk with JetBrains Mono
+// for the command-line details and code surfaces.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains-mono',
+  weight: 'variable',
+  display: 'swap',
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  weight: 'variable',
+  display: 'swap',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
   weight: 'variable',
   display: 'swap',
 });
@@ -137,7 +151,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${jetbrainsMono.variable} ${manrope.variable} ${spaceGrotesk.variable}`}>
       <head>
         <script
           type="application/ld+json"

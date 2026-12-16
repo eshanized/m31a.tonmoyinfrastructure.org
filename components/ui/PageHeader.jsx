@@ -10,7 +10,11 @@ export default function PageHeader({
   children = null,
 }) {
   return (
-    <header className="relative w-full overflow-hidden border-b border-border bg-background-soft">
+    <header className="page-header-shell relative w-full overflow-hidden border-b border-border bg-background-soft">
+      <div className="page-header-orbit" aria-hidden="true">
+        <span className="page-header-orbit__core" />
+        <span className="page-header-orbit__caption">M31A / FIELD SYSTEM</span>
+      </div>
       {/* Subtle architectural ruling over a calm starfield */}
       <div aria-hidden="true" className="page-header-glow pointer-events-none absolute inset-0 opacity-70" />
       <Starfield
@@ -30,9 +34,9 @@ export default function PageHeader({
               <span className="eb-dot eb-dot--yellow" />
               <span className="eb-dot eb-dot--cyan" />
             </span>
-            m31a — mubasshira 31 autonomous
+            M31A / AUTONOMOUS ENGINEERING
           </span>
-          <span className="coordinate hidden sm:inline">open source · mit · typescript</span>
+          <span className="coordinate hidden sm:inline">OPEN SOURCE · MIT · TYPESCRIPT</span>
         </div>
 
         <div className="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">

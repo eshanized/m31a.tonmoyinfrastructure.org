@@ -9,7 +9,7 @@ export default function SectionHeading({
   className = '',
 }) {
   return (
-    <Reveal className={`border-b border-border pb-8 md:pb-10 ${className}`}>
+    <Reveal className={`section-heading border-b border-border pb-8 md:pb-10 ${className}`} data-section-index={index}>
       <div className="flex items-center gap-3">
         <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent-subtle/60 px-2.5 py-1 font-mono text-[11px] tabular-nums text-accent">
           {index}

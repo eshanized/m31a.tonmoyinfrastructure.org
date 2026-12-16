@@ -83,8 +83,8 @@ export default {
         large: '12px',
       },
       fontFamily: {
-        sans: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
-        display: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
+        sans: ['var(--font-manrope)', 'Manrope', 'sans-serif'],
+        display: ['var(--font-space-grotesk)', 'Space Grotesk', 'sans-serif'],
         mono: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
       },
       maxWidth: {

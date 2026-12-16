@@ -75,9 +75,9 @@
   --panel-shadow: 0 22px 48px -36px rgb(18 23 25 / 0.25);
   --panel-highlight: inset 0 1px 0 rgb(255 255 255 / 0.65);
 
-  /* JetBrains Mono everywhere: display, interface and code share one family */
-  --font-display: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
-  --font-sans: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+  /* Product typography: editorial display, readable UI, precise terminal details */
+  --font-display: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  --font-sans: var(--font-manrope), 'Manrope', sans-serif;
   --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
 
   /* 4px base spacing scale */
@@ -3939,4 +3939,487 @@ html.dark .drafting-backdrop { opacity: 0.72; }
     transition: none;
     animation: none;
   }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   M31A — Signal / Instrument refresh
+   Editorial type, instrument-panel detail, layered depth and quiet motion.
+   Motion is CSS-native, progressive and disabled for reduced-motion users.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --ease-spring: cubic-bezier(0.2, 0.85, 0.25, 1);
+  --surface-glass: rgb(var(--surface) / 0.76);
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 0.975rem;
+  letter-spacing: -0.012em;
+  line-height: 1.72;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+h1 { line-height: 1.02; }
+h2 { line-height: 1.08; }
+h3 { line-height: 1.18; }
+
+p {
+  text-wrap: pretty;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+::selection {
+  background: rgb(var(--primary) / 0.72);
+  color: rgb(var(--primary-foreground));
+}
+
+/* The hero keeps its drafting grid, but gains a little atmospheric depth. */
+.hero {
+  background-color: rgb(var(--background));
+  background-image:
+    radial-gradient(ellipse at 78% 18%, rgb(var(--primary) / 0.14), transparent 31%),
+    radial-gradient(ellipse at 13% 78%, rgb(var(--eb-cyan) / 0.075), transparent 28%),
+    linear-gradient(to right, rgb(var(--border) / 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border) / 0.2) 1px, transparent 1px);
+  background-size: auto, auto, 36px 36px, 36px 36px;
+  background-position: center, center, -1px -1px, -1px -1px;
+}
+
+.hero-title {
+  max-width: 16ch;
+  font-size: clamp(2.8rem, 6.5vw, 6.15rem);
+  font-weight: 600;
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+  animation: m31a-title-arrive 760ms var(--ease-spring) both;
+}
+
+.hero-title .text-accent {
+  color: rgb(var(--accent));
+  background: linear-gradient(105deg, rgb(var(--accent)) 8%, rgb(var(--eb-cyan)) 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-scene {
+  animation: m31a-scene-arrive 940ms 100ms var(--ease-spring) both;
+}
+
+.hero-terminal-stack {
+  filter: drop-shadow(0 28px 34px rgb(0 0 0 / 0.15));
+}
+
+.hero-orbit-runner {
+  animation-duration: 46s;
+}
+
+.hero-chip {
+  animation-duration: 7.5s;
+}
+
+.hero-chip--b { animation-delay: -2.5s; }
+.hero-chip--c { animation-delay: -5s; }
+
+/* Floating navigation: a compact glass instrument, not a full-width bar. */
+.site-header {
+  padding-top: 0.8rem;
+}
+
+.nav-shell {
+  border-color: rgb(var(--border) / 0.82);
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  box-shadow:
+    0 18px 48px -34px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.28);
+  transition:
+    transform 360ms var(--ease-spring),
+    box-shadow 360ms var(--ease-spring),
+    border-color 260ms ease;
+}
+
+.site-header[data-scrolled='true'] .nav-shell {
+  transform: translateY(-2px);
+  border-color: rgb(var(--accent) / 0.3);
+  box-shadow: 0 20px 52px -34px rgb(0 0 0 / 0.62);
+}
+
+.nav-link {
+  height: 2.25rem;
+  padding-inline: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.nav-link[data-active='true'] {
+  color: rgb(var(--accent));
+  background: rgb(var(--accent-subtle) / 0.82);
+}
+
+.nav-link[data-active='true']::after {
+  left: 50%;
+  right: auto;
+  bottom: 0.12rem;
+  width: 0.22rem;
+  height: 0.22rem;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+  transform: translateX(-50%);
+}
+
+.nav-shell > a:first-child img {
+  filter: drop-shadow(0 0 10px rgb(var(--primary) / 0.2));
+}
+
+.nav-shell button,
+.nav-shell a {
+  transition-timing-function: var(--ease-spring);
+}
+
+.nav-shell .btn-accent {
+  box-shadow: 0 8px 24px -14px rgb(var(--primary) / 0.9);
+}
+
+/* Consistent page masthead treatment shared by every secondary route. */
+.page-header-shell {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 84% 25%, rgb(var(--primary) / 0.11), transparent 30%),
+    linear-gradient(135deg, rgb(var(--background-soft)), rgb(var(--background)));
+}
+
+.page-header-shell > .relative.z-10 {
+  padding-top: clamp(2.7rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3.2rem, 6vw, 5.5rem);
+}
+
+.page-header-shell h1 {
+  max-width: 18ch;
+  font-size: clamp(2.65rem, 5.3vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.page-header-shell .eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.page-header-orbit {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: clamp(2rem, 10vw, 10rem);
+  width: clamp(10rem, 19vw, 19rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(var(--accent) / 0.16);
+  border-radius: 50%;
+  transform: translateY(-44%);
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.page-header-orbit::before,
+.page-header-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed rgb(var(--foreground-subtle) / 0.2);
+  border-radius: 50%;
+  animation: m31a-orbit 52s linear infinite;
+}
+
+.page-header-orbit::after {
+  inset: 25%;
+  border-style: solid;
+  border-color: rgb(var(--eb-cyan) / 0.24);
+  animation-duration: 34s;
+  animation-direction: reverse;
+}
+
+.page-header-orbit__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 19%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(var(--accent) / 0.48);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--primary) / 0.42), transparent 70%);
+  box-shadow: 0 0 48px rgb(var(--primary) / 0.16);
+  transform: translate(-50%, -50%);
+}
+
+.page-header-orbit__caption {
+  position: absolute;
+  right: -2.5rem;
+  bottom: 16%;
+  color: rgb(var(--foreground-subtle));
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.page-header-shell .coordinate {
+  letter-spacing: 0.08em;
+}
+
+/* Shared cards: more depth on interaction, restrained borders at rest. */
+.premium-card {
+  border-radius: clamp(0.9rem, 1.5vw, 1.25rem);
+  box-shadow: 0 10px 30px -26px rgb(0 0 0 / 0.35);
+  transition:
+    transform 360ms var(--ease-spring),
+    border-color 260ms ease,
+    box-shadow 360ms var(--ease-spring),
+    background-color 260ms ease;
+}
+
+.premium-card[data-hover='true']:hover {
+  transform: translateY(-5px);
+  border-color: rgb(var(--accent) / 0.48);
+  box-shadow:
+    0 24px 50px -34px rgb(0 0 0 / 0.48),
+    0 0 0 1px rgb(var(--accent) / 0.06);
+}
+
+.premium-card[data-hover='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgb(var(--primary) / 0.055), transparent 45%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.premium-card[data-hover='true']:hover::after {
+  opacity: 1;
+}
+
+/* Section headings now read like chapters in one coherent product story. */
+.section-heading {
+  border-image: linear-gradient(90deg, rgb(var(--border-strong) / 0.9), rgb(var(--border) / 0.2)) 1;
+}
+
+.section-heading h2 {
+  max-width: 19ch;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+}
+
+.section-heading > div:first-child > span:first-child {
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* Polished controls and small interaction feedback. */
+.btn {
+  min-height: 2.45rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  transition:
+    transform 240ms var(--ease-spring),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 240ms var(--ease-spring),
+    color 180ms ease;
+}
+
+.btn-lg {
+  min-height: 3rem;
+  padding-inline: 1.45rem;
+}
+
+.btn-accent {
+  background-image: linear-gradient(115deg, rgb(var(--primary)), rgb(var(--primary-hover)));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    0 10px 25px -18px rgb(var(--primary) / 0.95);
+}
+
+.btn-accent:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 14px 30px -15px rgb(var(--primary) / 0.85);
+  transform: translateY(-2px);
+}
+
+.btn-outline:hover,
+.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.badge {
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+/* Editorial rhythm on long-form and reference pages. */
+.blog-prose-editorial {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.blog-prose-editorial h2,
+.blog-prose-editorial h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.blog-prose-editorial p,
+.blog-prose-editorial li {
+  color: rgb(var(--foreground-muted));
+}
+
+.blog-featured-card,
+.blog-card,
+.faq-item,
+.blog-toc-sheet {
+  border-radius: 1rem;
+}
+
+.blog-card,
+.blog-featured-card {
+  transition:
+    transform 360ms var(--ease-spring),
+    border-color 240ms ease,
+    box-shadow 360ms var(--ease-spring);
+}
+
+.blog-card:hover,
+.blog-featured-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(var(--accent) / 0.45);
+  box-shadow: 0 24px 50px -36px rgb(0 0 0 / 0.5);
+}
+
+/* Footer becomes a calm, high-contrast closing surface. */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 14% 0%, rgb(var(--primary) / 0.08), transparent 34%),
+    rgb(var(--background-soft));
+}
+
+.site-footer > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.site-footer .outline-word {
+  font-weight: 700;
+  letter-spacing: -0.09em;
+  -webkit-text-stroke-width: 1.5px;
+  -webkit-text-stroke-color: rgb(var(--foreground) / 0.17);
+}
+
+.site-footer a {
+  transition:
+    color 180ms ease,
+    transform 240ms var(--ease-spring);
+}
+
+.site-footer a:hover {
+  color: rgb(var(--accent));
+}
+
+.site-footer a[href^='/']:hover {
+  transform: translateX(2px);
+}
+
+/* Small-screen tuning: preserve density without letting decoration crowd text. */
+@media (max-width: 1023px) {
+  .page-header-orbit {
+    right: -3rem;
+    opacity: 0.34;
+  }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 0.93rem; }
+  .hero-title {
+    max-width: 13ch;
+    font-size: clamp(2.55rem, 12vw, 4.25rem);
+  }
+  .page-header-shell > .relative.z-10 {
+    padding-top: 2.2rem;
+    padding-bottom: 3rem;
+  }
+  .page-header-shell h1 {
+    max-width: 13ch;
+    font-size: clamp(2.45rem, 11vw, 3.65rem);
+  }
+  .page-header-orbit { display: none; }
+  .nav-shell { min-height: 3.35rem; }
+  .site-footer .outline-word { letter-spacing: -0.1em; }
+}
+
+/* Respect the operating-system motion preference across every route. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-title,
+  .hero-scene,
+  .hero-chip,
+  .node-pulse,
+  .status-dot,
+  .page-header-orbit::before,
+  .page-header-orbit::after {
+    animation: none !important;
+  }
+  .premium-card,
+  .premium-card[data-hover='true']:hover,
+  .nav-shell,
+  .btn,
+  .blog-card,
+  .blog-featured-card,
+  .site-footer a {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@keyframes m31a-title-arrive {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(6px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+
+@keyframes m31a-scene-arrive {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes m31a-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }

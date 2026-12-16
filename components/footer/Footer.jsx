@@ -65,7 +65,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="mt-auto w-full border-t border-border bg-background-soft">
+    <footer className="site-footer mt-auto w-full border-t border-border bg-background-soft">
       <Container size="default">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-3 font-mono text-[10px] text-foreground-subtle">
           <span className="inline-flex items-center gap-2">
