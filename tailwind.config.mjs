@@ -84,8 +84,8 @@ export default {
       },
       fontFamily: {
         sans: ['var(--font-dm-sans)', 'DM Sans', 'sans-serif'],
-        display: ['var(--font-outfit)', 'Outfit', 'sans-serif'],
-        mono: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
+        display: ['var(--font-barlow-condensed)', 'Barlow Condensed', 'Arial Narrow', 'sans-serif'],
+        mono: ['var(--font-ibm-plex-mono)', 'IBM Plex Mono', 'monospace'],
       },
       maxWidth: {
         container: '1440px',
