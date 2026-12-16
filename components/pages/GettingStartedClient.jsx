@@ -200,20 +200,20 @@ export default function GettingStartedClient() {
         </div>
 
         {/* Right: Full-Height Dark Setup Console */}
-        <div className="lg:col-span-7 bg-[#121719] text-[#e1e6e5] p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-[#2d383c]">
+        <div className="lg:col-span-7 bg-background-dark text-foreground p-6 sm:p-8 flex flex-col justify-between gap-6 border-t lg:border-t-0 border-border-dark">
           <div className="space-y-2">
-            <div className="flex items-center justify-between gap-3 border-b border-[#2d383c] pb-2.5 font-mono text-[10px] text-[#7f8d90]">
-              <span className="inline-flex items-center gap-2 text-[#aeb8b7]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8ccf7e]" aria-hidden="true" />
+            <div className="flex items-center justify-between gap-3 border-b border-border-dark pb-2.5 font-mono text-[10px] text-foreground-subtle">
+              <span className="inline-flex items-center gap-2 text-foreground-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
                 setup console
               </span>
               <span>{platform.runtime}</span>
             </div>
-            <div className="text-xs font-mono text-[#8ccf7e]">01 · {platform.label} setup</div>
+            <div className="text-xs font-mono text-signal">01 · {platform.label} setup</div>
             <CodeBlock code={platform.code} language="bash" filename={platform.filename} />
             {platform.downloads.length > 0 && (
               <div className="pt-2 space-y-2">
-                <div className="text-xs font-mono text-[#aeb8b7]">Direct v2.5.1 release binaries</div>
+                <div className="text-xs font-mono text-foreground-muted">Direct v2.5.1 release binaries</div>
                 <div className="flex flex-wrap gap-2">
                   {platform.downloads.map((dl) => (
                     <a
@@ -221,9 +221,9 @@ export default function GettingStartedClient() {
                       href={dl.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#1e2629] border border-[#2d383c] hover:border-[#8ccf7e] text-xs font-mono text-[#e1e6e5] hover:text-[#8ccf7e] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-surface-dark border border-border-dark hover:border-signal text-xs font-mono text-foreground hover:text-signal transition-colors"
                     >
-                      <Download className="w-3.5 h-3.5 text-[#8ccf7e]" strokeWidth={1.5} aria-hidden="true" />
+                      <Download className="w-3.5 h-3.5 text-signal" strokeWidth={1.5} aria-hidden="true" />
                       <span>{dl.label}</span>
                     </a>
                   ))}
@@ -232,8 +232,8 @@ export default function GettingStartedClient() {
             )}
           </div>
 
-          <div className="pt-4 border-t border-[#2d383c] space-y-2">
-            <div className="text-xs font-mono text-[#8ccf7e]">02 · {provider.name} credentials</div>
+          <div className="pt-4 border-t border-border-dark space-y-2">
+            <div className="text-xs font-mono text-signal">02 · {provider.name} credentials</div>
             <CodeBlock code={provider.env} language="bash" filename={`${provider.id}.env`} />
           </div>
         </div>

@@ -101,17 +101,17 @@ export default function FeatureShowcase() {
 
         <div className="mt-8 grid grid-cols-1 overflow-hidden rounded-large border border-border lg:mt-10 lg:grid-cols-12">
           <Reveal className="min-w-0 lg:col-span-6">
-            <div className="flex h-full flex-col justify-between gap-7 bg-[#121719] p-5 text-[#e1e6e5] sm:p-7 lg:border-r lg:border-[#2d383c] lg:p-9">
+            <div className="flex h-full flex-col justify-between gap-7 bg-background-dark p-5 text-foreground sm:p-7 lg:border-r lg:border-border-dark lg:p-9">
               <div className="space-y-5">
-                <div className="flex items-center justify-between gap-3 border-b border-[#2d383c] pb-2.5 font-mono text-[10px] text-[#7f8d90]">
-                  <span className="inline-flex items-center gap-2 text-[#aeb8b7]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#8ccf7e]" aria-hidden="true" />
+                <div className="flex items-center justify-between gap-3 border-b border-border-dark pb-2.5 font-mono text-[10px] text-foreground-subtle">
+                  <span className="inline-flex items-center gap-2 text-foreground-muted">
+                    <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
                     provider uplink
                   </span>
                   <span className="tabular-nums">6 built-in + custom · runtime switch</span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-[#2d383c] bg-[#2d383c] sm:grid-cols-3">
+                <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-border-dark bg-[rgb(var(--border-dark))] sm:grid-cols-3">
                   {PROVIDERS.map((p) => {
                     const isSelected = activeProvider.id === p.id;
                     return (
@@ -122,8 +122,8 @@ export default function FeatureShowcase() {
                         aria-pressed={isSelected}
                         className={`group px-3 py-2.5 text-left transition-colors ${
                           isSelected
-                            ? 'bg-[#1c2d21] text-[#e1e6e5]'
-                            : 'bg-[#1e2629] text-[#aeb8b7] hover:bg-[#263034] hover:text-[#e1e6e5]'
+                            ? 'bg-[#1c2d21] text-foreground'
+                            : 'bg-surface-dark text-foreground-muted hover:bg-surface-muted hover:text-foreground'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -131,13 +131,13 @@ export default function FeatureShowcase() {
                           <span
                             aria-hidden="true"
                             className={`h-1.5 w-1.5 rounded-full ${
-                              isSelected ? 'bg-[#8ccf7e]' : 'bg-[#415056]'
+                              isSelected ? 'bg-signal' : 'bg-[rgb(var(--border-strong))]'
                             }`}
                           />
                         </div>
                         <div
                           className={`mt-0.5 truncate font-mono text-[10px] ${
-                            isSelected ? 'text-[#8ccf7e]' : 'text-[#7f8d90]'
+                            isSelected ? 'text-signal' : 'text-foreground-subtle'
                           }`}
                         >
                           {p.role}
@@ -147,26 +147,26 @@ export default function FeatureShowcase() {
                   })}
                 </div>
 
-                <div className="space-y-2.5 rounded border border-[#2d383c] bg-[#1e2629] p-4 font-mono text-[11px]">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[#7f8d90]">
-                    <span className="truncate text-[#aeb8b7]">{activeProvider.models}</span>
-                    <span className="shrink-0 text-[#8ccf7e]">m31a models list</span>
+                <div className="space-y-2.5 rounded border border-border-dark bg-surface-dark p-4 font-mono text-[11px]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-foreground-subtle">
+                    <span className="truncate text-foreground-muted">{activeProvider.models}</span>
+                    <span className="shrink-0 text-signal">m31a models list</span>
                   </div>
-                  <pre className="overflow-x-auto whitespace-pre border-t border-[#2d383c] pt-2.5 text-[#e1e6e5]">
+                  <pre className="overflow-x-auto whitespace-pre border-t border-border-dark pt-2.5 text-foreground">
                     <code>{activeProvider.env}</code>
                   </pre>
-                  <p className="border-t border-[#2d383c] pt-2.5 font-sans text-xs leading-relaxed text-[#aeb8b7]">
+                  <p className="border-t border-border-dark pt-2.5 font-sans text-xs leading-relaxed text-foreground-muted">
                     {activeProvider.note}
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-2 rounded border border-[#2d383c] bg-[#181f22] p-4">
+              <div className="space-y-2 rounded border border-border-dark bg-surface-muted p-4">
                 <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-                  <span className="text-[#e1e6e5]">M31A.md &amp; .m31a/.space/</span>
-                  <span className="text-[#8ccf7e]">workspace instructions</span>
+                  <span className="text-foreground">M31A.md &amp; .m31a/.space/</span>
+                  <span className="text-signal">workspace instructions</span>
                 </div>
-                <pre className="overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-[#aeb8b7]">
+                <pre className="overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-foreground-muted">
                   <code>{`# Project context\n- Use npm workspaces; keep dist/ untouched.\n- Run npm run preflight before completion.`}</code>
                 </pre>
               </div>

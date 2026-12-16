@@ -173,40 +173,40 @@ export default function ArchitecturePage() {
         <Container size="default">
           <Reveal>
           <div className="panel-night ticked mb-10 overflow-hidden rounded-large border p-5 sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2d383c] pb-3 mb-4">
-              <h2 className="text-lg font-display font-medium text-[#e1e6e5] flex items-center gap-2">
-                <Workflow className="w-4 h-4 text-[#8ccf7e]" strokeWidth={1.5} />
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-dark pb-3 mb-4">
+              <h2 className="text-lg font-display font-medium text-foreground flex items-center gap-2">
+                <Workflow className="w-4 h-4 text-signal" strokeWidth={1.5} />
                 Runtime flow
               </h2>
-              <span className="font-mono text-[10px] text-[#7f8d90]">signal path · interface → core → boundaries</span>
+              <span className="font-mono text-[10px] text-foreground-subtle">signal path · interface → core → boundaries</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
-              <div className="p-4 rounded-large bg-[#1e2629] border border-[#2d383c] space-y-1.5">
-                <span className="font-medium text-[#e1e6e5] block text-xs">
+              <div className="p-4 rounded-large bg-surface-dark border border-border-dark space-y-1.5">
+                <span className="font-medium text-foreground block text-xs">
                   Interaction
                 </span>
-                <p className="text-[#aeb8b7]">m31a CLI (Ink TUI &amp; /space)</p>
-                <p className="text-[#aeb8b7]">Headless text / JSON / stream-json</p>
-                <p className="text-[#aeb8b7]">Telegram Remote · ACP</p>
+                <p className="text-foreground-muted">m31a CLI (Ink TUI &amp; /space)</p>
+                <p className="text-foreground-muted">Headless text / JSON / stream-json</p>
+                <p className="text-foreground-muted">Telegram Remote · ACP</p>
               </div>
 
-              <div className="p-4 rounded-large bg-[#1c2d21] border border-[#8ccf7e]/50 space-y-1.5">
-                <span className="font-medium text-[#8ccf7e] block text-xs">
+              <div className="p-4 rounded-large bg-[#1c2d21] border border-signal/50 space-y-1.5">
+                <span className="font-medium text-signal block text-xs">
                   Core runtime
                 </span>
-                <p className="text-[#e1e6e5]">@m31a/core agent loop</p>
-                <p className="text-[#e1e6e5]">M31A Impact &amp; ClarificationHandoffRegistry</p>
-                <p className="text-[#e1e6e5]">NIM · Groq · OpenRouter · TokenRouter · Orca · CF</p>
+                <p className="text-foreground">@m31a/core agent loop</p>
+                <p className="text-foreground">M31A Impact &amp; ClarificationHandoffRegistry</p>
+                <p className="text-foreground">NIM · Groq · OpenRouter · TokenRouter · Orca · CF</p>
               </div>
 
-              <div className="p-4 rounded-large bg-[#1e2629] border border-[#2d383c] space-y-1.5">
-                <span className="font-medium text-[#e1e6e5] block text-xs">
+              <div className="p-4 rounded-large bg-surface-dark border border-border-dark space-y-1.5">
+                <span className="font-medium text-foreground block text-xs">
                   Boundaries &amp; state
                 </span>
-                <p className="text-[#aeb8b7]">Trust · AppContainer · Seatbelt · Docker</p>
-                <p className="text-[#aeb8b7]">SQLite History V2 &amp; OpenCode import</p>
-                <p className="text-[#aeb8b7]">MCP · skills · hooks · hub</p>
+                <p className="text-foreground-muted">Trust · AppContainer · Seatbelt · Docker</p>
+                <p className="text-foreground-muted">SQLite History V2 &amp; OpenCode import</p>
+                <p className="text-foreground-muted">MCP · skills · hooks · hub</p>
               </div>
             </div>
           </div>
