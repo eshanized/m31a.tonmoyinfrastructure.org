@@ -1,5 +1,5 @@
 import '@/styles/globals.css';
-import { JetBrains_Mono } from 'next/font/google';
+import { JetBrains_Mono, DM_Sans, Outfit } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
 import { getStructuredData } from '@/lib/seo';
 import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
@@ -16,6 +16,20 @@ import Footer from '@/components/footer/Footer';
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains-mono',
+  weight: 'variable',
+  display: 'swap',
+});
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm-sans',
+  weight: 'variable',
+  display: 'swap',
+});
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  variable: '--font-outfit',
   weight: 'variable',
   display: 'swap',
 });
@@ -137,7 +151,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${jetbrainsMono.variable} ${dmSans.variable} ${outfit.variable}`}>
       <head>
         <script
           type="application/ld+json"
