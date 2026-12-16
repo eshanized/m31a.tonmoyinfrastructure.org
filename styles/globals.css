@@ -3318,7 +3318,7 @@ html.dark {
 .drafting-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   background-image:
     linear-gradient(to right, rgb(var(--border) / 0.16) 1px, transparent 1px),
@@ -4069,6 +4069,8 @@ html {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   font-family: var(--font-sans);
   font-size: 0.96rem;
   letter-spacing: -0.012em;
@@ -4076,6 +4078,14 @@ body {
   color: rgb(var(--foreground));
   background: rgb(var(--background));
 }
+
+body > main,
+body > .site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.site-header { position: sticky; z-index: 40; }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
@@ -4749,3 +4759,34 @@ html.dark .cursor-glow { mix-blend-mode: screen; }
     transform: none !important;
   }
 }
+
+
+/* Final conversion / call-to-action plate. */
+#cta a {
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  transition: transform 220ms var(--ease-spring), border-color 180ms ease, background-color 180ms ease;
+}
+
+#cta a:hover { transform: translateY(-2px); }
+
+#cta a:first-of-type {
+  color: rgb(var(--primary-foreground));
+  background: rgb(var(--primary));
+}
+
+#cta a:first-of-type:hover { background: rgb(var(--primary-hover)); }
+
+#cta a:last-of-type {
+  border-color: rgb(var(--border-strong));
+  background: rgb(var(--surface-dark));
+  color: rgb(var(--foreground));
+}
+
+#cta a:last-of-type:hover { border-color: rgb(var(--signal)); }
+
+.cursor-glow { z-index: 0; }

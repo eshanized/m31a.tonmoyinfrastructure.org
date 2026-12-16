@@ -56,7 +56,7 @@ export default function NotFound() {
           </a>
           <a
             href="/features"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border-dark bg-surface-dark px-6 text-sm font-medium text-[#e1e6e5] transition-colors hover:border-signal/60"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border-dark bg-surface-dark px-6 text-sm font-medium text-foreground transition-colors hover:border-signal/60"
           >
             Explore features
           </a>
