@@ -149,7 +149,7 @@ export default function MobileNavigation({ navigation, siteConfig, repoMetrics }
 
           <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
             <Button
-              href="/features"
+              href="/getting-started"
               variant="accent"
               size="lg"
               icon={ArrowRight}
@@ -157,7 +157,7 @@ export default function MobileNavigation({ navigation, siteConfig, repoMetrics }
               className="w-full"
               onClick={() => setIsOpen(false)}
             >
-              Get started
+              Start building
             </Button>
             <Button
               href={siteConfig.links.github}

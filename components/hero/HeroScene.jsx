@@ -9,7 +9,7 @@ const IMPACT_NODES = [
   { depth: 'target', file: 'about.ts', meta: 'risk 12/100', role: 'redline' },
   { depth: 'depth 1', file: 'acpCommandHandler.ts', meta: '1 caller', role: 'default' },
   { depth: 'depth 2', file: 'acpSession.ts', meta: '27 callers', role: 'default' },
-  { depth: 'depth 6', file: 'm31a.tsx', meta: 'entrypoint', role: 'sage' },
+  { depth: 'depth 6', file: 'm31a.tsx', meta: 'entrypoint', role: 'accent' },
 ];
 
 const QUICKSTART_ACTIONS = [
@@ -29,9 +29,9 @@ const PROVIDERS_SIDEBAR = [
 ];
 
 const APPROVAL_MODES = [
-  { id: 'act', label: 'Act', tag: 'act', color: '#8ccf7e' },
-  { id: 'auto_edit', label: 'Auto-Edit', tag: 'auto-edit', color: '#e5c76b' },
-  { id: 'plan', label: 'Plan', tag: 'plan · read-only', color: '#6cbfbf' },
+  { id: 'act', label: 'Act', tag: 'act', color: 'rgb(var(--accent))' },
+  { id: 'auto_edit', label: 'Auto-Edit', tag: 'auto-edit', color: 'rgb(var(--warning))' },
+  { id: 'plan', label: 'Plan', tag: 'plan · read-only', color: 'rgb(var(--eb-cyan))' },
 ];
 
 // Graph paths drawn around the workbench
@@ -41,7 +41,7 @@ const GRAPH_COLORS = [
   'rgb(var(--eb-blue))',
   'rgb(var(--eb-yellow))',
   'rgb(var(--eb-magenta))',
-  'rgb(var(--eb-red))',
+  'rgb(var(--redline))',
 ];
 
 const GRAPH_PATHS = [
@@ -206,12 +206,12 @@ export default function HeroScene() {
                     <span className="eb-dot eb-dot--yellow" />
                     <span className="eb-dot eb-dot--cyan" />
                   </span>
-                  <span className="ml-1 truncate font-mono text-[11px] text-[#aeb8b7]">
+                  <span className="ml-1 truncate font-mono text-[11px] text-foreground-muted">
                     ◆ M31A v{version}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1 rounded-md border border-[#2d383c] bg-[#121719] p-0.5 font-mono text-[10px]">
+                <div className="flex items-center gap-1 rounded-md border border-border-dark bg-background-dark p-0.5 font-mono text-[10px]">
                   {[
                     { id: 'start', label: 'Start' },
                     { id: 'impact', label: '/impact' },
@@ -226,8 +226,8 @@ export default function HeroScene() {
                         aria-pressed={isActive}
                         className={`rounded-[4px] px-2 py-0.5 transition-colors ${
                           isActive
-                            ? 'bg-[#263034] text-[#8ccf7e]'
-                            : 'text-[#7f8d90] hover:text-[#e1e6e5]'
+                            ? 'bg-surface-muted text-accent'
+                            : 'text-foreground-subtle hover:text-foreground'
                         }`}
                       >
                         {tab.label}
@@ -241,16 +241,16 @@ export default function HeroScene() {
               {view === 'start' && (
                 <div className="grid grid-cols-1 sm:min-h-[304px] sm:grid-cols-12">
                   {/* Left Main TUI Column */}
-                  <div className="flex flex-col justify-between gap-4 p-4 sm:col-span-8 sm:border-r sm:border-[#2d383c]">
+                  <div className="flex flex-col justify-between gap-4 p-4 sm:col-span-8 sm:border-r sm:border-border-dark">
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-                        <span className="text-[#8ccf7e]">◆ M31A v{version}</span>
-                        <span className="text-[#7f8d90]">·</span>
-                        <span className="text-[#aeb8b7]">What can I help you build today?</span>
+                        <span className="text-accent">◆ M31A v{version}</span>
+                        <span className="text-foreground-subtle">·</span>
+                        <span className="text-foreground-muted">What can I help you build today?</span>
                       </div>
 
                       {/* Mode selector bar modeled on upstream start-screen.png */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-y border-[#2d383c] py-2 font-mono text-[10px]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-y border-border-dark py-2 font-mono text-[10px]">
                         <div className="flex items-center gap-3">
                           {APPROVAL_MODES.map((m, idx) => {
                             const selected = idx === modeIndex;
@@ -260,7 +260,7 @@ export default function HeroScene() {
                                 type="button"
                                 onClick={() => setModeIndex(idx)}
                                 className="inline-flex items-center gap-1.5 transition-colors"
-                                style={{ color: selected ? m.color : '#7f8d90' }}
+                                style={{ color: selected ? m.color : 'rgb(var(--foreground-subtle))' }}
                               >
                                 <span aria-hidden="true">{selected ? '●' : '○'}</span>
                                 <span>{m.label}</span>
@@ -271,19 +271,19 @@ export default function HeroScene() {
                         <button
                           type="button"
                           onClick={() => setModeIndex((i) => (i + 1) % APPROVAL_MODES.length)}
-                          className="text-[#7f8d90] transition-colors hover:text-[#e1e6e5]"
+                          className="text-foreground-subtle transition-colors hover:text-foreground"
                         >
                           Shift+Tab switch
                         </button>
                       </div>
 
-                      <div className="font-mono text-[10px] text-[#7f8d90]">
+                      <div className="font-mono text-[10px] text-foreground-subtle">
                         1 M31A.md · .m31a/.space/ · 49 skills
                       </div>
 
                       {/* Quick start actions modeled on start-screen.png */}
-                      <div className="border-l-2 border-[#415056] pl-2.5 space-y-1 font-mono text-[10px]">
-                        <div className="text-[#e1e6e5] font-medium">▸ Quick start</div>
+                      <div className="border-l-2 border-border-strong pl-2.5 space-y-1 font-mono text-[10px]">
+                        <div className="text-foreground font-medium">▸ Quick start</div>
                         {QUICKSTART_ACTIONS.map((item, idx) => {
                           const isSelected = idx === selectedQuick;
                           return (
@@ -292,12 +292,12 @@ export default function HeroScene() {
                               type="button"
                               onClick={() => setSelectedQuick(idx)}
                               className={`flex w-full items-baseline gap-2 rounded px-1.5 py-0.5 text-left transition-colors ${
-                                isSelected ? 'bg-[#1e2629]' : 'hover:bg-[#181f22]'
+                                isSelected ? 'bg-surface-dark' : 'hover:bg-surface-muted'
                               }`}
                             >
-                              <span className="shrink-0 text-[#8ccf7e]">{item.key}</span>
-                              <span className="min-w-0 truncate text-[#e1e6e5] sm:shrink-0">{item.title}</span>
-                              <span className="hidden min-w-0 truncate text-[#7f8d90] md:inline">— {item.desc}</span>
+                              <span className="shrink-0 text-accent">{item.key}</span>
+                              <span className="min-w-0 truncate text-foreground sm:shrink-0">{item.title}</span>
+                              <span className="hidden min-w-0 truncate text-foreground-subtle md:inline">— {item.desc}</span>
                             </button>
                           );
                         })}
@@ -305,17 +305,17 @@ export default function HeroScene() {
                     </div>
 
                     <div className="space-y-1.5 pt-1 font-mono text-[10px]">
-                      <div className="text-[#7f8d90]">
+                      <div className="text-foreground-subtle">
                         @file attach · /commands · !shell · /space · ? help
                       </div>
-                      <div className="flex items-center gap-2 rounded border border-[#2d383c] bg-[#181f22] px-2.5 py-1.5 text-[11px]">
-                        <span className="text-[#e5c76b]">❯</span>
-                        <span className="truncate text-[#aeb8b7]">
+                      <div className="flex items-center gap-2 rounded border border-border-dark bg-surface-muted px-2.5 py-1.5 text-[11px]">
+                        <span className="text-warning">❯</span>
+                        <span className="truncate text-foreground-muted">
                           {QUICKSTART_ACTIONS[selectedQuick].desc}
                         </span>
                         <span
                           aria-hidden="true"
-                          className="ml-auto inline-block h-[0.95em] w-[0.45em] bg-[#8ccf7e]"
+                          className="ml-auto inline-block h-[0.95em] w-[0.45em] bg-accent"
                           style={{ animation: 'caret-blink 1.1s steps(1, end) infinite' }}
                         />
                       </div>
@@ -323,47 +323,47 @@ export default function HeroScene() {
                   </div>
 
                   {/* Right TUI Telemetry Sidebar modeled on start-screen.png */}
-                  <div className="hidden bg-[#161c1f] p-3.5 font-mono text-[10px] sm:col-span-4 sm:flex sm:flex-col sm:justify-between">
+                  <div className="hidden bg-background-dark p-3.5 font-mono text-[10px] sm:col-span-4 sm:flex sm:flex-col sm:justify-between">
                     <div className="space-y-2.5">
-                      <div className="flex items-center justify-between border-b border-[#2d383c] pb-2">
-                        <span className="text-[#8ccf7e]">◆ M31A</span>
-                        <span className="text-[#8ccf7e]">NIM · key ✓</span>
+                      <div className="flex items-center justify-between border-b border-border-dark pb-2">
+                        <span className="text-accent">◆ M31A</span>
+                        <span className="text-accent">NIM · key ✓</span>
                       </div>
 
                       <div className="space-y-0.5">
-                        <div className="text-[#7f8d90]">workspace</div>
-                        <div className="text-[#e1e6e5]">~/M31A</div>
-                        <div className="flex justify-between text-[#7f8d90]">
+                        <div className="text-foreground-subtle">workspace</div>
+                        <div className="text-foreground">~/M31A</div>
+                        <div className="flex justify-between text-foreground-subtle">
                           <span>branch</span>
-                          <span className="text-[#e1e6e5]">master</span>
+                          <span className="text-foreground">master</span>
                         </div>
-                        <div className="flex justify-between text-[#7f8d90]">
+                        <div className="flex justify-between text-foreground-subtle">
                           <span>sandbox</span>
-                          <span className="text-[#8ccf7e]">all tools</span>
+                          <span className="text-accent">all tools</span>
                         </div>
                       </div>
 
-                      <div className="space-y-0.5 border-t border-[#2d383c] pt-2">
-                        <div className="text-[#7f8d90]">/model</div>
-                        <div className="truncate text-[#e1e6e5]">nemotron-3-ultra-550b</div>
-                        <div className="flex justify-between text-[#7f8d90]">
+                      <div className="space-y-0.5 border-t border-border-dark pt-2">
+                        <div className="text-foreground-subtle">/model</div>
+                        <div className="truncate text-foreground">nemotron-3-ultra-550b</div>
+                        <div className="flex justify-between text-foreground-subtle">
                           <span>context</span>
-                          <span className="tabular-nums text-[#e1e6e5]">0%</span>
+                          <span className="tabular-nums text-foreground">0%</span>
                         </div>
-                        <div className="flex justify-between text-[#7f8d90]">
+                        <div className="flex justify-between text-foreground-subtle">
                           <span>session</span>
-                          <span className="tabular-nums text-[#aeb8b7]">67894301</span>
+                          <span className="tabular-nums text-foreground-muted">67894301</span>
                         </div>
                       </div>
 
-                      <div className="space-y-0.5 border-t border-[#2d383c] pt-2">
-                        <div className="text-[#7f8d90]">api keys (3/6)</div>
+                      <div className="space-y-0.5 border-t border-border-dark pt-2">
+                        <div className="text-foreground-subtle">api keys (3/6)</div>
                         {PROVIDERS_SIDEBAR.map((p) => (
                           <div key={p.name} className="flex items-center justify-between gap-2 whitespace-nowrap">
-                            <span className={`truncate ${p.active ? 'text-[#e1e6e5]' : 'text-[#7f8d90]'}`}>
+                            <span className={`truncate ${p.active ? 'text-foreground' : 'text-foreground-subtle'}`}>
                               {p.active ? '• ' : ''}{p.name}
                             </span>
-                            <span className={`shrink-0 ${p.ok ? 'text-[#8ccf7e]' : 'text-[#7f8d90]'}`}>
+                            <span className={`shrink-0 ${p.ok ? 'text-accent' : 'text-foreground-subtle'}`}>
                               {p.ok ? 'key ✓' : 'no key'}
                             </span>
                           </div>
@@ -371,9 +371,9 @@ export default function HeroScene() {
                       </div>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between border-t border-[#2d383c] pt-2 text-[9px]">
+                    <div className="mt-3 flex items-center justify-between border-t border-border-dark pt-2 text-[9px]">
                       <span style={{ color: activeMode.color }}>[{activeMode.tag}]</span>
-                      <span className="tabular-nums text-[#7f8d90]">0 tok</span>
+                      <span className="tabular-nums text-foreground-subtle">0 tok</span>
                     </div>
                   </div>
                 </div>
@@ -383,11 +383,11 @@ export default function HeroScene() {
                 <div className="terminal-content relative flex flex-col space-y-3 sm:min-h-[392px]">
                   <div className="flex items-start gap-2 font-mono text-[11px] sm:text-[12px]">
                     <span className="terminal-prompt shrink-0">$</span>
-                    <span className="min-w-0 break-all text-[#e1e6e5]">
+                    <span className="min-w-0 break-all text-foreground">
                       {typed}
                       <span
                         aria-hidden="true"
-                        className="ml-0.5 inline-block h-[0.95em] w-[0.45em] translate-y-[0.13em] bg-[#8ccf7e]"
+                        className="ml-0.5 inline-block h-[0.95em] w-[0.45em] translate-y-[0.13em] bg-accent"
                         style={{ animation: 'caret-blink 1.1s steps(1, end) infinite' }}
                       />
                     </span>
@@ -399,41 +399,41 @@ export default function HeroScene() {
                     style={{ opacity: showOutput ? 1 : 0 }}
                   >
                     <div className="space-y-2.5">
-                      <div className="flex items-center gap-2 text-[#8ccf7e]">
+                      <div className="flex items-center gap-2 text-accent">
                         <span aria-hidden="true">◇</span>
                         <span>SemanticDependencyGraph</span>
-                        <span className="text-[#7f8d90]">· 2,418 files · 38ms</span>
+                        <span className="text-foreground-subtle">· 2,418 files · 38ms</span>
                       </div>
 
-                      <div className="border-t border-[#2d383c] pt-2.5">
+                      <div className="border-t border-border-dark pt-2.5">
                         {IMPACT_NODES.map((node) => (
                           <div
                             key={node.depth}
                             className="flex items-baseline justify-between gap-2 py-1"
                           >
-                            <span className="w-14 shrink-0 text-[#7f8d90] sm:w-[4.5rem]">{node.depth}</span>
+                            <span className="w-14 shrink-0 text-foreground-subtle sm:w-[4.5rem]">{node.depth}</span>
                             <span
                               className={`min-w-0 flex-1 truncate ${
                                 node.role === 'redline'
-                                  ? 'text-[#e57474]'
+                                  ? 'text-redline'
                                   : node.role === 'sage'
-                                    ? 'text-[#8ccf7e]'
-                                    : 'text-[#e1e6e5]'
+                                    ? 'text-accent'
+                                    : 'text-foreground'
                               }`}
                             >
                               {node.file}
                             </span>
-                            <span className="shrink-0 text-[#7f8d90]">{node.meta}</span>
+                            <span className="shrink-0 text-foreground-subtle">{node.meta}</span>
                           </div>
                         ))}
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2d383c] pt-2.5 text-[#7f8d90]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-dark pt-2.5 text-foreground-subtle">
                       <span>
-                        lcov <span className="text-[#e1e6e5]">68.4%</span> measured
+                        lcov <span className="text-foreground">68.4%</span> measured
                       </span>
-                      <span className="text-[#8ccf7e]">checkpoint #14 saved</span>
+                      <span className="text-accent">checkpoint #14 saved</span>
                     </div>
                   </div>
                 </div>
@@ -442,48 +442,48 @@ export default function HeroScene() {
               {view === 'space' && (
                 <div className="terminal-content flex flex-col space-y-3 font-mono text-[11px] sm:min-h-[392px]">
                   <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[#8ccf7e]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-accent">
                       <span>◇ Engineering Workspace · .m31a/.space/</span>
-                      <span className="text-[#7f8d90]">m31a space status</span>
+                      <span className="text-foreground-subtle">m31a space status</span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 border-t border-[#2d383c] pt-2.5 text-[10px]">
-                      <div className="rounded border border-[#2d383c] bg-[#181f22] p-2.5">
-                        <div className="text-[#7f8d90]">Specs &amp; ADRs</div>
-                        <div className="mt-0.5 text-[#e1e6e5]">4 charters · 12 ADRs</div>
+                    <div className="grid grid-cols-2 gap-2 border-t border-border-dark pt-2.5 text-[10px]">
+                      <div className="rounded border border-border-dark bg-surface-muted p-2.5">
+                        <div className="text-foreground-subtle">Specs &amp; ADRs</div>
+                        <div className="mt-0.5 text-foreground">4 charters · 12 ADRs</div>
                       </div>
-                      <div className="rounded border border-[#2d383c] bg-[#181f22] p-2.5">
-                        <div className="text-[#7f8d90]">Validation state</div>
-                        <div className="mt-0.5 text-[#8ccf7e]">fingerprints fresh ✓</div>
+                      <div className="rounded border border-border-dark bg-surface-muted p-2.5">
+                        <div className="text-foreground-subtle">Validation state</div>
+                        <div className="mt-0.5 text-accent">fingerprints fresh ✓</div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="space-y-2 border-t border-[#2d383c] pt-3 text-[10px]">
+                  <div className="space-y-2 border-t border-border-dark pt-3 text-[10px]">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="min-w-0 truncate text-[#8ccf7e]">WP-04 · ClarificationHandoffRegistry</span>
-                      <span className="shrink-0 text-[#8ccf7e]">verified</span>
+                      <span className="min-w-0 truncate text-accent">WP-04 · ClarificationHandoffRegistry</span>
+                      <span className="shrink-0 text-accent">verified</span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="min-w-0 truncate text-[#e5c76b]">WP-05 · Provider-aware embedding routing</span>
-                      <span className="shrink-0 text-[#e5c76b]">NEEDS_CLARIFICATION</span>
+                      <span className="min-w-0 truncate text-warning">WP-05 · Provider-aware embedding routing</span>
+                      <span className="shrink-0 text-warning">NEEDS_CLARIFICATION</span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="min-w-0 truncate text-[#aeb8b7]">WP-06 · AppContainer fail-closed boundary</span>
-                      <span className="shrink-0 text-[#7f8d90]">queued</span>
+                      <span className="min-w-0 truncate text-foreground-muted">WP-06 · AppContainer fail-closed boundary</span>
+                      <span className="shrink-0 text-foreground-subtle">queued</span>
                     </div>
                   </div>
                 </div>
               )}
 
               {/* Footer bar */}
-              <div className="flex items-center justify-between gap-2 border-t border-[#2d383c] bg-[#1b2225] px-4 py-2 font-mono text-[10px] text-[#7f8d90]">
+              <div className="flex items-center justify-between gap-2 border-t border-border-dark bg-surface-dark px-4 py-2 font-mono text-[10px] text-foreground-subtle">
                 <span style={{ color: activeMode.color }}>
                   ● {activeMode.tag}
                 </span>
                 <span className="hidden sm:inline">
-                  <span className="keycap border-[#415056] bg-[#263034] text-[#aeb8b7]">⇧ tab</span>{' '}
-                  cycle mode · <span className="keycap border-[#415056] bg-[#263034] text-[#aeb8b7]">⌘K</span> palette
+                  <span className="keycap border-border-strong bg-surface-muted text-foreground-muted">⇧ tab</span>{' '}
+                  cycle mode · <span className="keycap border-border-strong bg-surface-muted text-foreground-muted">⌘K</span> palette
                 </span>
               </div>
             </div>

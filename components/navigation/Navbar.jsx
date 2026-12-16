@@ -148,14 +148,14 @@ export default function Navbar() {
             </span>
 
             <Button
-              href="/features"
+              href="/getting-started"
               variant="accent"
               size="sm"
               icon={ArrowRight}
               iconPosition="right"
               className="ml-1 hidden sm:inline-flex"
             >
-              Get started
+              Start building
             </Button>
 
             <div className="flex lg:hidden">

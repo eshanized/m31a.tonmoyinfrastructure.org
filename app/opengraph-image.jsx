@@ -19,8 +19,8 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#121719',
-          color: '#e1e6e5',
+          backgroundColor: '#0B0A16',
+          color: '#F4F2FF',
           padding: '72px',
           fontFamily: 'sans-serif',
         }}
@@ -31,21 +31,21 @@ export default async function Image() {
               width: '16px',
               height: '16px',
               borderRadius: '4px',
-              backgroundColor: '#8ccf7e',
+              backgroundColor: '#CEFF65',
               display: 'flex',
             }}
           />
           <div style={{ fontSize: '30px', fontWeight: 500, letterSpacing: '-0.02em' }}>
             {siteConfig.name}
           </div>
-          <div style={{ fontSize: '22px', color: '#8b9799' }}>{`v${version}`}</div>
+          <div style={{ fontSize: '22px', color: '#817B9E' }}>{`v${version}`}</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          <div style={{ fontSize: '74px', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.05 }}>
-            Terminal AI coding agent.
+          <div style={{ fontSize: '82px', fontWeight: 700, letterSpacing: '-0.055em', lineHeight: 0.98, backgroundImage: 'linear-gradient(105deg, #A48BFF, #56D3DC)', backgroundClip: 'text', color: 'transparent' }}>
+            Ship the hard parts. Keep the whole system in view.
           </div>
-          <div style={{ fontSize: '28px', color: '#aeb8b7', lineHeight: 1.35 }}>
+          <div style={{ fontSize: '28px', color: '#B8B2D7', lineHeight: 1.35 }}>
             M31A Impact, Engineering Workspace, 7 model providers, sandboxed execution, and Telegram remote control.
           </div>
         </div>

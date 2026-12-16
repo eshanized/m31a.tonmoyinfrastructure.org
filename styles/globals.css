@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   M31A — Sage Phosphor & Graphite Terminal System
+   M31A — Original shared component foundations
    Rooted directly in the upstream M31A Ink TUI and dimensional sage-green
    M31A.svg brand mark (#8ccf7e / #66b36b / #3f8756).
    Dark mode renders native graphite terminal surfaces (#121719 / #1e2629);
@@ -14,7 +14,7 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Light — Warm drafting paper + deep forest-sage ink */
+  /* Original palette values retained only as component fallbacks; Afterhours tokens below take precedence. */
   --background: 244 241 234;        /* #f4f1ea */
   --background-soft: 234 229 218;   /* #eae5da */
   --foreground: 26 35 38;           /* #1a2326 */

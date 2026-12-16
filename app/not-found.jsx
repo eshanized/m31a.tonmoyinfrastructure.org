@@ -24,7 +24,7 @@ export default function NotFound() {
         <circle cx="300" cy="300" r="288" stroke="currentColor" strokeWidth="1" />
         <line x1="0" y1="300" x2="600" y2="300" stroke="currentColor" strokeWidth="1" />
         <line x1="300" y1="0" x2="300" y2="600" stroke="currentColor" strokeWidth="1" />
-        <circle cx="450" cy="300" r="3" fill="#e57474" />
+        <circle cx="450" cy="300" r="3" fill="rgb(var(--primary))" />
       </svg>
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pb-24 pt-24 text-center sm:px-8 md:pt-32 lg:px-12">

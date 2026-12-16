@@ -65,7 +65,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="mt-auto w-full border-t border-border bg-background-soft">
+    <footer className="site-footer mt-auto w-full border-t border-border bg-background-soft">
       <Container size="default">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-3 font-mono text-[10px] text-foreground-subtle">
           <span className="inline-flex items-center gap-2">
@@ -73,6 +73,12 @@ export default function Footer() {
             m31a — mubasshira 31 autonomous
           </span>
           <span className="hidden sm:inline">terminal ai coding agent · mit licensed</span>
+        </div>
+
+        <div className="footer-manifesto">
+          <span className="footer-manifesto__eyebrow">THE M31A APPROACH</span>
+          <p>Build with context.<br /><span>Ship with confidence.</span></p>
+          <span className="footer-manifesto__note">AUTONOMOUS ENGINEERING / OPEN SOURCE / MADE FOR REAL REPOSITORIES</span>
         </div>
 
         <div className="grid grid-cols-2 gap-8 py-12 md:grid-cols-7 md:py-16 lg:gap-10">

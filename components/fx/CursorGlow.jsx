@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * A soft sheet light that trails the reader's cursor across the whole site.
+ * An ambient violet/cyan light that follows the reader through the Afterhours interface.
  * It follows with damped motion so it feels like light over paper, never a
  * hard spotlight. Disabled for touch pointers and reduced-motion users.
  */
