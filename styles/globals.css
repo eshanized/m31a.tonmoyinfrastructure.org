@@ -4423,3 +4423,13 @@ button, input, textarea, select {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
+
+/* Bring back the ambient motion with a slower, quieter tempo. */
+.hero-chip {
+  animation: chip-float 7.5s ease-in-out infinite alternate;
+}
+
+.node-pulse {
+  animation: node-pulse 2.8s ease-in-out infinite;
+}
