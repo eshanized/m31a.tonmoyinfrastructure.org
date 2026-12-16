@@ -1,22 +1,35 @@
 import '@/styles/globals.css';
-import { JetBrains_Mono } from 'next/font/google';
+import '@/styles/tracefield.css';
+import { Instrument_Serif, DM_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
 import { getStructuredData } from '@/lib/seo';
 import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
 import { getNpmDownloads, getNpmLatestVersion } from '@/lib/npm';
 import { LiveMetricsProvider } from '@/components/providers/LiveMetricsProvider';
 import ScrollProgress from '@/components/fx/ScrollProgress';
-import DraftingBackdrop from '@/components/fx/DraftingBackdrop';
-import CursorGlow from '@/components/fx/CursorGlow';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
 
-// JetBrains Mono is the single typeface for the whole site: display headings,
-// interface text, and code all set in the same drawn mono family.
-const jetbrainsMono = JetBrains_Mono({
+// A deliberate three-family system: compressed display, humanist UI, technical mono.
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
+  variable: '--font-instrument-serif',
+  weight: '400',
+  style: ['normal', 'italic'],
+  display: 'swap',
+});
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm-sans',
   weight: 'variable',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  variable: '--font-ibm-plex-mono',
+  weight: ['400', '500', '600'],
   display: 'swap',
 });
 
@@ -108,8 +121,8 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f1ea' },
-    { media: '(prefers-color-scheme: dark)', color: '#121719' },
+    { media: '(prefers-color-scheme: light)', color: '#f6f7f1' },
+    { media: '(prefers-color-scheme: dark)', color: '#0d1617' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -137,7 +150,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${instrumentSerif.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -150,8 +163,6 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent-subtle selection:text-accent">
-        <DraftingBackdrop />
-        <CursorGlow />
         <LiveMetricsProvider initialData={initialData}>
           <ScrollProgress />
           <Navbar />

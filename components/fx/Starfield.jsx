@@ -70,8 +70,8 @@ export default function Starfield({ className = '', density = 1, warp = false, t
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const base = isDark ? [225, 230, 229] : [26, 35, 38];
-      const accent = isDark ? [140, 207, 126] : [38, 107, 58];
+      const base = isDark ? [244, 242, 255] : [30, 25, 48];
+      const accent = isDark ? [205, 255, 101] : [105, 76, 241];
 
       // Ease pointer offset for a calm parallax
       pointer.x += (pointer.tx - pointer.x) * 0.045;

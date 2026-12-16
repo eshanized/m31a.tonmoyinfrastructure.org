@@ -1,5 +1,4 @@
 import { ArrowRight, Compass } from 'lucide-react';
-import Starfield from '@/components/fx/Starfield';
 import QuickInstallPill from '@/components/hero/QuickInstallPill';
 import { siteConfig } from '@/lib/site-config';
 
@@ -11,65 +10,26 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="relative w-full overflow-hidden bg-[#121719] text-[#e1e6e5]">
-      <Starfield className="absolute inset-0 h-full w-full opacity-70" density={0.9} theme="dark" />
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 text-[#415056] opacity-55"
-        viewBox="0 0 600 600"
-        fill="none"
-      >
-        <circle cx="300" cy="300" r="150" stroke="currentColor" strokeWidth="1" />
-        <circle cx="300" cy="300" r="230" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />
-        <circle cx="300" cy="300" r="288" stroke="currentColor" strokeWidth="1" />
-        <line x1="0" y1="300" x2="600" y2="300" stroke="currentColor" strokeWidth="1" />
-        <line x1="300" y1="0" x2="300" y2="600" stroke="currentColor" strokeWidth="1" />
-        <circle cx="450" cy="300" r="3" fill="#e57474" />
-      </svg>
-
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pb-24 pt-24 text-center sm:px-8 md:pt-32 lg:px-12">
-        <p className="inline-flex items-center gap-2 font-mono text-[10px] text-[#e57474]">
-          <Compass className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-          signal lost · error 404
-        </p>
-
-        <h1
-          aria-label="Page not found"
-          className="mt-6 select-none font-display text-[26vw] font-medium leading-[0.8] tracking-[-0.06em] text-transparent sm:text-[16rem]"
-          style={{ WebkitTextStroke: '1.5px rgb(229 116 116 / 0.55)' }}
-        >
-          404
-        </h1>
-
-        <p className="mt-6 max-w-md text-pretty text-[15px] leading-relaxed text-[#aeb8b7]">
-          This coordinate doesn&apos;t resolve to a page on this site. Recalibrate to the
-          homepage, or jump straight into the terminal.
-        </p>
-
-        <div className="mt-8 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
-          <a
-            href="/"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#8ccf7e] px-6 text-sm font-medium text-[#0f1a11] transition-colors hover:bg-[#a4dd97]"
-          >
-            Return home
-            <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-          </a>
-          <a
-            href="/features"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#415056] bg-[#1e2629] px-6 text-sm font-medium text-[#e1e6e5] transition-colors hover:border-[#8ccf7e]/60"
-          >
-            Explore features
-          </a>
-        </div>
-
-        <div className="mt-6 flex justify-center">
-          <QuickInstallPill command={siteConfig.installCommand} tone="night" />
-        </div>
-
-        <p className="mt-14 font-mono text-[10px] text-[#7f8d90]">
-          dwg m31a-404 · sheet not found · check the navigation index
-        </p>
+    <div className="not-found-tracefield relative flex w-full flex-col items-center justify-center px-5 py-24 text-center sm:px-8">
+      <p className="error-kicker inline-flex items-center gap-2">
+        <Compass className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+        Route not found / 404
+      </p>
+      <h1 aria-label="Page not found" className="mt-8 select-none">404</h1>
+      <p className="mt-8 max-w-lg text-pretty text-[15px] leading-relaxed">
+        This route is outside the current repository map. Return to the overview,
+        or start a new session from the terminal.
+      </p>
+      <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/" className="btn btn-accent btn-md inline-flex items-center gap-2">
+          Back to M31A <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+        <a href="/features" className="btn btn-outline btn-md inline-flex items-center gap-2">
+          Explore capabilities
+        </a>
       </div>
+      <div className="mt-7"><QuickInstallPill command={siteConfig.installCommand} tone="night" /></div>
+      <p className="error-kicker mt-14">M31A / route table / no matching path</p>
     </div>
   );
 }

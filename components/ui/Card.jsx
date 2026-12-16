@@ -7,14 +7,14 @@ export default function Card({
   as: Component = 'div',
   ...props
 }) {
-  const baseClasses = 'relative overflow-hidden rounded-large transition-colors duration-200';
+  const baseClasses = 'premium-card relative overflow-hidden rounded-large transition-all duration-300';
 
   const variantClasses = {
     default: 'bg-surface border border-border',
     soft: 'bg-surface-muted border border-border',
     flat: 'bg-surface-muted border border-border',
     dark: 'bg-surface-card border border-border text-foreground',
-    terminal: 'bg-[#121719] border border-[#2d383c] text-[#e1e6e5]',
+    terminal: 'bg-background-dark border border-border-dark text-foreground',
   };
 
   const hoverClasses = hover ? 'hover:border-border-strong' : '';
@@ -22,6 +22,7 @@ export default function Card({
   return (
     <Component
       className={`${baseClasses} ${ticked ? 'ticked' : ''} ${variantClasses[variant] || variantClasses.default} ${hoverClasses} ${className}`}
+      data-hover={hover ? 'true' : 'false'}
       {...props}
     >
       {children}

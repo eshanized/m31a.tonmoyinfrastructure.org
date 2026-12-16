@@ -1,39 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">M31A logo</title>
-  <desc id="desc">A dimensional, angular letter M formed from a sage green gradient ribbon.</desc>
+  <title id="title">M31A mark</title>
+  <desc id="desc">A connected dependency graph forming an abstract M, with one active signal node.</desc>
   <defs>
-    <linearGradient id="left-leg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8ccf7e"/>
-      <stop offset="0.52" stop-color="#66b36b"/>
-      <stop offset="1" stop-color="#3f8756"/>
-    </linearGradient>
-    <linearGradient id="right-leg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#96d688"/>
-      <stop offset="0.48" stop-color="#69b66d"/>
-      <stop offset="1" stop-color="#418a58"/>
-    </linearGradient>
-    <linearGradient id="top-face" x1="0" y1="0" x2="1" y2="0.8">
-      <stop offset="0" stop-color="#98d88a"/>
-      <stop offset="0.48" stop-color="#b9eab0"/>
-      <stop offset="1" stop-color="#8ccf7e"/>
-    </linearGradient>
-    <linearGradient id="left-facet" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8ccf7e" stop-opacity="0.05"/>
-      <stop offset="1" stop-color="#3c8254" stop-opacity="0.42"/>
-    </linearGradient>
-    <linearGradient id="right-facet" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#c6f0bd" stop-opacity="0.15"/>
-      <stop offset="1" stop-color="#3f8758" stop-opacity="0.34"/>
+    <linearGradient id="trace" x1="70" y1="90" x2="438" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C2E86B"/>
+      <stop offset=".52" stop-color="#72BFB5"/>
+      <stop offset="1" stop-color="#416F70"/>
     </linearGradient>
   </defs>
-  <g>
-    <path d="M34 132 L151 225 V423 Q151 439 138 447 L49 395 Q34 386 34 369 Z" fill="url(#left-leg)"/>
-    <path d="M361 225 L478 132 V369 Q478 386 463 395 L374 447 Q361 439 361 423 Z" fill="url(#right-leg)"/>
-    <path d="M34 132 L151 225 V423 Q151 439 138 447 L49 395 Q34 386 34 369 Z" fill="url(#left-facet)"/>
-    <path d="M361 225 L478 132 V369 Q478 386 463 395 L374 447 Q361 439 361 423 Z" fill="url(#right-facet)"/>
-    <path d="M38 111 L111 47 Q121 38 132 47 L256 151 L380 47 Q391 38 402 47 L474 109 Q483 117 473 126 L268 291 Q256 301 244 291 L39 126 Q29 117 38 111 Z" fill="url(#top-face)"/>
-    <path d="M38 111 L111 47 Q121 38 132 47 L256 151 L174 223 L39 126 Q29 117 38 111 Z" fill="#8ccf7e" opacity="0.18"/>
-    <path d="M256 151 L380 47 Q391 38 402 47 L474 109 Q483 117 473 126 L338 235 Z" fill="#c9f2bf" opacity="0.16"/>
-    <path d="M174 223 L256 151 L338 235 L268 291 Q256 301 244 291 Z" fill="#b2e5a7" opacity="0.20"/>
-  </g>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="#10201F"/>
+  <path d="M112 392V122L256 258L400 122V392" fill="none" stroke="url(#trace)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 258H256M256 258H400" fill="none" stroke="#DDF4A1" stroke-width="10" stroke-linecap="round" opacity=".82"/>
+  <circle cx="112" cy="122" r="21" fill="#C2E86B"/>
+  <circle cx="400" cy="122" r="21" fill="#75C6BA"/>
+  <circle cx="112" cy="392" r="18" fill="#75C6BA"/>
+  <circle cx="400" cy="392" r="18" fill="#C2E86B"/>
+  <circle cx="256" cy="258" r="28" fill="#10201F" stroke="#E2F3B3" stroke-width="12"/>
 </svg>

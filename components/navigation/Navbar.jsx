@@ -47,10 +47,10 @@ export default function Navbar() {
   return (
     <>
       <header
-        className="site-header sticky top-0 z-40 w-full px-3 pt-3 sm:px-5"
+        className="site-header sticky top-0 z-40 w-full"
         data-scrolled={scrolled}
       >
-        <div className="nav-shell mx-auto flex h-14 w-full max-w-[1240px] items-center justify-between gap-2 rounded-full border border-border bg-surface/85 px-4 backdrop-blur-xl sm:px-5">
+        <div className="nav-shell mx-auto flex w-full items-center justify-between gap-2">
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-2.5 focus-visible:outline-none"
@@ -64,8 +64,9 @@ export default function Navbar() {
               className="h-[22px] w-[22px] shrink-0 object-contain"
               priority
             />
-            <span className="font-display text-[17px] font-medium leading-none tracking-[-0.02em] text-foreground">
-              M31A
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[21px] font-normal leading-[.9] tracking-[-0.04em] text-foreground">M31A</span>
+              <span className="mt-1 font-mono text-[8px] tracking-[.13em] text-foreground-subtle">REPOSITORY INTELLIGENCE</span>
             </span>
             <span className="hidden items-center gap-1.5 rounded-[4px] border border-border px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-foreground-subtle sm:inline-flex">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
@@ -148,14 +149,14 @@ export default function Navbar() {
             </span>
 
             <Button
-              href="/features"
+              href="/getting-started"
               variant="accent"
               size="sm"
               icon={ArrowRight}
               iconPosition="right"
               className="ml-1 hidden sm:inline-flex"
             >
-              Get started
+              Start building
             </Button>
 
             <div className="flex lg:hidden">

@@ -22,7 +22,7 @@ export default {
         background: {
           DEFAULT: withOpacity('--background'),
           soft: withOpacity('--background-soft'),
-          dark: '#121719',
+          dark: withOpacity('--background-dark'),
         },
         surface: {
           DEFAULT: withOpacity('--surface'),
@@ -83,9 +83,9 @@ export default {
         large: '12px',
       },
       fontFamily: {
-        sans: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
-        display: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
-        mono: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
+        sans: ['var(--font-dm-sans)', 'DM Sans', 'sans-serif'],
+        display: ['var(--font-instrument-serif)', 'Instrument Serif', 'Georgia', 'serif'],
+        mono: ['var(--font-ibm-plex-mono)', 'IBM Plex Mono', 'monospace'],
       },
       maxWidth: {
         container: '1440px',
