@@ -148,7 +148,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${jetbrainsMono.variable} ${dmSans.variable} ${outfit.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${barlow.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
