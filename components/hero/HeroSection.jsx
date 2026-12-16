@@ -54,8 +54,15 @@ export default function HeroSection() {
   return (
     <section id="hero" className="hero" data-visual="deep-field" aria-labelledby="hero-title">
       <Starfield className="hero-starfield" density={1.05} />
+      <div className="hero-ruler" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-0 pt-10 sm:px-8 md:pt-14 lg:px-12">
+        <div className="dimension mb-7">
+          <span>PLATE 01 / 07</span>
+          <span>REPOSITORY INTELLIGENCE SYSTEM</span>
+          <span>LIVE DRAWING</span>
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/announcements"

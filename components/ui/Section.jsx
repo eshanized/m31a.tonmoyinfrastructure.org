@@ -27,6 +27,7 @@ export default function Section({
   return (
     <section
       id={id}
+      data-blueprint-section
       className={`relative w-full section ${spacingClasses[spacing] || spacingClasses.default} ${bgClasses[background] || bgClasses.transparent} ${className}`}
     >
       <Container size={containerSize} className={containerClassName}>

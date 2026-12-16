@@ -13,7 +13,7 @@ export default function FinalCTA() {
   return (
     <section
       id="cta"
-      className="relative w-full overflow-hidden border-t border-[#2d383c] bg-[#121719] text-[#e1e6e5]"
+      className="relative w-full overflow-hidden border-t border-border-dark bg-background-dark text-foreground"
     >
       <Starfield className="absolute inset-0 h-full w-full opacity-75" warp density={1.0} theme="dark" />
 
@@ -23,8 +23,8 @@ export default function FinalCTA() {
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pb-16 pt-20 text-center sm:px-8 md:pb-24 md:pt-28 lg:px-12">
-        <p className="inline-flex items-center gap-2 font-mono text-[10px] text-[#8ccf7e]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#8ccf7e]" aria-hidden="true" />
+        <p className="inline-flex items-center gap-2 font-mono text-[10px] text-signal">
+          <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
           m31a · open source · mit
         </p>
 
@@ -32,7 +32,7 @@ export default function FinalCTA() {
           Start an engineering session in seconds
         </h2>
 
-        <p className="mt-5 max-w-xl text-pretty text-[15px] leading-relaxed text-[#aeb8b7] sm:text-base">
+        <p className="mt-5 max-w-xl text-pretty text-[15px] leading-relaxed text-foreground-muted sm:text-base">
           Run immediately with npx, install an OS-native package, or build from source — with static
           impact tracing and guardrails on every edit.
         </p>
@@ -40,7 +40,7 @@ export default function FinalCTA() {
         <div className="mt-8 flex w-full flex-col items-center justify-center gap-2.5 sm:w-auto sm:flex-row">
           <a
             href="/getting-started"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#8ccf7e] px-6 text-sm font-medium text-[#0f1a11] transition-colors hover:bg-[#a4dd97] sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#8ccf7e] px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-signal-hover sm:w-auto"
           >
             Get started
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -50,7 +50,7 @@ export default function FinalCTA() {
             href={siteConfig.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#415056] bg-[#1e2629] px-6 text-sm font-medium text-[#e1e6e5] transition-colors hover:border-[#8ccf7e]/60 sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-border-dark bg-surface-dark px-6 text-sm font-medium text-[#e1e6e5] transition-colors hover:border-signal/60 sm:w-auto"
           >
             <GithubIcon className="h-4 w-4" aria-hidden="true" />
             <span>GitHub</span>
@@ -65,7 +65,7 @@ export default function FinalCTA() {
           <QuickInstallPill command={siteConfig.installCommand} tone="night" />
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[10px] text-[#7f8d90]">
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[10px] text-foreground-subtle">
           <span>m31a · terminal-first</span>
           <span aria-hidden="true" className="text-[#415056]">/</span>
           <span>7 providers</span>
@@ -80,7 +80,7 @@ export default function FinalCTA() {
       >
         <span
           className="translate-y-[18%] whitespace-nowrap font-display text-[22vw] font-medium leading-[0.7] tracking-[-0.06em] text-transparent"
-          style={{ WebkitTextStroke: '1px rgb(140 207 126 / 0.16)' }}
+          style={{ WebkitTextStroke: '1px rgb(var(--signal) / 0.3)' }}
         >
           M31A
         </span>

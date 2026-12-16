@@ -7,14 +7,14 @@ export default function Card({
   as: Component = 'div',
   ...props
 }) {
-  const baseClasses = 'premium-card relative overflow-hidden rounded-large transition-all duration-300';
+  const baseClasses = 'premium-card relative overflow-hidden rounded-small transition-all duration-300';
 
   const variantClasses = {
     default: 'bg-surface border border-border',
     soft: 'bg-surface-muted border border-border',
     flat: 'bg-surface-muted border border-border',
     dark: 'bg-surface-card border border-border text-foreground',
-    terminal: 'bg-[#121719] border border-[#2d383c] text-[#e1e6e5]',
+    terminal: 'bg-background-dark border border-border-dark text-foreground',
   };
 
   const hoverClasses = hover ? 'hover:border-border-strong' : '';

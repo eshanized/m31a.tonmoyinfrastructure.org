@@ -50,7 +50,7 @@ export default function Navbar() {
         className="site-header sticky top-0 z-40 w-full px-3 pt-3 sm:px-5"
         data-scrolled={scrolled}
       >
-        <div className="nav-shell mx-auto flex h-14 w-full max-w-[1240px] items-center justify-between gap-2 rounded-full border border-border bg-surface/85 px-4 backdrop-blur-xl sm:px-5">
+        <div className="nav-shell mx-auto flex h-14 w-full max-w-[1360px] items-center justify-between gap-2 rounded-[5px] border border-border bg-surface/90 px-4 backdrop-blur-xl sm:px-5">
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-2.5 focus-visible:outline-none"
@@ -64,8 +64,9 @@ export default function Navbar() {
               className="h-[22px] w-[22px] shrink-0 object-contain"
               priority
             />
-            <span className="font-display text-[17px] font-medium leading-none tracking-[-0.02em] text-foreground">
-              M31A
+            <span className="flex flex-col items-start leading-none">
+              <span className="font-display text-[19px] font-bold tracking-[-0.07em] text-foreground">M31A</span>
+              <span className="mt-1 font-mono text-[8px] tracking-[0.14em] text-foreground-subtle">ENGINEERING SYSTEM</span>
             </span>
             <span className="hidden items-center gap-1.5 rounded-[4px] border border-border px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-foreground-subtle sm:inline-flex">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />

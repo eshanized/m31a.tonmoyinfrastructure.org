@@ -22,7 +22,7 @@ export default {
         background: {
           DEFAULT: withOpacity('--background'),
           soft: withOpacity('--background-soft'),
-          dark: '#121719',
+          dark: withOpacity('--background-dark'),
         },
         surface: {
           DEFAULT: withOpacity('--surface'),
@@ -61,6 +61,20 @@ export default {
         warning: {
           DEFAULT: withOpacity('--warning'),
           subtle: withOpacity('--warning-subtle'),
+        },
+        blueprint: {
+          DEFAULT: withOpacity('--blueprint'),
+          deep: withOpacity('--background-dark'),
+          grid: withOpacity('--border-dark'),
+        },
+        vellum: {
+          DEFAULT: withOpacity('--vellum'),
+          soft: withOpacity('--background-soft'),
+          ink: withOpacity('--foreground'),
+        },
+        signal: {
+          DEFAULT: withOpacity('--signal'),
+          hover: withOpacity('--signal-hover'),
         },
         redline: {
           DEFAULT: withOpacity('--redline'),
