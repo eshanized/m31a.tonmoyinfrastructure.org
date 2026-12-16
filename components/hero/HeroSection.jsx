@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import {
-  Activity,
   ArrowRight,
   ArrowUpRight,
   Download,
@@ -11,7 +10,6 @@ import {
   GitBranch,
   ShieldCheck,
   Star,
-  TestTube2,
 } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
