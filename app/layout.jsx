@@ -1,22 +1,19 @@
 import '@/styles/globals.css';
-import { JetBrains_Mono, DM_Sans, Outfit } from 'next/font/google';
+import { Barlow_Condensed, DM_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
 import { getStructuredData } from '@/lib/seo';
 import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
 import { getNpmDownloads, getNpmLatestVersion } from '@/lib/npm';
 import { LiveMetricsProvider } from '@/components/providers/LiveMetricsProvider';
 import ScrollProgress from '@/components/fx/ScrollProgress';
-import AtmosphereBackdrop from '@/components/fx/AtmosphereBackdrop';
-import CursorGlow from '@/components/fx/CursorGlow';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
 
-// JetBrains Mono is the single typeface for the whole site: display headings,
-// interface text, and code all set in the same drawn mono family.
-const jetbrainsMono = JetBrains_Mono({
+// A deliberate three-family system: compressed display, humanist UI, technical mono.
+const barlow = Barlow_Condensed({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  weight: 'variable',
+  variable: '--font-barlow-condensed',
+  weight: ['500', '600', '700', '800', '900'],
   display: 'swap',
 });
 
@@ -27,10 +24,10 @@ const dmSans = DM_Sans({
   display: 'swap',
 });
 
-const outfit = Outfit({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  variable: '--font-outfit',
-  weight: 'variable',
+  variable: '--font-ibm-plex-mono',
+  weight: ['400', '500', '600'],
   display: 'swap',
 });
 
@@ -122,8 +119,8 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f5fb' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0a16' },
+    { media: '(prefers-color-scheme: light)', color: '#f3f1ea' },
+    { media: '(prefers-color-scheme: dark)', color: '#101212' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -164,8 +161,6 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent-subtle selection:text-accent">
-        <AtmosphereBackdrop />
-        <CursorGlow />
         <LiveMetricsProvider initialData={initialData}>
           <ScrollProgress />
           <Navbar />
