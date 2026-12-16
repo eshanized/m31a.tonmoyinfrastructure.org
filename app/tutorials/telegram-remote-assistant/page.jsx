@@ -170,10 +170,10 @@ export default function TelegramRemoteAssistantTutorialPage() {
 
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-b border-border">
         {/* Sticky Left Tutorial Index */}
-        <aside className="lg:col-span-3 lg:border-r lg:border-[#2d383c] bg-[#121719] p-6 text-[#e1e6e5] sm:p-8">
+        <aside className="lg:col-span-3 lg:border-r lg:border-border-dark bg-background-dark p-6 text-foreground sm:p-8">
           <nav className="lg:sticky lg:top-20 space-y-2" aria-label="Tutorial sections">
-            <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] text-[#8ccf7e]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#8ccf7e]" aria-hidden="true" />
+            <p className="mb-3 inline-flex items-center gap-2 font-mono text-[10px] text-signal">
+              <span className="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
               guide sections
             </p>
             {[
@@ -190,9 +190,9 @@ export default function TelegramRemoteAssistantTutorialPage() {
               <a
                 key={item.href}
                 href={item.href}
-                className="flex items-center gap-2.5 py-1.5 text-xs text-[#aeb8b7] hover:text-[#8ccf7e] transition-colors"
+                className="flex items-center gap-2.5 py-1.5 text-xs text-foreground-muted hover:text-signal transition-colors"
               >
-                <span className="font-mono text-[#7f8d90] tabular-nums">{item.num}</span>
+                <span className="font-mono text-foreground-subtle tabular-nums">{item.num}</span>
                 <span>{item.label}</span>
               </a>
             ))}
