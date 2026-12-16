@@ -2,16 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   M31A — Original shared component foundations
-   Rooted directly in the upstream M31A Ink TUI and dimensional sage-green
-   M31A.svg brand mark (#8ccf7e / #66b36b / #3f8756).
-   Dark mode renders native graphite terminal surfaces (#121719 / #1e2629);
-   light mode pairs warm drafting paper (#f4f1ea) with deep forest-sage ink
-   (#266b3a) for WCAG AA contrast. Semantic accents: amber (#e5c76b) for
-   auto-edit / caution, cyan (#6cbfbf) & blue (#67b0e8) for AST / protocol
-   paths, and redline (#e57474 / #b42318) reserved strictly for risk & errors.
-   ───────────────────────────────────────────────────────────────────────────── */
+/*
+  M31A / shared presentation foundations.
+
+  The active visual system is defined by the Afterhours layer at the end of
+  this stylesheet: ultraviolet, midnight, cyan and acid-lime. Keep this file
+  focused on component behaviour and semantic layout primitives.
+*/
 
 :root {
   /* Original palette values retained only as component fallbacks; Afterhours tokens below take precedence. */
@@ -33,12 +30,12 @@
   --border-subtle: 229 224 211;     /* #e5e0d3 */
   --border-dark: 45 56 60;          /* #2d383c */
 
-  /* M31A Sage Green #8ccf7e for filled primary actions (dark ink #0f1a11 = 9.8:1) */
+  /* M31A Ultraviolet #8ccf7e for filled primary actions (dark ink #0f1a11 = 9.8:1) */
   --primary: 140 207 126;           /* #8ccf7e */
   --primary-hover: 118 190 104;     /* #76be68 */
   --primary-foreground: 15 26 17;   /* #0f1a11 */
 
-  /* Deep forest-sage ink for light-surface links/eyebrows (5.8:1 on paper) */
+  /* Deep violet ink for light-surface links/eyebrows (5.8:1 on paper) */
   --accent: 38 107 58;              /* #266b3a */
   --accent-hover: 30 87 47;         /* #1e572f */
   --accent-subtle: 228 241 230;     /* #e4f1e6 */
@@ -117,7 +114,7 @@ html.dark {
   --border-subtle: 34 43 46;        /* #222b2e */
   --border-dark: 65 80 86;
 
-  --primary: 140 207 126;           /* #8ccf7e — M31A Sage Green */
+  --primary: 140 207 126;           /* #8ccf7e — M31A Ultraviolet */
   --primary-hover: 164 221 151;     /* #a4dd97 */
   --primary-foreground: 15 26 17;   /* #0f1a11 */
 
@@ -3808,7 +3805,7 @@ html.dark .card:hover { box-shadow: 0 14px 32px -24px rgb(0 0 0 / 0.75); }
 
 /* ─── M31A Terminal Workbench Surface System ─────────────────────────────────
    Precision dot-grid matrix, unified control radii, floating nav pill,
-   kinetic terminal workbench, and sage/graphite semantic chrome. */
+   kinetic terminal workbench, and Afterhours semantic chrome. */
 
 .btn { border-radius: 999px; }
 
