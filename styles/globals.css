@@ -3937,3 +3937,36 @@ html.dark .drafting-backdrop { opacity: 0.72; }
     animation: none;
   }
 }
+
+
+/* Dark console surfaces keep their own readable text values in light mode. */
+.bg-background-dark,
+.bg-surface-dark,
+.panel-night,
+.terminal-window {
+  color: #f4f2ff;
+}
+.bg-background-dark.text-foreground,
+.bg-surface-dark.text-foreground,
+.panel-night.text-foreground,
+.terminal-window.text-foreground {
+  color: #f4f2ff;
+}
+.bg-background-dark .text-foreground,
+.bg-surface-dark .text-foreground,
+.panel-night .text-foreground,
+.terminal-window .text-foreground {
+  color: #f4f2ff;
+}
+.bg-background-dark .text-foreground-muted,
+.bg-surface-dark .text-foreground-muted,
+.panel-night .text-foreground-muted,
+.terminal-window .text-foreground-muted {
+  color: #b8b2d7;
+}
+.bg-background-dark .text-foreground-subtle,
+.bg-surface-dark .text-foreground-subtle,
+.panel-night .text-foreground-subtle,
+.terminal-window .text-foreground-subtle {
+  color: #817b9e;
+}
