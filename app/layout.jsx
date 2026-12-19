@@ -1,5 +1,6 @@
 import '@/styles/globals.css';
-import { JetBrains_Mono } from 'next/font/google';
+import '@/styles/devin-inspired.css';
+import { Inter, IBM_Plex_Mono } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
 import { getStructuredData } from '@/lib/seo';
 import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
@@ -11,12 +12,18 @@ import CursorGlow from '@/components/fx/CursorGlow';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
 
-// JetBrains Mono is the single typeface for the whole site: display headings,
-// interface text, and code all set in the same drawn mono family.
-const jetbrainsMono = JetBrains_Mono({
+// A confident grotesk carries the interface; a restrained mono face is kept
+// for commands, file paths, versions, and other genuinely technical details.
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  weight: 'variable',
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-ibm-plex-mono',
   display: 'swap',
 });
 
@@ -108,8 +115,8 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f1ea' },
-    { media: '(prefers-color-scheme: dark)', color: '#121719' },
+    { media: '(prefers-color-scheme: light)', color: '#fcfcfc' },
+    { media: '(prefers-color-scheme: dark)', color: '#101215' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -137,7 +144,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${inter.variable} ${ibmPlexMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -149,7 +156,7 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://api.github.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />
       </head>
-      <body className="min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent-subtle selection:text-accent">
+      <body className="site-redesign min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent-subtle selection:text-accent">
         <DraftingBackdrop />
         <CursorGlow />
         <LiveMetricsProvider initialData={initialData}>

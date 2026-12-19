@@ -27,18 +27,16 @@ const PROVIDER_TICKER = [
 
 const TICKER_DOTS = [
   'bg-everblush-green',
-  'bg-everblush-yellow',
-  'bg-everblush-cyan',
-  'bg-everblush-blue',
   'bg-everblush-magenta',
-  'bg-everblush-red',
+  'bg-everblush-orange',
+  'bg-everblush-blue',
 ];
 
 function ProviderTicker({ ariaHidden = false }) {
   return (
-    <div className="flex shrink-0 items-center gap-8 whitespace-nowrap pr-8" aria-hidden={ariaHidden || undefined}>
+    <div className="flex shrink-0 items-center gap-7 whitespace-nowrap pr-7" aria-hidden={ariaHidden || undefined}>
       {PROVIDER_TICKER.map((name, index) => (
-        <span key={name} className="inline-flex items-center gap-8">
+        <span key={name} className="inline-flex items-center gap-7">
           <span>{name}</span>
           <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${TICKER_DOTS[index % TICKER_DOTS.length]}`} />
         </span>
@@ -53,95 +51,85 @@ export default function HeroSection() {
 
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
-      <Starfield className="hero-starfield" density={1.05} />
+      <Starfield className="hero-starfield" density={0.42} />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-0 pt-10 sm:px-8 md:pt-14 lg:px-12">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href="/announcements"
-            className="group inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1.5 font-mono text-[11px] text-foreground-muted backdrop-blur-sm transition-colors hover:border-border-strong hover:text-foreground"
-          >
+      <div className="hero-inner relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-10">
+        <div className="hero-topline flex flex-wrap items-center justify-between gap-3">
+          <Link href="/announcements" className="hero-release-link group inline-flex items-center gap-2">
             <span className="status-dot" aria-hidden="true" />
-            <span className="text-foreground">v{version}</span>
-            <span className="text-foreground-subtle" aria-hidden="true">/</span>
-            <span className="truncate">Engineering Workspace · 7 providers · MSI &amp; Choco</span>
-            <ArrowRight
-              className="h-3 w-3 shrink-0 text-accent transition-transform group-hover:translate-x-0.5"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
+            <span className="font-medium text-foreground">M31A v{version}</span>
+            <span aria-hidden="true" className="text-foreground-subtle">·</span>
+            <span>What’s new</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.7} aria-hidden="true" />
           </Link>
-
-          <span className="coordinate hidden items-center gap-2.5 md:inline-flex">
-            <span aria-hidden="true" className="eb-tri">
-              <span className="eb-dot eb-dot--green" />
-              <span className="eb-dot eb-dot--yellow" />
-              <span className="eb-dot eb-dot--cyan" />
-            </span>
-            mubasshira 31 autonomous · terminal ai coding agent
-          </span>
+          <span className="hero-topline-note">OPEN SOURCE <span>·</span> MIT LICENSED <span>·</span> BUILT FOR REAL REPOSITORIES</span>
         </div>
 
-        <h1 id="hero-title" className="hero-title mt-8 max-w-[1160px] text-balance md:mt-10">
-          Terminal AI coding agent
-          <span className="block text-foreground-muted">
-            that maps the whole <span className="text-accent">blast radius.</span>
-          </span>
-        </h1>
+        <div className="hero-intro">
+          <p className="hero-eyebrow">
+            <span className="hero-eyebrow-dot" aria-hidden="true" />
+            THE ENGINEERING AGENT THAT LOOKS BEYOND THE FILE
+          </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-12 lg:gap-10">
-          <div className="flex min-w-0 flex-col justify-center lg:col-span-5">
-            <p className="max-w-[34rem] text-pretty text-[14px] leading-relaxed text-foreground-muted sm:text-[15px]">
-              M31A (Mubasshira 31 Autonomous) explores repositories, traces static dependencies
-              with <span className="text-foreground">M31A Impact</span>, tracks specs and validation
-              in the <span className="text-foreground">Engineering Workspace</span>, and executes inside
-              approval modes and sandboxes across 7 model providers, CI, or Telegram.
+          <h1 id="hero-title" className="hero-title text-balance">
+            An AI coding agent that sees
+            <span className="block">the <span className="hero-title-accent">whole system.</span></span>
+          </h1>
+
+          <div className="hero-copy-row">
+            <p className="hero-description">
+              M31A explores your repository, maps dependencies with <strong>M31A Impact</strong>,
+              tracks engineering work, and executes through approvals and sandboxes.
+              Understand the blast radius before the first edit.
             </p>
 
-            <div className="mt-7">
+            <div className="hero-download-area">
               <HeroDownloadDock />
             </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-foreground-muted">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/80 px-3 py-1.5 tabular-nums">
-                <Download className="h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                {downloadLabel}
-              </span>
-              <a
-                href={siteConfig.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/80 px-3 py-1.5 tabular-nums transition-colors hover:border-accent hover:text-accent"
-              >
-                <GithubIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <Star className="h-3 w-3 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                <span>{repoMetrics?.stargazers_count?.toLocaleString() || '25'} stars</span>
-              </a>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/80 px-3 py-1.5">
-                MIT · no telemetry
-              </span>
-            </div>
-          </div>
-
-          <div className="relative min-w-0 lg:col-span-7 lg:-mr-4 xl:-mr-8">
-            <HeroScene />
           </div>
         </div>
 
-        <div className="mt-10 flex items-center border-t border-border/80 sm:mt-12">
-          <div className="marquee min-w-0 flex-1 py-3.5 font-mono text-[11px] tracking-[0.04em] text-foreground-subtle">
+        <div className="hero-product-shell">
+          <div className="hero-product-caption">
+            <span><span className="hero-product-live" aria-hidden="true" /> LIVE PRODUCT SURFACE</span>
+            <span>START HERE <span aria-hidden="true">/</span> IMPACT <span aria-hidden="true">/</span> WORKSPACE</span>
+          </div>
+          <HeroScene />
+        </div>
+
+        <div className="hero-proof-row">
+          <div className="hero-proof-stats">
+            <span className="hero-proof-item">
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <strong>{downloadLabel}</strong>
+              <span>downloads</span>
+            </span>
+            <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer" className="hero-proof-item hover:text-foreground">
+              <GithubIcon className="h-4 w-4" aria-hidden="true" />
+              <Star className="h-3.5 w-3.5 hero-proof-star" aria-hidden="true" />
+              <strong>{repoMetrics?.stargazers_count?.toLocaleString() || '25'}</strong>
+              <span>GitHub stars</span>
+            </a>
+            <span className="hero-proof-item">
+              <span className="hero-proof-license">MIT</span>
+              <strong>Open source</strong>
+              <span>no telemetry</span>
+            </span>
+          </div>
+
+          <Link href="/architecture" className="hero-inspect-link">
+            Inspect the runtime <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="hero-provider-strip">
+          <span className="hero-provider-label">WORKS WITH</span>
+          <div className="marquee min-w-0 flex-1 py-3">
             <div className="marquee-track">
               <ProviderTicker />
               <ProviderTicker ariaHidden />
             </div>
           </div>
-          <Link
-            href="/architecture"
-            className="inline-flex shrink-0 items-center gap-1 border-l border-border py-3.5 pl-4 font-mono text-[11px] text-foreground-muted transition-colors hover:text-accent"
-          >
-            inspect the runtime
-            <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
-          </Link>
         </div>
       </div>
     </section>
