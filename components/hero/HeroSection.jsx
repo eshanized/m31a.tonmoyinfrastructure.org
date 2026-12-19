@@ -28,7 +28,7 @@ const PROVIDER_TICKER = [
 const TICKER_DOTS = [
   'bg-everblush-green',
   'bg-everblush-magenta',
-  'bg-everblush-orange',
+  'bg-everblush-yellow',
   'bg-everblush-blue',
 ];
 
