@@ -5,7 +5,7 @@ import { Sun, Moon, Monitor } from 'lucide-react';
 
 export default function ThemeToggle({ className = '', buttonClassName = '', showLabel = false }) {
   const [mounted, setMounted] = useState(false);
-  const [theme, setTheme] = useState('system');
+  const [theme, setTheme] = useState('light');
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export default function ThemeToggle({ className = '', buttonClassName = '', show
       if (storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system') {
         setTheme(storedTheme);
       } else {
-        setTheme('system');
+        setTheme('light');
       }
     } catch {
       // Ignore blocked storage
@@ -49,7 +49,7 @@ export default function ThemeToggle({ className = '', buttonClassName = '', show
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     const handleMediaChange = (e) => {
-      const current = localStorage.getItem('m31a-theme') || 'system';
+      const current = localStorage.getItem('m31a-theme') || 'light';
       if (current === 'system') {
         if (e.matches) {
           document.documentElement.classList.add('dark');
