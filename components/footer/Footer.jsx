@@ -53,7 +53,6 @@ export default function Footer() {
     {
       title: 'Ecosystem',
       links: [
-        { label: 'Extension Catalogue', href: '/extensions' },
         { label: 'Telegram Remote Docs', href: siteConfig.links.telegramGuide, external: true },
         { label: 'ACP & Editors', href: siteConfig.links.acpGuide, external: true },
         { label: 'NVIDIA NIM Catalog', href: siteConfig.links.nvidiaNim, external: true },
@@ -65,29 +64,34 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="mt-auto w-full border-t border-border bg-background-soft">
+    <footer className="mt-auto w-full border-t border-border bg-surface">
       <Container size="default">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-3 font-mono text-[10px] text-foreground-subtle">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border py-3.5 font-mono text-[11px] text-foreground-subtle">
           <span className="inline-flex items-center gap-2">
             <span className="status-dot" aria-hidden="true" />
-            m31a — mubasshira 31 autonomous
+            M31A — Mubasshira 31 Autonomous
           </span>
-          <span className="hidden sm:inline">terminal ai coding agent · mit licensed</span>
+          <span className="hidden sm:inline">Terminal AI coding agent · MIT licensed</span>
         </div>
 
         <div className="grid grid-cols-2 gap-8 py-12 md:grid-cols-7 md:py-16 lg:gap-10">
           <div className="col-span-2 flex flex-col gap-5 pr-0 lg:pr-10">
             <Link href="/" className="flex w-fit items-center gap-2.5">
               <Image
+                src="/brand/m31a-logo-light.svg"
+                alt="M31A logo"
+                width={54}
+                height={24}
+                className="h-6 w-auto shrink-0 object-contain dark:hidden"
+              />
+              <Image
                 src="/brand/m31a-logo.svg"
                 alt="M31A logo"
-                width={24}
+                width={54}
                 height={24}
-                className="h-[22px] w-[22px] shrink-0 object-contain"
+                className="hidden h-6 w-auto shrink-0 object-contain dark:block"
               />
-              <span className="font-display text-lg font-medium tracking-[-0.02em] text-foreground">
-                M31A
-              </span>
+              <span className="sr-only">M31A</span>
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-accent">
                 <span className="status-dot" aria-hidden="true" />
                 mit
@@ -97,7 +101,7 @@ export default function Footer() {
             <p className="font-mono text-[11px] tracking-[0.04em] text-accent">{siteConfig.fullName}</p>
 
             <p className="max-w-xs text-sm leading-relaxed text-foreground-muted">
-              Open-source terminal AI coding agent with M31A Impact, Engineering Workspace,
+              Open-source terminal AI coding agent with M31A Impact, native LSP,
               7 inference providers, History V2 checkpoints, and Telegram remote control.
             </p>
 

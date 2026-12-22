@@ -19,8 +19,8 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#121719',
-          color: '#e1e6e5',
+          backgroundColor: '#FFFFFF',
+          color: '#111111',
           padding: '72px',
           fontFamily: 'sans-serif',
         }}
@@ -28,25 +28,25 @@ export default async function Image() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div
             style={{
-              width: '16px',
-              height: '16px',
-              borderRadius: '4px',
-              backgroundColor: '#8ccf7e',
+              width: '18px',
+              height: '18px',
+              borderRadius: '9999px',
+              backgroundColor: '#ED174C',
               display: 'flex',
             }}
           />
-          <div style={{ fontSize: '30px', fontWeight: 500, letterSpacing: '-0.02em' }}>
+          <div style={{ fontSize: '30px', fontWeight: 600, letterSpacing: '-0.03em' }}>
             {siteConfig.name}
           </div>
-          <div style={{ fontSize: '22px', color: '#8b9799' }}>{`v${version}`}</div>
+          <div style={{ fontSize: '22px', color: '#5F6368' }}>{`v${version}`}</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          <div style={{ fontSize: '74px', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.05 }}>
-            Terminal AI coding agent.
+          <div style={{ fontSize: '74px', fontWeight: 600, letterSpacing: '-0.035em', lineHeight: 1.04 }}>
+            Terminal AI coding agent for real repositories.
           </div>
-          <div style={{ fontSize: '28px', color: '#aeb8b7', lineHeight: 1.35 }}>
-            M31A Impact, Engineering Workspace, 7 model providers, sandboxed execution, and Telegram remote control.
+          <div style={{ fontSize: '28px', color: '#5F6368', lineHeight: 1.35 }}>
+            M31A Impact, native LSP, 7 model providers, sandboxed execution, and Telegram remote control.
           </div>
         </div>
 
@@ -55,10 +55,10 @@ export default async function Image() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
-            borderTop: '1px solid #3a474d',
+            borderTop: '1px solid #E5E7EB',
             paddingTop: '28px',
             fontSize: '22px',
-            color: '#8b9799',
+            color: '#5F6368',
           }}
         >
           <div>m31a.tonmoyinfrastructure.org</div>

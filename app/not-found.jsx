@@ -1,5 +1,5 @@
 import { ArrowRight, Compass } from 'lucide-react';
-import Starfield from '@/components/fx/Starfield';
+import AmbientParticles from '@/components/fx/AmbientParticles';
 import QuickInstallPill from '@/components/hero/QuickInstallPill';
 import { siteConfig } from '@/lib/site-config';
 
@@ -11,21 +11,8 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="relative w-full overflow-hidden bg-[#121719] text-[#e1e6e5]">
-      <Starfield className="absolute inset-0 h-full w-full opacity-70" density={0.9} theme="dark" />
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 text-[#415056] opacity-55"
-        viewBox="0 0 600 600"
-        fill="none"
-      >
-        <circle cx="300" cy="300" r="150" stroke="currentColor" strokeWidth="1" />
-        <circle cx="300" cy="300" r="230" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />
-        <circle cx="300" cy="300" r="288" stroke="currentColor" strokeWidth="1" />
-        <line x1="0" y1="300" x2="600" y2="300" stroke="currentColor" strokeWidth="1" />
-        <line x1="300" y1="0" x2="300" y2="600" stroke="currentColor" strokeWidth="1" />
-        <circle cx="450" cy="300" r="3" fill="#e57474" />
-      </svg>
+    <div className="relative w-full overflow-hidden bg-background text-foreground">
+      <AmbientParticles className="pointer-events-none absolute inset-0 h-full w-full opacity-80" density={0.85} />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pb-24 pt-24 text-center sm:px-8 md:pt-32 lg:px-12">
         <p className="inline-flex items-center gap-2 font-mono text-[10px] text-[#e57474]">

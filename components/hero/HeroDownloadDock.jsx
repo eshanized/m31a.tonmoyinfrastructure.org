@@ -107,8 +107,8 @@ export default function HeroDownloadDock() {
   };
 
   return (
-    <div className="w-full max-w-[34rem] space-y-2.5">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+    <div className="mx-auto w-full max-w-[34rem] space-y-2.5">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-center">
         <a
           href={primaryHref}
           target="_blank"

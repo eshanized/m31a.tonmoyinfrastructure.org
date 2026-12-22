@@ -9,7 +9,6 @@ import {
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/fx/Reveal';
-import Tilt from '@/components/fx/Tilt';
 import { siteConfig } from '@/lib/site-config';
 import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 
@@ -66,8 +65,7 @@ export default function CommunitySection() {
             const Icon = chan.icon;
             return (
               <Reveal key={chan.title} delay={index * 70} className="min-w-0 bg-background">
-                <Tilt max={2} scale={1.006} className="h-full">
-                  <div className="flex h-full flex-col justify-between gap-6 bg-surface p-5 transition-colors hover:bg-surface-muted/40 sm:p-6">
+                <div className="flex h-full flex-col justify-between gap-6 bg-surface p-5 transition-colors hover:bg-surface-muted/40 sm:p-6">
                     <div>
                       <div className="mb-5 flex items-center justify-between">
                         <span className="font-mono text-[10px] tabular-nums text-foreground-subtle">
@@ -97,7 +95,6 @@ export default function CommunitySection() {
                       />
                     </a>
                   </div>
-                </Tilt>
               </Reveal>
             );
           })}

@@ -79,13 +79,13 @@ export default {
       },
       borderRadius: {
         small: '6px',
-        medium: '8px',
-        large: '20px',
+        medium: '10px',
+        large: '16px',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'Inter', 'Arial', 'sans-serif'],
-        display: ['var(--font-inter)', 'Inter', 'Arial', 'sans-serif'],
-        mono: ['var(--font-ibm-plex-mono)', 'IBM Plex Mono', 'monospace'],
+        sans: ['var(--font-jakarta)', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        display: ['var(--font-space-grotesk)', 'Space Grotesk', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
       },
       maxWidth: {
         container: '1440px',

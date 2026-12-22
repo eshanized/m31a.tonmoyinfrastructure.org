@@ -1,36 +1,33 @@
-import '@/styles/globals.css';
-import '@/styles/devin-inspired.css';
-import { Inter, IBM_Plex_Mono } from 'next/font/google';
+import '@/styles/global.css';
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
 import { getStructuredData } from '@/lib/seo';
-import { getChangelog, getLatestRelease, getRepoMetrics } from '@/lib/github';
+import { getLatestRelease, getRepoMetrics } from '@/lib/github';
 import { getNpmDownloads, getNpmLatestVersion } from '@/lib/npm';
 import { LiveMetricsProvider } from '@/components/providers/LiveMetricsProvider';
 import ScrollProgress from '@/components/fx/ScrollProgress';
-import DraftingBackdrop from '@/components/fx/DraftingBackdrop';
-import CursorGlow from '@/components/fx/CursorGlow';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/footer/Footer';
 
-// A confident grotesk carries the interface; a restrained mono face is kept
-// for commands, file paths, versions, and other genuinely technical details.
-const inter = Inter({
+// Clean geometric sans paired with JetBrains Mono for CLI commands and paths.
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
-  variable: '--font-ibm-plex-mono',
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 });
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Terminal AI Coding Agent`,
+    default: `${siteConfig.name} — Open-Source Terminal AI Coding Agent & CLI`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.seoDescription,
@@ -39,16 +36,17 @@ export const metadata = {
   keywords: [
     'M31A',
     'terminal AI coding agent',
-    'M31A Impact',
-    'static dependency analysis',
+    'open source AI coding CLI',
+    'AI coding assistant terminal',
     'NVIDIA NIM',
     'Groq',
     'OpenRouter',
     'TokenRouter',
     'OrcaRouter',
+    'RapidRouter',
     'Cloudflare Workers AI',
-    'Engineering Workspace',
     'Native LSP',
+    'M31A Impact',
     'Telegram remote assistant',
     'Ink terminal UI',
     'MCP servers',
@@ -115,18 +113,17 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fcfcfc' },
-    { media: '(prefers-color-scheme: dark)', color: '#101215' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0b' },
   ],
   width: 'device-width',
   initialScale: 1,
 };
 
 export default async function RootLayout({ children }) {
-  const [repoMetrics, latestRelease, releases, npmDownloads, npmVersion] = await Promise.all([
+  const [repoMetrics, latestRelease, npmDownloads, npmVersion] = await Promise.all([
     getRepoMetrics(),
     getLatestRelease(),
-    getChangelog(),
     getNpmDownloads(),
     getNpmLatestVersion(),
   ]);
@@ -134,17 +131,38 @@ export default async function RootLayout({ children }) {
   const version = latestRelease?.tag_name?.replace(/^v/, '') || siteConfig.version;
   const structuredData = JSON.stringify(getStructuredData(version)).replace(/</g, '\\u003c');
 
+  const compactRelease = latestRelease
+    ? {
+        tag_name: latestRelease.tag_name,
+        name: latestRelease.name,
+        published_at: latestRelease.published_at,
+        html_url: latestRelease.html_url,
+        assets: Array.isArray(latestRelease.assets)
+          ? latestRelease.assets.map(({ name, browser_download_url, size }) => ({
+              name,
+              browser_download_url,
+              size,
+            }))
+          : [],
+      }
+    : null;
+
   const initialData = {
-    repoMetrics,
-    latestRelease,
+    repoMetrics: repoMetrics
+      ? {
+          stargazers_count: repoMetrics.stargazers_count,
+          forks_count: repoMetrics.forks_count,
+          open_issues_count: repoMetrics.open_issues_count,
+        }
+      : null,
+    latestRelease: compactRelease,
     version,
-    releases,
     npmDownloads,
     npmVersion: npmVersion || version,
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${inter.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`scroll-smooth ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -157,8 +175,6 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />
       </head>
       <body className="site-redesign min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent-subtle selection:text-accent">
-        <DraftingBackdrop />
-        <CursorGlow />
         <LiveMetricsProvider initialData={initialData}>
           <ScrollProgress />
           <Navbar />

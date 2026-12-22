@@ -72,9 +72,5 @@ describe('Interactive Product Demonstrations', () => {
     // Switch to /impact view
     fireEvent.click(screen.getByRole('button', { name: /^\/impact$/i }));
     expect(screen.getByText(/SemanticDependencyGraph/i)).toBeInTheDocument();
-
-    // Switch to /space view
-    fireEvent.click(screen.getByRole('button', { name: /^\/space$/i }));
-    expect(screen.getByText(/Engineering Workspace · \.m31a\/\.space\//i)).toBeInTheDocument();
   });
 });

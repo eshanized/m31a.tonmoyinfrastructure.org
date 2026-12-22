@@ -90,7 +90,7 @@ test.describe('Visual QA & Viewport Responsiveness', () => {
     await expect(video).toBeVisible();
 
     const src = await video.locator('source').getAttribute('src');
-    expect(src).toBe('/videos/intro.mp4');
+    expect(src).toBe('/videos/features.mp4');
   });
 
   test('opens mobile navigation menu cleanly at 375x812', async ({ page }) => {

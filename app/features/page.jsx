@@ -13,7 +13,6 @@ import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 export function generateFeaturesStructuredData() {
   const features = [
     'M31A Impact static dependency analysis and LCOV execution coverage mapping',
-    'Engineering Workspace (.m31a/.space/) for specs, ADRs, tasks, and validation fingerprints',
     'Multi-provider inference across NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, and custom endpoints',
     'Telegram Remote Assistant (m31a remote) with inline approvals and local key isolation',
     'Codebase exploration, native LSP, Chrome Browser Agent, and patch-based editing',
@@ -48,7 +47,7 @@ const breadcrumbData = getBreadcrumbStructuredData([
 export const metadata = createPageMetadata({
   title: 'Features & M31A Impact Engine',
   description:
-    'Explore M31A Impact dependency analysis, Engineering Workspace, 7 model providers, History V2, native LSP, sandboxing, MCP, and headless CI.',
+    'Explore M31A Impact dependency analysis, 7 model providers, History V2, native LSP, sandboxing, MCP, and headless CI.',
   path: '/features',
 });
 

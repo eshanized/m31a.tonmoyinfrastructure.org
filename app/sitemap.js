@@ -1,6 +1,5 @@
 import { siteConfig } from '@/lib/site-config';
 import { getPosts } from '@/lib/blog';
-import { getExtensions } from '@/lib/extensions';
 import { getHelpArticles } from '@/lib/help';
 import { getRealLastModified } from '@/lib/sitemap-dates';
 
@@ -9,7 +8,6 @@ export const dynamic = 'force-static';
 const CORE_ROUTE_FILES = [
   ['', ['app/page.jsx', 'components/hero/HeroSection.jsx']],
   ['/features', ['app/features/page.jsx', 'components/pages/FeaturesExplorer.jsx']],
-  ['/extensions', ['app/extensions/page.jsx', 'public/extensions/registry.json']],
   ['/getting-started', ['app/getting-started/page.jsx', 'components/pages/GettingStartedClient.jsx']],
   ['/use-cases', ['app/use-cases/page.jsx', 'components/sections/UseCases.jsx']],
   ['/security', ['app/security/page.jsx', 'components/demonstrations/SecurityArchitecture.jsx']],
@@ -42,12 +40,5 @@ export default function sitemap() {
     lastModified: new Date(post.updated + 'T00:00:00Z'),
   }));
 
-  const extensionRoutes = getExtensions().map((ext) => ({
-    url: baseUrl + '/extensions/' + ext.slug,
-    lastModified: ext.lastUpdated
-      ? new Date(ext.lastUpdated)
-      : getRealLastModified(['public/extensions/registry.json']),
-  }));
-
-  return [...coreRoutes, ...helpRoutes, ...articleRoutes, ...extensionRoutes];
+  return [...coreRoutes, ...helpRoutes, ...articleRoutes];
 }

@@ -47,28 +47,34 @@ export default function Navbar() {
   return (
     <>
       <header
-        className="site-header sticky top-0 z-40 w-full px-3 pt-3 sm:px-5"
+        className="site-header sticky top-0 z-40 w-full"
         data-scrolled={scrolled}
       >
-        <div className="nav-shell mx-auto flex h-14 w-full max-w-[1240px] items-center justify-between gap-2 rounded-full border border-border bg-surface/85 px-4 backdrop-blur-xl sm:px-5">
+        <div className="mx-auto flex h-16 w-full max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-2.5 focus-visible:outline-none"
             aria-label="M31A homepage"
           >
             <Image
-              src="/brand/m31a-logo.svg"
+              src="/brand/m31a-logo-light.svg"
               alt="M31A logo"
-              width={24}
+              width={54}
               height={24}
-              className="h-[22px] w-[22px] shrink-0 object-contain"
+              className="h-6 w-auto shrink-0 object-contain dark:hidden"
               priority
             />
-            <span className="font-display text-[17px] font-medium leading-none tracking-[-0.02em] text-foreground">
-              M31A
-            </span>
-            <span className="hidden items-center gap-1.5 rounded-[4px] border border-border px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-foreground-subtle sm:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <Image
+              src="/brand/m31a-logo.svg"
+              alt="M31A logo"
+              width={54}
+              height={24}
+              className="hidden h-6 w-auto shrink-0 object-contain dark:block"
+              priority
+            />
+            <span className="sr-only">M31A</span>
+            <span className="hidden items-center gap-1.5 rounded-full border border-border bg-surface-muted px-2 py-0.5 font-mono text-[10px] font-medium tabular-nums text-foreground-muted sm:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
               v{version}
             </span>
           </Link>

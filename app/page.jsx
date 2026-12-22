@@ -26,25 +26,25 @@ const faqStructuredData = JSON.stringify({
 }).replace(/</g, '\\u003c');
 
 export const metadata = {
-  title: { absolute: 'M31A — Terminal AI Coding Agent' },
+  title: { absolute: 'M31A — Open-Source Terminal AI Coding Agent & CLI' },
   description:
-    'We distribute M31A, an open-source terminal AI coding agent with Impact dependency analysis, 7 model providers, sandboxing, and Telegram control.',
+    'Open-source MIT terminal AI coding agent for real repositories. Supports 7+ providers, specialist agents, native LSP, sandboxing, headless CI & Telegram.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'M31A — Terminal AI Coding Agent',
+    title: 'M31A — Open-Source Terminal AI Coding Agent & CLI',
     description:
-      'We distribute M31A, an open-source terminal AI coding agent with Impact dependency analysis, 7 model providers, sandboxing, and Telegram control.',
+      'Open-source MIT terminal AI coding agent for real repositories. Supports 7+ providers, specialist agents, native LSP, sandboxing, headless CI & Telegram.',
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: 'en_US',
     type: 'website',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'M31A — Terminal AI Coding Agent' }],
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'M31A — Open-Source Terminal AI Coding Agent & CLI' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'M31A — Terminal AI Coding Agent',
+    title: 'M31A — Open-Source Terminal AI Coding Agent & CLI',
     description:
-      'We distribute M31A, an open-source terminal AI coding agent with Impact dependency analysis, 7 model providers, sandboxing, and Telegram control.',
+      'Open-source MIT terminal AI coding agent for real repositories. Supports 7+ providers, specialist agents, native LSP, sandboxing, headless CI & Telegram.',
     images: ['/twitter-image'],
   },
 };

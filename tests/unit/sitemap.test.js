@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import sitemap from '@/app/sitemap';
 import { getPosts } from '@/lib/blog';
-import { getExtensions } from '@/lib/extensions';
 import { getHelpArticles } from '@/lib/help';
 import { siteConfig } from '@/lib/site-config';
 
@@ -11,7 +10,6 @@ describe('sitemap generation', () => {
     for (const route of [
       '',
       '/features',
-      '/extensions',
       '/getting-started',
       '/use-cases',
       '/security',
@@ -47,13 +45,8 @@ describe('sitemap generation', () => {
     }
   });
 
-  it('includes every published extension detail page and excludes unpublished paths', () => {
+  it('excludes unpublished __empty__ paths', () => {
     const entries = sitemap();
-    const extensions = getExtensions();
-    for (const ext of extensions) {
-      const entry = entries.find((item) => item.url === siteConfig.url + '/extensions/' + ext.slug);
-      expect(entry).toBeDefined();
-    }
     expect(entries.some((item) => item.url.includes('__empty__'))).toBe(false);
   });
 });
