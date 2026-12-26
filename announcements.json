@@ -1,11 +1,11 @@
 [
   {
-    "id": "ann-2026-12-14-v2.5.1",
-    "title": "M31A v2.5.1: Clarification Handoffs, Provider-Neutral Routing & AI Impact",
-    "date": "2026-12-14",
+    "id": "ann-2026-12-26-v2.7.0",
+    "title": "M31A v2.7.0: Governed Execution, Stronger Security & Correctness",
+    "date": "2026-12-26",
     "category": "Release",
     "featured": true,
-    "summary": "M31A v2.5.1 introduces explicit NEEDS_CLARIFICATION subagent states, provider-aware model and embedding resolution, AI-assisted /impact investigation, OpenRouter quota tracking, and 19 release assets.",
+    "summary": "M31A v2.7.0 strengthens structured task execution, capability-aware authorization, CodeMode isolation, shell safety, mathematical invariants, web retrieval, and cross-platform packaging.",
     "author": {
       "name": "Eshan Roy",
       "role": "Maintainer",
@@ -13,11 +13,76 @@
     },
     "badge": "Latest Release",
     "content": [
+      "Structured task execution now tracks semantic progress, write scope, verification evidence, and operational outcomes so tasks cannot be marked complete merely because the agent says they are done.",
+      "Security and reliability hardening addresses shell parser fail-open behavior, CodeMode deadlines and isolation, DNS/SSRF protections, credential handling, and 14 independent BlindCheck reproducer cases.",
+      "Mathematical fixes cover monotonic token estimation, truncation budgets, Unicode boundaries, compression splitting, scoring, retries, and numeric validation.",
+      "The release also improves WebFetch, configurable Git contribution attribution, sidebar controls, Windows sandbox packaging, and release automation."
+    ],
+    "tags": [
+      "v2.7.0",
+      "Autonomous Execution",
+      "Security",
+      "Reliability",
+      "BlindCheck"
+    ],
+    "action": {
+      "label": "Read the v2.7.0 Release Post",
+      "href": "/blog/2026-12-26-m31a-v2-7-0-release"
+    }
+  },
+  {
+    "id": "ann-2026-12-26-sbom",
+    "title": "M31A Ships a CycloneDX SBOM and Third-Party Notices",
+    "date": "2026-12-26",
+    "category": "Ecosystem",
+    "featured": false,
+    "summary": "M31A v2.7.0 adds build-derived dependency inventories, a CycloneDX 1.6 Software Bill of Materials, third-party notices, and release-artifact verification.",
+    "author": {
+      "name": "Eshan Roy",
+      "role": "Maintainer",
+      "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
+    },
+    "badge": "Supply Chain",
+    "content": [
+      "Build metadata is collected for the CLI, Ink worker, DevTools client, and browser DevTools MCP bundle to produce a dependency inventory.",
+      "The release includes a CycloneDX 1.6 SBOM and THIRD_PARTY_NOTICES.md, alongside verification for the SBOM and npm tarball.",
+      "These artifacts improve inspection and attribution of shipped components; they do not imply that dependencies are risk-free."
+    ],
+    "tags": [
+      "SBOM",
+      "CycloneDX",
+      "Supply Chain",
+      "Transparency"
+    ],
+    "action": {
+      "label": "View Release Artifacts",
+      "href": "https://github.com/eshanized/M31A/releases/tag/v2.7.0"
+    }
+  },
+  {
+    "id": "ann-2026-12-14-v2.5.1",
+    "title": "M31A v2.5.1: Clarification Handoffs, Provider-Neutral Routing & AI Impact",
+    "date": "2026-12-14",
+    "category": "Release",
+    "featured": false,
+    "summary": "M31A v2.5.1 introduces explicit NEEDS_CLARIFICATION subagent states, provider-aware model and embedding resolution, AI-assisted /impact investigation, OpenRouter quota tracking, and 19 release assets.",
+    "author": {
+      "name": "Eshan Roy",
+      "role": "Maintainer",
+      "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
+    },
+    "badge": "Release",
+    "content": [
       "Delegated subagents waiting on a material decision now terminate as NEEDS_CLARIFICATION via ClarificationHandoffRegistry and survive context compression in <clarification_state>.",
       "One shared model resolver preserves { providerId, modelId } identity across NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, and custom endpoints, with independent embedding configuration.",
       "/impact now pairs deterministic dependency analysis with natural-language AI investigation, while the OpenRouter sidebar tracks daily free-model quota and observed RPM."
     ],
-    "tags": ["v2.5.1", "Clarifications", "Multi-Provider", "Impact"],
+    "tags": [
+      "v2.5.1",
+      "Clarifications",
+      "Multi-Provider",
+      "Impact"
+    ],
     "action": {
       "label": "Read Release Post",
       "href": "/blog/2026-12-14-m31a-v2-5-1-release"
@@ -40,7 +105,12 @@
       "The WiX-built .msi installer registers M31A on the system PATH and Add/Remove Programs, supporting in-place upgrades via MajorUpgrade.",
       "Chocolatey packaging verifies the Windows ZIP SHA-256 checksum and shims m31a.exe onto PATH; Cascadia Mono NF ships across npm, SEA binaries, and Linux packages."
     ],
-    "tags": ["Windows", "MSI", "Chocolatey", "Cascadia Mono NF"],
+    "tags": [
+      "Windows",
+      "MSI",
+      "Chocolatey",
+      "Cascadia Mono NF"
+    ],
     "action": {
       "label": "Download Installers",
       "href": "/getting-started"
@@ -63,7 +133,12 @@
       "Under networkAccess: false on Windows, external commands run in a capability-less AppContainer with Firewall rules blocking inbound, outbound, and loopback traffic — aborting launch if enforcement fails.",
       "Container sandboxes separate sanitized configuration from ~/.m31a/sandbox-runtime (M31A_RUNTIME_DIR) so transcripts, checkpoints, and --resume latest survive container exit."
     ],
-    "tags": ["Security", "AppContainer", "Docker", "Sandboxing"],
+    "tags": [
+      "Security",
+      "AppContainer",
+      "Docker",
+      "Sandboxing"
+    ],
     "action": {
       "label": "Explore Security Model",
       "href": "/security"
@@ -86,7 +161,12 @@
       "Initialize and track charters, specs, ADRs, milestones, tasks, and validation fingerprints with m31a space init, status, consistency, and stale.",
       "Adds built-in OrcaRouter and Cloudflare Workers AI providers, experimental Chrome Browser Agent support, and optional local whisper.cpp voice dictation."
     ],
-    "tags": ["v0.2.5", "Engineering Workspace", "OrcaRouter", "Cloudflare AI"],
+    "tags": [
+      "v0.2.5",
+      "Engineering Workspace",
+      "OrcaRouter",
+      "Cloudflare AI"
+    ],
     "action": {
       "label": "Read v0.2.5 Notes",
       "href": "/blog/2026-12-11-m31a-v025-release"
@@ -109,7 +189,12 @@
       "Browse and import supported OpenCode sessions via /resume or /opencode while keeping external tool actions read-only and preserving incomplete-turn context.",
       "Import registries serialize mutations safely across concurrent processes and surface explicit truncation or partial-discovery warnings."
     ],
-    "tags": ["OpenCode", "Sessions", "History V2", "/opencode"],
+    "tags": [
+      "OpenCode",
+      "Sessions",
+      "History V2",
+      "/opencode"
+    ],
     "action": {
       "label": "Read Engineering Note",
       "href": "/blog/2026-12-09-m31a-opencode-session-continuation"
@@ -133,7 +218,12 @@
       "Host login PATH discovery fixes external CLI execution from the shell tool, and the agent can now inspect files outside the workspace when needed.",
       "Downloads include OS-native packages for macOS (.dmg, .pkg), Linux (.deb, .rpm, Arch .pkg.tar.zst, .tar.gz), Windows (.exe, .zip), and SHA256SUMS.txt."
     ],
-    "tags": ["v0.2.4", "TokenRouter", "Binaries", "Releases"],
+    "tags": [
+      "v0.2.4",
+      "TokenRouter",
+      "Binaries",
+      "Releases"
+    ],
     "action": {
       "label": "View Release Notes",
       "href": "/changelog"
@@ -156,7 +246,11 @@
       "Run /impact status, /impact file, /impact symbol, /impact diff, or /impact explain to trace TypeScript, JSON, and Python callers and LCOV test coverage before edits.",
       "History V2 tracks conversation branches cleanly across /resume and /rewind, backed by local SQLite full-text search."
     ],
-    "tags": ["v0.2.3", "Impact", "History V2"],
+    "tags": [
+      "v0.2.3",
+      "Impact",
+      "History V2"
+    ],
     "action": {
       "label": "Read Impact Guide",
       "href": "https://eshanized.is-a.dev/M31A/docs/guides/impact-analysis"
@@ -179,7 +273,11 @@
       "Switch providers and browse model catalogs interactively via /auth and /model without restarting your terminal session.",
       "Control local coding runs from a private Telegram chat with m31a remote while source code, shell execution, and keys stay on your workstation."
     ],
-    "tags": ["Multi-Provider", "Telegram", "m31a remote"],
+    "tags": [
+      "Multi-Provider",
+      "Telegram",
+      "m31a remote"
+    ],
     "action": {
       "label": "Telegram Remote Tutorial",
       "href": "/tutorials/telegram-remote-assistant"
@@ -202,7 +300,12 @@
       "A folder must be trusted before file and shell tools act freely; approval modes range from default to read-only plan mode.",
       "Optional Lightpanda rendering for web_fetch blocks private networks and enforces robots.txt."
     ],
-    "tags": ["Security", "Sandboxing", "Trust", "Policy"],
+    "tags": [
+      "Security",
+      "Sandboxing",
+      "Trust",
+      "Policy"
+    ],
     "action": {
       "label": "Read Security Policy",
       "href": "https://github.com/eshanized/M31A/blob/master/SECURITY.md"
