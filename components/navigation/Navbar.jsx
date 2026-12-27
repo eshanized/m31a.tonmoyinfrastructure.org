@@ -59,17 +59,17 @@ export default function Navbar() {
             <Image
               src="/brand/m31a-logo-light.svg"
               alt="M31A logo"
-              width={54}
-              height={24}
-              className="h-6 w-auto shrink-0 object-contain dark:hidden"
+              width={51}
+              height={32}
+              className="h-8 w-auto shrink-0 object-contain dark:hidden"
               priority
             />
             <Image
               src="/brand/m31a-logo.svg"
               alt="M31A logo"
-              width={54}
-              height={24}
-              className="hidden h-6 w-auto shrink-0 object-contain dark:block"
+              width={51}
+              height={32}
+              className="hidden h-8 w-auto shrink-0 object-contain dark:block"
               priority
             />
             <span className="sr-only">M31A</span>
