@@ -26,6 +26,7 @@ function main() {
     '',
     '## Key Pages',
     `- [Overview](${base}/): Product overview, interactive Ink TUI workbench, and OS-native installer dock.`,
+    `- [Install M31A](${base}/install): Official cross-platform installers (install.sh, install.ps1, install.cmd), SHA-256 verification, platform matrix, and troubleshooting.`,
     `- [Features](${base}/features): Technical breakdown of M31A Impact, Engineering Workspace, providers, History V2, LSP, and sandboxing.`,
     `- [Getting Started](${base}/getting-started): Installation steps for npx, npm, Chocolatey, MSI, DMG, DEB, RPM, Arch, and provider setup.`,
     `- [Developer Workflows](${base}/use-cases): Practical workflows for Impact tracing, Telegram control, debugging, worktrees, and CI.`,

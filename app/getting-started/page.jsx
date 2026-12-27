@@ -45,7 +45,7 @@ export default function GettingStartedPage() {
         badges={
           <>
             <Badge variant="accent" size="sm">SEA Native &amp; npm</Badge>
-            <Badge variant="default" size="sm">Node.js 20+ for npm</Badge>
+            <Badge variant="default" size="sm">Node.js 22+ for npm</Badge>
           </>
         }
         actions={<QuickInstallPill command={siteConfig.installCommand} />}

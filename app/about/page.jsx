@@ -53,7 +53,7 @@ export default function AboutPage() {
           <>
             <Badge variant="accent" size="sm">Open source · MIT</Badge>
             <Badge variant="default" size="sm">Current release: v{siteConfig.version}</Badge>
-            <Badge variant="default" size="sm">Node.js 20+ &amp; SEA Native</Badge>
+            <Badge variant="default" size="sm">Node.js 22+ &amp; SEA Native</Badge>
           </>
         }
         actions={

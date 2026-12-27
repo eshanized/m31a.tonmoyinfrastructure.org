@@ -14,9 +14,11 @@ import {
   Compass,
 } from 'lucide-react';
 import { siteConfig } from '@/lib/site-config';
+import { INSTALL_COMMANDS } from '@/lib/install-config';
 
 const COMMAND_ITEMS = [
   { id: 'route-home', group: 'Navigate', label: 'Overview', hint: '/', type: 'route', href: '/' },
+  { id: 'route-install', group: 'Navigate', label: 'Install M31A', hint: '/install', type: 'route', href: '/install' },
   { id: 'route-features', group: 'Navigate', label: 'Features & Subsystems', hint: '/features', type: 'route', href: '/features' },
   { id: 'route-getting-started', group: 'Navigate', label: 'Getting Started & Installers', hint: '/getting-started', type: 'route', href: '/getting-started' },
   { id: 'route-architecture', group: 'Navigate', label: 'Architecture & Monorepo', hint: '/architecture', type: 'route', href: '/architecture' },
@@ -28,9 +30,11 @@ const COMMAND_ITEMS = [
   { id: 'route-blog', group: 'Navigate', label: 'Engineering Journal', hint: '/blog', type: 'route', href: '/blog' },
   { id: 'route-changelog', group: 'Navigate', label: 'Changelog & Releases', hint: '/changelog', type: 'route', href: '/changelog' },
   { id: 'route-community', group: 'Navigate', label: 'Community Hub', hint: '/community', type: 'route', href: '/community' },
-  { id: 'cmd-npx', group: 'CLI Snippets', label: 'Run without installing', hint: 'npx m31a', type: 'copy', value: 'npx m31a' },
-  { id: 'cmd-npm', group: 'CLI Snippets', label: 'Install globally via npm', hint: 'npm install --global m31a', type: 'copy', value: 'npm install --global m31a' },
-  { id: 'cmd-choco', group: 'CLI Snippets', label: 'Install on Windows (Chocolatey)', hint: 'choco install m31a', type: 'copy', value: 'choco install m31a' },
+  { id: 'cmd-install-sh', group: 'CLI Snippets', label: 'Install on Linux, macOS, or WSL', hint: INSTALL_COMMANDS.unix, type: 'copy', value: INSTALL_COMMANDS.unix },
+  { id: 'cmd-install-ps1', group: 'CLI Snippets', label: 'Install on Windows (PowerShell)', hint: INSTALL_COMMANDS.powershell, type: 'copy', value: INSTALL_COMMANDS.powershell },
+  { id: 'cmd-npx', group: 'CLI Snippets', label: 'Run without installing', hint: INSTALL_COMMANDS.npx, type: 'copy', value: INSTALL_COMMANDS.npx },
+  { id: 'cmd-npm', group: 'CLI Snippets', label: 'Install globally via npm', hint: INSTALL_COMMANDS.npmGlobal, type: 'copy', value: INSTALL_COMMANDS.npmGlobal },
+  { id: 'cmd-choco', group: 'CLI Snippets', label: 'Install on Windows (Chocolatey)', hint: INSTALL_COMMANDS.choco, type: 'copy', value: INSTALL_COMMANDS.choco },
   { id: 'cmd-impact', group: 'CLI Snippets', label: 'Run M31A Impact analysis', hint: 'm31a "/impact explain"', type: 'copy', value: 'm31a "/impact explain"' },
   { id: 'cmd-remote', group: 'CLI Snippets', label: 'Connect Telegram Remote', hint: 'm31a remote connect', type: 'copy', value: 'm31a remote connect' },
   { id: 'act-theme', group: 'Actions', label: 'Toggle Light / Dark theme', hint: 'm31a-theme', type: 'theme' },

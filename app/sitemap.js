@@ -8,6 +8,7 @@ export const dynamic = 'force-static';
 const CORE_ROUTE_FILES = [
   ['', ['app/page.jsx', 'components/hero/HeroSection.jsx']],
   ['/features', ['app/features/page.jsx', 'components/pages/FeaturesExplorer.jsx']],
+  ['/install', ['app/install/page.jsx', 'components/pages/InstallPageClient.jsx', 'lib/install-config.js']],
   ['/getting-started', ['app/getting-started/page.jsx', 'components/pages/GettingStartedClient.jsx']],
   ['/use-cases', ['app/use-cases/page.jsx', 'components/sections/UseCases.jsx']],
   ['/security', ['app/security/page.jsx', 'components/demonstrations/SecurityArchitecture.jsx']],

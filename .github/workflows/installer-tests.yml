@@ -1,0 +1,143 @@
+name: Test cross-platform installers
+
+on:
+  pull_request:
+    paths:
+      - 'public/install.sh'
+      - 'public/install.ps1'
+      - 'public/install.cmd'
+      - 'scripts/verify-installers.mjs'
+      - 'tests/unit/installers.test.js'
+      - 'tests/e2e/install.spec.js'
+      - '.github/workflows/installer-tests.yml'
+  push:
+    branches: ['master']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unix:
+    name: Test install.sh (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux-x64
+          - os: ubuntu-24.04-arm
+            target: linux-arm64
+          - os: macos-latest
+            target: darwin-arm64
+          - os: macos-15-intel
+            target: darwin-x64
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check Bash syntax
+        run: bash -n public/install.sh
+
+      - name: Run ShellCheck (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          fi
+          shellcheck public/install.sh
+
+      - name: Verify help output
+        run: bash public/install.sh --help
+
+      - name: Dry-run against latest published M31A release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          OUTPUT="$(bash public/install.sh --dry-run)"
+          echo "$OUTPUT"
+          echo "$OUTPUT" | grep -q "Platform:      ${{ matrix.target }}"
+          echo "$OUTPUT" | grep -q "Checksums URL: https://github.com/eshanized/M31A/releases/download/"
+
+      - name: Verify invalid version fails cleanly
+        run: |
+          if bash public/install.sh --version "../../invalid" >/dev/null 2>&1; then
+            echo "Expected invalid version to fail" >&2
+            exit 1
+          fi
+
+  windows:
+    name: Test install.ps1 & install.cmd (win32-x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate PowerShell syntax (PowerShell 7+)
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path 'public\install.ps1').Path,
+            [ref]$null,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors -and $errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.ToString() }
+            exit 1
+          }
+          Write-Host "PowerShell 7 AST syntax check passed."
+
+      - name: Validate PowerShell syntax (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path 'public\install.ps1').Path,
+            [ref]$null,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors -and $errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.ToString() }
+            exit 1
+          }
+          Write-Host "Windows PowerShell 5.1 AST syntax check passed."
+
+      - name: Run PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          if (-not (Get-Module -ListAvailable -Name PSScriptAnalyzer)) {
+            Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser
+          }
+          $findings = Invoke-ScriptAnalyzer -Path 'public\install.ps1' -Severity Error
+          if ($findings) {
+            $findings | Format-Table -AutoSize
+            exit 1
+          }
+
+      - name: Dry-run install.ps1 against latest published M31A release
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $out = & .\public\install.ps1 -DryRun | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($out -notmatch 'Platform:\s+win32-x64') {
+            throw 'Dry-run did not report win32-x64 platform.'
+          }
+
+      - name: Validate install.cmd help and spaces in path
+        shell: cmd
+        run: |
+          call public\install.cmd --help
+          if errorlevel 1 exit /b %ERRORLEVEL%
+          set "TEST_DIR=%RUNNER_TEMP%\m31a path with spaces"
+          mkdir "%TEST_DIR%"
+          copy /y public\install.cmd "%TEST_DIR%\install.cmd" >nul
+          call "%TEST_DIR%\install.cmd" --help >nul
+          set "RC=%ERRORLEVEL%"
+          rmdir /s /q "%TEST_DIR%"
+          exit /b %RC%

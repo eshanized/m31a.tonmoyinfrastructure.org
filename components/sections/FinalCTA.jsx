@@ -33,10 +33,10 @@ export default function FinalCTA() {
 
         <div className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
           <a
-            href="/getting-started"
+            href="/install"
             className="btn btn-lg btn-primary w-full sm:w-auto"
           >
-            <span>Get started</span>
+            <span>Install M31A</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
           </a>
 

@@ -64,7 +64,7 @@ export default function ArchitectureSection() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-muted/60 px-5 py-3 sm:px-6">
               <span className="font-mono text-[10px] text-foreground">npm workspace packages</span>
               <span className="font-mono text-[10px] text-foreground-subtle">
-                TypeScript 5.8 · Node.js 20+
+                TypeScript 5.8 · Node.js 22+
               </span>
             </div>
 

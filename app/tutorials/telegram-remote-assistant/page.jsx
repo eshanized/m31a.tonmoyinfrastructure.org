@@ -243,7 +243,7 @@ Managed M31A ACP Subprocess (m31a --acp) --> M31A Core Tools, Sandbox, Policies 
             2. Prerequisites & Four-Credential Separation
           </h2>
           <ul className="list-disc pl-6 space-y-1.5 text-sm md:text-base text-foreground-muted mb-6">
-            <li><strong>Node.js 20+</strong> with M31A installed (<code>npm install -g m31a</code> or built from source with <code>npm run bundle</code>).</li>
+            <li><strong>Node.js 22+</strong> with M31A installed (<code>npm install -g m31a</code> or built from source with <code>npm run bundle</code>).</li>
             <li>A working local M31A provider credential (<code>NVIDIA_API_KEY</code>, <code>GROQ_API_KEY</code>, <code>OPENROUTER_API_KEY</code>, or OS keychain login via <code>/auth</code>).</li>
             <li>A personal Telegram Bot created via <code>@BotFather</code> (<code>/newbot</code>).</li>
             <li>Track A only: <code>TGCLOUD_TOKEN</code> from Telegram Serverless + an HTTPS tunnel (<code>cloudflared</code>, Tailscale Funnel, Caddy, or Nginx). Track B only: a Docker/Node host with a public HTTPS URL.</li>

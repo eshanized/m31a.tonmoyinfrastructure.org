@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Download, Check, Copy, ShieldCheck, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { siteConfig } from '@/lib/site-config';
+import { INSTALL_COMMANDS } from '@/lib/install-config';
 import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 
 function formatSize(bytes) {
@@ -98,7 +99,12 @@ export default function HeroDownloadDock() {
   const primaryHref = active.primaryAsset?.browser_download_url || releaseUrl;
 
   const activeCliCommand =
-    selectedOS === 'windows' ? 'choco install m31a' : siteConfig.installCommand;
+    selectedOS === 'windows' ? INSTALL_COMMANDS.powershell : INSTALL_COMMANDS.unix;
+
+  const secondaryHint =
+    selectedOS === 'windows'
+      ? 'or choco install m31a / npx m31a'
+      : 'or npx m31a';
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(activeCliCommand);
@@ -132,15 +138,12 @@ export default function HeroDownloadDock() {
         type="button"
         onClick={handleCopy}
         className="flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-surface/70 px-3 font-mono text-[11px] text-foreground-muted transition-colors hover:border-border-strong hover:text-foreground"
-        title="Click to copy install command"
-        aria-label="Click to copy install command"
+        title="Click to copy official install command"
+        aria-label="Click to copy official install command"
       >
         <span className="inline-flex min-w-0 items-center gap-2">
           <span className="shrink-0 text-accent" aria-hidden="true">$</span>
           <span className="truncate">{activeCliCommand}</span>
-          <span className="hidden shrink-0 text-foreground-subtle sm:inline">
-            · {selectedOS === 'windows' ? 'or npx m31a' : 'run without installing'}
-          </span>
         </span>
         {copied ? (
           <span className="inline-flex shrink-0 items-center gap-1 text-success">
@@ -151,6 +154,14 @@ export default function HeroDownloadDock() {
           <Copy className="h-3.5 w-3.5 shrink-0 text-foreground-subtle" strokeWidth={1.5} />
         )}
       </button>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[10px] text-foreground-subtle">
+        <span>{secondaryHint}</span>
+        <Link href="/install" className="inline-flex items-center gap-1 text-accent hover:underline">
+          <span>All install options (WSL, CMD, inspect)</span>
+          <ArrowRight className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
+        </Link>
+      </div>
 
       <div className="ticked rounded-md border border-border bg-surface/65 p-3 backdrop-blur-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">

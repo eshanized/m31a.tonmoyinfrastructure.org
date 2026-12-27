@@ -31,7 +31,7 @@ export function generateFeaturesStructuredData() {
     description: siteConfig.description,
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Linux, macOS, Windows',
-    runtimePlatform: 'Node.js 20+ for npm installations',
+    runtimePlatform: 'Node.js 22+ for npm installations',
     softwareVersion: siteConfig.version,
     license: 'https://opensource.org/license/mit',
     featureList: features,

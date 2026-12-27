@@ -85,6 +85,12 @@ export default {
       newHeaders.set('Content-Type', 'application/json; charset=utf-8');
     }
 
+    // Official cross-platform installer scripts - short cache, plain text UTF-8
+    if (pathname === '/install.sh' || pathname === '/install.ps1' || pathname === '/install.cmd') {
+      newHeaders.set('Cache-Control', 'public, max-age=300, must-revalidate');
+      newHeaders.set('Content-Type', 'text/plain; charset=utf-8');
+    }
+
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,

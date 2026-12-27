@@ -6,13 +6,14 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/validate-extensions.mjs && node scripts/generate-llms-txt.mjs",
+    "prebuild": "node scripts/validate-extensions.mjs && node scripts/verify-installers.mjs && node scripts/generate-llms-txt.mjs",
     "build": "next build",
     "postbuild": "node scripts/inject-jsonld.mjs",
     "indexnow:submit": "node scripts/submit-indexnow.mjs",
     "start": "next start",
     "lint": "eslint .",
     "validate:extensions": "node scripts/validate-extensions.mjs",
+    "verify:installers": "node scripts/verify-installers.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test"

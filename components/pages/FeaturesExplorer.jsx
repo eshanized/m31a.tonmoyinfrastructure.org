@@ -152,7 +152,7 @@ const FEATURES = [
     module: 'packaging · sea',
     tag: 'Distribution',
     description:
-      'Run instantly with npx m31a on Node.js 20+, install via npm or Chocolatey, or download standalone OS-native packages with embedded Node.js SEA and SHA256SUMS verification.',
+      'Use the official cross-platform installers (/install), run instantly with npx m31a on Node.js 22+, install via npm or Chocolatey, or download standalone OS-native packages with embedded Node.js SEA and SHA256SUMS verification.',
     capabilities: [
       'npx m31a, npm install --global m31a, and choco install m31a',
       'Windows x64 .msi installer, standalone .exe, and portable .zip',

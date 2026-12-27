@@ -56,3 +56,16 @@
 # Mutable extension registry JSON - short cache with revalidation
 /extensions/registry.json
   Cache-Control: public, max-age=300, must-revalidate
+
+# Official cross-platform installer scripts - short cache, correct text types
+/install.sh
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300, must-revalidate
+
+/install.ps1
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300, must-revalidate
+
+/install.cmd
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300, must-revalidate

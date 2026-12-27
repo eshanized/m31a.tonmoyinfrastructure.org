@@ -14,6 +14,7 @@ export default function Footer() {
       title: 'Product',
       links: [
         { label: 'Overview', href: '/' },
+        { label: 'Install M31A', href: '/install' },
         { label: 'Features', href: '/features' },
         { label: 'Getting Started', href: '/getting-started' },
         { label: 'Developer Workflows', href: '/use-cases' },

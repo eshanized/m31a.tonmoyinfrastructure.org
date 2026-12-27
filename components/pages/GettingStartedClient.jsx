@@ -4,75 +4,90 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Download, CheckCircle2, ArrowRight, Terminal, Globe, KeyRound } from 'lucide-react';
 import CodeBlock from '@/components/ui/CodeBlock';
+import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
+import { INSTALL_COMMANDS, MIN_GLIBC_VERSION, MIN_NODE_VERSION } from '@/lib/install-config';
 
-const V251 = 'https://github.com/eshanized/M31A/releases/download/v2.5.1';
+function buildInstallPlatforms(release) {
+  const tag = release?.tag_name || 'v2.7.0';
+  const ver = tag.replace(/^v/, '');
+  const base = `https://github.com/eshanized/M31A/releases/download/${tag}`;
 
-const INSTALL_PLATFORMS = [
-  {
-    id: 'npm',
-    label: 'npx / npm',
-    runtime: 'Requires Node.js 20+',
-    summary: 'Run immediately in any repository with npx or install globally with npm.',
-    code: `# Launch without global installation\nnpx m31a\n\n# Or install globally\nnpm install --global m31a`,
-    filename: 'install-npm.sh',
-    downloads: [],
-  },
-  {
-    id: 'macos',
-    label: 'macOS',
-    runtime: 'No Node.js required (SEA Native)',
-    summary: 'Standalone Apple Silicon and Intel .dmg / .pkg installers embed Node.js SEA, ripgrep, and Cascadia Mono NF.',
-    code: `# Verify checksums after download\nshasum -a 256 -c SHA256SUMS.txt --ignore-missing\n\n# Launch inside any project\ncd /path/to/your/project && m31a`,
-    filename: 'install-macos.sh',
-    downloads: [
-      { label: 'Apple Silicon .dmg', url: `${V251}/m31a-v2.5.1-darwin-arm64.dmg` },
-      { label: 'Apple Silicon .pkg', url: `${V251}/m31a-v2.5.1-darwin-arm64.pkg` },
-      { label: 'Intel x64 .dmg', url: `${V251}/m31a-v2.5.1-darwin-x64.dmg` },
-      { label: 'Intel x64 .pkg', url: `${V251}/m31a-v2.5.1-darwin-x64.pkg` },
-    ],
-  },
-  {
-    id: 'linux',
-    label: 'Linux',
-    runtime: 'glibc >= 2.28 (SEA Native)',
-    summary: 'Native .deb, .rpm, Arch .pkg.tar.zst, and standalone tarballs for x86_64 and ARM64.',
-    code: `# Debian / Ubuntu\nsudo dpkg -i m31a_2.5.1_amd64.deb\n\n# Arch Linux\nsudo pacman -U m31a-2.5.1-x86_64.pkg.tar.zst`,
-    filename: 'install-linux.sh',
-    downloads: [
-      { label: 'x86_64 .deb', url: `${V251}/m31a_2.5.1_amd64.deb` },
-      { label: 'x86_64 .rpm', url: `${V251}/m31a-2.5.1.x86_64.rpm` },
-      { label: 'Arch .pkg.tar.zst', url: `${V251}/m31a-2.5.1-x86_64.pkg.tar.zst` },
-      { label: 'ARM64 .deb', url: `${V251}/m31a_2.5.1_arm64.deb` },
-      { label: 'ARM64 .rpm', url: `${V251}/m31a-2.5.1.aarch64.rpm` },
-    ],
-  },
-  {
-    id: 'windows',
-    label: 'Windows',
-    runtime: 'No Node.js required (MSI / Choco / SEA)',
-    summary: 'Per-machine .msi installer (adds PATH & ARP entry), Chocolatey package, standalone .exe, and portable .zip.',
-    code: `# Install via Chocolatey\nchoco install m31a\n\n# Or run the standalone executable\n.\\m31a-v2.5.1-win32-x64.exe`,
-    filename: 'install-windows.ps1',
-    downloads: [
-      { label: 'Windows x64 .msi', url: `${V251}/m31a-v2.5.1-win32-x64.msi` },
-      { label: 'Windows x64 .exe', url: `${V251}/m31a-v2.5.1-win32-x64.exe` },
-      { label: 'Windows x64 .zip', url: `${V251}/m31a-v2.5.1-win32-x64.zip` },
-      { label: 'SHA256SUMS.txt', url: `${V251}/SHA256SUMS.txt` },
-    ],
-  },
-  {
-    id: 'source',
-    label: 'Source',
-    runtime: 'Node.js 20+ & npm workspaces',
-    summary: 'Clone the TypeScript monorepo, install dependencies, and bundle locally.',
-    code: `git clone https://github.com/eshanized/M31A.git\ncd M31A\nnpm install && npm run bundle`,
-    filename: 'build-source.sh',
-    downloads: [
-      { label: 'm31a-2.5.1.tgz', url: `${V251}/m31a-2.5.1.tgz` },
-      { label: 'bundle.tar.gz', url: `${V251}/m31a-v2.5.1-bundle.tar.gz` },
-    ],
-  },
-];
+  return [
+    {
+      id: 'official',
+      label: 'Official Script',
+      runtime: 'No Node.js required (SHA-256 verified)',
+      summary: 'Recommended one-line installers hosted on m31a.tonmoyinfrastructure.org for Linux, macOS, Windows, and WSL.',
+      code: `# Linux, macOS, and WSL\n${INSTALL_COMMANDS.unix}\n\n# Windows PowerShell\n${INSTALL_COMMANDS.powershell}\n\n# Windows CMD\n${INSTALL_COMMANDS.cmd}`,
+      filename: 'install-official.sh',
+      downloads: [],
+    },
+    {
+      id: 'npm',
+      label: 'npx / npm',
+      runtime: `Requires Node.js >= ${MIN_NODE_VERSION}`,
+      summary: 'Run immediately in any repository with npx or install globally with npm.',
+      code: `# Launch without global installation\n${INSTALL_COMMANDS.npx}\n\n# Or install globally\n${INSTALL_COMMANDS.npmGlobal}`,
+      filename: 'install-npm.sh',
+      downloads: [],
+    },
+    {
+      id: 'macos',
+      label: 'macOS',
+      runtime: 'No Node.js required (SEA Native)',
+      summary: 'Use install.sh for a user-owned install, or download Apple Silicon and Intel .dmg / .pkg installers.',
+      code: `# Official user-owned installer (no sudo)\n${INSTALL_COMMANDS.unix}\n\n# Or verify checksums after manual download\nshasum -a 256 -c SHA256SUMS.txt --ignore-missing`,
+      filename: 'install-macos.sh',
+      downloads: [
+        { label: 'Apple Silicon .dmg', url: `${base}/m31a-${tag}-darwin-arm64.dmg` },
+        { label: 'Apple Silicon .pkg', url: `${base}/m31a-${tag}-darwin-arm64.pkg` },
+        { label: 'Intel x64 .dmg', url: `${base}/m31a-${tag}-darwin-x64.dmg` },
+        { label: 'Intel x64 .pkg', url: `${base}/m31a-${tag}-darwin-x64.pkg` },
+      ],
+    },
+    {
+      id: 'linux',
+      label: 'Linux',
+      runtime: `glibc >= ${MIN_GLIBC_VERSION} (SEA Native)`,
+      summary: 'Native .deb, .rpm, Arch .pkg.tar.zst, and standalone tarballs for x86_64 and ARM64.',
+      code: `# Official user-owned installer (no sudo)\n${INSTALL_COMMANDS.unix}\n\n# Or Debian / Ubuntu\nsudo apt install ./m31a_${ver}_amd64.deb\n\n# Arch Linux\nsudo pacman -U ./m31a-${ver}-x86_64.pkg.tar.zst`,
+      filename: 'install-linux.sh',
+      downloads: [
+        { label: 'x86_64 .deb', url: `${base}/m31a_${ver}_amd64.deb` },
+        { label: 'x86_64 .rpm', url: `${base}/m31a-${ver}.x86_64.rpm` },
+        { label: 'Arch .pkg.tar.zst', url: `${base}/m31a-${ver}-x86_64.pkg.tar.zst` },
+        { label: 'ARM64 .deb', url: `${base}/m31a_${ver}_arm64.deb` },
+        { label: 'ARM64 .rpm', url: `${base}/m31a-${ver}.aarch64.rpm` },
+      ],
+    },
+    {
+      id: 'windows',
+      label: 'Windows',
+      runtime: 'No Node.js required (PowerShell / MSI / Choco)',
+      summary: 'User-owned PowerShell install (no admin), per-machine .msi installer, Chocolatey package, standalone .exe, and portable .zip.',
+      code: `# Official PowerShell installer (no admin)\n${INSTALL_COMMANDS.powershell}\n\n# Or install via Chocolatey\n${INSTALL_COMMANDS.choco}\n\n# Or run the standalone executable\n.\\m31a-${tag}-win32-x64.exe`,
+      filename: 'install-windows.ps1',
+      downloads: [
+        { label: 'Windows x64 .msi', url: `${base}/m31a-${tag}-win32-x64.msi` },
+        { label: 'Windows x64 .exe', url: `${base}/m31a-${tag}-win32-x64.exe` },
+        { label: 'Windows x64 .zip', url: `${base}/m31a-${tag}-win32-x64.zip` },
+        { label: 'SHA256SUMS.txt', url: `${base}/SHA256SUMS.txt` },
+      ],
+    },
+    {
+      id: 'source',
+      label: 'Source',
+      runtime: `Node.js >= ${MIN_NODE_VERSION} & npm workspaces`,
+      summary: 'Clone the TypeScript monorepo, install dependencies, and bundle locally.',
+      code: `git clone https://github.com/eshanized/M31A.git\ncd M31A\nnpm ci && npm run bundle`,
+      filename: 'build-source.sh',
+      downloads: [
+        { label: `m31a-${ver}.tgz`, url: `${base}/m31a-${ver}.tgz` },
+        { label: 'bundle.tar.gz', url: `${base}/m31a-${tag}-bundle.tar.gz` },
+      ],
+    },
+  ];
+}
 
 const PROVIDERS = [
   {
@@ -120,8 +135,11 @@ const PROVIDERS = [
 ];
 
 export default function GettingStartedClient() {
-  const [platform, setPlatform] = useState(INSTALL_PLATFORMS[0]);
+  const { latestRelease, version } = useLiveMetrics();
+  const platforms = buildInstallPlatforms(latestRelease);
+  const [platformId, setPlatformId] = useState(platforms[0].id);
   const [provider, setProvider] = useState(PROVIDERS[0]);
+  const platform = platforms.find((p) => p.id === platformId) || platforms[0];
 
   return (
     <div className="space-y-10">
@@ -138,13 +156,13 @@ export default function GettingStartedClient() {
             </div>
             <h2 className="text-lg font-display font-medium text-foreground">Platform &amp; distribution</h2>
             <div className="flex flex-wrap gap-1.5">
-              {INSTALL_PLATFORMS.map((p) => {
+              {platforms.map((p) => {
                 const isSelected = p.id === platform.id;
                 return (
                   <button
                     key={p.id}
                     type="button"
-                    onClick={() => setPlatform(p)}
+                    onClick={() => setPlatformId(p.id)}
                     aria-pressed={isSelected}
                     className={`px-3 py-1.5 rounded-[6px] text-xs font-medium border transition-colors ${
                       isSelected
@@ -213,7 +231,7 @@ export default function GettingStartedClient() {
             <CodeBlock code={platform.code} language="bash" filename={platform.filename} />
             {platform.downloads.length > 0 && (
               <div className="pt-2 space-y-2">
-                <div className="text-xs font-mono text-[#aeb8b7]">Direct v2.5.1 release binaries</div>
+                <div className="text-xs font-mono text-[#aeb8b7]">Direct v{version || '2.7.0'} release binaries</div>
                 <div className="flex flex-wrap gap-2">
                   {platform.downloads.map((dl) => (
                     <a
@@ -277,6 +295,9 @@ export default function GettingStartedClient() {
       </div>
 
       <nav className="pt-4 flex flex-wrap gap-6" aria-label="Further setup documentation">
+        <Link className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5" href="/install">
+          Official installer guide <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </Link>
         <Link className="text-sm font-medium text-accent hover:underline inline-flex items-center gap-1.5" href="/tutorials/telegram-remote-assistant">
           Telegram Remote Assistant tutorial <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>

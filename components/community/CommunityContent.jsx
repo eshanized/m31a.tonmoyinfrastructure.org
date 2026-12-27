@@ -131,7 +131,7 @@ export default function CommunityContent({ initialMetrics }) {
                   <Terminal className="w-4 h-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
                   Contribute from source
                 </span>
-                <span className="text-xs font-mono text-foreground-subtle">Node.js 20+</span>
+                <span className="text-xs font-mono text-foreground-subtle">Node.js 22+</span>
               </div>
               <p className="text-sm text-foreground-muted leading-relaxed">
                 Clone the TypeScript monorepo and run the standard validation or full preflight suite before opening a pull request.

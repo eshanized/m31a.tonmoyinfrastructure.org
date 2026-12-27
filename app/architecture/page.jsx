@@ -38,7 +38,7 @@ export function generateArchitectureStructuredData() {
       name: 'M31A',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Linux, macOS, Windows',
-      runtimePlatform: 'Node.js 20+',
+      runtimePlatform: 'Node.js 22+',
     },
     hasPart: [
       {
@@ -164,7 +164,7 @@ export default function ArchitecturePage() {
         badges={
           <>
             <Badge variant="accent" size="sm">5 workspace packages</Badge>
-            <Badge variant="default" size="sm">TypeScript 5.8 · Node.js 20+</Badge>
+            <Badge variant="default" size="sm">TypeScript 5.8 · Node.js 22+</Badge>
           </>
         }
       />
