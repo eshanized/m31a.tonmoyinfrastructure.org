@@ -4388,3 +4388,173 @@ html.dark .hero-terminal-frame {
   font-size: 11px;
   color: rgb(var(--foreground-muted));
 }
+
+/* --------------------------------------------------------------------------
+   Hero Option 1 — Full-Bleed TUI Stage (Product-as-Viewport)
+   Mirrors the authentic M31A Ink split-pane terminal UI at viewport scale.
+   Zero blurred videos, zero confetti particles, zero nested card frames.
+   -------------------------------------------------------------------------- */
+
+.hero-tui {
+  --tui-bg: 247 247 245;            /* #F7F7F5 */
+  --tui-rail: 239 239 234;          /* #EFEFEA */
+  --tui-bar: 242 242 238;           /* #F2F2EE */
+  --tui-well: 255 255 255;          /* #FFFFFF */
+  --tui-border: 220 219 211;        /* #DCDBD3 */
+  --tui-border-strong: 185 184 174; /* #B9B8AE */
+  --tui-fg: 20 22 24;               /* #141618 */
+  --tui-muted: 75 82 90;            /* #4B525A */
+  --tui-subtle: 102 110 118;        /* #666E76 */
+  --tui-accent: 201 42 42;          /* #C92A2A — crimson slash */
+  --tui-pass: 24 121 78;            /* #18794E */
+  --tui-warn: 154 99 0;             /* #9A6300 */
+  --tui-info: 29 78 216;            /* #1D4ED8 */
+  --tui-danger: 185 28 28;          /* #B91C1C */
+  --tui-mode: var(--tui-warn);
+
+  position: relative;
+  width: 100%;
+  background-color: rgb(var(--tui-bg));
+  color: rgb(var(--tui-fg));
+  border-bottom: 1px solid rgb(var(--tui-border));
+  overflow-x: clip;
+}
+
+html.dark .hero-tui {
+  --tui-bg: 12 14 16;               /* #0C0E10 */
+  --tui-rail: 17 20 23;             /* #111417 */
+  --tui-bar: 15 17 20;              /* #0F1114 */
+  --tui-well: 21 25 29;             /* #15191D */
+  --tui-border: 35 39 45;           /* #23272D */
+  --tui-border-strong: 58 65 75;    /* #3A414B */
+  --tui-fg: 236 238 240;            /* #ECEEF0 */
+  --tui-muted: 158 166 176;         /* #9EA6B0 */
+  --tui-subtle: 118 127 137;        /* #767F89 */
+  --tui-accent: 255 73 63;          /* #FF493F — M31A lightning red */
+  --tui-pass: 74 222 128;           /* #4ADE80 */
+  --tui-warn: 251 191 36;           /* #FBBF24 */
+  --tui-info: 96 165 250;           /* #60A5FA */
+  --tui-danger: 248 113 113;        /* #F87171 */
+}
+
+.hero-tui[data-mode='act'] {
+  --tui-mode: var(--tui-pass);
+}
+
+.hero-tui[data-mode='auto_edit'] {
+  --tui-mode: var(--tui-warn);
+}
+
+.hero-tui[data-mode='plan'] {
+  --tui-mode: var(--tui-info);
+}
+
+.hero-tui-topbar,
+.hero-tui-footer {
+  background-color: rgb(var(--tui-bar));
+}
+
+.hero-tui-rail {
+  background-color: rgb(var(--tui-rail));
+}
+
+.hero-tui-well {
+  background-color: rgb(var(--tui-well));
+}
+
+.hero-tui-border {
+  border-color: rgb(var(--tui-border));
+}
+
+.hero-tui-divide > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(var(--tui-border));
+}
+
+.hero-tui-fg { color: rgb(var(--tui-fg)); }
+.hero-tui-muted { color: rgb(var(--tui-muted)); }
+.hero-tui-subtle { color: rgb(var(--tui-subtle)); }
+.hero-tui-accent { color: rgb(var(--tui-accent)); }
+.hero-tui-pass { color: rgb(var(--tui-pass)); }
+.hero-tui-warn { color: rgb(var(--tui-warn)); }
+.hero-tui-info { color: rgb(var(--tui-info)); }
+.hero-tui-danger { color: rgb(var(--tui-danger)); }
+.hero-tui-link { color: rgb(var(--tui-accent)); }
+.hero-tui-mode-text { color: rgb(var(--tui-mode)); }
+.hero-tui-mode-bar { border-color: rgb(var(--tui-mode)); }
+
+.hero-tui-cta {
+  background-color: rgb(var(--tui-fg));
+  color: rgb(var(--tui-bg));
+  border: 1px solid rgb(var(--tui-fg));
+}
+
+.hero-tui-cta:hover {
+  opacity: 0.9;
+}
+
+.hero-tui-dl-btn {
+  background-color: rgb(var(--tui-fg));
+  color: rgb(var(--tui-bg));
+}
+
+.hero-tui-dl-btn:hover {
+  opacity: 0.9;
+}
+
+.hero-tui-tab-active {
+  background-color: rgb(var(--tui-fg));
+  color: rgb(var(--tui-bg));
+}
+
+.hero-tui-mode-btn {
+  color: rgb(var(--tui-subtle));
+}
+
+.hero-tui-mode-btn:hover {
+  color: rgb(var(--tui-fg));
+}
+
+.hero-tui-mode-btn.is-active[data-tone='pass'] { color: rgb(var(--tui-pass)); }
+.hero-tui-mode-btn.is-active[data-tone='warn'] { color: rgb(var(--tui-warn)); }
+.hero-tui-mode-btn.is-active[data-tone='info'] { color: rgb(var(--tui-info)); }
+
+.hero-tui-surface-tab {
+  border-color: rgb(var(--tui-border));
+  background-color: transparent;
+  color: rgb(var(--tui-muted));
+}
+
+.hero-tui-surface-tab:hover {
+  border-color: rgb(var(--tui-border-strong));
+  color: rgb(var(--tui-fg));
+}
+
+.hero-tui-surface-tab.is-active {
+  border-color: rgb(var(--tui-accent));
+  background-color: rgb(var(--tui-well));
+  color: rgb(var(--tui-fg));
+}
+
+.hero-tui-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid rgb(var(--tui-border-strong));
+  background-color: rgb(var(--tui-well));
+  font-size: 10px;
+  line-height: 1.3;
+  color: rgb(var(--tui-muted));
+}
+
+.hero-tui-caret {
+  background-color: rgb(var(--tui-mode));
+  animation: caret-blink 1.1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tui-caret {
+    animation: none;
+  }
+}

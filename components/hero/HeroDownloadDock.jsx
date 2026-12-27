@@ -25,14 +25,32 @@ function detectClientOS() {
   return 'linux';
 }
 
-export default function HeroDownloadDock() {
+export default function HeroDownloadDock({
+  variant = 'default',
+  selectedOS: controlledOS,
+  onSelectOS,
+} = {}) {
   const { latestRelease, version } = useLiveMetrics();
-  const [selectedOS, setSelectedOS] = useState('windows');
+  const [internalOS, setInternalOS] = useState('windows');
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    setSelectedOS(detectClientOS());
-  }, []);
+    const detected = detectClientOS();
+    if (onSelectOS) {
+      onSelectOS(detected);
+    } else {
+      setInternalOS(detected);
+    }
+  }, [onSelectOS]);
+
+  const selectedOS = controlledOS ?? internalOS;
+  const setSelectedOS = (osKey) => {
+    if (onSelectOS) {
+      onSelectOS(osKey);
+    } else {
+      setInternalOS(osKey);
+    }
+  };
 
   const assets = useMemo(() => latestRelease?.assets || [], [latestRelease]);
   const releaseUrl = latestRelease?.html_url || siteConfig.links.releases;
@@ -111,6 +129,104 @@ export default function HeroDownloadDock() {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  if (variant === 'rail') {
+    return (
+      <div className="space-y-3 font-mono text-[11px]">
+        <div className="flex items-center justify-between gap-2">
+          <span className="hero-tui-subtle">/install</span>
+          <span className="hero-tui-subtle tabular-nums">v{version}</span>
+        </div>
+
+        {/* OS switcher group (preserved aria-label for E2E contract) */}
+        <div
+          className="grid grid-cols-3 gap-0.5 rounded-[4px] border p-0.5 hero-tui-border hero-tui-well"
+          role="group"
+          aria-label="Select operating system binaries"
+        >
+          {['windows', 'macos', 'linux'].map((osKey) => {
+            const os = platforms[osKey];
+            const isSelected = selectedOS === osKey;
+            return (
+              <button
+                key={osKey}
+                type="button"
+                onClick={() => setSelectedOS(osKey)}
+                aria-pressed={isSelected}
+                className={`rounded-[3px] px-2 py-1 text-[10.5px] font-medium transition-colors ${
+                  isSelected
+                    ? 'hero-tui-tab-active'
+                    : 'hero-tui-muted hover:text-[rgb(var(--tui-fg))]'
+                }`}
+              >
+                {os.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Primary binary download trigger */}
+        <a
+          href={primaryHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hero-tui-dl-btn flex w-full items-center justify-between gap-2 rounded-[4px] px-2.5 py-2 transition-colors"
+        >
+          <span className="inline-flex min-w-0 items-center gap-1.5">
+            <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} aria-hidden="true" />
+            <span className="truncate font-medium">{active.primaryLabel}</span>
+          </span>
+          <span className="shrink-0 text-[10px] opacity-75">{active.primaryExt.split(' · ')[0]}</span>
+        </a>
+
+        {/* Binary variant list */}
+        <div className="divide-y hero-tui-divide border-y hero-tui-border">
+          {active.variants.map((variantItem) => (
+            <a
+              key={variantItem.label}
+              href={variantItem.asset.browser_download_url || releaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-2 py-1.5 hero-tui-muted transition-colors hover:text-[rgb(var(--tui-fg))]"
+            >
+              <span className="inline-flex min-w-0 items-center gap-1.5">
+                <span className="hero-tui-accent shrink-0" aria-hidden="true">›</span>
+                <span className="truncate">{variantItem.label}</span>
+              </span>
+              {variantItem.asset.size ? (
+                <span className="shrink-0 text-[10px] hero-tui-subtle tabular-nums">
+                  {formatSize(variantItem.asset.size)}
+                </span>
+              ) : null}
+            </a>
+          ))}
+
+          {platforms.checksums ? (
+            <a
+              href={platforms.checksums.browser_download_url || releaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-2 py-1.5 hero-tui-subtle transition-colors hover:text-[rgb(var(--tui-fg))]"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-3 w-3 shrink-0 hero-tui-pass" strokeWidth={1.6} aria-hidden="true" />
+                <span>SHA256SUMS</span>
+              </span>
+              <span className="text-[10px]">verify</span>
+            </a>
+          ) : null}
+        </div>
+
+        <div className="flex items-center justify-between gap-2 pt-0.5 text-[10.5px]">
+          <span className="hero-tui-subtle truncate">{secondaryHint}</span>
+          <Link href="/install" className="shrink-0 inline-flex items-center gap-1 hero-tui-link hover:underline">
+            <span>All options</span>
+            <ArrowRight className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto w-full max-w-[34rem] space-y-2.5">
