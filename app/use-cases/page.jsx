@@ -5,7 +5,7 @@ import Badge from '@/components/ui/Badge';
 import PageHeader from '@/components/ui/PageHeader';
 import UseCases from '@/components/sections/UseCases';
 import JsonLd from '@/components/seo/JsonLd';
-import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData, getOrganizationRef } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
@@ -21,9 +21,11 @@ const structuredData = {
   headline: 'M31A Developer Workflows and Use Cases',
   description: 'Practical workflows for using M31A to understand repositories, plan changes, implement code, and automate repeatable tasks.',
   mainEntityOfPage: siteConfig.url + '/use-cases',
-  about: { '@type': 'SoftwareApplication', name: siteConfig.fullName, url: siteConfig.url },
+  about: { '@id': `${siteConfig.url}#software` },
   author: { '@type': 'Person', name: siteConfig.author.name, url: siteConfig.author.url },
-  publisher: { '@type': 'Organization', name: siteConfig.author.organization, url: 'https://tonmoyinfrastructure.org' },
+  publisher: getOrganizationRef(),
+  isPartOf: { '@id': `${siteConfig.url}#website` },
+  inLanguage: 'en-US',
 };
 
 const SLASH_COMMANDS = [

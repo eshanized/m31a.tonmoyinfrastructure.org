@@ -16,7 +16,6 @@ import { fileURLToPath } from 'node:url';
 import { siteConfig } from '../lib/site-config.js';
 import { getHelpArticles } from '../lib/help.js';
 import { getPosts } from '../lib/blog.js';
-import { getExtensions } from '../lib/extensions.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.join(__dirname, '..');
@@ -27,8 +26,8 @@ function collectDefaultUrls() {
   const base = siteConfig.url;
   const staticRoutes = [
     '',
+    '/install',
     '/features',
-    '/extensions',
     '/getting-started',
     '/use-cases',
     '/security',
@@ -45,9 +44,8 @@ function collectDefaultUrls() {
 
   const helpUrls = getHelpArticles().map((item) => `${base}/help/${item.slug}`);
   const blogUrls = getPosts().map((post) => `${base}/blog/${post.slug}`);
-  const extensionUrls = getExtensions().map((ext) => `${base}/extensions/${ext.slug}`);
 
-  return [...staticRoutes, ...helpUrls, ...blogUrls, ...extensionUrls];
+  return [...staticRoutes, ...helpUrls, ...blogUrls];
 }
 
 async function main() {

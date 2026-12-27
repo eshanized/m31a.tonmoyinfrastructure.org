@@ -54,7 +54,8 @@ test.describe('Complete Route Coverage & 200 Status Verification', () => {
     const robotsRes = await page.request.get('/robots.txt');
     expect(robotsRes.status()).toBe(200);
     const robotsTxt = await robotsRes.text();
-    expect(robotsTxt).toContain('Disallow: /admin');
+    expect(robotsTxt).toContain('Allow: /');
+    expect(robotsTxt).not.toContain('Disallow: /admin');
     expect(robotsTxt).toContain('Sitemap: https://m31a.tonmoyinfrastructure.org/sitemap.xml');
 
     const sitemapRes = await page.request.get('/sitemap.xml');

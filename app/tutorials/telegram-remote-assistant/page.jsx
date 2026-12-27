@@ -15,7 +15,7 @@ import PageHeader from '@/components/ui/PageHeader';
 import RemoteTrackSwitcher from '@/components/pages/RemoteTrackSwitcher';
 import Reveal from '@/components/fx/Reveal';
 import JsonLd from '@/components/seo/JsonLd';
-import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData, getOrganizationRef } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
@@ -44,16 +44,10 @@ const structuredData = {
     name: siteConfig.author.name,
     url: siteConfig.author.url,
   },
-  publisher: {
-    '@type': 'Organization',
-    name: siteConfig.author.organization,
-    url: 'https://tonmoyinfrastructure.org',
-  },
-  about: {
-    '@type': 'SoftwareApplication',
-    name: siteConfig.fullName,
-    url: siteConfig.url,
-  },
+  publisher: getOrganizationRef(),
+  isPartOf: { '@id': `${siteConfig.url}#website` },
+  inLanguage: 'en-US',
+  about: { '@id': `${siteConfig.url}#software` },
 };
 
 const CREDENTIALS = [

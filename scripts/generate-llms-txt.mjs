@@ -33,7 +33,6 @@ function main() {
     `- [Security & Execution Controls](${base}/security): Workspace trust, four approval modes, AppContainer, Seatbelt, and container isolation.`,
     `- [Providers & Integrations](${base}/integrations): NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, MCP, ACP, and Lightpanda.`,
     `- [Architecture](${base}/architecture): TypeScript npm-workspaces monorepo topology and public engineering roadmap.`,
-    `- [Extensions Catalogue](${base}/extensions): Browse and install community extensions bundling MCP servers, skills, hooks, and policies.`,
     `- [Telegram Remote Guide](${base}/tutorials/telegram-remote-assistant): Step-by-step setup for pairing Telegram with the local M31A gateway.`,
     `- [Announcements](${base}/announcements): Official release dispatches, distribution updates, and security notes.`,
     `- [Changelog](${base}/changelog): Release history and downloadable assets synced from GitHub Releases.`,

@@ -1,7 +1,14 @@
 import '@/styles/global.css';
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import { siteConfig } from '@/lib/site-config';
-import { getStructuredData } from '@/lib/seo';
+import {
+  DEFAULT_ALTERNATE_TYPES,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_ROBOTS,
+  DEFAULT_TWITTER_IMAGE,
+  TWITTER_CREATOR,
+  getStructuredData,
+} from '@/lib/seo';
 import { getLatestRelease, getRepoMetrics } from '@/lib/github';
 import { getNpmDownloads, getNpmLatestVersion } from '@/lib/npm';
 import { LiveMetricsProvider } from '@/components/providers/LiveMetricsProvider';
@@ -69,9 +76,7 @@ export const metadata = {
   },
   alternates: {
     canonical: siteConfig.url,
-    types: {
-      'application/rss+xml': `${siteConfig.url}/feed.xml`,
-    },
+    types: DEFAULT_ALTERNATE_TYPES,
   },
   openGraph: {
     title: `${siteConfig.name} — Terminal AI Coding Agent`,
@@ -80,35 +85,27 @@ export const metadata = {
     siteName: siteConfig.name,
     locale: 'en_US',
     type: 'website',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: `${siteConfig.name} — Terminal AI Coding Agent` }],
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: `${siteConfig.name} — Terminal AI Coding Agent` }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.name} — Terminal AI Coding Agent`,
     description: siteConfig.seoDescription,
-    creator: '@eshanized',
-    images: ['/twitter-image'],
+    creator: TWITTER_CREATOR,
+    images: [DEFAULT_TWITTER_IMAGE],
   },
+  manifest: '/manifest.webmanifest',
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: 'any' },
       { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/brand/m31a-logo.svg', type: 'image/svg+xml' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
     apple: [
-      { url: '/brand/m31a-logo.svg' },
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots: DEFAULT_ROBOTS,
 };
 
 export const viewport = {
@@ -169,7 +166,6 @@ export default async function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: structuredData }}
         />
         <script src="/theme-script.js" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.github.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />

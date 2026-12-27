@@ -6,7 +6,8 @@ import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
   title: 'M31A Engineering Journal',
-  description: 'Engineering notes, release deep-dives, technical investigations, and field reports from building M31A in the open.',
+  description:
+    'Read M31A engineering notes, release deep-dives, sandboxing guides, multi-provider setups, and field reports from building an open-source coding agent.',
   path: '/blog',
 });
 

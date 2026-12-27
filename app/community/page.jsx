@@ -6,7 +6,7 @@ import JsonLd from '@/components/seo/JsonLd';
 export const metadata = createPageMetadata({
   title: 'Community & Open Source',
   description:
-    'Join the M31A open-source community: GitHub repository, contributing guides, discussions, and security advisories.',
+    'Join the M31A open-source community: browse the GitHub repository, report issues, join discussions, contribute code, and review security policies.',
   path: '/community',
 });
 

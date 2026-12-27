@@ -32,6 +32,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -42,7 +44,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -57,10 +59,11 @@ jobs:
       - name: Extract URLs from sitemap
         id: sitemap
         run: |
-          # Parse sitemap.xml for URLs.
-          urls=$(grep -oP '<loc>\\K[^<]+' out/sitemap.xml | paste -sd, -)
+          # Parse sitemap.xml for URLs using POSIX-portable extraction.
+          urls=$(grep -oE '<loc>[^<]+</loc>' out/sitemap.xml | sed -E 's#</?loc>##g' | paste -sd, -)
           echo "urls=$urls" >> "$GITHUB_OUTPUT"
-          echo "Found sitemap URLs."
+          count=$(echo "$urls" | tr ',' '\n' | grep -c . || true)
+          echo "Found $count sitemap URLs."
 
       - name: Submit sitemap to IndexNow providers
         if: github.event_name != 'pull_request' && steps.sitemap.outputs.urls != ''
@@ -71,7 +74,7 @@ jobs:
 
           KEY="1605c101582a3fb73c0f4827ea72808d"
           HOST="m31a.tonmoyinfrastructure.org"
-          KEY_LOCATION="https://$HOST/indexnow.txt"
+          KEY_LOCATION="https://$HOST/$KEY.txt"
 
           # Submit the sitemap as a batch instead of sending one request per URL.
           URL_LIST_JSON=$(jq -cn --arg urls "$INDEXNOW_URLS" '$urls | split(",")')

@@ -6,7 +6,7 @@ import CodeBlock from '@/components/ui/CodeBlock';
 import PageHeader from '@/components/ui/PageHeader';
 import IntegrationsSection from '@/components/sections/IntegrationsSection';
 import JsonLd from '@/components/seo/JsonLd';
-import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData, getOrganizationRef } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
@@ -22,9 +22,11 @@ const structuredData = {
   headline: 'M31A Providers and Integrations',
   description: 'An overview of model providers and extension protocols supported by M31A.',
   mainEntityOfPage: siteConfig.url + '/integrations',
-  about: { '@type': 'SoftwareApplication', name: siteConfig.fullName, url: siteConfig.url },
+  about: { '@id': `${siteConfig.url}#software` },
   author: { '@type': 'Person', name: siteConfig.author.name, url: siteConfig.author.url },
-  publisher: { '@type': 'Organization', name: siteConfig.author.organization, url: 'https://tonmoyinfrastructure.org' },
+  publisher: getOrganizationRef(),
+  isPartOf: { '@id': `${siteConfig.url}#website` },
+  inLanguage: 'en-US',
 };
 
 const integrations = [

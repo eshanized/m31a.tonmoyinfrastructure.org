@@ -9,7 +9,7 @@ import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
 export const metadata = createPageMetadata({
   title: 'Announcements & Dispatches',
   description:
-    'Official M31A release announcements, Engineering Workspace updates, packaging news, and security dispatches.',
+    'Official M31A release announcements, Engineering Workspace and Impact updates, cross-platform packaging news, and security advisories.',
   path: '/announcements',
 });
 

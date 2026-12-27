@@ -25,6 +25,13 @@ export default {
       return fetch(request);
     }
 
+    const pathname = url.pathname;
+
+    // Canonical redirect for /docs paths (GitHub Pages ignores next.config.mjs redirects)
+    if (pathname === '/docs' || pathname.startsWith('/docs/')) {
+      return Response.redirect('https://eshanized.is-a.dev/M31A/', 301);
+    }
+
     // Fetch from origin (GitHub Pages)
     const response = await fetch(request);
 
@@ -60,13 +67,23 @@ export default {
     newHeaders.set('Content-Security-Policy', csp);
 
     // Cache control for static assets
-    const pathname = url.pathname;
     if (pathname.startsWith('/_next/static/') ||
         pathname.startsWith('/images/') ||
         pathname.startsWith('/videos/') ||
         pathname.startsWith('/brand/') ||
+        pathname.startsWith('/opengraph-image') ||
+        pathname.startsWith('/twitter-image') ||
         pathname.match(/\.(woff2?|avif|webp|png|jpg|jpeg|gif|svg|ico|mp4)$/)) {
       newHeaders.set('Cache-Control', 'public, max-age=31536000, immutable');
+    }
+
+    // Ensure proper MIME type for extensionless OG/Twitter images and RSS feed
+    if (pathname === '/opengraph-image' || pathname === '/twitter-image') {
+      newHeaders.set('Content-Type', 'image/png');
+    }
+    if (pathname === '/feed.xml') {
+      newHeaders.set('Content-Type', 'application/rss+xml; charset=utf-8');
+      newHeaders.set('Cache-Control', 'public, max-age=3600');
     }
 
     // HTML pages - no cache, must revalidate

@@ -47,7 +47,9 @@ function main() {
     path.join(OUT_DIR, '1605c101582a3fb73c0f4827ea72808d.txt'),
   );
   copyIfMissing(path.join(__dirname, '..', 'public', 'llms.txt'), path.join(OUT_DIR, 'llms.txt'));
-  copyIfMissing(path.join(__dirname, '..', 'app', 'theme-script.js'), path.join(OUT_DIR, 'theme-script.js'));
+  copyIfMissing(path.join(__dirname, '..', 'public', 'theme-script.js'), path.join(OUT_DIR, 'theme-script.js'));
+  copyIfMissing(path.join(OUT_DIR, 'opengraph-image'), path.join(OUT_DIR, 'opengraph-image.png'));
+  copyIfMissing(path.join(OUT_DIR, 'twitter-image'), path.join(OUT_DIR, 'twitter-image.png'));
   cleanupEmptyExtensionSentinel();
   console.log('Static-export post-processing complete.');
 }

@@ -1,5 +1,6 @@
 ---
 title: "Before the Agent Edits: What M31A Impact Adds to Codebase Understanding"
+seoTitle: "What M31A Impact Adds to Codebase Analysis"
 description: "How M31A Impact builds a local dependency graph, combines static relationships with LCOV evidence, and informs changes without pretending analysis is complete."
 date: "2026-12-05"
 author: "Eshan Roy"

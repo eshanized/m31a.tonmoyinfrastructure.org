@@ -15,11 +15,14 @@ describe('SEO metadata helpers', () => {
     expect(metadata.alternates.canonical).toBe('/features');
     expect(metadata.openGraph.url).toBe(`${siteConfig.url}/features`);
     expect(metadata.openGraph.title).toBe(`Features & M31A Impact Engine | ${siteConfig.name}`);
-    expect(metadata.openGraph.images[0].url).toBe('/opengraph-image');
+    expect(metadata.openGraph.images[0].url).toBe('/opengraph-image.png');
     expect(metadata.openGraph.images[0].width).toBe(1200);
     expect(metadata.openGraph.images[0].height).toBe(630);
     expect(metadata.twitter.card).toBe('summary_large_image');
-    expect(metadata.twitter.images).toContain('/twitter-image');
+    expect(metadata.twitter.creator).toBe('@eshanized');
+    expect(metadata.twitter.images).toContain('/twitter-image.png');
+    expect(metadata.alternates.types['application/rss+xml']).toBe(`${siteConfig.url}/feed.xml`);
+    expect(metadata.robots.googleBot['max-image-preview']).toBe('large');
   });
 
   it('does not put unsupported script fields in Next.js metadata', () => {
@@ -28,7 +31,7 @@ describe('SEO metadata helpers', () => {
     expect(metadata.alternates.canonical).toBe('/getting-started');
   });
 
-  it('configures robots.txt for search and AI crawlers while blocking private paths', () => {
+  it('configures robots.txt for search and AI crawlers without bogus disallow paths', () => {
     const value = robots();
     const agents = value.rules.map((r) => r.userAgent);
     expect(agents).toEqual(
@@ -45,7 +48,7 @@ describe('SEO metadata helpers', () => {
     );
     for (const rule of value.rules) {
       expect(rule.allow).toBe('/');
-      expect(rule.disallow).toEqual(['/admin', '/login', '/cart', '/account', '/search', '/api/']);
+      expect(rule.disallow).toBeUndefined();
     }
     expect(value.sitemap).toBe(siteConfig.url + '/sitemap.xml');
     expect(value).not.toHaveProperty('indexNow');

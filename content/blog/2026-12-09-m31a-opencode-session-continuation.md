@@ -1,5 +1,6 @@
 ---
 title: "Continue OpenCode Sessions in M31A: A Cross-Agent Coding Handoff"
+seoTitle: "Continue OpenCode Sessions in M31A"
 description: "Learn how M31A plans to import OpenCode session history, verify project state, preserve tool activity, and continue unfinished coding work with another model."
 date: "2026-12-09"
 author: "Eshan Roy"

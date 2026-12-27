@@ -7,7 +7,7 @@ import PageHeader from '@/components/ui/PageHeader';
 import JsonLd from '@/components/seo/JsonLd';
 import AgentWorkflow from '@/components/demonstrations/AgentWorkflow';
 import { siteConfig } from '@/lib/site-config';
-import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData, getOrganizationRef } from '@/lib/seo';
 import LiveVersionText from '@/components/ui/LiveVersionText';
 import Reveal from '@/components/fx/Reveal';
 
@@ -24,22 +24,14 @@ export function generateArchitectureStructuredData() {
       name: 'Eshan Roy',
       url: 'https://github.com/eshanized',
     },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Tonmoy Infrastructure & Vision',
-      url: 'https://tonmoyinfrastructure.org',
-    },
+    publisher: getOrganizationRef(),
+    isPartOf: { '@id': `${siteConfig.url}#website` },
+    inLanguage: 'en-US',
     datePublished: '2026-11-30',
     dateModified: '2026-12-08',
     articleSection: 'Software Architecture',
     keywords: 'M31A, TypeScript, monorepo, npm workspaces, M31A Impact, Engineering Workspace, NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, Ink TUI',
-    about: {
-      '@type': 'SoftwareApplication',
-      name: 'M31A',
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Linux, macOS, Windows',
-      runtimePlatform: 'Node.js 22+',
-    },
+    about: { '@id': `${siteConfig.url}#software` },
     hasPart: [
       {
         '@type': 'SoftwareModule',

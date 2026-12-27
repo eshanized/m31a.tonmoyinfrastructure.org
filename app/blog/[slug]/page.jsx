@@ -1,7 +1,14 @@
 import { notFound } from 'next/navigation';
 import BlogArticle from '@/components/blog/BlogArticle';
 import { getPostBySlug, getPosts, renderMarkdown } from '@/lib/blog';
-import { getBreadcrumbStructuredData } from '@/lib/seo';
+import {
+  DEFAULT_ALTERNATE_TYPES,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_ROBOTS,
+  TWITTER_CREATOR,
+  getBreadcrumbStructuredData,
+  getOrganizationRef,
+} from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const dynamicParams = false;
@@ -10,23 +17,24 @@ export function generateStaticParams() {
   return getPosts().map((post) => ({ slug: post.slug }));
 }
 
+const DANGLING_WORDS = /\s+(?:and|or|to|of|for|in|with|by|at|on|a|an|the|from|as|vs\.?|&|—|-|:|,)\s*$/i;
+
 function clampSeoTitle(title) {
   if (!title) return 'Engineering Article';
-  // Account for HTML entity expansion (`&` -> `&amp;`, `'` -> `&#x27;`) in raw HTML `<title>` tags
-  const hasEntities = (str) => /[&<>'"]/.test(str);
-  const maxFor = (str) => (hasEntities(str) ? 48 : 53);
-
-  if (title.length <= maxFor(title)) return title;
+  const maxLen = 58; // Allows " | M31A" (7 chars) while keeping rendered titles ~<=65 chars
+  if (title.length <= maxLen) return title;
   const withoutPrefix = title.replace(/^M31A[^:]*:\s+/i, '').trim();
-  if (withoutPrefix.length <= maxFor(withoutPrefix)) return withoutPrefix;
-  const limit = maxFor(withoutPrefix);
-  const shortened = withoutPrefix.slice(0, limit).replace(/\s+\S*$/, '').trim();
-  return shortened || withoutPrefix.slice(0, limit);
+  if (withoutPrefix.length <= maxLen) return withoutPrefix;
+  let shortened = withoutPrefix.slice(0, maxLen).replace(/\s+\S*$/, '').trim();
+  while (shortened && DANGLING_WORDS.test(shortened)) {
+    shortened = shortened.replace(DANGLING_WORDS, '').trim();
+  }
+  return shortened || withoutPrefix.slice(0, maxLen);
 }
 
 function clampDescription(desc, fallback) {
   const raw = desc || fallback || '';
-  const limit = /[&<>'"]/.test(raw) ? 148 : 155;
+  const limit = 158;
   if (raw.length <= limit) return raw;
   const trimAt = limit - 3;
   return `${raw.slice(0, trimAt).replace(/\s+\S*$/, '')}...`;
@@ -37,18 +45,22 @@ export async function generateMetadata({ params }) {
   const post = getPostBySlug(slug);
   if (!post) return {};
 
-  const seoTitle = clampSeoTitle(post.title);
+  const seoTitle = post.seoTitle || clampSeoTitle(post.title);
   const seoDesc = clampDescription(post.description, post.title);
   const pageTitle = `${seoTitle} | ${siteConfig.name}`;
   const canonical = '/blog/' + post.slug;
-  const ogImage = new URL('/opengraph-image', siteConfig.url).toString();
+  const imagePath = post.cover || DEFAULT_OG_IMAGE;
+  const ogImage = new URL(imagePath, siteConfig.url).toString();
   const imageAlt = post.coverAlt || post.title;
 
   return {
     title: seoTitle,
     description: seoDesc,
     keywords: post.tags,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      types: DEFAULT_ALTERNATE_TYPES,
+    },
     authors: [{ name: post.author, url: siteConfig.author.url }],
     openGraph: {
       type: 'article',
@@ -67,9 +79,10 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: pageTitle,
       description: seoDesc,
+      creator: TWITTER_CREATOR,
       images: [{ url: ogImage, alt: imageAlt }],
     },
-    robots: { index: true, follow: true },
+    robots: DEFAULT_ROBOTS,
   };
 }
 
@@ -89,21 +102,15 @@ export default async function BlogPostPage({ params }) {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
+    inLanguage: 'en-US',
     datePublished: post.date,
     dateModified: post.updated,
     author: { '@type': 'Person', name: post.author, url: siteConfig.author.url },
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.author.organization,
-      url: siteConfig.url,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteConfig.url}/brand/m31a-logo.svg`,
-      },
-    },
+    publisher: getOrganizationRef(),
+    isPartOf: { '@id': `${siteConfig.url}#website` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': siteConfig.url + '/blog/' + post.slug },
     keywords: post.tags.join(', '),
-    image: [new URL(post.cover || '/opengraph-image', siteConfig.url).toString()],
+    image: [new URL(post.cover || DEFAULT_OG_IMAGE, siteConfig.url).toString()],
     articleSection: post.category,
     wordCount: post.wordCount,
   };

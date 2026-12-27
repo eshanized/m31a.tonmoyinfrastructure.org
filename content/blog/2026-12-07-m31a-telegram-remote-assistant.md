@@ -1,5 +1,6 @@
 ---
 title: "M31A Remote Assistant: Controlling Your Local Coding Agent from Telegram"
+seoTitle: "Controlling Your Local Coding Agent from Telegram"
 description: "How M31A pairs a loopback gateway, the Agent Client Protocol (ACP), and user-owned Telegram clouds so you can start, approve, inspect, and cancel real coding tasks from your phone without moving execution off your workstation."
 date: "2026-12-07"
 author: "Eshan Roy"

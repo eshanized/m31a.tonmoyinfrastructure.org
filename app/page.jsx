@@ -13,6 +13,7 @@ import CommunitySection from '@/components/sections/CommunitySection';
 import FaqSection from '@/components/sections/FaqSection';
 import FinalCTA from '@/components/sections/FinalCTA';
 import { siteConfig } from '@/lib/site-config';
+import { createPageMetadata } from '@/lib/seo';
 import { faqs } from '@/lib/faq';
 
 const faqStructuredData = JSON.stringify({
@@ -25,29 +26,12 @@ const faqStructuredData = JSON.stringify({
   })),
 }).replace(/</g, '\\u003c');
 
-export const metadata = {
-  title: { absolute: 'M31A — Open-Source Terminal AI Coding Agent & CLI' },
+export const metadata = createPageMetadata({
+  absoluteTitle: 'M31A — Open-Source Terminal AI Coding Agent & CLI',
   description:
     'Open-source MIT terminal AI coding agent for real repositories. Supports 7+ providers, specialist agents, native LSP, sandboxing, headless CI & Telegram.',
-  alternates: { canonical: '/' },
-  openGraph: {
-    title: 'M31A — Open-Source Terminal AI Coding Agent & CLI',
-    description:
-      'Open-source MIT terminal AI coding agent for real repositories. Supports 7+ providers, specialist agents, native LSP, sandboxing, headless CI & Telegram.',
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    locale: 'en_US',
-    type: 'website',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'M31A — Open-Source Terminal AI Coding Agent & CLI' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'M31A — Open-Source Terminal AI Coding Agent & CLI',
-    description:
-      'Open-source MIT terminal AI coding agent for real repositories. Supports 7+ providers, specialist agents, native LSP, sandboxing, headless CI & Telegram.',
-    images: ['/twitter-image'],
-  },
-};
+  path: '/',
+});
 
 export default function HomePage() {
   return (

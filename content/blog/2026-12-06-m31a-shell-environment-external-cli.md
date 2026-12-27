@@ -1,5 +1,6 @@
 ---
 title: "M31A Shell Upgrade: PATH Discovery, Secure Credentials & External CLIs"
+seoTitle: "Shell Upgrade: PATH, Credentials & External CLIs"
 description: "How M31A discovers login-shell PATH, resolves tools consistently, and gates Git and SSH credentials while supporting popular external coding CLIs."
 date: "2026-12-06"
 author: "Eshan Roy"

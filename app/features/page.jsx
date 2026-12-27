@@ -24,17 +24,17 @@ export function generateFeaturesStructuredData() {
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    '@id': siteConfig.url + '#software',
-    name: siteConfig.fullName,
-    url: siteConfig.url,
-    description: siteConfig.description,
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Linux, macOS, Windows',
-    runtimePlatform: 'Node.js 22+ for npm installations',
-    softwareVersion: siteConfig.version,
-    license: 'https://opensource.org/license/mit',
-    featureList: features,
+    '@type': 'ItemList',
+    name: 'M31A Core Capabilities',
+    description: siteConfig.seoDescription,
+    url: `${siteConfig.url}/features`,
+    about: { '@id': `${siteConfig.url}#software` },
+    numberOfItems: features.length,
+    itemListElement: features.map((feature, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: feature,
+    })),
   };
 }
 
@@ -47,7 +47,7 @@ const breadcrumbData = getBreadcrumbStructuredData([
 export const metadata = createPageMetadata({
   title: 'Features & M31A Impact Engine',
   description:
-    'Explore M31A Impact dependency analysis, 7 model providers, History V2, native LSP, sandboxing, MCP, and headless CI.',
+    'Explore all 9 M31A subsystems: Impact dependency analysis, 7+ model providers, History V2, native LSP, sandboxing, MCP servers, and headless CI.',
   path: '/features',
 });
 

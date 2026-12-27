@@ -28,7 +28,8 @@ export function generateChangelogStructuredData(releases) {
 
 export const metadata = createPageMetadata({
   title: 'Changelog & Release History',
-  description: 'Version history and release notes for M31A, the open-source MIT terminal AI coding agent.',
+  description:
+    'Complete M31A version history, release notes, security updates, and downloadable installers synced directly from GitHub Releases.',
   path: '/changelog',
   keywords: ['M31A releases', 'M31A changelog', 'AI coding agent updates'],
 });

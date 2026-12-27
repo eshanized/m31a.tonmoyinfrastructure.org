@@ -5,14 +5,14 @@ import Reveal from '@/components/fx/Reveal';
 import JsonLd from '@/components/seo/JsonLd';
 import InstallPageClient from '@/components/pages/InstallPageClient';
 import { getLatestRelease } from '@/lib/github';
-import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData, getOrganizationRef } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 import { MIN_GLIBC_VERSION, MIN_NODE_VERSION } from '@/lib/install-config';
 
 export const metadata = createPageMetadata({
-  title: 'Install M31A',
+  absoluteTitle: 'Install M31A — Linux, macOS, Windows & WSL',
   description:
-    'Install M31A on Linux, macOS, Windows, and WSL using official SHA-256-verified installer scripts (install.sh, install.ps1, install.cmd), native packages, or npm.',
+    'Install M31A on Linux, macOS, Windows, and WSL via SHA-256-verified scripts (install.sh, install.ps1, install.cmd), native packages, or npm.',
   path: '/install',
   keywords: [
     'install M31A',
@@ -43,19 +43,11 @@ export default async function InstallPage() {
     description:
       'Official cross-platform installation instructions using install.sh, install.ps1, and install.cmd with SHA-256 verification.',
     mainEntityOfPage: `${siteConfig.url}/install`,
-    about: {
-      '@type': 'SoftwareApplication',
-      name: siteConfig.fullName,
-      softwareVersion: latestVersion,
-      operatingSystem: 'Linux, macOS, Windows, WSL',
-      url: siteConfig.url,
-    },
+    about: { '@id': `${siteConfig.url}#software` },
     author: { '@type': 'Person', name: siteConfig.author.name, url: siteConfig.author.url },
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.author.organization,
-      url: 'https://tonmoyinfrastructure.org',
-    },
+    publisher: getOrganizationRef(),
+    isPartOf: { '@id': `${siteConfig.url}#website` },
+    inLanguage: 'en-US',
   };
 
   return (

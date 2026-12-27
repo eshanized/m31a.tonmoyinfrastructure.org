@@ -11,7 +11,6 @@
 - [Security & Execution Controls](https://m31a.tonmoyinfrastructure.org/security): Workspace trust, four approval modes, AppContainer, Seatbelt, and container isolation.
 - [Providers & Integrations](https://m31a.tonmoyinfrastructure.org/integrations): NVIDIA NIM, Groq, OpenRouter, TokenRouter, OrcaRouter, Cloudflare Workers AI, MCP, ACP, and Lightpanda.
 - [Architecture](https://m31a.tonmoyinfrastructure.org/architecture): TypeScript npm-workspaces monorepo topology and public engineering roadmap.
-- [Extensions Catalogue](https://m31a.tonmoyinfrastructure.org/extensions): Browse and install community extensions bundling MCP servers, skills, hooks, and policies.
 - [Telegram Remote Guide](https://m31a.tonmoyinfrastructure.org/tutorials/telegram-remote-assistant): Step-by-step setup for pairing Telegram with the local M31A gateway.
 - [Announcements](https://m31a.tonmoyinfrastructure.org/announcements): Official release dispatches, distribution updates, and security notes.
 - [Changelog](https://m31a.tonmoyinfrastructure.org/changelog): Release history and downloadable assets synced from GitHub Releases.

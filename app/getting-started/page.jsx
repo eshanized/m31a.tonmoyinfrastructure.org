@@ -5,7 +5,7 @@ import QuickInstallPill from '@/components/hero/QuickInstallPill';
 import GettingStartedClient from '@/components/pages/GettingStartedClient';
 import Reveal from '@/components/fx/Reveal';
 import JsonLd from '@/components/seo/JsonLd';
-import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
+import { createPageMetadata, getBreadcrumbStructuredData, getOrganizationRef } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata = createPageMetadata({
@@ -22,9 +22,11 @@ const structuredData = {
   headline: 'Getting Started with M31A',
   description: 'Install M31A via OS-native installers or npm, configure a model provider, and start a coding-agent session.',
   mainEntityOfPage: siteConfig.url + '/getting-started',
-  about: { '@type': 'SoftwareApplication', name: siteConfig.fullName, url: siteConfig.url },
+  about: { '@id': `${siteConfig.url}#software` },
   author: { '@type': 'Person', name: siteConfig.author.name, url: siteConfig.author.url },
-  publisher: { '@type': 'Organization', name: siteConfig.author.organization, url: 'https://tonmoyinfrastructure.org' },
+  publisher: getOrganizationRef(),
+  isPartOf: { '@id': `${siteConfig.url}#website` },
+  inLanguage: 'en-US',
 };
 
 const breadcrumbData = getBreadcrumbStructuredData([

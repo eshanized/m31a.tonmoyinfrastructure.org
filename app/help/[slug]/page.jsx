@@ -6,7 +6,7 @@ import Badge from '@/components/ui/Badge';
 import PageHeader from '@/components/ui/PageHeader';
 import JsonLd from '@/components/seo/JsonLd';
 import { getHelpArticleBySlug, getHelpArticles } from '@/lib/help';
-import { createPageMetadata, getBreadcrumbStructuredData } from '@/lib/seo';
+import { DEFAULT_OG_IMAGE, createPageMetadata, getBreadcrumbStructuredData, getOrganizationRef } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
 
 export const dynamicParams = false;
@@ -45,23 +45,17 @@ export default async function HelpArticlePage({ params }) {
     '@type': 'Article',
     headline: article.question,
     description: article.description,
+    inLanguage: 'en-US',
     datePublished: article.date,
     dateModified: article.updated,
-    image: [`${siteConfig.url}/opengraph-image`],
+    image: [`${siteConfig.url}${DEFAULT_OG_IMAGE}`],
     author: {
       '@type': 'Person',
       name: siteConfig.author.name,
       url: siteConfig.author.url,
     },
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.author.organization,
-      url: siteConfig.url,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteConfig.url}/brand/m31a-logo.svg`,
-      },
-    },
+    publisher: getOrganizationRef(),
+    isPartOf: { '@id': `${siteConfig.url}#website` },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${siteConfig.url}/help/${article.slug}`,
