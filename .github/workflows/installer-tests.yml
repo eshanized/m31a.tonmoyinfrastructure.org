@@ -122,11 +122,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          $out = & .\public\install.ps1 -DryRun | Out-String
+          $out = & pwsh -NoProfile -File .\public\install.ps1 -DryRun 2>&1 | Out-String
+          $rc = $LASTEXITCODE
           Write-Host $out
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($rc -ne 0) { exit $rc }
           if ($out -notmatch 'Platform:\s+win32-x64') {
             throw 'Dry-run did not report win32-x64 platform.'
+          }
+          if ($out -notmatch 'Checksums URL:\s+https://github\.com/eshanized/M31A/releases/download/') {
+            throw 'Dry-run did not report valid SHA256SUMS.txt URL.'
           }
 
       - name: Validate install.cmd help and spaces in path
