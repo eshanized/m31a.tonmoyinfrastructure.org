@@ -74,12 +74,13 @@ describe('npm download statistics', () => {
 
 
   it('returns weekly, monthly and lifetime npm metrics from supported date ranges', async () => {
+    const firstPublished = new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
     globalThis.fetch = vi.fn(async (url) => ({
       ok: true,
       status: 200,
       json: async () => url.includes('registry.npmjs.org/m31a')
-        ? { time: { created: '2026-12-01T00:00:00.000Z' } }
-        : { downloads: 321, start: '2026-12-01', end: '2026-12-28' },
+        ? { time: { created: `${firstPublished}T00:00:00.000Z` } }
+        : { downloads: 321, start: firstPublished, end: '2026-12-28' },
     }));
 
     const stats = await getNpmDownloadStats();
@@ -87,7 +88,7 @@ describe('npm download statistics', () => {
     expect(stats.monthly).toMatchObject({ downloads: 321, available: true, period: 'last-month' });
     expect(stats.lifetime).toMatchObject({ downloads: 321, available: true, period: 'lifetime', label: 'lifetime' });
     expect(globalThis.fetch).toHaveBeenCalledWith(
-      expect.stringContaining('downloads/point/2026-12-01:'),
+      expect.stringContaining(`downloads/point/${firstPublished}:`),
       expect.any(Object),
     );
   });
