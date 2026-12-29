@@ -23,7 +23,7 @@ Content is aligned to the authoritative upstream sources:
 - **Styling**: Tailwind CSS 3.4 with custom design tokens
 - **Motion & Graphics**: Browser-native Canvas particle field, drawn dependency-graph hero, cursor sheet light, and scroll reveals — all with reduced-motion support
 - **SEO**: Per-route canonical URLs, Open Graph/Twitter metadata, generated OG/Twitter images, JSON-LD structured data, sitemap and robots rules
-- **Download count**: Hero fetches last-month npm downloads live; shows an honest "stats pending" state until npm reports data for the newly published package
+- **Download metrics**: Hero shows live npm weekly, monthly, and available lifetime download totals. npm's public API retains at most 18 months of history, so older packages are labeled with the supported 18-month window. Chocolatey exposes a cumulative total through its public download badge; weekly/monthly Chocolatey counts remain unavailable rather than being estimated.
 - **Official Installers**: Hosted directly at `/install.sh`, `/install.ps1`, and `/install.cmd` with a dedicated `/install` page and build-time validation via `scripts/verify-installers.mjs`
 - **Documentation**: `/docs` redirects to the official VitePress documentation site
 - **Testing**: Vitest + Testing Library for unit/integration, Playwright for end-to-end
