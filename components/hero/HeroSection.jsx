@@ -6,7 +6,7 @@ import { ArrowRight, ArrowUpRight, Check, Copy, Star } from 'lucide-react';
 import GithubIcon from '@/components/ui/icons/GithubIcon';
 import { siteConfig } from '@/lib/site-config';
 import { INSTALL_COMMANDS } from '@/lib/install-config';
-import { formatDownloadLabel } from '@/lib/npm';
+import { formatDownloadCount } from '@/lib/npm';
 import { useLiveMetrics } from '@/components/providers/LiveMetricsProvider';
 import HeroDownloadDock from './HeroDownloadDock';
 
@@ -103,7 +103,7 @@ const PROVIDERS_RAIL = [
 ];
 
 export default function HeroSection() {
-  const { repoMetrics, version, npmDownloads: downloads } = useLiveMetrics();
+  const { repoMetrics, version, npmDownloadStats } = useLiveMetrics();
   const [selectedOS, setSelectedOS] = useState('linux');
   const [modeIndex, setModeIndex] = useState(1); // Auto-Edit default matching start-screen.png
   const [activeSurfaceId, setActiveSurfaceId] = useState('tui');
@@ -112,10 +112,6 @@ export default function HeroSection() {
   const activeMode = APPROVAL_MODES[modeIndex];
   const activeSurface =
     QUICKSTART_SURFACES.find((s) => s.id === activeSurfaceId) || QUICKSTART_SURFACES[0];
-  const downloadLabel = formatDownloadLabel(downloads);
-  const compactDownloads = downloadLabel
-    .replace(/\s*downloads\s*\/\s*month\s*on\s*npm/i, '/mo')
-    .replace(/\s*downloads\s*\/\s*month/i, '/mo');
   const starCount = repoMetrics?.stargazers_count?.toLocaleString() || '25';
 
   const activeCliCommand =
@@ -361,9 +357,53 @@ export default function HeroSection() {
                 <span className="hero-tui-subtle">workspace</span>
                 <span className="hero-tui-pass">MIT · OSS</span>
               </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="hero-tui-muted">downloads</span>
-                <span className="hero-tui-fg font-medium tabular-nums whitespace-nowrap" title={downloadLabel}>{compactDownloads}</span>
+              <div className="space-y-2 border-b hero-tui-border pb-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="hero-tui-muted">npm downloads</span>
+                  <a href="https://www.npmjs.com/package/m31a" target="_blank" rel="noopener noreferrer" className="hero-tui-subtle hover:underline">npm ↗</a>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    ['7d', npmDownloadStats?.weekly],
+                    ['30d', npmDownloadStats?.monthly],
+                    [npmDownloadStats?.lifetime?.label === 'last 18 months' ? '18mo' : 'lifetime', npmDownloadStats?.lifetime],
+                  ].map(([label, stats]) => (
+                    <div key={label} className="min-w-0">
+                      <div className="hero-tui-subtle text-[10px]">{label}</div>
+                      <div className="hero-tui-fg font-medium tabular-nums" title={stats?.available ? `${stats.downloads.toLocaleString()} downloads` : 'Statistics unavailable'}>
+                        {formatDownloadCount(stats)}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="hero-tui-muted">Chocolatey</span>
+                  <a href="https://community.chocolatey.org/packages/m31a" target="_blank" rel="noopener noreferrer" className="hero-tui-subtle hover:underline">package ↗</a>
+                </div>
+                <div className="grid grid-cols-3 gap-2 items-center">
+                  <div className="min-w-0">
+                    <div className="hero-tui-subtle text-[10px]">7d</div>
+                    <div className="hero-tui-fg">—</div>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="hero-tui-subtle text-[10px]">30d</div>
+                    <div className="hero-tui-fg">—</div>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="hero-tui-subtle text-[10px]">lifetime</div>
+                    <a href="https://community.chocolatey.org/packages/m31a" target="_blank" rel="noopener noreferrer" aria-label="View M31A lifetime Chocolatey downloads">
+                      <img
+                        src="https://img.shields.io/chocolatey/dt/m31a?label=total&cacheSeconds=3600"
+                        alt="Chocolatey total downloads"
+                        loading="lazy"
+                        className="max-w-full"
+                      />
+                    </a>
+                  </div>
+                </div>
+                <p className="hero-tui-subtle text-[9px] leading-relaxed">Chocolatey publishes a cumulative total only; period breakdowns are not available from its public stats.</p>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="hero-tui-muted">github</span>

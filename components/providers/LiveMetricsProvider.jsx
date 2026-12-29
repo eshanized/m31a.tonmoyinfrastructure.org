@@ -10,12 +10,13 @@ import {
 } from '@/lib/github';
 import {
   FALLBACK_NPM_DOWNLOADS,
-  fetchLiveNpmDownloads,
+  FALLBACK_NPM_DOWNLOAD_STATS,
+  fetchLiveNpmDownloadStats,
   getNpmLatestVersion,
 } from '@/lib/npm';
 import { siteConfig } from '@/lib/site-config';
 
-const CACHE_KEY = 'm31a_live_metrics_v1';
+const CACHE_KEY = 'm31a_live_metrics_v2';
 const CACHE_TTL_MS = 3 * 60 * 1000;
 
 const LiveMetricsContext = createContext(null);
@@ -26,6 +27,10 @@ function buildDefaultState(initialData = {}) {
     initialData.version ||
     latestRelease?.tag_name?.replace(/^v/, '') ||
     siteConfig.version;
+  const npmDownloadStats = initialData.npmDownloadStats || {
+    ...FALLBACK_NPM_DOWNLOAD_STATS,
+    monthly: initialData.npmDownloads || FALLBACK_NPM_DOWNLOADS,
+  };
 
   return {
     repoMetrics: initialData.repoMetrics || FALLBACK_REPO_DATA,
@@ -35,7 +40,8 @@ function buildDefaultState(initialData = {}) {
       Array.isArray(initialData.releases) && initialData.releases.length > 0
         ? initialData.releases
         : FALLBACK_CHANGELOG,
-    npmDownloads: initialData.npmDownloads || FALLBACK_NPM_DOWNLOADS,
+    npmDownloads: npmDownloadStats.monthly,
+    npmDownloadStats,
     npmVersion: initialData.npmVersion || version,
   };
 }
@@ -49,9 +55,7 @@ function readCachedMetrics(buildTag) {
     if (typeof parsed.timestamp !== 'number' || Date.now() - parsed.timestamp > CACHE_TTL_MS) {
       return null;
     }
-    if (buildTag && parsed.buildTag && parsed.buildTag !== buildTag) {
-      return null;
-    }
+    if (buildTag && parsed.buildTag && parsed.buildTag !== buildTag) return null;
     return parsed.data || null;
   } catch {
     return null;
@@ -62,20 +66,16 @@ function writeCachedMetrics(data, buildTag) {
   try {
     sessionStorage.setItem(
       CACHE_KEY,
-      JSON.stringify({
-        timestamp: Date.now(),
-        buildTag: buildTag || null,
-        data,
-      }),
+      JSON.stringify({ timestamp: Date.now(), buildTag: buildTag || null, data }),
     );
   } catch {
-    // Ignore storage quota or restricted context errors
+    // Ignore storage quota or restricted context errors.
   }
 }
 
 /**
- * Provides build-time initial metrics immediately (SSR/SSG safe) and
- * refreshes live GitHub + npm data on the client with short TTL caching.
+ * Provides build-time metrics immediately (SSR/SSG safe) and refreshes live
+ * GitHub + npm data in the browser with short TTL caching.
  */
 export function LiveMetricsProvider({ initialData, children }) {
   const [metrics, setMetrics] = useState(() => buildDefaultState(initialData));
@@ -88,27 +88,23 @@ export function LiveMetricsProvider({ initialData, children }) {
     if (!force) {
       const cached = readCachedMetrics(buildTag);
       if (cached) {
-        setMetrics((prev) => ({
-          ...prev,
-          ...cached,
-        }));
+        setMetrics((prev) => ({ ...prev, ...cached }));
         return;
       }
     }
 
     inFlightRef.current = true;
     try {
-      const [repoResult, releaseResult, npmDownloadsResult, npmVersionResult] =
+      const [repoResult, releaseResult, npmStatsResult, npmVersionResult] =
         await Promise.allSettled([
           fetchLiveRepoMetrics(),
           fetchLiveReleases(),
-          fetchLiveNpmDownloads(),
+          fetchLiveNpmDownloadStats(),
           getNpmLatestVersion({ client: true }),
         ]);
 
       setMetrics((prev) => {
         const next = { ...prev };
-
         if (repoResult.status === 'fulfilled' && repoResult.value) {
           next.repoMetrics = repoResult.value;
         }
@@ -117,8 +113,15 @@ export function LiveMetricsProvider({ initialData, children }) {
           next.version = releaseResult.value.version;
           next.releases = releaseResult.value.releases;
         }
-        if (npmDownloadsResult.status === 'fulfilled' && npmDownloadsResult.value) {
-          next.npmDownloads = npmDownloadsResult.value;
+        if (npmStatsResult.status === 'fulfilled' && npmStatsResult.value) {
+          const mergedStats = { ...prev.npmDownloadStats };
+          for (const period of ['weekly', 'monthly', 'lifetime']) {
+            if (npmStatsResult.value[period]?.available) {
+              mergedStats[period] = npmStatsResult.value[period];
+            }
+          }
+          next.npmDownloadStats = mergedStats;
+          next.npmDownloads = mergedStats.monthly;
         }
         if (npmVersionResult.status === 'fulfilled' && npmVersionResult.value) {
           next.npmVersion = npmVersionResult.value;
@@ -136,17 +139,11 @@ export function LiveMetricsProvider({ initialData, children }) {
 
   useEffect(() => {
     refresh();
-
     const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') {
-        refresh();
-      }
+      if (document.visibilityState === 'visible') refresh();
     };
-
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
   }, [refresh]);
 
   return (
@@ -156,10 +153,7 @@ export function LiveMetricsProvider({ initialData, children }) {
   );
 }
 
-/**
- * Access live GitHub & npm metrics. Falls back cleanly when rendered
- * outside LiveMetricsProvider (e.g., isolated component tests).
- */
+/** Access live metrics; falls back cleanly in isolated component tests. */
 export function useLiveMetrics(overrides) {
   const ctx = useContext(LiveMetricsContext);
   if (ctx) return ctx;
