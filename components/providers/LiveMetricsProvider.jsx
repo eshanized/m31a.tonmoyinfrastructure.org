@@ -114,8 +114,14 @@ export function LiveMetricsProvider({ initialData, children }) {
           next.releases = releaseResult.value.releases;
         }
         if (npmStatsResult.status === 'fulfilled' && npmStatsResult.value) {
-          next.npmDownloadStats = npmStatsResult.value;
-          next.npmDownloads = npmStatsResult.value.monthly;
+          const mergedStats = { ...prev.npmDownloadStats };
+          for (const period of ['weekly', 'monthly', 'lifetime']) {
+            if (npmStatsResult.value[period]?.available) {
+              mergedStats[period] = npmStatsResult.value[period];
+            }
+          }
+          next.npmDownloadStats = mergedStats;
+          next.npmDownloads = mergedStats.monthly;
         }
         if (npmVersionResult.status === 'fulfilled' && npmVersionResult.value) {
           next.npmVersion = npmVersionResult.value;
