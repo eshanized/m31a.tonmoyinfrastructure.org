@@ -384,7 +384,7 @@ export default function HeroSection() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="hero-tui-muted">Chocolatey</span>
-                  <a href="https://community.chocolatey.org/packages/m31a/2.7.1" target="_blank" rel="noopener noreferrer" className="hero-tui-subtle hover:underline">package ↗</a>
+                  <a href="https://community.chocolatey.org/packages/m31a" target="_blank" rel="noopener noreferrer" className="hero-tui-subtle hover:underline">package ↗</a>
                 </div>
                 <div className="grid grid-cols-3 gap-2 items-center">
                   <div className="min-w-0">
@@ -397,7 +397,7 @@ export default function HeroSection() {
                   </div>
                   <div className="min-w-0">
                     <div className="hero-tui-subtle text-[10px]">lifetime</div>
-                    <a href="https://community.chocolatey.org/packages/m31a/2.7.1" target="_blank" rel="noopener noreferrer" aria-label="View M31A lifetime Chocolatey downloads">
+                    <a href="https://community.chocolatey.org/packages/m31a" target="_blank" rel="noopener noreferrer" aria-label="View M31A lifetime Chocolatey downloads">
                       <img
                         src="https://img.shields.io/chocolatey/dt/m31a?label=total&cacheSeconds=3600"
                         alt="Chocolatey total downloads"
