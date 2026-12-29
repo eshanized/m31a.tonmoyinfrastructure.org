@@ -112,10 +112,6 @@ export default function HeroSection() {
   const activeMode = APPROVAL_MODES[modeIndex];
   const activeSurface =
     QUICKSTART_SURFACES.find((s) => s.id === activeSurfaceId) || QUICKSTART_SURFACES[0];
-  const downloadLabel = formatDownloadLabel(downloads);
-  const compactDownloads = downloadLabel
-    .replace(/\s*downloads\s*\/\s*month\s*on\s*npm/i, '/mo')
-    .replace(/\s*downloads\s*\/\s*month/i, '/mo');
   const starCount = repoMetrics?.stargazers_count?.toLocaleString() || '25';
 
   const activeCliCommand =
