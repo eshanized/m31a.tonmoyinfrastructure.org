@@ -10,7 +10,7 @@ import {
   getStructuredData,
 } from '@/lib/seo';
 import { getLatestRelease, getRepoMetrics } from '@/lib/github';
-import { getNpmDownloads, getNpmLatestVersion } from '@/lib/npm';
+import { getNpmDownloadStats, getNpmLatestVersion } from '@/lib/npm';
 import { LiveMetricsProvider } from '@/components/providers/LiveMetricsProvider';
 import ScrollProgress from '@/components/fx/ScrollProgress';
 import Navbar from '@/components/navigation/Navbar';
@@ -118,10 +118,10 @@ export const viewport = {
 };
 
 export default async function RootLayout({ children }) {
-  const [repoMetrics, latestRelease, npmDownloads, npmVersion] = await Promise.all([
+  const [repoMetrics, latestRelease, npmDownloadStats, npmVersion] = await Promise.all([
     getRepoMetrics(),
     getLatestRelease(),
-    getNpmDownloads(),
+    getNpmDownloadStats(),
     getNpmLatestVersion(),
   ]);
 
@@ -154,7 +154,8 @@ export default async function RootLayout({ children }) {
       : null,
     latestRelease: compactRelease,
     version,
-    npmDownloads,
+    npmDownloadStats,
+    npmDownloads: npmDownloadStats.monthly,
     npmVersion: npmVersion || version,
   };
 
@@ -168,7 +169,7 @@ export default async function RootLayout({ children }) {
         <script src="/theme-script.js" />
         <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.github.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />\n        <link rel="preconnect" href="https://registry.npmjs.org" crossOrigin="anonymous" />
       </head>
       <body className="site-redesign min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent-subtle selection:text-accent">
         <LiveMetricsProvider initialData={initialData}>
