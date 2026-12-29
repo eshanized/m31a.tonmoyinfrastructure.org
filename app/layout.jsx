@@ -169,7 +169,8 @@ export default async function RootLayout({ children }) {
         <script src="/theme-script.js" />
         <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://api.github.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />\n        <link rel="preconnect" href="https://registry.npmjs.org" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://api.npmjs.org" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://registry.npmjs.org" crossOrigin="anonymous" />
       </head>
       <body className="site-redesign min-h-screen flex flex-col bg-background text-foreground antialiased font-sans selection:bg-accent-subtle selection:text-accent">
         <LiveMetricsProvider initialData={initialData}>
