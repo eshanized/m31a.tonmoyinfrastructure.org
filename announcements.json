@@ -1,10 +1,42 @@
 [
   {
+    "id": "ann-2027-01-02-v2.8.0",
+    "title": "M31A v2.8.0: Reliability, Transactional Patch Safety & Provider Hardening",
+    "date": "2027-01-02",
+    "category": "Release",
+    "featured": true,
+    "summary": "M31A v2.8.0 improves tool and search correctness, adds rollback protection for partial apply_patch failures, hardens provider integrations, fixes confirmed security findings, and introduces FreeAI as a built-in provider.",
+    "author": {
+      "name": "Eshan Roy",
+      "role": "Maintainer",
+      "avatar": "https://avatars.githubusercontent.com/u/148610067?v=4"
+    },
+    "badge": "Latest Release",
+    "content": [
+      "SearchText false-empty handling, missing tool-call ID handling, and GenAI hook payload boundaries receive targeted correctness fixes.",
+      "apply_patch now uses pre-flight checks and reverse-order rollback journaling to recover from partial commits when patch application fails.",
+      "Provider work improves HTTP 429 and authentication error handling, enforces allowedFunctionNames, and fixes TokenRouter, NVIDIA NIM, OpenRouter, and Cloudflare Workers AI integration paths.",
+      "Confirmed code-scanning and ReDoS findings are addressed; sandboxed search, Plan-mode filesystem calls, background cancellation, and workspace presentation also improve."
+    ],
+    "tags": [
+      "v2.8.0",
+      "Reliability",
+      "Transactional Safety",
+      "Provider Integrations",
+      "Security",
+      "FreeAI"
+    ],
+    "action": {
+      "label": "Read the v2.8.0 Release Post",
+      "href": "/blog/2027-01-02-m31a-v2-8-0-release"
+    }
+  },
+  {
     "id": "ann-2026-12-26-v2.7.0",
     "title": "M31A v2.7.0: Governed Execution, Stronger Security & Correctness",
     "date": "2026-12-26",
     "category": "Release",
-    "featured": true,
+    "featured": false,
     "summary": "M31A v2.7.0 strengthens structured task execution, capability-aware authorization, CodeMode isolation, shell safety, mathematical invariants, web retrieval, and cross-platform packaging.",
     "author": {
       "name": "Eshan Roy",
